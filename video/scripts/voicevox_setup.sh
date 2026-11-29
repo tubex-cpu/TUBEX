@@ -11,7 +11,7 @@ if [ ! -x "$DIR/linux-cpu-x64/run" ]; then
   chmod +x linux-cpu-x64/run
 fi
 if ! curl -s 127.0.0.1:50021/version >/dev/null; then
-  (cd "$DIR/linux-cpu-x64" && nohup ./run --host 127.0.0.1 --port 50021 > "$DIR/engine.log" 2>&1 &)
+  (cd "$DIR/linux-cpu-x64" && setsid nohup ./run --host 127.0.0.1 --port 50021 > "$DIR/engine.log" 2>&1 < /dev/null &)
   for _ in $(seq 1 60); do curl -s 127.0.0.1:50021/version && break; sleep 2; done
 fi
 echo
