@@ -175,4 +175,11 @@ export const photos: Record<string, PhotoInfo> = {
 	'spare-mendota-winter': {file: 'spare-mendota-winter.jpg', credit: '凍った湖の冬景色（ウィスコンシン） Yinan Chen / Public Domain / Wikimedia Commons'},
 	'spare-izumo-snow-2': {file: 'spare-izumo-snow-2.jpg', credit: '出雲大社の社殿 G41rn8 / CC BY-SA 4.0 / Wikimedia Commons'},
 	'spare-kashima-romon': {file: 'spare-kashima-romon.jpg', credit: '鹿島神宮の楼門 Kiku-zou / CC BY-SA 3.0 / Wikimedia Commons'},
+	'c07-moriya-hokora': {file: 'c07-moriya-hokora.jpg', credit: '守屋山上の祠（古写真） Miyachi, Naokazu (宮地直一, 1886-1949) / Public domain / Wikimedia Commons'},
+	'c08-suwa-myojin-print': {file: 'c08-suwa-myojin-print.jpg', credit: '諏訪大明神の姿（古い刷り物） Miyachi, Naokazu (宮地直一, 1886-1949) / Public domain / Wikimedia Commons', fit: 'contain', labelBottom: true},
+	'c09-ekotoba': {file: 'c09-ekotoba.jpg', credit: '諏訪大明神絵詞（権祝本） Suwa Enchu (諏訪円忠, 1295-1364); Sōjun (宗詢) / Public domain / Wikimedia Commons'},
+	'c10-sanagi-bells': {file: 'c10-sanagi-bells.jpg', credit: '鉄鐸（さなぎの鈴） Miyachi, Naokazu (宮地直一, 1886-1949) / Public domain / Wikimedia Commons', fit: 'contain'},
+	'c14-kawazugari': {file: 'c14-kawazugari.jpg', credit: '元旦の蛙狩神事（古写真） Miyachi, Naokazu (宮地直一, 1886-1949) / Public domain / Wikimedia Commons', labelBottom: true},
+	'c15-onie-pillar': {file: 'c15-onie-pillar.jpg', credit: '御贄柱のこしらえ方の古い図 作者不詳 / Public domain / Wikimedia Commons', fit: 'contain'},
+	'c16-kajikimen': {file: 'c16-kajikimen.jpg', credit: '鹿食免のお札 Miyachi, Naokazu (宮地直一, 1886-1949) / Public domain / Wikimedia Commons', fit: 'contain'},
 };
