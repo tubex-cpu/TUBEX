@@ -25,10 +25,17 @@ def ncaps(var):
     return caps[a:caps.index('];', a)].count('"startMs"')
 
 
+EMPH_STYLES = ['stamp', 'type', 'slide', 'band']
+emph_n = [0]
+
+
 def emph(b):
     # 演出ルール：強調テロップ（7番目の要素。[ ] は赤くする語、\n で2行まで）
+    # 出方は毎回変える：8番目の要素で指定（stamp/type/slide/band）、なければ順に回す
     if len(b) > 6 and b[6]:
-        return f'\n\t\t\t\t<Emphasis text={{{json.dumps(b[6], ensure_ascii=False)}}} />'
+        st = b[7] if len(b) > 7 else EMPH_STYLES[emph_n[0] % len(EMPH_STYLES)]
+        emph_n[0] += 1
+        return f'\n\t\t\t\t<Emphasis text={{{json.dumps(b[6], ensure_ascii=False)}}} variant="{st}" />'
     return ''
 
 

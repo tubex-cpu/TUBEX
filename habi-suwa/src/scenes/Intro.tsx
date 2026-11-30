@@ -20,7 +20,7 @@ export const Intro = () => {
 			</Beat>
 			<Beat name="今年も、現れなかった" captions={c} from={2} to={2}>
 				<Photo id="open-aerial-winter" move="out" />
-				<Emphasis text={"今年も[御神渡り]は\n現れなかった"} />
+				<Emphasis text={"今年も[御神渡り]は\n現れなかった"} variant="stamp" />
 			</Beat>
 			<Beat name="御神渡り" captions={c} from={3} to={3}>
 				<Photo id="open-omiwatari-03" move="right" />
@@ -37,7 +37,7 @@ export const Intro = () => {
 			</Beat>
 			<Beat name="渡れなくなった神とは" captions={c} from={6} to={6}>
 				<Photo id="spare-kamisuwa-lakeside" move="up" />
-				<Emphasis text={"湖を渡れなくなった神は\n[何者]なのか"} />
+				<Emphasis text={"湖を渡れなくなった神は\n[何者]なのか"} variant="type" />
 			</Beat>
 			<Beat name="諏訪大社に祀られる神" captions={c} from={7} to={7}>
 				<Photo id="spare-nunobashi" move="in" />
@@ -49,7 +49,7 @@ export const Intro = () => {
 			</Beat>
 			<Beat name="負けて逃げてきた神？" captions={c} from={9} to={9}>
 				<Photo id="open-kojiki" move="left" />
-				<Emphasis text={"負けて[逃げてきた]神？"} />
+				<Emphasis text={"負けて[逃げてきた]神？"} variant="slide" />
 			</Beat>
 			<Beat name="その神が、戦の神に？" captions={c} from={10} to={10}>
 				<Photo id="open-shingen-print" move="out" />
