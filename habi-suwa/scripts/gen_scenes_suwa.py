@@ -9,9 +9,10 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODS = {m: set(re.findall(r'^export const (\w+)', (ROOT / f'src/components/{m}.tsx').read_text(), re.M)) for m in ('SokushinArt', 'IzumoKit', 'IzumoMap', 'KagamiArt', 'JomonArt', 'SuwaFigures')}
+MODS = {m: set(re.findall(r'^export const (\w+)', (ROOT / f'src/components/{m}.tsx').read_text(), re.M)) for m in ('SokushinArt', 'IzumoKit', 'IzumoMap', 'KagamiArt', 'JomonArt', 'SuwaFigures', 'SuwaLand')}
 
 from suwa_spec import S, NEW_RULES
+from land_map import LAND
 
 INTRO_PHOTOS = set()
 for f in ('JudgeEntrance', 'Summary'):
@@ -27,6 +28,58 @@ def ncaps(var):
 
 EMPH_STYLES = ['stamp', 'type', 'slide', 'band']
 emph_n = [0]
+
+
+QW = ['何者', '何', '誰', 'なぜ', 'どこ', 'いつ', 'どう', 'どんな', 'どの']
+
+
+def keyword(lab):
+    # 強調テロップで赤くする語：数字（＋単位）、なければ問いの言葉、なければいちばん長い漢字のかたまり
+    m = re.search(r'\d[\d,]*(?:\.\d+)?(?:年前|年|季|頭|社|本|回|台|日|月|万|人|枚|か所|度|メートル|m)?', lab)
+    if m:
+        return lab.replace(m.group(0), f'[{m.group(0)}]', 1)
+    for w in QW:
+        if w in lab:
+            return lab.replace(w, f'[{w}]', 1)
+    runs = re.findall(r'[一-龥々ヶ]+|[ァ-ヴー]{2,}', lab)
+    if runs:
+        r = max(runs, key=len)
+        return lab.replace(r, f'[{r}]', 1)
+    return lab
+
+
+FACES = set(json.load(open(ROOT / 'scripts/photo-face.json')))
+EMPH_FIX = {
+    '生きるために': '[生きる]ために', 'にわかに吹いた風': 'にわかに吹いた[風]', 'これまでにない動き': 'これまでにない[動き]',
+    '分かったことは': '[分かった]ことは', '明けの海': '[明けの海]', '地の底をさまよう': '[地の底]をさまよう', '国譲り': '[国譲り]',
+    '冠落し': '[冠落し]', 'もう一つの神の道': 'もう一つの[神の道]', 'すべての手がかりがそろった': 'すべての[手がかり]がそろった',
+    'しめ縄をたき上げる': '[しめ縄]をたき上げる', '史上初めての運び方': '[史上初めて]の運び方', '本当に、戦場に現れたのか': '本当に、[戦場]に現れたのか',
+    'どうやって全国に？': 'どうやって[全国]に？', 'どうしてできるのか': '[どうして]できるのか', '神が渡る湖は、どう生まれたのか': '神が渡る湖は\n[どう]生まれたのか',
+    '科学は、どう読み解いたのか': '[科学]は、どう読み解いたのか', '元旦の蛙狩り': '元旦の[蛙狩り]', '元日の朝、遠州の池に？': '元日の朝、[遠州の池]に？',
+    '雲に乗る大きな龍': '雲に乗る[大きな龍]', '氷の柱、剣の刃': '[氷の柱]、剣の刃', 'すわの海とは': '[すわの海]とは', '湖の神、水の神': '湖の神、[水の神]',
+    '何年も前から': '[何年も前]から', '汗にぬれた神の馬': '汗にぬれた[神の馬]', 'もとからいた神？': '[もとからいた]神？', '山、杉、イチイ': '[山、杉、イチイ]',
+    '上社が拝む山は？': '上社が拝む[山]は？', '生き神とされた神官': '[生き神]とされた神官', 'その前の諏訪に、神は？': 'その前の諏訪に、[神]は？',
+    '負けた洩矢の神は？': '負けた[洩矢の神]は？', '逃げ込んだ場所として': '[逃げ込んだ]場所として', '頼朝、信玄、家康': '[頼朝、信玄、家康]',
+    '高さ27センチの土偶': '高さ[27センチ]の土偶', '最後に現れたのは': '[最後]に現れたのは', '少し違う中身': '少し違う[中身]',
+}
+
+
+def auto_emph(scene, beats, cl):
+    # 手で指定していない場面は、写真・描いた場面のビートから、約20秒以上あけて強調テロップを選ぶ
+    if any(len(b) > 6 and b[6] for b in beats):
+        return beats
+    out, last = [], -99.0
+    for b in beats:
+        t0 = cl[b[0]]['startMs'] / 1000 if b[0] < len(cl) else 0
+        # 写真か描いた風景のビートだけ（数字の図解・人の顔の写真には重ねない）
+        drawn = b[2] == 'p' and b[3] in LAND
+        ok = b[2] == 'p' and b[4] and t0 - last >= 12 and t0 > 4 and b[3] not in FACES and (not drawn or LAND[b[3]].startswith(('<Land', '<IceRidge')))
+        if ok:
+            out.append(tuple(b[:6]) + (EMPH_FIX.get(b[4], keyword(b[4])),))
+            last = t0
+        else:
+            out.append(b)
+    return out
 
 
 def emph(b):
@@ -48,7 +101,13 @@ for scene, (label, title, beats) in S.items():
     body = []
     has_v = False
     new = scene in NEW_RULES
+    if new:
+        m = re.search(r'export const ' + var + r': Caption\[\] = (\[[\s\S]*?\n\]);', caps)
+        beats = auto_emph(scene, beats, json.loads(m.group(1)))
     for b in beats:
+        # 風景の写真は、描いた場面に置きかえる（テロップ・強調テロップの指定はそのまま）
+        if b[2] == 'p' and b[3] in LAND:
+            b = (b[0], b[1], 'a', LAND[b[3]], b[4], False) + tuple(b[6:])
         fr, to, kind = b[0], b[1], b[2]
         if fr >= n or (to is not None and to >= n):
             errors.append(f'{scene}: 字幕番号が範囲外 {fr}-{to}（{n}文）')
@@ -100,7 +159,8 @@ for scene, (label, title, beats) in S.items():
         imports.append("import {GavelVerdict} from '../components/GavelVerdict';")
     if new and any(len(b) > 6 and b[6] for b in beats):
         imports.append("import {Emphasis} from '../components/Emphasis';")
-    imports.append("import {Photo} from '../components/Photo';")
+    if any('<Photo ' in x for x in body):
+        imports.append("import {Photo} from '../components/Photo';")
     imports.append("import {SceneFrame} from '../components/SceneFrame';")
     imports.append(f"import {{{var} as c}} from '../data/captions';")
     head = f'label="{label}" title="{title}"' if label else ''

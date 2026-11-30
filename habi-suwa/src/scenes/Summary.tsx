@@ -2,6 +2,8 @@ import {useVideoConfig} from 'remotion';
 import {Beat, captionFrame} from '../components/Beat';
 import {Stage} from '../components/Cinema';
 import {VerdictBoard} from '../components/VerdictBoard';
+import {Emphasis} from '../components/Emphasis';
+import {Land} from '../components/SuwaLand';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {summaryCaptions as c} from '../data/captions';
@@ -71,10 +73,12 @@ export const Summary = () => {
 				</Stage>
 			</Beat>
 			<Beat name="一柱の神ではなかった" captions={c} from={29} to={30}>
-				<Photo id="end-honmiya-snow" move="in" label="重ね合わせられた、いくつもの神の姿" />
+				<Photo id="end-honmiya-snow" move="in" />
+				<Emphasis text={'重ね合わせられた\n[いくつもの神]の姿'} variant="band" delay={20} />
 			</Beat>
 			<Beat name="本当の話" captions={c} from={31}>
-				<Photo id="end-suwa-sunset-city" move="in" label="本当の話は、作り話に負けないくらい面白い" />
+				<Land sky="sunset" sun={[1450, 380]} clouds={4} mtns={[{y: 560, amp: 200, seed: 'sm', snow: true}, {y: 640, amp: 50, seed: 'sm2', n: 28}]} lake={{top: 650}} town={{y: 652, x0: 0, x1: 1100, lights: true}} birds={3} move="out" />
+				<Emphasis text={'本当の話は\n作り話に[負けないくらい面白い]'} variant="stamp" delay={20} />
 			</Beat>
 		</SceneFrame>
 	);

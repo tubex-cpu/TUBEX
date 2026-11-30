@@ -6,6 +6,7 @@ import {Stage} from '../components/Cinema';
 import {Emphasis} from '../components/Emphasis';
 import {Cards} from '../components/IzumoKit';
 import {CourtImage} from '../components/CourtImage';
+import {Land} from '../components/SuwaLand';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {judgeEntranceCaptions as c} from '../data/captions';
@@ -110,7 +111,7 @@ export const JudgeEntrance = () => (
 			<CourtImage shot="court-think" />
 		</Beat>
 		<Beat name="今夜の問い" captions={c} from={3} to={3}>
-			<Photo id="judge-lake-dusk" move="in" />
+			<Land sky="night" moon={[1500, 170]} stars mtns={[{y: 580, amp: 160, seed: 'je', snow: true}]} lake={{top: 620, frozen: true, ridge: 'ghost', path: 9}} town={{y: 622, x0: 0, x1: 700, lights: true}} figs={[{kind: 'deity', x: 1180, y: 1010, s: 0.4}]} shore="full" move="in" />
 			<Emphasis text={'[出雲から逃げてきた神]は\n何者だったのか'} variant="band" delay={14} />
 		</Beat>
 		<Beat name="手がかり" captions={c} from={4} to={4}>

@@ -28,7 +28,7 @@ const ribbon = (x0: number, y0: number, len: number, dir: number, t: number, pha
 	return `${top} ${bot} Z`;
 };
 
-const DeityShape: React.FC<{readonly pose: Pose; readonly t: number; readonly sword?: boolean; readonly wind?: number}> = ({pose, t, sword = true, wind = 1}) => {
+export const DeityShape: React.FC<{readonly pose: Pose; readonly t: number; readonly sword?: boolean; readonly wind?: number}> = ({pose, t, sword = true, wind = 1}) => {
 	const breathe = Math.sin(t / 22) * 3;
 	if (pose === 'kneel') {
 		// 片ひざをつき、頭を垂れる（命ごい）
@@ -83,7 +83,7 @@ const DeityShape: React.FC<{readonly pose: Pose; readonly t: number; readonly sw
 };
 
 // 神職：烏帽子と狩衣
-const PriestShape: React.FC<{readonly t: number}> = ({t}) => {
+export const PriestShape: React.FC<{readonly t: number}> = ({t}) => {
 	const breathe = Math.sin(t / 24) * 2;
 	return (
 		<g>
@@ -96,7 +96,7 @@ const PriestShape: React.FC<{readonly t: number}> = ({t}) => {
 };
 
 // 氏子（小さな人影）
-const PersonShape: React.FC<{readonly t: number}> = ({t}) => (
+export const PersonShape: React.FC<{readonly t: number}> = ({t}) => (
 	<g>
 		<circle cx={0} cy={-470 + Math.sin(t / 20) * 2} r={34} />
 		<path d="M-58,-430 Q-90,-300 -84,0 L84,0 Q90,-300 58,-430 Z" />

@@ -3,6 +3,7 @@ import {Stage} from '../components/Cinema';
 import {Cards, Figures, TimeBar} from '../components/IzumoKit';
 import {BigYears} from '../components/SokushinArt';
 import {GodAtLakeshore, GodCrossingIce, PowerContest, PriestAtDawn, Takeminakata} from '../components/SuwaFigures';
+import {IceRidgeRise, Land} from '../components/SuwaLand';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
@@ -13,7 +14,9 @@ export const Intro = () => {
 	return (
 		<SceneFrame captions={c} voice="Intro" >
 			<Beat name="2026年2月4日 立春の朝" captions={c} from={0} to={0}>
-				<Photo id="open-sunrise-yatsugatake" move="in" />
+				<Stage>
+					<Land sky='dawn' sun={[1300, 400]} clouds={3} mtns={[{y: 600, amp: 230, seed: 'yt', snow: true}, {y: 660, amp: 50, seed: 'yt2', n: 30}]} lake={{top: 660, frozen: true}} town={{y: 664, x0: 0, x1: 820, lights: true}} move='in' />
+				</Stage>
 			</Beat>
 			<Beat name="湖のほとりの宮司" captions={c} from={1} to={1}>
 				<Stage>
@@ -21,11 +24,15 @@ export const Intro = () => {
 				</Stage>
 			</Beat>
 			<Beat name="今年も、現れなかった" captions={c} from={2} to={2}>
-				<Photo id="open-aerial-winter" move="left" />
+				<Stage>
+					<Land sky='snowy' mtns={[{y: 520, amp: 170, seed: 'aw', snow: true}]} lake={{top: 540, frozen: true, ridge: 'ghost', path: 1}} snow={90} shore='full' move='out' />
+				</Stage>
 				<Emphasis text={"今年も[御神渡り]は\n現れなかった"} variant="stamp" />
 			</Beat>
 			<Beat name="御神渡り" captions={c} from={3} to={3}>
-				<Photo id="open-omiwatari-03" move="out" />
+				<Stage>
+					<IceRidgeRise sky='overcast' seed='op' />
+				</Stage>
 			</Beat>
 			<Beat name="湖を渡る神" captions={c} from={4} to={4}>
 				<Stage>
@@ -82,10 +89,14 @@ export const Intro = () => {
 				<Photo id="open-sika-deer" move="left" />
 			</Beat>
 			<Beat name="何が祀られてきたのか" captions={c} from={16} to={16}>
-				<Photo id="spare-lake-morning" move="out" />
+				<Stage>
+					<Land sky='morning' clouds={4} mtns={[{y: 560, amp: 180, seed: 'lm'}, {y: 610, amp: 40, seed: 'lm2', n: 26}]} lake={{top: 612}} shrine={{x: 1560, y: 900, s: 0.8}} shore='right' fog birds={6} move='left' />
+				</Stage>
 			</Beat>
 			<Beat name="手がかりは、湖そのものに" captions={c} from={17} to={17}>
-				<Photo id="end-night-lake" move="right" />
+				<Stage>
+					<Land sky='night' moon={[1500, 180]} stars mtns={[{y: 560, amp: 150, seed: 'nl'}]} lake={{top: 600, frozen: true, ridge: 'crack', path: 2}} town={{y: 602, x0: 200, x1: 1700, lights: true}} move='in' />
+				</Stage>
 			</Beat>
 			<Beat name="室町時代からの記録" captions={c} from={18} to={18}>
 				<Stage>
@@ -98,7 +109,9 @@ export const Intro = () => {
 				</Stage>
 			</Beat>
 			<Beat name="出雲から逃げてきた神は、何者だったのか" captions={c} from={20}>
-				<Photo id="spare-yatsugatake-ridge" move="up" />
+				<Stage>
+					<Land sky='dusk' mtns={[{y: 640, amp: 300, seed: 'yr', snow: true, n: 10}, {y: 820, amp: 80, seed: 'yr2'}]} figs={[{kind: 'deity', x: 960, y: 1010, s: 0.55}]} shore='full' snow={40} move='up' />
+				</Stage>
 			</Beat>
 		</SceneFrame>
 	);

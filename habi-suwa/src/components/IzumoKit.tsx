@@ -1,5 +1,5 @@
 import type React from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
+import {Easing, interpolate, useCurrentFrame} from 'remotion';
 import {colors} from '../theme';
 import {easeInOut, easeOut, svgGothic, svgMincho} from './Cinema';
 
@@ -93,6 +93,23 @@ export const Cards: React.FC<{readonly cards: readonly Card[]; readonly tone?: T
 
 // 年表（ノードを等間隔に並べ、線が伸びていく）
 export type Stop = {readonly label: string; readonly sub?: string; readonly accent?: boolean};
+
+// 文字の中の最初の数字をカウントアップする（演出ルール：数字はカウントアップで出す）
+export const countText = (str: string, frame: number, at: number, len = 40) => {
+	const m = str.match(/^([^\d]*)(\d[\d,]*(?:\.\d+)?)(.*)$/s);
+	if (!m || str.includes('?') || str.includes('？')) return str;
+	const raw = m[2].replace(/,/g, '');
+	const target = parseFloat(raw);
+	// 年号（3〜4桁で「年」が続く）は、近い年から数え上げる
+	const isYear = /^\d{3,4}$/.test(raw) && m[3].startsWith('年') && !m[3].startsWith('年前');
+	const from = isYear ? Math.max(0, target - 60) : 0;
+	const v = interpolate(frame, [at, at + len], [from, target], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+	const dec = (raw.split('.')[1] ?? '').length;
+	let out = v.toFixed(dec);
+	if (m[2].includes(',')) out = Number(out).toLocaleString('en-US');
+	return m[1] + out + m[3];
+};
+
 export const TimeBar: React.FC<{readonly stops: readonly Stop[]; readonly tone?: Tone; readonly y?: number; readonly note?: string}> = ({stops, tone = 'night', y = 560, note}) => {
 	const frame = useCurrentFrame();
 	const x0 = 230;
@@ -111,7 +128,7 @@ export const TimeBar: React.FC<{readonly stops: readonly Stop[]; readonly tone?:
 					<g key={i} opacity={opacity} transform={`translate(0 ${dy})`}>
 						<circle cx={px(i)} cy={y} r={s.accent ? 20 : 15} fill={s.accent ? '#e94b3c' : colors.gold} />
 						<text x={px(i)} y={y - 46} textAnchor="middle" {...svgMincho(n > 5 ? 52 : 66, c)}>
-							{s.label}
+							{countText(s.label, frame, 10 + i * 18)}
 						</text>
 						{(s.sub ?? '').split('\n').map((ln, k) => (
 							<text key={k} x={px(i)} y={y + 76 + k * 48} textAnchor="middle" {...svgGothic(n > 5 ? 32 : 38, '#efe6d2', 900)}>
@@ -141,14 +158,7 @@ export const Figures: React.FC<{readonly figs: readonly Fig[]; readonly tone?: T
 			{figs.map((f, i) => {
 				const at = 10 + i * 30;
 				const {opacity, dy} = appear(frame, at);
-				const m = f.value.match(/^([\d.]+)(.*)$/);
-				let shown = f.value;
-				if (m && !f.value.includes('?')) {
-					const target = parseFloat(m[1]);
-					const v = interpolate(frame, [at, at + 40], [0, target], easeOut);
-					const dec = (m[1].split('.')[1] ?? '').length;
-					shown = v.toFixed(dec) + m[2];
-				}
+				const shown = countText(f.value, frame, at);
 				const cx = 100 + cw * (i + 0.5);
 				return (
 					<g key={i} opacity={opacity} transform={`translate(0 ${dy})`}>
