@@ -8,68 +8,73 @@ import {summaryCaptions as c} from '../data/captions';
 
 type Row = {q: string; v: 'right' | 'half' | 'wrong'};
 const g0: Row[] = [
-	{q: '十数体しかない？', v: 'right'},
-	{q: '湯殿山の行者が生んだ？', v: 'half'},
-	{q: '御神体は語れない？', v: 'right'},
-	{q: '湯殿山と羽黒山の争い？', v: 'right'},
-	{q: '位の高い僧だった？', v: 'wrong'},
-	{q: '木の実と草で何年も？', v: 'right'},
-	{q: '漆を飲んだ？', v: 'wrong'},
-	{q: '土の中で鉦を鳴らした？', v: 'half'},
-	{q: '必ず土に埋めた？', v: 'wrong'},
+	{q: '負けて逃げてきた神？', v: 'right'},
+	{q: '日本書紀にも書かれている？', v: 'wrong'},
+	{q: '逆らった唯一の神？', v: 'half'},
+	{q: '出雲大社より古い？', v: 'wrong'},
+	{q: '本殿がない？', v: 'half'},
+	{q: '神が半年ごとに引っ越す？', v: 'right'},
+	{q: '御神体は守屋山？', v: 'half'},
 ];
 const g1: Row[] = [
-	{q: '本明海は藩主の身代わり？', v: 'wrong'},
-	{q: '真如海は飢饉の年に？', v: 'right'},
-	{q: '鉄門海は目をくりぬいた？', v: 'right'},
-	{q: '鉄門海は生きたまま土へ？', v: 'wrong'},
-	{q: '同時代の人はあがめた？', v: 'half'},
-	{q: '鉄竜海は自然にミイラに？', v: 'wrong'},
-	{q: '忠海は乾いていた？', v: 'wrong'},
-	{q: '円明海は木食行の果てに？', v: 'half'},
-	{q: '体の中にハエの殻？', v: 'right'},
-	{q: '死後に整えられた？', v: 'right'},
-	{q: '弘智法印は最古？', v: 'right'},
-	{q: '宥貞は棺で鉦を？', v: 'wrong'},
-	{q: '鉄門海は本人と確認？', v: 'right'},
+	{q: '神の体は子どもだった？', v: 'right'},
+	{q: '前に別の神がいた？', v: 'half'},
+	{q: '洩矢の神の子孫が続く？', v: 'half'},
+	{q: 'ミシャグジは縄文から？', v: 'wrong'},
+	{q: '縄文の中心地だった？', v: 'right'},
+	{q: '75頭の鹿の頭？', v: 'right'},
+	{q: '七不思議はいまも？', v: 'half'},
 ];
 const g2: Row[] = [
-	{q: '明治天皇が禁じた？', v: 'wrong'},
-	{q: '仏海は生きたまま土へ？', v: 'wrong'},
-	{q: '仏海は58年後に発掘？', v: 'right'},
-	{q: '土中入定と同じ信仰？', v: 'wrong'},
-	{q: '中国の僧のミイラが日本に？', v: 'half'},
-	{q: '仏像の中に僧の遺体？', v: 'right'},
-	{q: 'タイの僧は自らミイラに？', v: 'wrong'},
-	{q: '失われた即身仏がある？', v: 'right'},
-	{q: 'すべて寺が守る？', v: 'wrong'},
-	{q: 'いまも衣を替える？', v: 'right'},
-	{q: '広く知られたのは明治以降？', v: 'half'},
+	{q: '少年がいけにえに？', v: 'wrong'},
+	{q: '肉を食べることを許した？', v: 'right'},
+	{q: '武士の戦の神になった？', v: 'right'},
+	{q: '龍になって元寇へ？', v: 'half'},
+	{q: '武士が全国に広めた？', v: 'half'},
+	{q: '正体は蛇だった？', v: 'half'},
+	{q: '御柱祭は7年に一度？', v: 'half'},
+];
+const g3: Row[] = [
+	{q: '前回は人が曳かなかった？', v: 'right'},
+	{q: '個人の森から切り出す？', v: 'right'},
+	{q: '説明できない現象？', v: 'wrong'},
+	{q: '記録は580年以上？', v: 'half'},
+	{q: '8季続けて現れず？', v: 'right'},
+	{q: '気候研究に使われた？', v: 'right'},
+	{q: '大地が裂けてできた湖？', v: 'right'},
 ];
 
-// まとめ：33の判決を、3つのまとまりごとに、ナレーションに合わせて1つずつ灯す
+// まとめ：28の判決を、7つずつ4つのまとまりで、ナレーションに合わせて1つずつ灯す
 export const Summary = () => {
 	const {fps} = useVideoConfig();
 	const at = (rows: Row[], from: number, first: number) => rows.map((_, i) => captionFrame(c, from, first + i, fps));
 	return (
 		<SceneFrame captions={c} voice="Summary">
-			<Beat name="伝承と湯殿山" captions={c} from={0} to={9}>
+			<Beat name="神話と、神社の姿" captions={c} from={0} to={7}>
 				<Stage>
-					<VerdictBoard title="伝承と湯殿山" rows={g0} first={1} startAt={at(g0, 0, 1)} />
+					<VerdictBoard title="神話と、神社の姿" rows={g0} first={1} startAt={at(g0, 0, 1)} />
 				</Stage>
 			</Beat>
-			<Beat name="即身仏を調べる" captions={c} from={10} to={22}>
+			<Beat name="生き神と、古い神々" captions={c} from={8} to={14}>
 				<Stage>
-					<VerdictBoard title="即身仏を調べる" rows={g1} first={10} startAt={at(g1, 10, 10)} />
+					<VerdictBoard title="生き神と、古い神々" rows={g1} first={8} startAt={at(g1, 8, 8)} />
 				</Stage>
 			</Beat>
-			<Beat name="明治から現代へ" captions={c} from={23} to={33}>
+			<Beat name="鹿の祭りと、戦の神" captions={c} from={15} to={21}>
 				<Stage>
-					<VerdictBoard title="明治から現代へ" rows={g2} first={23} startAt={at(g2, 23, 23)} />
+					<VerdictBoard title="鹿の祭りと、戦の神" rows={g2} first={15} startAt={at(g2, 15, 15)} />
 				</Stage>
 			</Beat>
-			<Beat name="伝説ではなかった" captions={c} from={34}>
-				<Photo id="yonezawa-shinpukuji" move="in" label="守り続けた人々の思い" />
+			<Beat name="御柱と、湖の記録" captions={c} from={22} to={28}>
+				<Stage>
+					<VerdictBoard title="御柱と、湖の記録" rows={g3} first={22} startAt={at(g3, 22, 22)} />
+				</Stage>
+			</Beat>
+			<Beat name="一柱の神ではなかった" captions={c} from={29} to={30}>
+				<Photo id="end-honmiya-snow" move="in" label="重ね合わせられた、いくつもの神の姿" />
+			</Beat>
+			<Beat name="本当の話" captions={c} from={31}>
+				<Photo id="end-suwa-sunset-city" move="in" label="本当の話は、作り話に負けないくらい面白い" />
 			</Beat>
 		</SceneFrame>
 	);
