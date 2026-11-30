@@ -1,8 +1,8 @@
 import {Beat} from '../components/Beat';
 import {Stage} from '../components/Cinema';
 import {Cards, Figures, TimeBar} from '../components/IzumoKit';
-import {P, ReliefMap} from '../components/IzumoMap';
 import {BigYears} from '../components/SokushinArt';
+import {GodAtLakeshore, GodCrossingIce, PowerContest, PriestAtDawn, Takeminakata} from '../components/SuwaFigures';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
@@ -15,19 +15,21 @@ export const Intro = () => {
 			<Beat name="2026年2月4日 立春の朝" captions={c} from={0} to={0}>
 				<Photo id="open-sunrise-yatsugatake" move="in" />
 			</Beat>
-			<Beat name="長野県 諏訪湖" captions={c} from={1} to={1}>
-				<Photo id="open-frozen-lake" move="left" />
+			<Beat name="湖のほとりの宮司" captions={c} from={1} to={1}>
+				<Stage>
+					<PriestAtDawn />
+				</Stage>
 			</Beat>
 			<Beat name="今年も、現れなかった" captions={c} from={2} to={2}>
-				<Photo id="open-aerial-winter" move="out" />
+				<Photo id="open-aerial-winter" move="left" />
 				<Emphasis text={"今年も[御神渡り]は\n現れなかった"} variant="stamp" />
 			</Beat>
 			<Beat name="御神渡り" captions={c} from={3} to={3}>
-				<Photo id="open-omiwatari-03" move="right" />
+				<Photo id="open-omiwatari-03" move="out" />
 			</Beat>
 			<Beat name="湖を渡る神" captions={c} from={4} to={4}>
 				<Stage>
-					<ReliefMap view='suwa' zoom={1.05} pins={[{at: P.honmiya, name: '上社', sub: '男の神', big: true, t: 6}, {at: P.akimiya, name: '下社', sub: '女の神', big: true, t: 30}]} lines={[{pts: [P.honmiya, P.akimiya], t: 50, len: 60, color: '#bfe8ff', dash: true, arrow: true, bend: 0.12, label: '神の通い路'}]} />
+					<GodCrossingIce />
 				</Stage>
 			</Beat>
 			<Beat name="室町時代の記録に並んだ" captions={c} from={5} to={5}>
@@ -36,11 +38,15 @@ export const Intro = () => {
 				</Stage>
 			</Beat>
 			<Beat name="渡れなくなった神とは" captions={c} from={6} to={6}>
-				<Photo id="spare-kamisuwa-lakeside" move="up" />
-				<Emphasis text={"湖を渡れなくなった神は\n[何者]なのか"} variant="type" />
+				<Stage>
+					<GodAtLakeshore />
+				</Stage>
+				<Emphasis text={"湖を渡れなくなった神は\n[何者]なのか"} variant="type" delay={30} />
 			</Beat>
 			<Beat name="諏訪大社に祀られる神" captions={c} from={7} to={7}>
-				<Photo id="spare-nunobashi" move="in" />
+				<Stage>
+					<Takeminakata />
+				</Stage>
 			</Beat>
 			<Beat name="1300年前の古事記" captions={c} from={8} to={8}>
 				<Stage>
@@ -48,11 +54,13 @@ export const Intro = () => {
 				</Stage>
 			</Beat>
 			<Beat name="負けて逃げてきた神？" captions={c} from={9} to={9}>
-				<Photo id="open-kojiki" move="left" />
-				<Emphasis text={"負けて[逃げてきた]神？"} variant="slide" />
+				<Stage>
+					<PowerContest />
+				</Stage>
+				<Emphasis text={"負けて[逃げてきた]神？"} variant="slide" delay={196} />
 			</Beat>
 			<Beat name="その神が、戦の神に？" captions={c} from={10} to={10}>
-				<Photo id="open-shingen-print" move="out" />
+				<Photo id="open-shingen-print" move="right" />
 			</Beat>
 			<Beat name="全国に" captions={c} from={11} to={11}>
 				<Stage>
@@ -65,19 +73,19 @@ export const Intro = () => {
 				</Stage>
 			</Beat>
 			<Beat name="本殿が、ない" captions={c} from={13} to={13}>
-				<Photo id="open-honmiya-heihaiden" move="right" />
+				<Photo id="open-honmiya-heihaiden" move="up" />
 			</Beat>
 			<Beat name="神の体とされたのは？" captions={c} from={14} to={14}>
-				<Photo id="spare-nunobashi-inside" move="up" />
+				<Photo id="spare-nunobashi-inside" move="in" />
 			</Beat>
 			<Beat name="75頭分の鹿の頭" captions={c} from={15} to={15}>
-				<Photo id="open-sika-deer" move="in" />
+				<Photo id="open-sika-deer" move="left" />
 			</Beat>
 			<Beat name="何が祀られてきたのか" captions={c} from={16} to={16}>
-				<Photo id="spare-lake-morning" move="left" />
+				<Photo id="spare-lake-morning" move="out" />
 			</Beat>
 			<Beat name="手がかりは、湖そのものに" captions={c} from={17} to={17}>
-				<Photo id="end-night-lake" move="out" />
+				<Photo id="end-night-lake" move="right" />
 			</Beat>
 			<Beat name="室町時代からの記録" captions={c} from={18} to={18}>
 				<Stage>
@@ -90,7 +98,7 @@ export const Intro = () => {
 				</Stage>
 			</Beat>
 			<Beat name="出雲から逃げてきた神は、何者だったのか" captions={c} from={20}>
-				<Photo id="spare-yatsugatake-ridge" move="right" />
+				<Photo id="spare-yatsugatake-ridge" move="up" />
 			</Beat>
 		</SceneFrame>
 	);

@@ -9,7 +9,7 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODS = {m: set(re.findall(r'^export const (\w+)', (ROOT / f'src/components/{m}.tsx').read_text(), re.M)) for m in ('SokushinArt', 'IzumoKit', 'IzumoMap', 'KagamiArt', 'JomonArt')}
+MODS = {m: set(re.findall(r'^export const (\w+)', (ROOT / f'src/components/{m}.tsx').read_text(), re.M)) for m in ('SokushinArt', 'IzumoKit', 'IzumoMap', 'KagamiArt', 'JomonArt', 'SuwaFigures')}
 
 from suwa_spec import S, NEW_RULES
 
@@ -35,7 +35,8 @@ def emph(b):
     if len(b) > 6 and b[6]:
         st = b[7] if len(b) > 7 else EMPH_STYLES[emph_n[0] % len(EMPH_STYLES)]
         emph_n[0] += 1
-        return f'\n\t\t\t\t<Emphasis text={{{json.dumps(b[6], ensure_ascii=False)}}} variant="{st}" />'
+        dl = f' delay={{{b[8]}}}' if len(b) > 8 else ''
+        return f'\n\t\t\t\t<Emphasis text={{{json.dumps(b[6], ensure_ascii=False)}}} variant="{st}"{dl} />'
     return ''
 
 
