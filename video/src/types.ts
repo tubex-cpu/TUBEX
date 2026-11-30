@@ -44,7 +44,7 @@ export type Scene = {
   credit?: string;
   diagram?: Diagram;
   beats?: string[]; // 1行テロップを順番に切り替える（*語* は金色で強調）
-  punch?: {text: string; at?: number; dur?: number}[]; // 強調テロップ（画面中央に大きく。*語* は赤。at=場面内の位置0〜1、dur=秒）
+  punch?: {text: string; at?: number; dur?: number; style?: 'band' | 'plate' | 'question' | 'stamp' | 'type' | 'versus' | 'number'; sub?: string}[]; // 強調テロップ（画面中央に大きく。*語* は赤。at=場面内の位置0〜1、dur=秒）
   image?: {src: string; kind: 'ai' | 'photo'; label?: string; credit?: string}; // 実素材・AI生成素材（layout 'image' の背景）
   illust?: {kind: 'night-room' | 'crib' | 'world' | 'teen-game' | 'ice' | 'mri' | 'cafe' | 'campus' | 'kneel'; until?: number}; // 場面の前半を全画面イラストに（Illust.tsx）。until=切り替える位置0〜1
   voiceSeconds?: number; // ナレーションの実際の長さ（make_audio.py が書く。字幕のタイミングに使う）

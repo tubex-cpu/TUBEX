@@ -22,11 +22,8 @@ const c = {
   neutralL: '#2a2f45',
   neutralR: '#22283c',
 };
-const stroke = (w: number, color = '#000') =>
-  Array.from({length: 16}, (_, i) => {
-    const a = (i / 16) * Math.PI * 2;
-    return `${(Math.cos(a) * w).toFixed(1)}px ${(Math.sin(a) * w).toFixed(1)}px 0 ${color}`;
-  }).join(',');
+// 文字の黒枠は使わない（社長指示 2026-11-30）。柔らかい影だけ
+const stroke = (_w: number, _color = '#000') => '0 3px 14px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.55)';
 
 const FIG = {left: '#3d6fb5', right: '#7a5c9e'};
 
