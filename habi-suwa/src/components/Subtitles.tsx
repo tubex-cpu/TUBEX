@@ -52,7 +52,7 @@ export const Subtitles: React.FC<Props> = ({captions}) => {
 					textAlign: 'center',
 					padding: '18px 40px',
 					// 枠は付けず、黒いフチ取りで写真の上でも読めるようにする
-					WebkitTextStroke: '20px rgba(5, 9, 18, 0.96)',
+					WebkitTextStroke: '10px rgba(5, 9, 18, 0.96)',
 					paintOrder: 'stroke fill',
 					textShadow: '0 4px 14px rgba(0,0,0,0.85)',
 				}}
