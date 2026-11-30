@@ -144,6 +144,7 @@ def main() -> None:
         dst = out_dir / f"{scene['id']}.mp3"
         d = tts(scene["narration"], dst, data.get("voice"))
         scene["seconds"] = max(5.0, math.ceil((LEAD_IN + d + TAIL) * 2) / 2)
+        scene["voiceSeconds"] = round(d, 2)
         scene["audio"] = f"episodes/{episode}/{dst.name}"
         total += scene["seconds"]
         print(f"{scene['id']:12s} narration {d:5.2f}s -> scene {scene['seconds']:.1f}s")

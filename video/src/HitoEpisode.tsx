@@ -4,6 +4,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Character, EpisodeScript, Scene, SideState} from './types';
 import {DiagramView, Timeline} from './HitoDiagrams';
+import {ImageScene, PunchTelop, Subtitles} from './Overlays';
 import {HitoFigure} from './HitoFigure';
 
 const font = '"Noto Sans JP", sans-serif';
@@ -166,7 +167,7 @@ const Bubble: React.FC<{text: string; t: number; side: 'left' | 'right'}> = ({te
   const pop = spring({frame: t - 10, fps, config: {damping: 10, mass: 0.6}});
   const fs = fitSize(text, 780, 46);
   return (
-    <div style={{position: 'absolute', top: 205, left: '50%', marginLeft: side === 'left' ? -40 : 40, transform: `translateX(-50%) scale(${pop})`, transformOrigin: 'bottom center', zIndex: 5, background: '#fff', color: '#111', fontWeight: 900, fontSize: fs, padding: '14px 28px', borderRadius: 26, whiteSpace: 'nowrap', boxShadow: '0 10px 30px rgba(0,0,0,0.45)'}}>
+    <div style={{position: 'absolute', top: 250, left: '50%', marginLeft: side === 'left' ? -40 : 40, transform: `translateX(-50%) scale(${pop})`, transformOrigin: 'bottom center', zIndex: 5, background: '#fff', color: '#111', fontWeight: 900, fontSize: fs, padding: '14px 28px', borderRadius: 26, whiteSpace: 'nowrap', boxShadow: '0 10px 30px rgba(0,0,0,0.45)'}}>
       {text}
       <div style={{position: 'absolute', bottom: -22, left: '50%', marginLeft: -18, width: 0, height: 0, borderLeft: '18px solid transparent', borderRight: '18px solid transparent', borderTop: '24px solid #fff'}} />
     </div>
@@ -180,13 +181,13 @@ const Duo: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: number
     const slide = (1 - enter) * (side === 'left' ? -260 : 260);
     const shake = st?.fx === 'shout' ? Math.sin(t / 1.6) * 5 : 0;
     return (
-      <div key={side} style={{flex: 1, position: 'relative', background: sideBg(ch, side), display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 200, overflow: 'hidden'}}>
+      <div key={side} style={{flex: 1, position: 'relative', background: sideBg(ch, side), display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingBottom: 150, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, background: st?.fx === 'gloom' ? 'radial-gradient(circle at 50% 40%, rgba(120,150,255,0.10), rgba(0,0,0,0.5) 70%)' : 'radial-gradient(circle at 50% 40%, rgba(255,255,255,0.16), rgba(0,0,0,0.25) 70%)'}} />
         {st?.bubble ? <Bubble text={st.bubble} t={t} side={side} /> : null}
         <div style={{position: 'relative', marginTop: 40}}>
           <Label text={ch?.label ?? ''} color={side === 'left' ? c.red : c.navy} />
         </div>
-        <div style={{position: 'relative', marginTop: st?.bubble ? 90 : 0, transform: `translateX(${slide + shake}px) scale(${0.85 + 0.15 * enter})`}}>
+        <div style={{position: 'relative', marginTop: st?.bubble ? 140 : 0, transform: `translateX(${slide + shake}px) scale(${0.85 + 0.15 * enter})`}}>
           <Fx fx={st?.fx} t={t} />
           <HitoFigure ch={ch} main={FIG[side]} face={st?.face} t={t + (side === 'left' ? 0 : 9)} size={st?.bubble ? 380 : 440} />
         </div>
@@ -204,9 +205,7 @@ const Duo: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: number
         <div style={{width: 10, background: '#fff', boxShadow: '0 0 30px rgba(255,255,255,0.6)'}} />
         {sides[1]}
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 200, background: 'linear-gradient(transparent, rgba(0,0,0,0.88) 40%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '30px 60px 20px'}}>
-        <Telop scene={scene} t={t} dur={dur} size={72} maxW={1760} />
-      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 150, background: 'linear-gradient(transparent, rgba(0,0,0,0.75))'}} />
     </AbsoluteFill>
   );
 };
@@ -282,7 +281,7 @@ const Plain: React.FC<{scene: Scene; t: number; dur: number; enter: number}> = (
       <div style={{background: c.gold, color: c.bg1, fontWeight: 900, fontSize: 38, padding: '8px 26px', borderRadius: 999, marginBottom: 36, whiteSpace: 'nowrap'}}>{scene.kicker}</div>
       {scene.diagram ? <div style={{marginBottom: 30}}><DiagramView d={scene.diagram} t={t} fps={fps} /></div> : null}
       <Telop scene={scene} t={t} dur={dur} size={86} maxW={1240} />
-      {scene.credit ? <div style={{position: 'absolute', bottom: 40, fontSize: 22, color: c.sub, opacity: 0.8}}>{scene.credit}</div> : null}
+      {scene.credit ? <div style={{position: 'absolute', top: 60, right: 60, fontSize: 22, color: c.sub, opacity: 0.8}}>{scene.credit}</div> : null}
     </AbsoluteFill>
   );
 };
@@ -322,7 +321,10 @@ const HitoScene: React.FC<{scene: Scene; chars: EpisodeScript['characters']; dur
         {layout === 'fact' ? <Fact scene={scene} chars={chars} t={t} dur={dur} enter={enter2} numberPop={delay ? spring({frame: t - 10, fps, config: {damping: 9, mass: 0.8}}) : numberPop} /> : null}
         {layout === 'title' ? <TitleCard scene={scene} chars={chars} t={t} dur={dur} enter={enter2} /> : null}
         {layout === 'summary' || layout === 'outro' ? <Plain scene={scene} t={t} dur={dur} enter={enter2} /> : null}
+        {layout === 'image' && scene.image ? <ImageScene image={scene.image} t={frame} dur={durationInFrames} /> : null}
       </AbsoluteFill>
+      {scene.punch ? <PunchTelop items={scene.punch} t={t} dur={dur} /> : null}
+      <Subtitles narration={scene.narration} t={frame} start={Math.round(0.4 * fps)} voice={Math.round((scene.voiceSeconds ?? Math.max(1, scene.seconds - 1.4)) * fps)} />
       <Chapter text={scene.chapter} />
       {chapterStart && age ? <AgeCard ages={ages} current={Number(age[1])} t={frame} /> : null}
     </AbsoluteFill>
