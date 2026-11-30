@@ -23,7 +23,7 @@ SUB_FONT, SUB_SIZE, SUB_TRACK, SUB_MAXC = 'NotoSansCJKjp-Black.otf', 76, 3, 20  
 STYLE = os.environ.get('NEKO_STYLE', '')
 SUB_STROKE = 0
 if STYLE == 'v6':
-    SUB_MAXC, SUB_STROKE = 22, 9
+    SUB_MAXC, SUB_STROKE = 22, 0  # 社長 2026-11-30「字幕、テロップの黒枠削除」：白文字のみ（フチ・影なし）。以前は 9（黒の太いフチ）
 
 _fc = {}
 def _telops():

@@ -39,6 +39,7 @@ BLACK = f'{FONTS}/NotoSansCJKjp-Black.otf'
 BOLD = f'{FONTS}/NotoSansJP-Bold.otf'
 ASSETS = os.environ.get('NEKO_ASSETS', f'{OUT}/v6assets')
 TELOP_H = 700
+TELOP_STYLE = 'noframe'  # telop.tsx の見た目を変えたら変える（描き直しの印）。2026-11-30 黒枠なし
 TELOP_TOP = int(H / 2 - 30 - TELOP_H / 2)  # テロップの絵（1920x700）の中心＝画面の中央の少し上（従来の帯と同じ高さ）
 ORANGE = (255, 150, 30)
 RED = (238, 52, 40)
@@ -194,7 +195,7 @@ def schedule():
         e['num'] = e['opt'].get('num')
         prev.append(tpl)
         nf = max(1, int(round((e['t1'] - e['t0']) * FPS)))
-        hh = hashlib.md5(json.dumps([e['text'], e['key'], e['num'], icon], ensure_ascii=False).encode()).hexdigest()[:6]
+        hh = hashlib.md5(json.dumps([e['text'], e['key'], e['num'], icon, TELOP_STYLE], ensure_ascii=False).encode()).hexdigest()[:6]
         e['frames'] = nf
         e['dir'] = f'{ASSETS}/telop/{e["ch"]:02d}_{e["li"]:02d}_{tpl}_{nf}_{hh}'
     # 字幕
@@ -298,7 +299,7 @@ def pack_dir(d):
             box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
     box = box or (0, 0, 2, 2)
     for f in fs:
-        Image.open(f).crop(box).save(f[:-4] + '.webp', quality=92, alpha_quality=100, method=4)
+        Image.open(f).crop(box).save(f[:-4] + '.webp', quality=92, alpha_quality=100, method=2)
     json.dump([box[0], box[1]], open(f'{d}/.packed', 'w'))
     for f in fs:
         os.remove(f)
@@ -333,7 +334,7 @@ def emph_layer(text, key):
     mask = Image.new('L', (w, h), 0); dm = ImageDraw.Draw(mask)
     for i, l in enumerate(lines):
         x = (w - f.getlength(l)) / 2; y = pad + i * lh
-        d.text((x, y), l, font=f, fill=(0, 0, 0, 255), stroke_width=st, stroke_fill=(0, 0, 0, 255))
+        pass  # 黒い縁なし（社長 2026-11-30）
     for i, l in enumerate(lines):
         x = (w - f.getlength(l)) / 2; y = pad + i * lh
         d.text((x, y), l, font=f, fill=WHITE + (255,))
@@ -369,7 +370,7 @@ def draw_emph(base, e, t):
     arr = np.zeros((bh, W, 4), np.uint8)
     xs = np.abs(np.linspace(-1, 1, W))
     edge = np.clip((1 - xs) / 0.25, 0, 1)
-    arr[:, :, 3] = (170 * edge * a)[None, :].astype(np.uint8)
+    arr[:, :, 3] = 0  # 暗い帯なし（社長 2026-11-30「字幕、テロップの黒枠削除」）
     band = Image.fromarray(arr, 'RGBA')
     cy = H / 2 - 30
     base.alpha_composite(band, (0, int(cy - bh / 2)))
@@ -678,7 +679,7 @@ def fig_panel(f, t):
         size = 84 if note else 92
         while F(BLACK, size).getlength(txt) > PW - 50 and size > 40:
             size -= 4
-        d.text((PW / 2, PH - (104 if note else 74)), txt, font=F(BLACK, size), fill=ORANGE, anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
+        d.text((PW / 2, PH - (104 if note else 74)), txt, font=F(BLACK, size), fill=ORANGE, anchor='mm')
     if note:
         d.text((PW / 2, PH - 18), note, font=F(BOLD, 28), fill=(200, 206, 216), anchor='md')
     sc = 0.9 + 0.1 * ease_out(tt / 0.25)
@@ -785,8 +786,9 @@ def frame(S, row, idx, i, src):
         sub = ch['title'].split(' ― ')[-1]
         if sub == label:
             sub = ''
-        C.paste(base, C.text_layer([label], 120, stroke=6), W / 2, H / 2 - 50, a)
-        C.paste(base, C.text_layer([sub], 54, stroke=4, w='Regular'), W / 2, H / 2 + 70, a)
+        # 章の見出しも黒い縁・影なし（社長 2026-11-30「字幕、テロップの黒枠削除」）
+        C.paste(base, C.text_layer([label], 120, stroke=0, shadow=False), W / 2, H / 2 - 50, a)
+        C.paste(base, C.text_layer([sub], 54, stroke=0, shadow=False, w='Regular'), W / 2, H / 2 + 70, a)
         if 2 <= ch['no'] < last_ch:
             rc = C.recap(ch['no'])
             C.paste(base, rc, 70, H / 2 - rc.height / 2 - 20, a, anchor='tl')

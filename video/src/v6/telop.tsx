@@ -1,6 +1,6 @@
 // v6 の強調テロップ（社長指示 2026-11-30「強調テロップのパターンが全て同じなので変えたい →添付画像のようにイラストで強調するのもありです」）。
 // 型：title（金の二重枠の札＋数字のカウント）／warn（赤黒の警告帯と点滅する警告マーク）／question（「？」の札）／stamp（判子）／icon（自作アイコン）／map（場所のピン）。
-// 共通：画面の中央、要の語は赤→オレンジ、ほかは白（札はクリーム）、後ろに暗い下地、ポンと出て約3秒で消える。最大2行。透明の背景で書き出し、overlay.py が重ねる。
+// 共通：画面の中央、要の語は赤→オレンジ、ほかは白（札はクリーム）、暗い下地・黒い縁・黒い影はなし（社長 2026-11-30「字幕、テロップの黒枠削除」）、ポンと出て約3秒で消える。最大2行。透明の背景で書き出し、overlay.py が重ねる。
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {loadV6Fonts} from './fonts';
@@ -40,8 +40,9 @@ const Lines: React.FC<{
       style={{
         position: fill ? 'absolute' : 'relative', left: 0, top: 0, width: '100%', fontFamily: font, fontSize: size, lineHeight: lh, textAlign: align,
         letterSpacing: `${spacing}em`, whiteSpace: 'nowrap', color: fill ? color : '#000',
-        WebkitTextStroke: fill ? undefined : `${stroke * 2}px #000`,
-        textShadow: fill ? undefined : `0 ${size * 0.06}px ${size * 0.12}px rgba(0,0,0,0.6)`,
+        // 社長指示 2026-11-30「字幕、テロップの黒枠削除」：黒い縁・黒い影はなし。下の層は位置合わせだけ（透明）、上の字にごく弱い暖色の発光
+        visibility: fill ? undefined : 'hidden',
+        filter: fill ? `drop-shadow(0 0 ${Math.round(size * 0.1)}px rgba(255,214,170,0.35))` : undefined,
       }}
     >
       {lines.map((l, i) => {
@@ -66,7 +67,7 @@ const Lines: React.FC<{
                 style={{
                   display: 'inline-block', padding: '0 0.12em', margin: '0 0.06em', border: `${size * 0.07}px solid ${fill ? `rgba(216,49,42,${cl(stamp * 3)})` : 'transparent'}`,
                   outline: `${size * 0.025}px solid ${fill ? `rgba(216,49,42,${cl(stamp * 3)})` : 'transparent'}`, outlineOffset: size * 0.05, borderRadius: size * 0.08,
-                  transform: `rotate(-4deg) scale(${1 + 0.6 * (1 - eo(stamp))})`, background: fill ? 'transparent' : `rgba(0,0,0,${0.35 * cl(stamp * 3)})`,
+                  transform: `rotate(-4deg) scale(${1 + 0.6 * (1 - eo(stamp))})`, background: 'transparent',
                 }}
               >
                 {keySpan}
@@ -285,7 +286,7 @@ export const Telop: React.FC<TelopProps> = ({tpl, text, keyw, num, icon}) => {
     }
     return wrap(
       <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${sc})`}}>
-        <div style={{position: 'relative', transform: `rotate(${rot}deg)`, padding: '30px 70px 36px', background: 'rgba(18,13,8,0.9)', border: `5px solid ${GOLD}`, boxShadow: '0 18px 50px rgba(0,0,0,0.6)', overflow: 'hidden'}}>
+        <div style={{position: 'relative', transform: `rotate(${rot}deg)`, padding: '30px 70px 36px', background: 'transparent', border: `5px solid ${GOLD}`, overflow: 'hidden'}}>
           <div style={{position: 'absolute', inset: 12, border: `2px solid ${GOLD}`}} />
           {[[6, 6], [6, -1], [-1, 6], [-1, -1]].map(([x, y], i) => (
             <div key={i} style={{position: 'absolute', width: 16, height: 16, background: GOLD, transform: 'rotate(45deg)', left: x >= 0 ? x : undefined, right: x < 0 ? 6 : undefined, top: y >= 0 ? y : undefined, bottom: y < 0 ? 6 : undefined}} />
@@ -294,9 +295,9 @@ export const Telop: React.FC<TelopProps> = ({tpl, text, keyw, num, icon}) => {
           <div style={{position: 'absolute', top: -40, bottom: -40, width: 160, left: `${-20 + sheen * 120}%`, background: 'linear-gradient(90deg, transparent, rgba(255,240,200,0.22), transparent)', transform: 'skewX(-20deg)', opacity: sheen > 0 && sheen < 1 ? 1 : 0}} />
         </div>
         {num ? (
-          <div style={{marginTop: 30, display: 'flex', alignItems: 'center', gap: 26, padding: '6px 34px 10px', background: 'rgba(18,13,8,0.82)', borderRadius: 8, opacity: cl((t - 0.25) / 0.2), transform: `rotate(-1deg)`}}>
+          <div style={{marginTop: 30, display: 'flex', alignItems: 'center', gap: 26, padding: '6px 34px 10px', opacity: cl((t - 0.25) / 0.2), transform: `rotate(-1deg)`}}>
             <div style={{width: 90, height: 3, background: GOLD}} />
-            <div style={{fontFamily: SERIF, fontSize: 84, color: CREAM, letterSpacing: '0.04em', textShadow: '0 4px 14px rgba(0,0,0,0.8), 0 0 3px #000', WebkitTextStroke: '1px rgba(0,0,0,0.4)'}}>{numTxt}</div>
+            <div style={{fontFamily: SERIF, fontSize: 84, color: CREAM, letterSpacing: '0.04em', filter: 'drop-shadow(0 0 8px rgba(255,214,170,0.35))'}}>{numTxt}</div>
             <div style={{width: 90, height: 3, background: GOLD}} />
           </div>
         ) : null}
@@ -311,9 +312,8 @@ export const Telop: React.FC<TelopProps> = ({tpl, text, keyw, num, icon}) => {
     const bh = size * 1.24 * lines.length + 70;
     return wrap(
       <div style={{position: 'relative', width: 1920, height: bh + 40, clipPath: `inset(0 ${100 - wipe * 100}% 0 0)`}}>
-        <div style={{position: 'absolute', left: 0, right: 0, top: 20, height: bh, background: 'rgba(10,10,12,0.88)'}} />
         {[6, bh + 20].map((y, i) => (
-          <div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, height: 16, backgroundImage: `repeating-linear-gradient(45deg, #d8312a 0 22px, #111 22px 44px)`, backgroundPosition: `${t * 60}px 0`}} />
+          <div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, height: 16, backgroundImage: `repeating-linear-gradient(45deg, #d8312a 0 22px, transparent 22px 44px)`, backgroundPosition: `${t * 60}px 0`}} />
         ))}
         <div style={{position: 'absolute', left: 0, right: 0, top: 20, height: bh, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 40}}>
           <div style={{position: 'relative', width: 150, height: 150, transform: `scale(${pulse * sc})`}}>
@@ -344,14 +344,14 @@ export const Telop: React.FC<TelopProps> = ({tpl, text, keyw, num, icon}) => {
             const tt = t - i * 0.09;
             const p = tt <= 0 ? 0 : pop(tt);
             return (
-              <div key={i} style={{width: 160, height: 200, background: 'rgba(16,16,20,0.92)', border: `6px solid #d8312a`, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                transform: `translateY(${Math.sin(t * 3 + i) * 5}px) rotate(${r + Math.sin(t * 2 + i) * 2}deg) scale(${p})`, boxShadow: '0 10px 24px rgba(0,0,0,0.6)'}}>
+              <div key={i} style={{width: 160, height: 200, background: 'transparent', border: `6px solid #d8312a`, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                transform: `translateY(${Math.sin(t * 3 + i) * 5}px) rotate(${r + Math.sin(t * 2 + i) * 2}deg) scale(${p})`}}>
                 <span style={{fontFamily: SERIF, fontSize: 140, color: i === 1 ? ORANGE : '#fff', lineHeight: 1}}>?</span>
               </div>
             );
           })}
         </div>
-        <div style={{padding: '18px 54px 22px', background: 'rgba(0,0,0,0.72)', borderRadius: 18, transform: `scale(${sc})`}}>
+        <div style={{padding: '18px 54px 22px', transform: `scale(${sc})`}}>
           <Lines lines={lines} keyw={keyw} size={size} font={SANS} color="#fff" stroke={8} />
         </div>
       </div>,
@@ -364,7 +364,6 @@ export const Telop: React.FC<TelopProps> = ({tpl, text, keyw, num, icon}) => {
     const dots = st >= 1 ? cl((t - 0.44) / 0.2) : 0;
     return wrap(
       <div style={{position: 'relative', padding: '40px 120px', transform: `scale(${sc})`}}>
-        <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.78) 45%, rgba(0,0,0,0) 72%)'}} />
         {Array.from({length: 8}).map((_, i) => (
           <div key={i} style={{position: 'absolute', left: `${50 + Math.cos(i * 0.8) * (30 + dots * 18)}%`, top: `${50 + Math.sin(i * 0.8) * (28 + dots * 20)}%`, width: 10 + (i % 3) * 6, height: 10 + (i % 3) * 6, borderRadius: '50%', background: '#d8312a', opacity: dots * (1 - dots * 0.5)}} />
         ))}
@@ -380,7 +379,7 @@ export const Telop: React.FC<TelopProps> = ({tpl, text, keyw, num, icon}) => {
     const isz = Math.max(200, size * 2.1);
     const ip = cl((t - 0.08) / 0.2);
     return wrap(
-      <div style={{display: 'flex', alignItems: 'center', gap: 44, padding: '30px 64px 30px 40px', background: 'rgba(12,14,18,0.84)', borderRadius: 24, borderLeft: `14px solid ${ORANGE}`, transform: `scale(${sc})`, boxShadow: '0 14px 40px rgba(0,0,0,0.55)'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 44, padding: '30px 64px 30px 40px', borderLeft: `14px solid ${ORANGE}`, transform: `scale(${sc})`}}>
         <div style={{width: isz, height: isz, borderRadius: '50%', background: 'rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${pop(Math.max(0, t - 0.08)) * ip})`}}>
           <Icon name={icon ?? 'clock'} t={t} size={isz * 0.86} />
         </div>
@@ -407,8 +406,7 @@ export const Telop: React.FC<TelopProps> = ({tpl, text, keyw, num, icon}) => {
           </g>
         </svg>
       </div>
-      <div style={{position: 'relative', marginTop: 10, padding: '18px 60px 22px', borderRadius: 16, overflow: 'hidden', background: 'rgba(8,16,26,0.84)', border: '2px solid rgba(255,255,255,0.18)', transform: `scale(${sc})`}}>
-        <div style={{position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(120,170,220,0.13) 2px, transparent 2px), linear-gradient(90deg, rgba(120,170,220,0.13) 2px, transparent 2px)', backgroundSize: '48px 48px', backgroundPosition: `${t * 8}px 0`}} />
+      <div style={{position: 'relative', marginTop: 10, padding: '18px 60px 22px', borderRadius: 16, overflow: 'hidden', transform: `scale(${sc})`}}>
         <div style={{position: 'relative'}}>
           <Lines lines={lines} keyw={keyw} size={size} font={SANS} color="#fff" stroke={8} />
         </div>
