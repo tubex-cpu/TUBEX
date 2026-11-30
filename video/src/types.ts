@@ -2,7 +2,21 @@ export type IconName = 'hydra' | 'jellyfish' | 'bird' | 'brain' | 'dna' | 'moon'
 
 export type Layout = 'title' | 'duo' | 'fact' | 'summary' | 'outro';
 
-export type SideState = {caption?: string; face?: 'neutral' | 'happy' | 'worried' | 'surprised' | 'sad'};
+export type SideState = {
+  caption?: string;
+  face?: 'neutral' | 'happy' | 'worried' | 'surprised' | 'sad';
+  fx?: 'shout' | 'gloom' | 'sparkle' | 'sweat' | 'heart'; // 人物のまわりの演出
+  bubble?: string; // 吹き出し（セリフ）
+};
+
+// 図解（HitoDiagrams.tsx）
+export type Diagram =
+  | {type: 'bars'; title?: string; unit?: string; max?: number; decimals?: number; items: {label: string; value: number; side?: 'left' | 'right' | 'good' | 'gold' | 'neutral'}[]}
+  | {type: 'people'; total: number; highlight: number; label?: string; color?: 'left' | 'right' | 'gold' | 'good'}
+  | {type: 'cycle'; steps: string[]; center?: string}
+  | {type: 'brain'; regions?: string[]; mode?: 'smaller' | 'larger' | 'highlight'}
+  | {type: 'words'; items: string[]; tone?: 'attack' | 'love'}
+  | {type: 'globe'; dots?: number; label?: string};
 
 export type Character = {
   name: string;
@@ -28,6 +42,8 @@ export type Scene = {
   narration: string;
   audio?: string;
   credit?: string;
+  diagram?: Diagram;
+  beats?: string[]; // 1行テロップを順番に切り替える（*語* は金色で強調）
 };
 
 export type ThumbProp = 'plate-big' | 'plate' | 'toast' | 'coffee' | 'phone' | 'book' | 'shout' | 'talk' | 'family' | 'none';

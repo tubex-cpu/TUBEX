@@ -35,179 +35,344 @@
       "layout": "title",
       "chapter": "はじめに",
       "kicker": "1歳から20歳まで",
-      "headline": "怒らない親の子は\nわがままになる？",
+      "headline": "怒らない親の子はわがままになる？",
       "narration": "怒らない親に育てられた子は、わがままになるのでしょうか。それとも、怒鳴られて育った子のほうが、大人になって苦しむのでしょうか。怒鳴る家と、怒鳴らない家。研究で追いかけると、20歳前後で、決定的な違いが見えてきます。大人になって、どれだけ差がつくのか。その答えまで、見ていきます。",
       "seconds": 22.5,
-      "audio": "episodes/hito-003-yelling-parents/hook.mp3"
+      "audio": "episodes/hito-003-yelling-parents/hook.mp3",
+      "beats": [
+        "怒らない親の子は*わがまま*になる？",
+        "怒鳴られた子は*大人*で苦しむ？",
+        "20歳で出る*決定的な違い*"
+      ],
+      "left": {
+        "face": "worried"
+      },
+      "right": {
+        "face": "happy"
+      }
     },
     {
       "id": "intro-two",
       "layout": "duo",
       "chapter": "はじめに",
       "kicker": "れんとそら",
-      "headline": "同じ保育園の\n2人の子ども",
+      "headline": "同じ保育園の2人",
       "left": {
-        "caption": "怒鳴る家のれん"
+        "caption": "怒鳴る家のれん",
+        "face": "neutral"
       },
       "right": {
-        "caption": "理由を伝える家のそら"
+        "caption": "理由を伝える家のそら",
+        "face": "happy"
       },
       "narration": "同じ保育園に通う、2人の子どもがいます。れんの家では、親が叱るとき、つい大声になります。そらの家では、なぜダメなのかを短く伝えます。れんの親は、冷たい親ではありません。仕事と家事に追われながら、れんを大事に思っている親です。2人は、研究と統計をもとにした架空の人物です。",
       "seconds": 23.0,
-      "audio": "episodes/hito-003-yelling-parents/intro-two.mp3"
+      "audio": "episodes/hito-003-yelling-parents/intro-two.mp3",
+      "beats": [
+        "同じ保育園の*2人*",
+        "れんの家は*つい大声*",
+        "そらの家は*理由を伝える*"
+      ]
     },
     {
       "id": "night-scold",
       "layout": "duo",
       "chapter": "はじめに",
       "kicker": "ある夜",
-      "headline": "どちらの家も\nちゃんと叱っている",
+      "headline": "おもちゃを投げた夜",
       "left": {
         "caption": "つい大声",
-        "face": "sad"
+        "face": "sad",
+        "bubble": "何回言ったら分かるの！",
+        "fx": "shout"
       },
       "right": {
         "caption": "理由を一言",
-        "face": "neutral"
+        "face": "neutral",
+        "bubble": "当たると痛いから、やめようね"
       },
       "narration": "ある夜、れんがおもちゃを投げました。疲れていたれんの親は、思わず声を荒げます。何回言ったら分かるの。そらの親は、落ち着いて言います。当たると痛いから、やめようね。どちらの家も、ちゃんと叱っています。違うのは、伝え方です。",
       "seconds": 18.5,
-      "audio": "episodes/hito-003-yelling-parents/night-scold.mp3"
+      "audio": "episodes/hito-003-yelling-parents/night-scold.mp3",
+      "beats": [
+        "おもちゃを投げた夜",
+        "どちらも*ちゃんと叱っている*",
+        "違うのは*伝え方*"
+      ]
     },
     {
       "id": "japan-survey",
       "layout": "fact",
       "chapter": "はじめに",
       "kicker": "日本の調査",
-      "headline": "3歳半の子の親\n約7割が「たたく」",
+      "headline": "3歳半の子の親",
       "bigNumber": "約7割",
       "narration": "叱り方に悩むのは、特別な家ではありません。日本の21世紀出生児縦断調査で、3歳半の子がいる7万450家族に聞くと、悪いことをしたとき、ときどきたたく親が62.8パーセント、いつもたたく親が7.9パーセント。合わせて約7割でした。2000年代から2010年代の調査です。そして2020年4月から、しつけとしての体罰は、法律で禁止されました。",
       "seconds": 29.0,
-      "audio": "episodes/hito-003-yelling-parents/japan-survey.mp3"
+      "audio": "episodes/hito-003-yelling-parents/japan-survey.mp3",
+      "beats": [
+        "3歳半の子の親",
+        "*約7割*が「たたくことがある」",
+        "2020年から体罰は*法律で禁止*"
+      ],
+      "diagram": {
+        "type": "people",
+        "total": 10,
+        "highlight": 7,
+        "label": "10人中7人",
+        "color": "left"
+      }
     },
     {
       "id": "intro-plan",
       "layout": "duo",
       "chapter": "はじめに",
       "kicker": "この動画の見方",
-      "headline": "大人になって\nどれだけ差がつく？",
+      "headline": "たたかず怒鳴るだけなら？",
       "left": {
-        "caption": "1歳から20歳まで"
+        "caption": "1歳から20歳まで",
+        "face": "neutral"
       },
       "right": {
-        "caption": "1歳から20歳まで"
+        "caption": "1歳から20歳まで",
+        "face": "neutral"
       },
       "narration": "では、たたかずに、怒鳴るだけならどうなのか。れんとそらを、1歳から20歳まで追いかけます。怒らない親の子は、わがままになるのか。大人になって、どれだけ差がつくのか。20歳の章で、研究が見つけた決定的な違いが明らかになります。",
       "seconds": 19.0,
-      "audio": "episodes/hito-003-yelling-parents/intro-plan.mp3"
+      "audio": "episodes/hito-003-yelling-parents/intro-plan.mp3",
+      "beats": [
+        "たたかず*怒鳴るだけ*なら？",
+        "1歳から*20歳*まで追跡",
+        "大人になって*どれだけ差がつく*？"
+      ]
     },
     {
       "id": "age1-story",
       "layout": "duo",
       "chapter": "1歳",
       "kicker": "眠っている夜",
-      "headline": "眠っていても\n声は届いている？",
+      "headline": "1歳前の夜",
       "left": {
-        "caption": "隣の部屋で言い争い",
-        "face": "neutral"
+        "caption": "隣で言い争い",
+        "face": "sad",
+        "fx": "gloom"
       },
       "right": {
         "caption": "静かな夜",
-        "face": "neutral"
+        "face": "happy",
+        "fx": "sparkle"
       },
       "narration": "1歳になる前の、ある夜。2人とも、ぐっすり眠っています。れんの家では、この夜も、隣の部屋で両親の言い争いが続いていました。眠っている赤ちゃんに、怒った声は届いているのでしょうか。",
       "seconds": 15.5,
-      "audio": "episodes/hito-003-yelling-parents/age1-story.mp3"
+      "audio": "episodes/hito-003-yelling-parents/age1-story.mp3",
+      "beats": [
+        "1歳前の夜",
+        "隣の部屋で*言い争い*",
+        "眠る赤ちゃんに*声は届く*？"
+      ]
     },
     {
       "id": "graham-fact",
       "layout": "fact",
       "chapter": "1歳",
       "kicker": "眠る赤ちゃんの脳",
-      "headline": "眠っていても\n脳は怒った声に反応",
+      "headline": "赤ちゃん20人の脳を画像で",
       "bigNumber": "20人",
       "narration": "2013年の研究です。生後6か月から12か月の赤ちゃん20人に、眠っている間、意味のない言葉を、とても怒った声や楽しい声で聞かせ、脳の働きを画像で調べました。すると、夫婦の言い争いが多いと母親が答えた家の赤ちゃんほど、とても怒った声に、脳の奥の視床下部などが強く反応していたのです。親が子に怒鳴る研究ではなく、夫婦げんかの研究です。それでも、眠る赤ちゃんの脳は、家の怒った声を聞いていました。",
       "seconds": 32.5,
-      "audio": "episodes/hito-003-yelling-parents/graham-fact.mp3"
+      "audio": "episodes/hito-003-yelling-parents/graham-fact.mp3",
+      "beats": [
+        "赤ちゃん*20人*の脳を画像で",
+        "*怒った声*に脳の奥が反応",
+        "眠っていても*聞いていた*"
+      ],
+      "diagram": {
+        "type": "brain",
+        "regions": [
+          "amygdala"
+        ],
+        "mode": "highlight"
+      }
     },
     {
       "id": "age4-story",
       "layout": "duo",
       "chapter": "4歳",
       "kicker": "4歳・保育園",
-      "headline": "友だちのおもちゃを\n取ってしまった",
+      "headline": "友だちのおもちゃを取った",
       "left": {
-        "caption": "「返しなさい！」",
-        "face": "sad"
+        "caption": "大声で叱られた",
+        "face": "worried",
+        "bubble": "返しなさい！",
+        "fx": "shout"
       },
       "right": {
-        "caption": "「取られたら悲しいよ」",
-        "face": "neutral"
+        "caption": "理由を聞いた",
+        "face": "neutral",
+        "bubble": "取られたら悲しいよね"
       },
       "narration": "4歳。れんとそらは、それぞれ、友だちのおもちゃを取ってしまいました。れんの親は、大声で言います。何やってるの、返しなさい。そらの親は、しゃがんで目を見て言います。取られたら悲しいよね。だから返そう。怒鳴らない叱り方で、そらは、わがままにならないのでしょうか。",
       "seconds": 21.0,
-      "audio": "episodes/hito-003-yelling-parents/age4-story.mp3"
+      "audio": "episodes/hito-003-yelling-parents/age4-story.mp3",
+      "beats": [
+        "友だちのおもちゃを取った",
+        "れんの親は*大声*",
+        "そらの親は*目を見て理由*"
+      ]
     },
     {
       "id": "ward-design",
       "layout": "fact",
       "chapter": "4歳",
       "kicker": "60か国の調査",
-      "headline": "60か国\n16万人の子ども",
+      "headline": "60か国の子どもを調査",
       "bigNumber": "16万3345人",
       "narration": "その答えを出した、2023年の研究があります。ユニセフの世帯調査から、60の国の、5歳未満の子ども16万3345人のデータを分析。養育者が答えた11種類のしつけと、子どもの様子との結びつきを比べました。",
       "seconds": 18.5,
-      "audio": "episodes/hito-003-yelling-parents/ward-design.mp3"
+      "audio": "episodes/hito-003-yelling-parents/ward-design.mp3",
+      "beats": [
+        "*60か国*の子どもを調査",
+        "5歳未満*16万3345人*",
+        "*11種類*のしつけを比較"
+      ],
+      "diagram": {
+        "type": "globe",
+        "dots": 60,
+        "label": "60か国"
+      }
     },
     {
       "id": "ward-yell",
       "layout": "fact",
       "chapter": "4歳",
       "kicker": "怒鳴るしつけ",
-      "headline": "怒鳴られた子は\n攻撃的になる",
+      "headline": "怒鳴られた子は",
       "bigNumber": "1.20倍",
       "narration": "まず、怒鳴るしつけ。怒鳴られている子どもは、攻撃的な行動が見られるオッズ、つまり起こりやすさが、1.2倍に高まっていました。言うことを聞かせるための大声が、子どもを、より攻撃的にしていたのです。",
       "seconds": 16.0,
-      "audio": "episodes/hito-003-yelling-parents/ward-yell.mp3"
+      "audio": "episodes/hito-003-yelling-parents/ward-yell.mp3",
+      "beats": [
+        "怒鳴られた子は",
+        "攻撃的な行動が*1.20倍*",
+        "大声が*攻撃性*を育てる"
+      ],
+      "diagram": {
+        "type": "bars",
+        "title": "攻撃的な行動の起こりやすさ",
+        "unit": "倍",
+        "max": 1.4,
+        "items": [
+          {
+            "label": "怒鳴る",
+            "value": 1.2,
+            "side": "left"
+          },
+          {
+            "label": "説明する",
+            "value": 0.92,
+            "side": "right"
+          }
+        ]
+      }
     },
     {
       "id": "ward-explain",
       "layout": "fact",
       "chapter": "4歳",
       "kicker": "11種類のしつけ",
-      "headline": "良い結果は\nたった1つ",
+      "headline": "良い結果はたった1つ",
       "bigNumber": "1.30倍",
       "narration": "11種類のしつけの中で、良い結果と結びついていたのは、たった1つ。なぜいけないのかを説明すること、でした。説明されている子どもは、攻撃的な行動が0.92倍に下がり、友だちとうまく関われるオッズは1.3倍に上がっていました。楽しみを取り上げる、などのしつけは、良い結果と結びついていませんでした。",
       "seconds": 23.5,
-      "audio": "episodes/hito-003-yelling-parents/ward-explain.mp3"
+      "audio": "episodes/hito-003-yelling-parents/ward-explain.mp3",
+      "beats": [
+        "良い結果は*たった1つ*",
+        "*理由を説明*すること",
+        "友だちと関われる*1.30倍*"
+      ],
+      "diagram": {
+        "type": "bars",
+        "title": "友だちとうまく関われる",
+        "unit": "倍",
+        "max": 1.5,
+        "items": [
+          {
+            "label": "説明する",
+            "value": 1.3,
+            "side": "right"
+          },
+          {
+            "label": "基準",
+            "value": 1.0,
+            "side": "neutral"
+          }
+        ]
+      }
     },
     {
       "id": "ward-answer",
       "layout": "fact",
       "chapter": "4歳",
       "kicker": "わがままになる？",
-      "headline": "怒らない親の子は\nわがままにならない",
+      "headline": "怒らない親の子は",
       "narration": "怒らない親の子は、わがままになるのか。答えは、逆でした。理由を伝えられた子のほうが、攻撃的になりにくく、友だちとうまくやれていたのです。怒らないことは、甘やかすことではありませんでした。",
       "seconds": 15.5,
-      "audio": "episodes/hito-003-yelling-parents/ward-answer.mp3"
+      "audio": "episodes/hito-003-yelling-parents/ward-answer.mp3",
+      "beats": [
+        "怒らない親の子は",
+        "*わがままにならない*",
+        "答えは*逆*だった"
+      ],
+      "diagram": {
+        "type": "words",
+        "items": [
+          "攻撃的になりにくい",
+          "友だちとうまくやれる",
+          "わがまま…ではない"
+        ],
+        "tone": "love"
+      }
     },
     {
       "id": "ward-both",
       "layout": "fact",
       "chapter": "4歳",
       "kicker": "多くの親は",
-      "headline": "怒鳴った親66%\n説明した親80%",
+      "headline": "怒鳴った親66%",
       "bigNumber": "80%",
       "narration": "ただ、同じ調査で、怒鳴ったことがある養育者は66パーセント、理由を説明した養育者は80パーセント。多くの親は、両方していました。れんの親も、いつも怒鳴るわけではありません。疲れた日に、つい声が大きくなるのです。",
       "seconds": 18.0,
-      "audio": "episodes/hito-003-yelling-parents/ward-both.mp3"
+      "audio": "episodes/hito-003-yelling-parents/ward-both.mp3",
+      "beats": [
+        "怒鳴った親*66%*",
+        "説明した親*80%*",
+        "多くの親は*両方*している"
+      ],
+      "diagram": {
+        "type": "bars",
+        "unit": "%",
+        "max": 100,
+        "items": [
+          {
+            "label": "怒鳴った",
+            "value": 66,
+            "side": "left"
+          },
+          {
+            "label": "説明した",
+            "value": 80,
+            "side": "right"
+          }
+        ],
+        "decimals": 0
+      }
     },
     {
       "id": "age4-back",
       "layout": "duo",
       "chapter": "4歳",
       "kicker": "2人に戻ると",
-      "headline": "怒らない、ではなく\n理由を伝える",
+      "headline": "れんが受け取ったのは大きな声",
       "left": {
         "caption": "大声で叱られた",
         "face": "sad"
@@ -218,253 +383,485 @@
       },
       "narration": "4歳の2人。どちらも叱られました。違ったのは、れんが受け取ったのは大きな声で、そらが受け取ったのは理由だったこと。そして13歳。2人は、反抗期を迎えます。",
       "seconds": 13.5,
-      "audio": "episodes/hito-003-yelling-parents/age4-back.mp3"
+      "audio": "episodes/hito-003-yelling-parents/age4-back.mp3",
+      "beats": [
+        "れんが受け取ったのは*大きな声*",
+        "そらが受け取ったのは*理由*",
+        "そして*反抗期*へ"
+      ]
     },
     {
       "id": "age13-story",
       "layout": "duo",
       "chapter": "13歳",
       "kicker": "13歳・反抗期",
-      "headline": "約束の時間を過ぎても\nゲームをやめない",
+      "headline": "約束の時間を過ぎてもゲーム",
       "left": {
         "caption": "怒鳴り合い",
-        "face": "worried"
+        "face": "surprised",
+        "bubble": "いい加減にしなさい！",
+        "fx": "shout"
       },
       "right": {
         "caption": "明日はゲームなし",
-        "face": "sad"
+        "face": "neutral",
+        "bubble": "約束だから、明日はなしね"
       },
       "narration": "13歳。2人とも、約束の時間を過ぎても、ゲームをやめません。れんの親は、ついに怒鳴ります。いい加減にしなさい。れんも怒鳴り返し、ドアを閉めます。そらの親は言います。約束を守れなかったから、明日はゲームなしね。",
       "seconds": 18.0,
-      "audio": "episodes/hito-003-yelling-parents/age13-story.mp3"
+      "audio": "episodes/hito-003-yelling-parents/age13-story.mp3",
+      "beats": [
+        "約束の時間を過ぎても*ゲーム*",
+        "れんの家は*怒鳴り合い*",
+        "そらの家は*明日はゲームなし*"
+      ]
     },
     {
       "id": "wang-design",
       "layout": "fact",
       "chapter": "13歳",
       "kicker": "976家族の研究",
-      "headline": "13歳の子の母親\n45%が怒鳴っていた",
+      "headline": "976家族を13歳から追跡",
       "bigNumber": "45%",
       "narration": "アメリカの、976の家族を追った研究があります。子どもが13歳のときと14歳のときに、質問紙で調べました。厳しい言葉のしつけとは、怒鳴る、ののしる、ばかや怠け者と呼ぶ、といったもの。13歳の子の親で、過去1年にこれをした母親は45パーセント、父親は42パーセントでした。",
       "seconds": 24.0,
-      "audio": "episodes/hito-003-yelling-parents/wang-design.mp3"
+      "audio": "episodes/hito-003-yelling-parents/wang-design.mp3",
+      "beats": [
+        "*976家族*を13歳から追跡",
+        "怒鳴る・ののしる・ばかと呼ぶ",
+        "母*45%*・父*42%*"
+      ],
+      "diagram": {
+        "type": "bars",
+        "title": "過去1年に厳しい言葉",
+        "unit": "%",
+        "max": 60,
+        "items": [
+          {
+            "label": "母親",
+            "value": 45,
+            "side": "left"
+          },
+          {
+            "label": "父親",
+            "value": 42,
+            "side": "left"
+          }
+        ],
+        "decimals": 0
+      }
     },
     {
       "id": "wang-result",
       "layout": "fact",
       "chapter": "13歳",
       "kicker": "1年後",
-      "headline": "怒鳴られた子は\n1年で荒れていった",
+      "headline": "1年後",
       "narration": "そして1年後。13歳で厳しい言葉のしつけを受けていた子どもほど、14歳にかけて、問題行動が増え、抑うつ症状も増えていました。言うことを聞かせるはずの怒鳴り声が、子どもを、さらに荒れさせていたのです。",
       "seconds": 16.5,
-      "audio": "episodes/hito-003-yelling-parents/wang-result.mp3"
+      "audio": "episodes/hito-003-yelling-parents/wang-result.mp3",
+      "beats": [
+        "1年後",
+        "*問題行動*が増えた",
+        "*抑うつ*も増えた"
+      ],
+      "diagram": {
+        "type": "words",
+        "items": [
+          "問題行動が増えた",
+          "抑うつが増えた"
+        ],
+        "tone": "attack"
+      }
     },
     {
       "id": "wang-reverse",
       "layout": "fact",
       "chapter": "13歳",
       "kicker": "もう1つの流れ",
-      "headline": "荒れる子が\n親を怒鳴らせる",
+      "headline": "もう1つの発見",
       "narration": "でも、この研究には、もう1つの発見があります。逆の流れも出ていたのです。13歳で問題行動が多い子の親ほど、1年後、厳しい言葉が増えていました。子どもが荒れるから、親が怒鳴る。怒鳴られるから、子どもが荒れる。親子でぐるぐる回る、悪循環でした。",
       "seconds": 21.0,
-      "audio": "episodes/hito-003-yelling-parents/wang-reverse.mp3"
+      "audio": "episodes/hito-003-yelling-parents/wang-reverse.mp3",
+      "beats": [
+        "もう1つの発見",
+        "*荒れる子*が親を怒鳴らせる",
+        "親子の*悪循環*"
+      ],
+      "diagram": {
+        "type": "cycle",
+        "steps": [
+          "親が怒鳴る",
+          "子が荒れる",
+          "親がまた怒鳴る",
+          "子がもっと荒れる"
+        ],
+        "center": "悪循環"
+      }
     },
     {
       "id": "warmth",
       "layout": "fact",
       "chapter": "13歳",
       "kicker": "あとで優しくすれば",
-      "headline": "あとの優しさでは\n帳消しにならない",
+      "headline": "あとで優しくすれば？",
       "narration": "では、怒鳴ったあとに優しくすれば、帳消しになるのでしょうか。この研究では、親がふだん温かく支えていても、怒鳴ることと、子どもの荒れや落ち込みとの結びつきは、弱まっていませんでした。優しさは、怒鳴った言葉を消す消しゴムには、ならなかったのです。",
       "seconds": 19.0,
-      "audio": "episodes/hito-003-yelling-parents/warmth.mp3"
+      "audio": "episodes/hito-003-yelling-parents/warmth.mp3",
+      "beats": [
+        "あとで*優しく*すれば？",
+        "温かさでも*弱まらなかった*",
+        "優しさは*消しゴム*じゃない"
+      ],
+      "diagram": {
+        "type": "words",
+        "items": [
+          "ごめんね",
+          "大好きだよ",
+          "アイス買ってきた"
+        ],
+        "tone": "love"
+      }
     },
     {
       "id": "age13-back",
       "layout": "duo",
       "chapter": "13歳",
       "kicker": "その夜",
-      "headline": "仲直りのアイスは\n消しゴムではない",
+      "headline": "後悔してアイスを買った親",
       "left": {
         "caption": "仲直りのアイス",
-        "face": "sad"
+        "face": "sad",
+        "fx": "gloom"
       },
       "right": {
         "caption": "部屋でふてくされる",
-        "face": "sad"
+        "face": "neutral"
       },
       "narration": "その夜、れんの親は、怒鳴ったことを後悔して、アイスを買ってきました。れんを大事に思っているからです。それでも、怒鳴られた言葉そのものは、れんの中に残っていきます。",
       "seconds": 13.5,
-      "audio": "episodes/hito-003-yelling-parents/age13-back.mp3"
+      "audio": "episodes/hito-003-yelling-parents/age13-back.mp3",
+      "beats": [
+        "後悔して*アイス*を買った親",
+        "大事に思っているから",
+        "それでも*言葉は残る*"
+      ]
     },
     {
       "id": "age14-story",
       "layout": "duo",
       "chapter": "14歳",
       "kicker": "14歳",
-      "headline": "長く続いた叱り方は\n脳に残る？",
+      "headline": "14歳",
       "left": {
         "caption": "大声になると黙る",
-        "face": "worried"
+        "face": "worried",
+        "fx": "sweat"
       },
       "right": {
-        "caption": "言い返して話し合う",
-        "face": "neutral"
+        "caption": "話し合って決める",
+        "face": "happy"
       },
       "narration": "14歳。れんは、親の声が大きくなると、黙ってしまうようになりました。そらは、言い返しながらも、親と話し合ってルールを決めます。長く続いた叱り方は、脳にも何かを残すのでしょうか。",
       "seconds": 15.5,
-      "audio": "episodes/hito-003-yelling-parents/age14-story.mp3"
+      "audio": "episodes/hito-003-yelling-parents/age14-story.mp3",
+      "beats": [
+        "14歳",
+        "れんは*黙る*ように",
+        "叱り方は*脳に残る*？"
+      ]
     },
     {
       "id": "suffren-design",
       "layout": "fact",
       "chapter": "14歳",
       "kicker": "カナダの研究",
-      "headline": "2歳半から9歳まで\n毎年たずねた",
+      "headline": "カナダ・ケベック州の追跡",
       "bigNumber": "88人",
       "narration": "カナダのケベック州で、生まれたときから子どもを追う調査があります。2歳半から9歳まで毎年、母親に、怒る、怒鳴る、たたくなど、厳しい育て方の頻度を聞き、12歳から16歳になった子ども88人の脳を、MRIで撮影しました。虐待を受けた子どもは、最初から除いています。",
       "seconds": 23.0,
-      "audio": "episodes/hito-003-yelling-parents/suffren-design.mp3"
+      "audio": "episodes/hito-003-yelling-parents/suffren-design.mp3",
+      "beats": [
+        "カナダ・ケベック州の追跡",
+        "2歳半〜9歳を*毎年*調査",
+        "*88人*の脳をMRIで"
+      ],
+      "diagram": {
+        "type": "brain",
+        "regions": [
+          "whole"
+        ],
+        "mode": "highlight"
+      }
     },
     {
       "id": "suffren-result",
       "layout": "fact",
       "chapter": "14歳",
       "kicker": "脳に残っていた違い",
-      "headline": "よくある厳しさが\n脳に残っていた",
+      "headline": "厳しさが長く続いた43人",
       "narration": "結果。厳しい育て方が長く続いた43人は、そうでない45人に比べて、前頭前野の一部と、右の扁桃体の体積が、平均して小さかったのです。虐待ではない、どこにでもある厳しさ。それが何年も続いた脳には、目に見える違いが刻まれていました。",
       "seconds": 21.5,
-      "audio": "episodes/hito-003-yelling-parents/suffren-result.mp3"
+      "audio": "episodes/hito-003-yelling-parents/suffren-result.mp3",
+      "beats": [
+        "厳しさが長く続いた43人",
+        "*前頭前野*と*扁桃体*が小さい",
+        "よくある厳しさが*脳に残る*"
+      ],
+      "diagram": {
+        "type": "brain",
+        "regions": [
+          "prefrontal",
+          "amygdala"
+        ],
+        "mode": "smaller"
+      }
     },
     {
       "id": "age20-story",
       "layout": "duo",
       "chapter": "20歳",
       "kicker": "20歳",
-      "headline": "20歳になった\nれんとそら",
+      "headline": "差は大人になれば消える？",
       "left": {
         "caption": "大きな声が苦手",
-        "face": "worried"
+        "face": "worried",
+        "fx": "sweat"
       },
       "right": {
         "caption": "理由をそえて話す",
-        "face": "happy"
+        "face": "happy",
+        "bubble": "ここは、こうするといいよ"
       },
       "narration": "子どものころの差は、大人になれば消えるのでしょうか。20歳。れんは、バイト先で店長の声が少し大きくなるだけで、胸がぎゅっとなります。そらは、後輩にミスを伝えるとき、自然と理由をそえて話しています。",
       "seconds": 16.5,
-      "audio": "episodes/hito-003-yelling-parents/age20-story.mp3"
+      "audio": "episodes/hito-003-yelling-parents/age20-story.mp3",
+      "beats": [
+        "差は大人になれば*消える*？",
+        "れんは*大きな声が苦手*",
+        "そらは*理由をそえて話す*"
+      ]
     },
     {
       "id": "polcari-design",
       "layout": "fact",
       "chapter": "20歳",
       "kicker": "2518人の研究",
-      "headline": "18歳から25歳\n2518人の子ども時代",
+      "headline": "18〜25歳2518人",
       "bigNumber": "2518人",
       "narration": "アメリカで、18歳から25歳の2518人に、子どものころ親からかけられた言葉を振り返ってもらった研究があります。あざける、見下す、恥をかかせる、という言葉の攻撃。ほめる、愛情を言葉にする、という言葉の愛情。その両方と、いまの心の状態を調べました。",
       "seconds": 22.5,
-      "audio": "episodes/hito-003-yelling-parents/polcari-design.mp3"
+      "audio": "episodes/hito-003-yelling-parents/polcari-design.mp3",
+      "beats": [
+        "18〜25歳*2518人*",
+        "子どものころの*言葉*を調査",
+        "攻撃の言葉と*愛情の言葉*"
+      ],
+      "diagram": {
+        "type": "people",
+        "total": 20,
+        "highlight": 20,
+        "label": "2518人の子ども時代",
+        "color": "gold"
+      }
     },
     {
       "id": "polcari-result",
       "layout": "fact",
       "chapter": "20歳",
       "kicker": "決定的な違い",
-      "headline": "20歳で出る\n決定的な違い",
+      "headline": "20歳で出る決定的な違い",
       "narration": "その結果が、決定的な違いです。言葉の攻撃を多く受けた人ほど、大人になって、心の不調、つまり精神的な症状を多く抱えていました。しかも、同じ親がたくさんほめていても、その影響は弱まっていなかった。傷つける言葉は、20歳になっても、帳消しになっていなかったのです。",
       "seconds": 22.0,
-      "audio": "episodes/hito-003-yelling-parents/polcari-result.mp3"
+      "audio": "episodes/hito-003-yelling-parents/polcari-result.mp3",
+      "beats": [
+        "20歳で出る*決定的な違い*",
+        "言葉の攻撃→*心の不調*",
+        "ほめても*帳消しにならない*"
+      ],
+      "diagram": {
+        "type": "words",
+        "items": [
+          "ばか",
+          "どうせ無理",
+          "恥ずかしい",
+          "見下す"
+        ],
+        "tone": "attack"
+      }
     },
     {
       "id": "polcari-love",
       "layout": "fact",
       "chapter": "20歳",
       "kicker": "もう1つの違い",
-      "headline": "愛情の言葉は\n健やかさに届く",
+      "headline": "愛情の言葉は健やかさに",
       "narration": "でも、ほめる言葉に意味がなかったわけではありません。言葉の愛情を多く受けた人ほど、心と体の健やかさが高かったのです。傷つける言葉は、心の不調に。愛情の言葉は、健やかさに。かけられた言葉は、それぞれ別の場所に、20歳まで残っていました。",
       "seconds": 20.5,
-      "audio": "episodes/hito-003-yelling-parents/polcari-love.mp3"
+      "audio": "episodes/hito-003-yelling-parents/polcari-love.mp3",
+      "beats": [
+        "愛情の言葉は*健やかさ*に",
+        "攻撃の言葉は*心の不調*に",
+        "言葉は*20歳まで残る*"
+      ],
+      "diagram": {
+        "type": "words",
+        "items": [
+          "よくできたね",
+          "大好きだよ",
+          "ありがとう",
+          "がんばったね"
+        ],
+        "tone": "love"
+      }
     },
     {
       "id": "tomoda-design",
       "layout": "fact",
       "chapter": "20歳",
       "kicker": "脳の画像",
-      "headline": "親の暴言を受けた\n21人の脳",
+      "headline": "ハーバード大の研究",
       "bigNumber": "21人",
       "narration": "では、脳はどうなのか。ハーバード大学のマクリーン病院のチームは、1455人の中から、ほかの虐待はなく、親の暴言を受けてきた18歳から25歳の21人を選び、そうでない19人と、脳をMRIで比べました。",
       "seconds": 18.5,
-      "audio": "episodes/hito-003-yelling-parents/tomoda-design.mp3"
+      "audio": "episodes/hito-003-yelling-parents/tomoda-design.mp3",
+      "beats": [
+        "ハーバード大の研究",
+        "暴言を受けた*21人*",
+        "そうでない19人と*脳*を比較"
+      ],
+      "diagram": {
+        "type": "brain",
+        "regions": [
+          "whole"
+        ],
+        "mode": "highlight"
+      }
     },
     {
       "id": "tomoda-result",
       "layout": "fact",
       "chapter": "20歳",
       "kicker": "意外な結果",
-      "headline": "縮むのではなく\n大きかった",
+      "headline": "脳が縮む…ではなかった",
       "bigNumber": "14.1%",
       "narration": "怒鳴られて育つと、脳が縮む。よく聞く話です。でも、見つかったのは逆でした。暴言を受けた人たちは、聴覚野を含む部分の灰白質が、平均14.1パーセント、大きかったのです。親の暴言が強いほど、違いも大きくなっていました。暴言を浴び続けた脳は、聞く部分の形が違っていたのです。",
       "seconds": 24.0,
-      "audio": "episodes/hito-003-yelling-parents/tomoda-result.mp3"
+      "audio": "episodes/hito-003-yelling-parents/tomoda-result.mp3",
+      "beats": [
+        "脳が縮む…*ではなかった*",
+        "聞く部分が*14.1%大きい*",
+        "暴言が強いほど*違いも大きい*"
+      ],
+      "diagram": {
+        "type": "brain",
+        "regions": [
+          "auditory"
+        ],
+        "mode": "larger"
+      }
     },
     {
       "id": "age20-answer",
       "layout": "duo",
       "chapter": "20歳",
       "kicker": "大人になって",
-      "headline": "大人になって\nどれだけ差がつく？",
+      "headline": "大人になってどれだけ差がつく？",
       "left": {
         "caption": "大きな声が苦手",
-        "face": "worried"
+        "face": "sad",
+        "fx": "gloom"
       },
       "right": {
         "caption": "理由をそえて話す",
-        "face": "happy"
+        "face": "happy",
+        "fx": "sparkle"
       },
       "narration": "大人になって、どれだけ差がつくのか。答えは、20歳になっても消えない差です。傷つける言葉は心の不調として、愛情の言葉は健やかさとして、大人になっても残っていました。そして脳には、14.1パーセントの違い。どんな違いが出るのか。それは、心と脳の、両方でした。",
       "seconds": 22.0,
-      "audio": "episodes/hito-003-yelling-parents/age20-answer.mp3"
+      "audio": "episodes/hito-003-yelling-parents/age20-answer.mp3",
+      "beats": [
+        "大人になって*どれだけ差がつく*？",
+        "20歳でも*消えない差*",
+        "違いは*心と脳の両方*"
+      ]
     },
     {
       "id": "final-divide",
       "layout": "summary",
       "chapter": "最終章",
       "kicker": "2人を分けたもの",
-      "headline": "怒るかどうかより\n何を伝えたか",
+      "headline": "2人を分けたのは",
       "narration": "れんとそらを分けたのは、何だったのか。怒るか、怒らないかではありません。2人とも、ちゃんと叱られていました。分かれ道は、叱るときに何を渡したか。れんには大きな声。そらには理由。怒らない親の子は、わがままにはならない。理由を伝えられた子は、むしろ友だちとうまくやれていたのです。",
       "seconds": 22.0,
-      "audio": "episodes/hito-003-yelling-parents/final-divide.mp3"
+      "audio": "episodes/hito-003-yelling-parents/final-divide.mp3",
+      "beats": [
+        "2人を分けたのは",
+        "怒るか*怒らないか*ではない",
+        "叱るときに*何を渡したか*"
+      ]
     },
     {
       "id": "final-circle",
       "layout": "summary",
       "chapter": "最終章",
       "kicker": "れんの親へ",
-      "headline": "責めるより\n悪循環を止める",
+      "headline": "親を責めなくていい",
       "narration": "だからといって、れんの親を責める必要はありません。怒鳴り声は、親だけが生むものではなく、親子の悪循環でした。多くの親は、怒鳴ることも説明することも、両方しています。必要なのは、完璧な親になることではなく、回る輪を、どこかで1回止めることです。",
       "seconds": 20.5,
-      "audio": "episodes/hito-003-yelling-parents/final-circle.mp3"
+      "audio": "episodes/hito-003-yelling-parents/final-circle.mp3",
+      "beats": [
+        "親を*責めなくていい*",
+        "怒鳴り声は*親子の悪循環*",
+        "輪を*1回止める*"
+      ],
+      "diagram": {
+        "type": "cycle",
+        "steps": [
+          "怒鳴る",
+          "荒れる",
+          "怒鳴る"
+        ],
+        "center": "ここで止める"
+      }
     },
     {
       "id": "final-step",
       "layout": "summary",
       "chapter": "最終章",
       "kicker": "明日からできる1つ",
-      "headline": "叱るとき\n理由を一言そえる",
+      "headline": "明日からできる1つ",
       "narration": "だから、明日からできることを、1つだけ。叱るとき、理由を一言そえてみてください。危ないから、やめよう。取られたら悲しいから、返そう。60か国の研究で、良い結果と結びついていた、ただ1つのしつけが、これでした。",
       "seconds": 18.5,
-      "audio": "episodes/hito-003-yelling-parents/final-step.mp3"
+      "audio": "episodes/hito-003-yelling-parents/final-step.mp3",
+      "beats": [
+        "明日からできる*1つ*",
+        "叱るとき*理由を一言*",
+        "60か国で*ただ1つ*のしつけ"
+      ],
+      "diagram": {
+        "type": "words",
+        "items": [
+          "危ないから、やめよう",
+          "取られたら悲しいから、返そう"
+        ],
+        "tone": "love"
+      }
     },
     {
       "id": "outro",
       "layout": "outro",
       "chapter": "最終章",
       "kicker": "あなたの家は？",
-      "headline": "叱られたとき\n何と言われていた？",
+      "headline": "叱られたとき何と言われていた？",
       "narration": "あなたは子どものころ、叱られたとき、何と言われていましたか。コメントで教えてください。紹介した研究は平均の傾向で、この動画は医学的な助言ではありません。研究の一覧と相談先は概要欄へ。よければ、チャンネル登録をお願いします。",
       "credit": "音声：VOICEVOX:冥鳴ひまり　BGM：自作",
       "seconds": 18.5,
-      "audio": "episodes/hito-003-yelling-parents/outro.mp3"
+      "audio": "episodes/hito-003-yelling-parents/outro.mp3",
+      "beats": [
+        "叱られたとき*何と言われていた*？",
+        "コメントで教えてください"
+      ]
     }
   ],
   "bgm": "episodes/hito-003-yelling-parents/bgm.mp3"
