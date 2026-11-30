@@ -1,6 +1,5 @@
-"""即身仏判決：youtube.md（タイトル案・概要欄・チャプター・参考資料・クレジット）と時刻入り台本を作る。
-  python3 scripts/gen_youtube_sokushin.py"""
-import json
+"""諏訪大社判決：youtube.md（タイトル案・概要欄・チャプター・参考資料・クレジット）と時刻入り台本を作る。
+  python3 scripts/gen_youtube_suwa.py"""
 import re
 from pathlib import Path
 
@@ -23,7 +22,7 @@ def hms(f):
 
 
 # チャプター名：短く、答えを言わずに引っかかる言い方
-CHAP = ['1961年、掘り起こされた墓', 'ハビ判事、開廷', '即身仏は何体ある？', '湯殿山の行者たち', '語ってはいけない御神体', '湯殿山と羽黒山の争い', '一世行人とは', '木の実と草の修行', '漆を飲んだ？', '鉦の音が止まるまで', '土に埋めなかった行者', '本明海上人と藩主', '真如海上人と大飢饉', '鉄門海上人の左目', '弟子の記録帳', '藩士の日記のひと言', '鉄竜海上人の体', '忠海上人と燻製', '円明海上人と柿渋', '体の中の虫の殻', '亡くなったあとの手当て', '最古の弘智法印', '宥貞法印の石の棺', '指紋が語ること', '明治の刑法', '最後の即身仏・仏海', '58年後の発掘', '土中入定と即身仏', '海を渡った僧のミイラ', '仏像の中の僧', 'タイの僧', '失われた即身仏', '個人が守る即身仏', '衣替えと信仰', '有名になったのはいつ？', '即身仏の本当の物語', '残された謎', '33の判決', '閉廷']
+CHAP = ['明けの海の朝', 'ハビ判事、開廷', '負けて逃げた神', '日本書紀に消えた名前', '逆らったもう一柱', 'どちらが古い神社か', '本殿のない神社', '引っ越す神', '山か、人か', '神の体になった子ども', 'もとからいた神', '78代続く家', '石に降りる神', '国宝の土偶が眠る土地', '75頭の鹿の頭', '七つの不思議', 'おこうの伝承', '肉を許すお札', '負けた神が戦の神に', '龍になった神', '1万社に広がった理由', '蛇の姿', '7年に一度？', '人が曳かなかった御柱', '個人の森の御柱', '氷の道の正体', '580年の記録', '8季続いた明けの海', '世界が読んだ神社の記録', '大地の裂け目の湖', '諏訪の神の本当の物語', '残された謎', '28の判決', '閉廷']
 assert len(CHAP) == len(order)
 chap = '\n'.join(f'{hms(s)} {c}' for s, c in zip(starts, CHAP))
 
@@ -36,7 +35,7 @@ for ln in lines:
     else:
         out.append(ln)
 dur = hms(total)
-(ROOT / '台本_即身仏判決.txt').write_text(f'ハビ判事 台本：即身仏判決\n（ナレーション：VOICEVOX 玄野武宏／動画の長さ {dur}。見出しの時刻は完成動画の実際の位置）\n\n' + '\n'.join(out).lstrip('\n') + '\n')
+(ROOT / '台本_諏訪大社判決.txt').write_text(f'ハビ判事 台本：諏訪大社判決\n（ナレーション：VOICEVOX 玄野武宏／動画の長さ {dur}。見出しの時刻は完成動画の実際の位置）\n\n' + '\n'.join(out).lstrip('\n') + '\n')
 
 # 写真の登場順クレジット
 ids = []
@@ -46,91 +45,24 @@ for sc in order:
             ids.append(x)
 ph = (ROOT / 'src/data/photos.ts').read_text()
 cred = {m.group(1): m.group(2) for m in re.finditer(r"\t'([\w-]+)': \{file: '[^']+', credit: '([^']+)'", ph)}
-# 写真ごとの出典一覧：Commons の記載（scripts/commons-meta.json。2026-11-18 に API で取得）をもとに、
-# 作者・ライセンスとその URL・出典ページ・改変の有無を1件ずつ書く
-import html as _html
-meta = json.loads((ROOT / 'scripts/commons-meta.json').read_text())['meta'] if (ROOT / 'scripts/commons-meta.json').exists() else {}
-cj0 = json.loads((ROOT / 'public/photos/credits.json').read_text())
-desc0 = json.loads((ROOT / 'scripts/photo-desc.json').read_text())
-LIC_URL = {
-    'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
-    'CC BY-SA 2.5': 'https://creativecommons.org/licenses/by-sa/2.5/', 'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/',
-    'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
-    'CC BY 2.5': 'https://creativecommons.org/licenses/by/2.5/', 'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/',
-    'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/',
-}
-
-
-def plain(x):
-    x = re.sub(r'<[^>]+>', ' ', x or '')
-    return re.sub(r'\s+', ' ', _html.unescape(x)).strip()
-
-
-# Commons に作者名がなく、所蔵館が出典・表示先になっているもの（説明ページの Credit／Attribution による）
-OVR = {'walnut-wellcome': 'Wellcome Collection', 'kukai-patriarch': 'ColBase（国立博物館所蔵品統合検索システム）・奈良国立博物館'}
-
-
-def author(pid):
-    if pid in OVR:
-        return OVR[pid]
-    m = meta.get(pid, {})
-    a = plain(m.get('Attribution')) or plain(m.get('Artist')) or cj0[pid]['artist']
-    a = re.sub(r'^No machine-readable author provided\. (.+?)(~commonswiki)? assumed.*$', r'\1', a)
-    a = re.sub(r'^(User:|ja:User:)', '', a).replace('Unknown authorUnknown author', '作者不明').replace('Unknown author', '作者不明')
-    a = re.sub(r'^Creator:', '', a).replace('Unknown author Unknown author', '作者不明')
-    a = re.sub(r'^\s*\(WT-shared\) (\S+) at wts wikivoyage.*$', r'\1', a)
-    a = re.sub(r'^User: ?', '', a).replace('作者不明 作者不明', '作者不明').replace('著： ', '著：').replace(' （', '（')
-    a = re.sub(r'\s*:$', '', a).replace(' , ', ', ')
-    a = {'Japanese': '作者不明（日本）', '不明': '作者不明'}.get(a, a)
-    return a.strip() or '作者不明'
-
-
-rows = []
-for n, pid in enumerate(ids, 1):
-    v = cj0[pid]
-    m = meta.get(pid, {})
-    lic = plain(m.get('LicenseShortName')) or v['license']
-    licn = {'Public domain': 'パブリックドメイン', 'PD': 'パブリックドメイン', 'No restrictions': '既知の著作権の制限なし（No known copyright restrictions）'}.get(lic, lic)
-    lurl = plain(m.get('LicenseUrl')) or LIC_URL.get(lic, '')
-    d = desc0.get(pid) or desc0.get(re.sub(r'-w$', '', pid)) or v['title']
-    page = m.get('page') or v['page']
-    needs = lic.startswith('CC BY')
-    r = [f'{n}. {d}', f'   - 作者：{author(pid)}', f'   - ライセンス：{licn}' + (f'（{lurl}）' if lurl else ''), f'   - 出典：{page}']
-    r.append('   - 改変：あり（上の「改変について」のとおり）' if needs else '   - 改変：あり（パブリックドメイン／CC0 のため表示義務なし）')
-    if needs and lic.startswith('CC BY-SA'):
-        r.append('   - 条件：表示（作者・ライセンス・出典）、改変の明示、継承（改変した素材は同じライセンス）')
-    elif needs:
-        r.append('   - 条件：表示（作者・ライセンス・出典）、改変の明示')
-    rows.append('\n'.join(r))
-HEAD = """# 即身仏判決：写真・資料のクレジット（登場順）
-
-動画「即身仏判決」で使った写真・資料 {n} 点の、作者・ライセンス・出典の一覧です。作者名・ライセンスは、Wikimedia Commons ほか各ファイルの説明ページの記載（2026年11月18日に確認）によります。
-
-## 改変について
-動画では、すべての写真・資料に次の改変を加えています。
-- 縮小、画面の比率に合わせたトリミング（縦長の資料は左右にぼかした同じ画像を敷いて全体を表示）
-- 色調の調整（コントラスト・彩度・明るさ）
-- ゆっくりしたズーム・パン、画面の上下を暗くするグラデーション、字幕・テロップの重ね合わせ
-
-CC BY-SA の素材を改変したものは、元と同じライセンス（CC BY-SA の各版）で提供します。
-地図：Mapzen Terrain Tiles（SRTM ほか）の標高データをもとに作成。
-
-## 一覧
-"""
-(ROOT / '写真クレジット一覧.md').write_text(HEAD.format(n=len(ids)) + '\n'.join(rows) + '\n')
+credits_full = '\n'.join('・' + cred[i].replace(' / Wikimedia Commons', '') for i in ids)
+(ROOT / '写真クレジット一覧.md').write_text('# 諏訪大社判決：写真・資料のクレジット（登場順・すべて Wikimedia Commons ほか）\n\n' + credits_full + '\n')
 
 # 概要欄は5000字までなので、写真のクレジットはライセンスごとに撮影者・作者名をまとめる
 import json, collections
 cj = json.loads((ROOT / 'public/photos/credits.json').read_text())
 NAME = {
+    'photo: Qurren (talk) Taken with Canon IXY 430F (Digital IXUS 245 HS)': 'Qurren', 'photo: Qurren (talk) Taken with Canon IXY 430F (Digital IXUS 245 HS) This image was created with Photoshop Photomerge (stitched images may differ from reality).': 'Qurren', 'Big Ben in Japan from Kawasaki, Japan': 'Big Ben in Japan', 'm-louis .® from Osaka, Japan': 'm-louis', 'Daniel Lu (User:dllu)': 'Daniel Lu', 'Unknown authorUnknown author': '作者不明', 'Methem (Mikko J. Putkonen)': 'Mikko J. Putkonen',
     'Göhring, Herman ; Mondejar, [?]': 'Herman Göhring', 'Scott Umstattd scott_umstattd': 'Scott Umstattd', 'John Kutcher jmkutcher': 'John Kutcher', 'Preben Nilsen (@prebz22) on Unsplash': 'Preben Nilsen', 'Felipe Guamán Poma de Ayala (1616)': 'Felipe Guamán Poma de Ayala', 'David Berkowitz from New York, NY, USA': 'David Berkowitz', 'Jorge Láscar from Australia': 'Jorge Láscar', 'McKay Savage from London, UK': 'McKay Savage',
     'Nankou Oronain (as36…': 'Nankou Oronain', 'ja:User:Sanjo': 'Sanjo',
     'そらみみ (Soramimi)': 'そらみみ', 'Gary Todd from Xinzheng, China': 'Gary Todd', 'Gary Lee Todd, Ph.D.': 'Gary Todd',
     'Hot cake syrup (talk)': 'Hot cake syrup', 'Original file is made by Ksiom, modified by Pekachu.': 'Ksiom, Pekachu',
     'Korea.net / Korean Culture and Information Service (Jeon Han)': 'Korea.net（Jeon Han）',
-    'ウィキ太郎 (Wiki Taro)': 'ウィキ太郎', 'MODIS Land Rapid Response Team, NASA GSFC': 'NASA', 'Raita Futo from Tokyo, Japan': 'Raita Futo',
+    'ウィキ太郎 (Wiki Taro)': 'ウィキ太郎', 'MODIS Land Rapid Response Team, NASA GSFC': 'NASA',
+    'Ismoon (talk) (merci Gaspard !)': 'Ismoon', 'Ismoon (talk) (merci Gaspard)': 'Ismoon', 'Ismoon (talk)': 'Ismoon', 'harum.koh from Kobe city, Japan': 'harum.koh', 'Kuru man from Japan': 'Kuru man', 'Raita Futo from Tokyo, Japan': 'Raita Futo',
+    'photo: Qurren (talk) Taken with Canon IXY 10S (Digital IXUS 210)': 'Qurren', 'Original uploader was Nnn at ja.wikipedia': 'Nnn', 'Creative Tools from Halmdstad, Sweden': 'Creative Tools', 'nobu3withfoxy from Iga,Mie, Japan': 'nobu3withfoxy', 'Stiller Beobachter from Ansbach, Germany': 'Stiller Beobachter',
 }
-PD_WORKS = ('浮世絵・古典籍・美術品（鈴木牧之『北越雪譜』、歌川広重、勝川春章、小林清親、与謝蕪村、杉山杉風、『江戸名所図会』、メトロポリタン美術館・ブルックリン美術館 ほか）')
+PD_WORKS = ('古文書・古写真・浮世絵（古事記 真福寺本、日本書紀の古写本、諏訪大明神絵詞、北斎・広重・国芳 ほか）')
 by = collections.defaultdict(list)
 pd = []
 for i in ids:
@@ -138,60 +70,52 @@ for i in ids:
     lic = v['license']
     if lic == 'オリジナル':
         continue
-    if i in OVR:
-        if OVR[i] not in by[lic]:
-            by[lic].append(OVR[i])
-        continue
-    if lic in ('Public domain', 'CC0', 'No restrictions'):
+    if lic in ('Public domain', 'CC0'):
         if lic == 'CC0' and v['artist'] != '作者不明':
-            a = re.sub(r'^Creator:', '', NAME.get(v['artist'], v['artist']))
-            if a != 'Japanese':
-                pd.append(a)
+            pd.append(NAME.get(v['artist'], v['artist']))
         continue
     n = NAME.get(v['artist'], v['artist'])
-    n = re.sub(r'^No machine-readable author provided\. (.+?)(~commonswiki)? assumed.*$', r'\1', n)
-    n = re.sub(r'^(User:|ja:User:)', '', n)
-    n = n.replace('Unknown authorUnknown author', '作者不明（所蔵館の公開画像）').replace('内閣府 (防災担当) , Cabinet Office of Japan, disaster prevention charge.', '内閣府（防災担当）')
-    n = re.sub(r'^\s*\(WT-shared\) (\S+) at wts wikivoyage.*$', r'\1', n)
-    if n == '作者不明':
-        n = '作者不明（所蔵館の公開画像）'
     if n not in by[lic]:
         by[lic].append(n)
-ORDER = ['CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY-SA 2.0', 'CC BY 4.0', 'CC BY 3.0', 'CC BY 2.5', 'CC BY 2.0']
-assert not set(by) - set(ORDER), set(by) - set(ORDER)
-lines = [f'{l}：' + '、'.join(by[l]) for l in ORDER if by[l]]
+ORDER = ['CC BY-SA 4.0', 'CC BY-SA 3.0', 'CC BY-SA 2.0', 'CC BY 4.0', 'CC BY 3.0', 'CC BY 2.5', 'CC BY 2.0', 'Attribution']
+missing = {v['license'] for k, v in cj.items() if k in ids} - set(ORDER) - {'Public domain', 'CC0', 'オリジナル'}
+assert not missing, missing
+lines = [f"{'出典表示' if l == 'Attribution' else l}：" + '、'.join(by[l]) for l in ORDER if by[l]]
 lines.append('パブリックドメイン・CC0：' + PD_WORKS + ('、写真：' + '、'.join(dict.fromkeys(pd)) if pd else ''))
 credits = '\n'.join(lines)
 
-md = f'''# YouTube 投稿用テキスト：即身仏判決
+md = f'''# YouTube 投稿用テキスト：諏訪大社判決
 
 ## タイトル案
 
-- 【即身仏】生きたまま土に入った僧の伝説 残された記録が語ること（推奨）
-- 【即身仏】僧はなぜミイラになったのか 伝説の裏に残された記録
-- 【即身仏】鉦の音が止まるまで…土に入った僧の伝説は本当か
+- 【諏訪大社】出雲から逃げてきた神は何者だったのか（推奨）
+- 【御神渡り】神が渡らなくなった湖 諏訪に残る580年の記録
+- 【諏訪大社】本殿のない神社に祀られてきたもの
 
-（サムネ「死後58年、土の中にいた僧／伝説では「生きたまま入った」／本当に生きて入った？」と役割を分ける。「ハビ判事が検証」は入れない）
+（サムネと役割を分ける。サムネ案は サムネ案.md。「ハビ判事が検証」「最新AI」は入れない。答えは書かない）
 
 ## 概要欄
 
-1961年、新潟県村上市。58年前に亡くなった一人の僧の墓が掘り起こされました。最後の即身仏とされる、仏海上人です。
-即身仏は、厳しい修行の末に自らの体を仏として残したと伝わる、僧侶のミイラ。行者は生きたまま土の中に入り、鉦を鳴らしながら経を唱え続けた――そう語り継がれてきました。
-本当に、生きたまま土に入ったのか。
-1962年の学術調査の報告、即身仏の体の中から見つかった虫の殻、江戸時代の藩士が日記に残したひと言、弟子の記録帳、国立科学博物館の調査、そしていまも続く寺の衣替え。伝承と記録を分けながら、山形・新潟などに伝わる即身仏の33の手がかりを、閉園後の法廷でハビ判事がひとつずつ裁きます。
+2026年2月4日、立春の朝。諏訪湖の御神渡りは、今年も現れませんでした。8季続けての「明けの海」は、室町時代の記録に残る最も長い記録に並びます。
+湖を渡るはずだった男の神、建御名方神。古事記では、出雲の国譲りで力くらべに負け、諏訪まで逃げてきた神として描かれています。その負けた神が、なぜ武士たちの戦の神となり、全国約1万の神社に祀られるようになったのか。
+本殿のない三つの宮、神の体とされた幼い男の子、75頭分の鹿の頭を供えた祭り、そして神職たちが580年あまり書き継いできた御神渡りの記録。古い書物と神社の記録、湖の氷の記録をもとに、28の手がかりを閉園後の法廷でハビ判事がひとつずつ裁きます。
 
 ▼チャプター
 {chap}
 
 ▼参考資料
-・小片保「新潟県及びその周辺にある我国僧侶のミイラに就て」『民族衛生』28巻6号（1962年）
-・Kazuhiro Sakaue, "Inventory of the human mummy specimens stored in Japan," Bull. Natl. Mus. Nat. Sci., Ser. D, 48（2022年）
-・科学研究費 19K06869「我が国に存在する『ミイラ』の現状把握と非破壊分析」（国立科学博物館）
-・中村安宏・鹿野朱里「鉄門海の思想」「鉄門海の『亀鏡志』翻刻」（岩手大学）
-・岩鼻通明「即身仏：厳しい修行の果てに涅槃を目指したミイラ仏」nippon.com（2021年）
-・日本ミイラ研究グループ編『日本ミイラの研究』（平凡社、1969年）
-・注連寺・大日坊・西生寺の公式サイト、にいがた観光ナビ
-・中国新聞網「“章公祖师”肉身坐佛追索案终审判决」（2022年7月19日）
+・諏訪大社「諏訪大社の歴史と神話」https://suwataisha.or.jp/about/history/
+・諏訪大社「御柱祭」https://suwataisha.or.jp/events/onbashira/
+・『国史大系 第7巻』古事記 上巻（国立国会図書館デジタルコレクション）https://dl.ndl.go.jp/pid/991097/1/38
+・『国史大系 第1巻』日本書紀 巻第二（国立国会図書館デジタルコレクション）https://dl.ndl.go.jp/pid/991091/1/30
+・Sharma ほか「Direct observations of ice seasonality reveal changes in climate over the past 320–570 years」Scientific Reports 2016年 https://pmc.ncbi.nlm.nih.gov/articles/PMC4844970/
+・長谷川直子・平野淳平・三上岳彦「諏訪湖の結氷・御神渡り記録の出典付データベース」日本地理学会 2024年 https://www.jstage.jst.go.jp/article/ajg/2024a/0/2024a_28/_article/-char/ja
+・北村皆雄 アジア民族文化研究 10号（2011年）https://www.jstage.jst.go.jp/article/ajiaminzokukenkyu/10/0/10_211/_article/-char/ja
+・石井「八ヶ岳山麓・諏訪地方におけるニホンジカおよび原初的祭祀についての文化史的考察」麻布大学雑誌 37巻（2025年）https://www.jstage.jst.go.jp/article/azabuuniversity/37/0/37_1/_article/-char/ja
+・グリーンピース・ジャパン 諏訪湖の結氷と気温の報告（2026年2月）https://www.greenpeace.org/japan/wp/wp-content/uploads/2026/02/JPN_-Suwa-Briefing-Paper-2.pdf
+・茅野市「縄文のビーナス」https://www.city.chino.lg.jp/soshiki/bunkazai/1639.html
+・諏訪市「大祝諏方家」https://www.city.suwa.lg.jp/site/bunkazai/2164.html
+・長野日報 2025年2月12日 https://www.nagano-np.co.jp/news/detail.php?id=3137
 
 ▼ハビ判事とは
 信じるのは、話の面白さではなく証拠だけ。
@@ -203,10 +127,9 @@ BGM・効果音：オリジナル
 地図：Mapzen Terrain Tiles（SRTM ほか）の標高データをもとに作成
 写真・資料（Wikimedia Commons ほか）
 {credits}
-写真はいずれも縮小・トリミング・色調の調整・ズームなどの改変を加えて使用しています。
-写真ごとの作者・ライセンス・出典の一覧：https://github.com/tubex-cpu/TUBEX/blob/claude/nice-wright-du0dch/habi-sokushin/写真クレジット一覧.md
+写真ごとの出典の一覧：https://github.com/tubex-cpu/TUBEX/blob/claude/nice-wright-du0dch/habi-suwa/写真クレジット一覧.md
 
-#即身仏 #湯殿山 #出羽三山 #ミイラ #鉄門海 #仏海上人 #ハビ判事
+#諏訪大社 #御神渡り #御柱祭 #建御名方神 #古事記 #日本の神話 #ハビ判事
 '''
 (ROOT / 'youtube.md').write_text(md)
 print(chap)
