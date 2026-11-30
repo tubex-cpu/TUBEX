@@ -1802,5 +1802,82 @@
    1920,
    1440
   ]
+ },
+ "c07-moriya-hokora": {
+  "file": "c07-moriya-hokora.jpg",
+  "title": "Hokora in Mount Moriya (守屋山上の祠).png",
+  "artist": "Miyachi, Naokazu (宮地直一, 1886-1949)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Hokora_in_Mount_Moriya_(%E5%AE%88%E5%B1%8B%E5%B1%B1%E4%B8%8A%E3%81%AE%E7%A5%A0).png",
+  "size": [
+   620,
+   435
+  ]
+ },
+ "c08-suwa-myojin-print": {
+  "file": "c08-suwa-myojin-print.jpg",
+  "title": "Suwa Daimyōjin - 諏訪大明神.jpg",
+  "artist": "Miyachi, Naokazu (宮地直一, 1886-1949)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Suwa_Daimy%C5%8Djin_-_%E8%AB%8F%E8%A8%AA%E5%A4%A7%E6%98%8E%E7%A5%9E.jpg",
+  "size": [
+   455,
+   904
+  ]
+ },
+ "c09-ekotoba": {
+  "file": "c09-ekotoba.jpg",
+  "title": "Suwa Daimyōjin Ekotoba (Gonhōri-bon).jpg",
+  "artist": "Suwa Enchu (諏訪円忠, 1295-1364); Sōjun (宗詢)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Suwa_Daimy%C5%8Djin_Ekotoba_(Gonh%C5%8Dri-bon).jpg",
+  "size": [
+   511,
+   412
+  ]
+ },
+ "c10-sanagi-bells": {
+  "file": "c10-sanagi-bells.jpg",
+  "title": "Sanagi-suzu (サナギ鈴).png",
+  "artist": "Miyachi, Naokazu (宮地直一, 1886-1949)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sanagi-suzu_(%E3%82%B5%E3%83%8A%E3%82%AE%E9%88%B4).png",
+  "size": [
+   398,
+   592
+  ]
+ },
+ "c14-kawazugari": {
+  "file": "c14-kawazugari.jpg",
+  "title": "Kawazugari (Frog Hunting) Ritual - 蛙狩神事.jpg",
+  "artist": "Miyachi, Naokazu (宮地直一, 1886-1949)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kawazugari_(Frog_Hunting)_Ritual_-_%E8%9B%99%E7%8B%A9%E7%A5%9E%E4%BA%8B.jpg",
+  "size": [
+   501,
+   324
+  ]
+ },
+ "c15-onie-pillar": {
+  "file": "c15-onie-pillar.jpg",
+  "title": "御贄柱拵方御絵図.png",
+  "artist": "作者不詳",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%BE%A1%E8%B4%84%E6%9F%B1%E6%8B%B5%E6%96%B9%E5%BE%A1%E7%B5%B5%E5%9B%B3.png",
+  "size": [
+   413,
+   323
+  ]
+ },
+ "c16-kajikimen": {
+  "file": "c16-kajikimen.jpg",
+  "title": "Kajikimen (鹿食免).png",
+  "artist": "Miyachi, Naokazu (宮地直一, 1886-1949)",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kajikimen_(%E9%B9%BF%E9%A3%9F%E5%85%8D).png",
+  "size": [
+   550,
+   1850
+  ]
  }
 }
