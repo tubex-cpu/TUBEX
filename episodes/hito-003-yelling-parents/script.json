@@ -122,7 +122,11 @@
           "at": 0.119,
           "dur": 3.4
         }
-      ]
+      ],
+      "illust": {
+        "kind": "night-room",
+        "until": 0.4
+      }
     },
     {
       "id": "japan-survey",
@@ -210,7 +214,11 @@
         "隣の部屋で*言い争い*",
         "眠る赤ちゃんに*声は届く*？"
       ],
-      "voiceSeconds": 13.85
+      "voiceSeconds": 13.85,
+      "illust": {
+        "kind": "crib",
+        "until": 0.55
+      }
     },
     {
       "id": "graham-fact",
@@ -304,7 +312,11 @@
           "at": 0.129,
           "dur": 3.4
         }
-      ]
+      ],
+      "illust": {
+        "kind": "world",
+        "until": 0.4
+      }
     },
     {
       "id": "ward-yell",
@@ -520,7 +532,11 @@
           "at": 0.133,
           "dur": 3.4
         }
-      ]
+      ],
+      "illust": {
+        "kind": "teen-game",
+        "until": 0.4
+      }
     },
     {
       "id": "wang-design",
@@ -684,7 +700,11 @@
         "大事に思っているから",
         "それでも*言葉は残る*"
       ],
-      "voiceSeconds": 11.83
+      "voiceSeconds": 11.83,
+      "illust": {
+        "kind": "ice",
+        "until": 0.5
+      }
     },
     {
       "id": "age14-story",
@@ -747,7 +767,11 @@
           "at": 0.102,
           "dur": 3.4
         }
-      ]
+      ],
+      "illust": {
+        "kind": "mri",
+        "until": 0.45
+      }
     },
     {
       "id": "suffren-result",
@@ -811,7 +835,11 @@
           "at": 0.147,
           "dur": 3.4
         }
-      ]
+      ],
+      "illust": {
+        "kind": "cafe",
+        "until": 0.45
+      }
     },
     {
       "id": "polcari-design",
@@ -835,7 +863,11 @@
         "label": "2518人の子ども時代",
         "color": "gold"
       },
-      "voiceSeconds": 20.76
+      "voiceSeconds": 20.76,
+      "illust": {
+        "kind": "campus",
+        "until": 0.45
+      }
     },
     {
       "id": "polcari-result",
@@ -1082,7 +1114,11 @@
           "at": 0.119,
           "dur": 3.4
         }
-      ]
+      ],
+      "illust": {
+        "kind": "kneel",
+        "until": 0.45
+      }
     },
     {
       "id": "outro",

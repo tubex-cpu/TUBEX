@@ -225,7 +225,7 @@ export const Timeline: React.FC<{ages: number[]; current: number; t: number}> = 
       <div style={{position: 'absolute', left: 0, width: xOf(pos), top: 54, height: 10, borderRadius: 5, background: C.gold, boxShadow: '0 0 20px rgba(255,207,74,0.7)'}} />
       {ages.map((a, k) => (
         <div key={a} style={{position: 'absolute', left: xOf(k), top: 0, transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-          <div style={{fontSize: 34, fontWeight: 900, color: k <= pos + 0.01 ? C.gold : C.sub, textShadow: shadow}}>{a}歳</div>
+          <div style={{fontSize: 34, fontWeight: 900, color: k <= pos + 0.01 ? C.gold : C.sub, textShadow: shadow, whiteSpace: 'nowrap'}}>{a}歳</div>
           <div style={{marginTop: 4, width: 26, height: 26, borderRadius: 13, background: k <= pos + 0.01 ? C.gold : '#39415c', border: '4px solid #fff'}} />
         </div>
       ))}

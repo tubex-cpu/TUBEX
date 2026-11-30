@@ -5,6 +5,7 @@ import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticF
 import {Character, EpisodeScript, Scene, SideState} from './types';
 import {DiagramView, Timeline} from './HitoDiagrams';
 import {ImageScene, PunchTelop, Subtitles} from './Overlays';
+import {Illust} from './Illust';
 import {HitoFigure} from './HitoFigure';
 
 const font = '"Noto Sans JP", sans-serif';
@@ -329,7 +330,10 @@ const HitoScene: React.FC<{scene: Scene; chars: EpisodeScript['characters']; dur
     return t >= at && t <= at + Math.round((it.dur ?? 3.2) * fps);
   });
   // テロップがある画面（タイトル・数字・まとめ）では字幕を出さない
-  const hasTelop = layout === 'title' || layout === 'fact' || layout === 'summary' || layout === 'outro';
+  const illustEnd = scene.illust ? Math.round((scene.illust.until ?? 0.45) * durationInFrames) : 0;
+  const illustOn = frame < illustEnd;
+  const illustFade = scene.illust ? interpolate(frame, [illustEnd - 10, illustEnd], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
+  const hasTelop = !illustOn && (layout === 'title' || layout === 'fact' || layout === 'summary' || layout === 'outro');
   return (
     <PunchActive.Provider value={punchOn}>
     <AbsoluteFill style={{opacity: Math.min(fade, fadeIn), fontFamily: font, color: c.ink}}>
@@ -340,6 +344,11 @@ const HitoScene: React.FC<{scene: Scene; chars: EpisodeScript['characters']; dur
         {layout === 'summary' || layout === 'outro' ? <Plain scene={scene} t={t} dur={dur} enter={enter2} /> : null}
         {layout === 'image' && scene.image ? <ImageScene image={scene.image} t={frame} dur={durationInFrames} /> : null}
       </AbsoluteFill>
+      {scene.illust && illustFade > 0 ? (
+        <AbsoluteFill style={{opacity: illustFade}}>
+          <Illust kind={scene.illust.kind} t={frame} dur={illustEnd} />
+        </AbsoluteFill>
+      ) : null}
       {scene.punch ? <PunchTelop items={scene.punch} t={t} dur={dur} /> : null}
       {punchOn || hasTelop ? null : (
         <Subtitles narration={scene.narration} t={frame} start={Math.round(0.4 * fps)} voice={Math.round((scene.voiceSeconds ?? Math.max(1, scene.seconds - 1.4)) * fps)} />
