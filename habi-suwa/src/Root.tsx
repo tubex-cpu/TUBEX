@@ -1,40 +1,35 @@
 import {AbsoluteFill, Composition, Folder} from 'remotion';
-import {HabiSokushinVideo} from './HabiSokushinVideo';
+import {HabiSuwaVideo} from './HabiSuwaVideo';
 import {sceneDurations as d, TOTAL_FRAMES} from './data/timeline';
 import {Closing} from './scenes/Closing';
-import {Clue10Honmyokai} from './scenes/Clue10Honmyokai';
-import {Clue11Shinnyokai} from './scenes/Clue11Shinnyokai';
-import {Clue12Eye} from './scenes/Clue12Eye';
-import {Clue13Tetsumonkai} from './scenes/Clue13Tetsumonkai';
-import {Clue14Ikeda} from './scenes/Clue14Ikeda';
-import {Clue15Tetsuryukai} from './scenes/Clue15Tetsuryukai';
-import {Clue16Chukai} from './scenes/Clue16Chukai';
-import {Clue17Enmyokai} from './scenes/Clue17Enmyokai';
-import {Clue18Fly} from './scenes/Clue18Fly';
-import {Clue19Processed} from './scenes/Clue19Processed';
-import {Clue1Count} from './scenes/Clue1Count';
-import {Clue20Kouchi} from './scenes/Clue20Kouchi';
-import {Clue21Yutei} from './scenes/Clue21Yutei';
-import {Clue22Fingerprint} from './scenes/Clue22Fingerprint';
-import {Clue23Meiji} from './scenes/Clue23Meiji';
-import {Clue24Bukkai} from './scenes/Clue24Bukkai';
-import {Clue25Excavation} from './scenes/Clue25Excavation';
-import {Clue26Dochu} from './scenes/Clue26Dochu';
-import {Clue27Shitou} from './scenes/Clue27Shitou';
-import {Clue28Zhanggong} from './scenes/Clue28Zhanggong';
-import {Clue29Thailand} from './scenes/Clue29Thailand';
-import {Clue2Yudono} from './scenes/Clue2Yudono';
-import {Clue30Lost} from './scenes/Clue30Lost';
-import {Clue31Myokai} from './scenes/Clue31Myokai';
-import {Clue32Koromo} from './scenes/Clue32Koromo';
-import {Clue33Fame} from './scenes/Clue33Fame';
-import {Clue3Goshintai} from './scenes/Clue3Goshintai';
-import {Clue4Haguro} from './scenes/Clue4Haguro';
-import {Clue5Gyonin} from './scenes/Clue5Gyonin';
-import {Clue6Mokujiki} from './scenes/Clue6Mokujiki';
-import {Clue7Urushi} from './scenes/Clue7Urushi';
-import {Clue8Kane} from './scenes/Clue8Kane';
-import {Clue9Unburied} from './scenes/Clue9Unburied';
+import {Clue10Moriyake} from './scenes/Clue10Moriyake';
+import {Clue11Mishaguji} from './scenes/Clue11Mishaguji';
+import {Clue12Jomon} from './scenes/Clue12Jomon';
+import {Clue13Ontou} from './scenes/Clue13Ontou';
+import {Clue14Fushigi} from './scenes/Clue14Fushigi';
+import {Clue15Okou} from './scenes/Clue15Okou';
+import {Clue16Kajikimen} from './scenes/Clue16Kajikimen';
+import {Clue17Bushi} from './scenes/Clue17Bushi';
+import {Clue18Genko} from './scenes/Clue18Genko';
+import {Clue19Bunsha} from './scenes/Clue19Bunsha';
+import {Clue1Kuniyuzuri} from './scenes/Clue1Kuniyuzuri';
+import {Clue20Hebi} from './scenes/Clue20Hebi';
+import {Clue21Onbashira} from './scenes/Clue21Onbashira';
+import {Clue22Truck} from './scenes/Clue22Truck';
+import {Clue23Takato} from './scenes/Clue23Takato';
+import {Clue24Omiwatari} from './scenes/Clue24Omiwatari';
+import {Clue25Kiroku} from './scenes/Clue25Kiroku';
+import {Clue26Akenoumi} from './scenes/Clue26Akenoumi';
+import {Clue27Science} from './scenes/Clue27Science';
+import {Clue28Lake} from './scenes/Clue28Lake';
+import {Clue2Shoki} from './scenes/Clue2Shoki';
+import {Clue3Hoshi} from './scenes/Clue3Hoshi';
+import {Clue4Izumo} from './scenes/Clue4Izumo';
+import {Clue5Honden} from './scenes/Clue5Honden';
+import {Clue6Senza} from './scenes/Clue6Senza';
+import {Clue7Moriya} from './scenes/Clue7Moriya';
+import {Clue8Ohori} from './scenes/Clue8Ohori';
+import {Clue9Moreya} from './scenes/Clue9Moreya';
 import {Intro} from './scenes/Intro';
 import {JudgeEntrance} from './scenes/JudgeEntrance';
 import {RootsStory} from './scenes/RootsStory';
@@ -42,52 +37,47 @@ import {Summary} from './scenes/Summary';
 import {UnsolvedMystery} from './scenes/UnsolvedMystery';
 
 // 確認版用の720p（1920×1080の画面をそのまま縮小）
-const HabiSokushin720 = () => (
+const HabiSuwa720 = () => (
 	<AbsoluteFill style={{width: 1920, height: 1080, transform: 'scale(0.6666667)', transformOrigin: 'top left'}}>
-		<HabiSokushinVideo />
+		<HabiSuwaVideo />
 	</AbsoluteFill>
 );
 
 export const RemotionRoot: React.FC = () => (
 	<>
-		<Composition id="HabiSokushin" component={HabiSokushinVideo} durationInFrames={TOTAL_FRAMES} fps={30} width={1920} height={1080} />
-		<Composition id="HabiSokushin720" component={HabiSokushin720} durationInFrames={TOTAL_FRAMES} fps={30} width={1280} height={720} />
+		<Composition id="HabiSuwa" component={HabiSuwaVideo} durationInFrames={TOTAL_FRAMES} fps={30} width={1920} height={1080} />
+		<Composition id="HabiSuwa720" component={HabiSuwa720} durationInFrames={TOTAL_FRAMES} fps={30} width={1280} height={720} />
 		<Folder name="Scenes">
 			<Composition id="Intro" component={Intro} durationInFrames={d.Intro} fps={30} width={1920} height={1080} />
 			<Composition id="JudgeEntrance" component={JudgeEntrance} durationInFrames={d.JudgeEntrance} fps={30} width={1920} height={1080} />
-			<Composition id="Clue1Count" component={Clue1Count} durationInFrames={d.Clue1Count} fps={30} width={1920} height={1080} />
-			<Composition id="Clue2Yudono" component={Clue2Yudono} durationInFrames={d.Clue2Yudono} fps={30} width={1920} height={1080} />
-			<Composition id="Clue3Goshintai" component={Clue3Goshintai} durationInFrames={d.Clue3Goshintai} fps={30} width={1920} height={1080} />
-			<Composition id="Clue4Haguro" component={Clue4Haguro} durationInFrames={d.Clue4Haguro} fps={30} width={1920} height={1080} />
-			<Composition id="Clue5Gyonin" component={Clue5Gyonin} durationInFrames={d.Clue5Gyonin} fps={30} width={1920} height={1080} />
-			<Composition id="Clue6Mokujiki" component={Clue6Mokujiki} durationInFrames={d.Clue6Mokujiki} fps={30} width={1920} height={1080} />
-			<Composition id="Clue7Urushi" component={Clue7Urushi} durationInFrames={d.Clue7Urushi} fps={30} width={1920} height={1080} />
-			<Composition id="Clue8Kane" component={Clue8Kane} durationInFrames={d.Clue8Kane} fps={30} width={1920} height={1080} />
-			<Composition id="Clue9Unburied" component={Clue9Unburied} durationInFrames={d.Clue9Unburied} fps={30} width={1920} height={1080} />
-			<Composition id="Clue10Honmyokai" component={Clue10Honmyokai} durationInFrames={d.Clue10Honmyokai} fps={30} width={1920} height={1080} />
-			<Composition id="Clue11Shinnyokai" component={Clue11Shinnyokai} durationInFrames={d.Clue11Shinnyokai} fps={30} width={1920} height={1080} />
-			<Composition id="Clue12Eye" component={Clue12Eye} durationInFrames={d.Clue12Eye} fps={30} width={1920} height={1080} />
-			<Composition id="Clue13Tetsumonkai" component={Clue13Tetsumonkai} durationInFrames={d.Clue13Tetsumonkai} fps={30} width={1920} height={1080} />
-			<Composition id="Clue14Ikeda" component={Clue14Ikeda} durationInFrames={d.Clue14Ikeda} fps={30} width={1920} height={1080} />
-			<Composition id="Clue15Tetsuryukai" component={Clue15Tetsuryukai} durationInFrames={d.Clue15Tetsuryukai} fps={30} width={1920} height={1080} />
-			<Composition id="Clue16Chukai" component={Clue16Chukai} durationInFrames={d.Clue16Chukai} fps={30} width={1920} height={1080} />
-			<Composition id="Clue17Enmyokai" component={Clue17Enmyokai} durationInFrames={d.Clue17Enmyokai} fps={30} width={1920} height={1080} />
-			<Composition id="Clue18Fly" component={Clue18Fly} durationInFrames={d.Clue18Fly} fps={30} width={1920} height={1080} />
-			<Composition id="Clue19Processed" component={Clue19Processed} durationInFrames={d.Clue19Processed} fps={30} width={1920} height={1080} />
-			<Composition id="Clue20Kouchi" component={Clue20Kouchi} durationInFrames={d.Clue20Kouchi} fps={30} width={1920} height={1080} />
-			<Composition id="Clue21Yutei" component={Clue21Yutei} durationInFrames={d.Clue21Yutei} fps={30} width={1920} height={1080} />
-			<Composition id="Clue22Fingerprint" component={Clue22Fingerprint} durationInFrames={d.Clue22Fingerprint} fps={30} width={1920} height={1080} />
-			<Composition id="Clue23Meiji" component={Clue23Meiji} durationInFrames={d.Clue23Meiji} fps={30} width={1920} height={1080} />
-			<Composition id="Clue24Bukkai" component={Clue24Bukkai} durationInFrames={d.Clue24Bukkai} fps={30} width={1920} height={1080} />
-			<Composition id="Clue25Excavation" component={Clue25Excavation} durationInFrames={d.Clue25Excavation} fps={30} width={1920} height={1080} />
-			<Composition id="Clue26Dochu" component={Clue26Dochu} durationInFrames={d.Clue26Dochu} fps={30} width={1920} height={1080} />
-			<Composition id="Clue27Shitou" component={Clue27Shitou} durationInFrames={d.Clue27Shitou} fps={30} width={1920} height={1080} />
-			<Composition id="Clue28Zhanggong" component={Clue28Zhanggong} durationInFrames={d.Clue28Zhanggong} fps={30} width={1920} height={1080} />
-			<Composition id="Clue29Thailand" component={Clue29Thailand} durationInFrames={d.Clue29Thailand} fps={30} width={1920} height={1080} />
-			<Composition id="Clue30Lost" component={Clue30Lost} durationInFrames={d.Clue30Lost} fps={30} width={1920} height={1080} />
-			<Composition id="Clue31Myokai" component={Clue31Myokai} durationInFrames={d.Clue31Myokai} fps={30} width={1920} height={1080} />
-			<Composition id="Clue32Koromo" component={Clue32Koromo} durationInFrames={d.Clue32Koromo} fps={30} width={1920} height={1080} />
-			<Composition id="Clue33Fame" component={Clue33Fame} durationInFrames={d.Clue33Fame} fps={30} width={1920} height={1080} />
+			<Composition id="Clue1Kuniyuzuri" component={Clue1Kuniyuzuri} durationInFrames={d.Clue1Kuniyuzuri} fps={30} width={1920} height={1080} />
+			<Composition id="Clue2Shoki" component={Clue2Shoki} durationInFrames={d.Clue2Shoki} fps={30} width={1920} height={1080} />
+			<Composition id="Clue3Hoshi" component={Clue3Hoshi} durationInFrames={d.Clue3Hoshi} fps={30} width={1920} height={1080} />
+			<Composition id="Clue4Izumo" component={Clue4Izumo} durationInFrames={d.Clue4Izumo} fps={30} width={1920} height={1080} />
+			<Composition id="Clue5Honden" component={Clue5Honden} durationInFrames={d.Clue5Honden} fps={30} width={1920} height={1080} />
+			<Composition id="Clue6Senza" component={Clue6Senza} durationInFrames={d.Clue6Senza} fps={30} width={1920} height={1080} />
+			<Composition id="Clue7Moriya" component={Clue7Moriya} durationInFrames={d.Clue7Moriya} fps={30} width={1920} height={1080} />
+			<Composition id="Clue8Ohori" component={Clue8Ohori} durationInFrames={d.Clue8Ohori} fps={30} width={1920} height={1080} />
+			<Composition id="Clue9Moreya" component={Clue9Moreya} durationInFrames={d.Clue9Moreya} fps={30} width={1920} height={1080} />
+			<Composition id="Clue10Moriyake" component={Clue10Moriyake} durationInFrames={d.Clue10Moriyake} fps={30} width={1920} height={1080} />
+			<Composition id="Clue11Mishaguji" component={Clue11Mishaguji} durationInFrames={d.Clue11Mishaguji} fps={30} width={1920} height={1080} />
+			<Composition id="Clue12Jomon" component={Clue12Jomon} durationInFrames={d.Clue12Jomon} fps={30} width={1920} height={1080} />
+			<Composition id="Clue13Ontou" component={Clue13Ontou} durationInFrames={d.Clue13Ontou} fps={30} width={1920} height={1080} />
+			<Composition id="Clue14Fushigi" component={Clue14Fushigi} durationInFrames={d.Clue14Fushigi} fps={30} width={1920} height={1080} />
+			<Composition id="Clue15Okou" component={Clue15Okou} durationInFrames={d.Clue15Okou} fps={30} width={1920} height={1080} />
+			<Composition id="Clue16Kajikimen" component={Clue16Kajikimen} durationInFrames={d.Clue16Kajikimen} fps={30} width={1920} height={1080} />
+			<Composition id="Clue17Bushi" component={Clue17Bushi} durationInFrames={d.Clue17Bushi} fps={30} width={1920} height={1080} />
+			<Composition id="Clue18Genko" component={Clue18Genko} durationInFrames={d.Clue18Genko} fps={30} width={1920} height={1080} />
+			<Composition id="Clue19Bunsha" component={Clue19Bunsha} durationInFrames={d.Clue19Bunsha} fps={30} width={1920} height={1080} />
+			<Composition id="Clue20Hebi" component={Clue20Hebi} durationInFrames={d.Clue20Hebi} fps={30} width={1920} height={1080} />
+			<Composition id="Clue21Onbashira" component={Clue21Onbashira} durationInFrames={d.Clue21Onbashira} fps={30} width={1920} height={1080} />
+			<Composition id="Clue22Truck" component={Clue22Truck} durationInFrames={d.Clue22Truck} fps={30} width={1920} height={1080} />
+			<Composition id="Clue23Takato" component={Clue23Takato} durationInFrames={d.Clue23Takato} fps={30} width={1920} height={1080} />
+			<Composition id="Clue24Omiwatari" component={Clue24Omiwatari} durationInFrames={d.Clue24Omiwatari} fps={30} width={1920} height={1080} />
+			<Composition id="Clue25Kiroku" component={Clue25Kiroku} durationInFrames={d.Clue25Kiroku} fps={30} width={1920} height={1080} />
+			<Composition id="Clue26Akenoumi" component={Clue26Akenoumi} durationInFrames={d.Clue26Akenoumi} fps={30} width={1920} height={1080} />
+			<Composition id="Clue27Science" component={Clue27Science} durationInFrames={d.Clue27Science} fps={30} width={1920} height={1080} />
+			<Composition id="Clue28Lake" component={Clue28Lake} durationInFrames={d.Clue28Lake} fps={30} width={1920} height={1080} />
 			<Composition id="RootsStory" component={RootsStory} durationInFrames={d.RootsStory} fps={30} width={1920} height={1080} />
 			<Composition id="UnsolvedMystery" component={UnsolvedMystery} durationInFrames={d.UnsolvedMystery} fps={30} width={1920} height={1080} />
 			<Composition id="Summary" component={Summary} durationInFrames={d.Summary} fps={30} width={1920} height={1080} />
