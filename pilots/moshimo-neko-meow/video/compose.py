@@ -18,6 +18,12 @@ VER = os.environ.get('NEKO_VER', 'v3')
 # 字幕：社長指示（2026-11-20）「字幕のフォントはかなり太字にしてほしい ただし文字も大きくしてつぶれて見えないようにして」
 # → 明朝の極太（Noto Serif CJK JP Black, SIL OFL）を 76px・縁 7px・字間 +3px で1行に出す
 SUB_FONT, SUB_SIZE, SUB_TRACK, SUB_MAXC = 'NotoSansCJKjp-Black.otf', 76, 3, 20  # 社長指示 2026-11-20：極太ゴシック、縁取り・影なし
+# 全チャンネル共通の動画の演出ルール（社長指示 2026-11-30、docs/動画の演出ルール.md）：字幕は1行・22字以内が目安、白文字＋黒の太いフチ。
+# NEKO_STYLE=v6 のときだけ切り替える（猫回などの既存の企画はそのまま）
+STYLE = os.environ.get('NEKO_STYLE', '')
+SUB_STROKE = 0
+if STYLE == 'v6':
+    SUB_MAXC, SUB_STROKE = 22, 9
 
 _fc = {}
 def _telops():
@@ -120,7 +126,12 @@ def sub_layer(text):
     w = int(sum(adv) + SUB_TRACK * (len(text) - 1)) + 80; h = int(SUB_SIZE * 1.6)
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     y0 = int(SUB_SIZE * 0.2)
-    d = ImageDraw.Draw(im); x = 40
+    d = ImageDraw.Draw(im)
+    if SUB_STROKE:  # 黒の太いフチ（v6）。先に全部の字のフチを描き、そのあと白い字を重ねる（隣の字のフチが字にかぶらない）
+        x = 40
+        for c, a in zip(text, adv):
+            d.text((x, y0), c, font=f, fill=(0, 0, 0, 255), stroke_width=SUB_STROKE, stroke_fill=(0, 0, 0, 255)); x += a + SUB_TRACK
+    x = 40
     for c, a in zip(text, adv):
         d.text((x, y0), c, font=f, fill=(255, 255, 255, 255)); x += a + SUB_TRACK
     _cache[k] = im
@@ -148,7 +159,7 @@ def split_sub(text, t0, t1, maxc=SUB_MAXC):
     out = []
     for c in chunks:  # それでも長いものは半分に
         while len(c) > maxc:  # 句読点がない長い部分は、真ん中に近い助詞のあとで切る
-            cand = [i + 1 for i, x in enumerate(c[:-2]) if x in 'てをにはがでへとも' and 4 <= i + 1 <= maxc]
+            cand = [i + 1 for i, x in enumerate(c[:-2]) if x in 'てをにはがでへとも' + ('のや' if STYLE == 'v6' else '') and 4 <= i + 1 <= maxc]
             k = min(cand, key=lambda i: abs(i - len(c) / 2)) if cand else len(c) // 2
             out.append(c[:k]); c = c[k:]
         out.append(c)
