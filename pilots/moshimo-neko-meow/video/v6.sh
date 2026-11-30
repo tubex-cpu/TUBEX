@@ -2,7 +2,8 @@
 # v6 の通し制作（全チャンネル共通の動画の演出ルール、社長指示 2026-11-30）。企画ごとの make_v6.sh が環境変数を決めてから呼ぶ。
 #   bash v6.sh clean   … 3D を文字なしで描く（clean/<カット>.mp4）。できたカットは飛ばす。全部そろうと「CLEANDONE」
 #   bash v6.sh ovl     … 音（mix.wav がなければ作る）→ 重ね合わせ（ovl/<カット>.mp4、できたものは飛ばす）→ つなぐ → エンドカードの読み上げ
-#                        → $DST_FULL と $DST_PREV（720p）。REDO=1 なら重ね合わせを全部やり直す（AI 画像が届いたとき）
+#                        → $DST_FULL と $DST_PREV（720p）。REDO=1 なら重ね合わせを全部やり直す（テロップやイラストを直したとき）
+#                        重ね合わせの前に、自作イラストと強調テロップを Remotion で描く（video/scripts/render_v6_assets.mjs、$NEKO_OUT/v6assets/）
 # 必要な環境変数：NEKO_OUT NEKO_PROJECT_DIR NEKO_SHOTS NEKO_TELOPS NEKO_OVL DST_FULL DST_PREV ENDCARD（endcard_voice.py のパス）
 export NEKO_VER=v5 NEKO_STYLE=v6
 V=/home/user/TUBEX/pilots/moshimo-neko-meow/video
@@ -43,6 +44,13 @@ ovl)
     $PY audio.py $NEKO_OUT > $NEKO_OUT/logs/audio.log 2>&1 || { echo "AUDIO FAIL"; exit 1; }
   fi
   [ -n "$REDO" ] && rm -f $NEKO_OUT/ovl/*.mp4
+  # 自作イラスト（AI 画像の差し替え）と強調テロップの型を Remotion で描く（社長指示 2026-11-30）。できたものは飛ばす
+  $PY overlay.py assets > $NEKO_OUT/logs/assets_plan.log 2>&1 || { echo "ASSETS PLAN FAIL"; exit 1; }
+  VD=/home/user/TUBEX/video
+  [ -d $VD/node_modules/@remotion ] || (cd $VD && npm ci --no-audit --no-fund) > $NEKO_OUT/logs/npm.log 2>&1
+  echo "ASSETS START $(date -u +%T)"
+  (cd $VD && V6_CONC=${V6_CONC:-3} node scripts/render_v6_assets.mjs $NEKO_OUT/v6_assets.json) > $NEKO_OUT/logs/assets.log 2>&1 || { echo "ASSETS FAIL（$NEKO_OUT/logs/assets.log）"; exit 1; }
+  echo "ASSETS DONE $(date -u +%T)"
   $PY overlay.py plan > /dev/null 2>&1; grep -A40 "^# 記録" $NEKO_OUT/overlay_plan.txt
   echo "OVL START $(date -u +%T)"
   cut -d' ' -f1 $NEKO_OUT/shotlist.txt | xargs -P ${OJOBS:-3} -I{} bash -c '[ -s "$NEKO_OUT/ovl/{}.mp4" ] || $PY overlay.py ovl {} > "$NEKO_OUT/logs/ovl_{}.log" 2>&1 || echo "OVL FAIL {}"'

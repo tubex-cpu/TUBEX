@@ -6,6 +6,8 @@ import {Composition, Still} from 'remotion';
 import {Episode} from './Episode';
 import {Thumbnail} from './Thumbnail';
 import {EpisodeScript} from './types';
+import {Illus, IllusProps} from './v6/Illus';
+import {Telop, TelopProps} from './v6/telop';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -24,6 +26,27 @@ export const RemotionRoot: React.FC = () => (
         fps: props.fps,
         durationInFrames: props.scenes.reduce((s, sc) => s + Math.round(sc.seconds * props.fps), 0),
       })}
+    />
+    {/* v6（動画の演出ルール、社長指示 2026-11-30）：自作イラストと強調テロップ。scripts/render_v6_assets.mjs が書き出す */}
+    <Composition
+      id="V6Illus"
+      component={Illus}
+      width={1920}
+      height={1080}
+      fps={24}
+      durationInFrames={132}
+      defaultProps={{id: 'n01', frames: 132} as IllusProps}
+      calculateMetadata={({props}) => ({durationInFrames: props.frames})}
+    />
+    <Composition
+      id="V6Telop"
+      component={Telop}
+      width={1920}
+      height={700}
+      fps={24}
+      durationInFrames={72}
+      defaultProps={{tpl: 'title', text: '巨大地震\n警戒', keyw: '警戒', num: null, icon: null, frames: 72} as TelopProps}
+      calculateMetadata={({props}) => ({durationInFrames: props.frames})}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>

@@ -7,13 +7,20 @@
   python overlay.py final             … ovl/*.mp4 をつなぎ、mix.wav を合わせて neko_full.mp4
   python overlay.py plan              … 強調テロップ・図解・画像の時刻表と、重なり・欠けた画像の記録（$NEKO_OUT/overlay_plan.txt）
   python overlay.py still <秒>...     … その時刻の1コマを $NEKO_OUT/test/v6_<秒>.png に書く（clean/ のカットが必要）
+  python overlay.py assets            … 自作イラストと強調テロップの書き出し表 $NEKO_OUT/v6_assets.json（../../../video/scripts/render_v6_assets.mjs が Remotion で描く）
+
+社長指示 2026-11-30：「AI生成の画像待ち →これは画像生成ではなく、Remotionで制作したイラストやアニメーションで対応してみてください」
+「強調テロップのパターンが全て同じなので変えたい →添付画像のようにイラストで強調するのもありです」
+→ IMAGES の枠は Remotion の自作イラスト（video/src/v6/illus*.tsx、id は ILLUS_PREFIX＋番号）。左下の「（AI）」表示は出さない（自作の絵なので）。
+→ 強調テロップは型を使い分ける（title／warn／question／stamp／icon／map、video/src/v6/telop.tsx）。pick_tpl が文言から選び、続けて同じ型にしない。
+  EMPH の5つ目に {'tpl': ..., 'icon': ..., 'num': {'to': 32, 'fmt': '…{}…'}} を書くと、その型・アイコン・数字の行に固定する（数字は語りにあるものだけ）。
 
 企画ごとの設定は NEKO_OVL（NEKO_PROJECT_DIR にあるモジュール名。例 ovl_nankai）：
   EMPH   = [(章, 行, '1行目\\n2行目', '赤〜オレンジにする語'), ...]     強調テロップ（台本の語りの言葉だけ・数字は台本にあるものだけ）
   FIGS   = [(章, 行, {'type': ..., ...}), ...]                          数字の行の図解（カウントアップ）
-  IMAGES = [(番号, 章, 行[, 秒]), ...]                                   AI 画像（AI_DIR/NN.png、表示ラベルは IMAGE_MD の「画面の表示」）
+  IMAGES = [(番号, 章, 行[, 秒]), ...]                                   画像の枠（自作イラスト ILLUS_PREFIX＋番号。描けていなければ 3D のまま）
 """
-import json, os, sys, glob, subprocess, re, math, importlib
+import json, os, sys, glob, subprocess, re, math, importlib, hashlib
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -29,6 +36,9 @@ CW, CHH = 1280, 720
 FONTS = C.FONTS
 BLACK = f'{FONTS}/NotoSansCJKjp-Black.otf'
 BOLD = f'{FONTS}/NotoSansJP-Bold.otf'
+ASSETS = os.environ.get('NEKO_ASSETS', f'{OUT}/v6assets')
+TELOP_H = 700
+TELOP_TOP = int(H / 2 - 30 - TELOP_H / 2)  # テロップの絵（1920x700）の中心＝画面の中央の少し上（従来の帯と同じ高さ）
 ORANGE = (255, 150, 30)
 RED = (238, 52, 40)
 WHITE = (255, 255, 255)
@@ -108,18 +118,19 @@ def schedule():
         if 0 < c['no'] < last_ch:
             fl = c['lines'][0]['start'] if c['lines'] else c['start'] + 3
             titles.append((c['start'], fl + 0.45))
-    # AI 画像
-    labels = image_labels(P.IMAGE_MD)
+    # 画像の枠 → 自作イラスト（Remotion）。社長指示 2026-11-30
+    prefix = getattr(P, 'ILLUS_PREFIX', os.environ['NEKO_OVL'].split('_')[-1][:1])
     images = []
     for row in P.IMAGES:
         no, ch, li = row[:3]
         dur = row[3] if len(row) > 3 else 5.5
-        path = find_image(P.AI_DIR, no)
         t0 = L(ch, li)['start'] - 0.3
-        if not path:
-            log.append(f'画像なし（3Dのまま）: {no:02d} 章{ch} 行{li} {t0:.1f}s 「{labels.get(no, "?")}」')
-            continue
-        images.append({'no': no, 'path': path, 'label': labels[no], 't0': t0, 't1': t0 + dur, 'dir': 1 if no % 2 else -1})
+        nf = int(round(dur * FPS)) + 2
+        iid = f'{prefix}{no:02d}'
+        d = f'{ASSETS}/illus/{iid}_{nf}'
+        if not os.path.exists(f'{d}/.done'):
+            log.append(f'イラストがまだない（3Dのまま）: {iid} 章{ch} 行{li} {t0:.1f}s')
+        images.append({'no': no, 'id': iid, 'dir': d, 'frames': nf, 't0': t0, 't1': t0 + dur, 'dir_': 1 if no % 2 else -1})
     # 図解
     figs = []
     for ch, li, spec in P.FIGS:
@@ -172,8 +183,18 @@ def schedule():
         if key and key not in text:
             log.append(f'強調の語が文言にない: {key!r} / {text!r}')
         used.add(sh)
-        emph.append({'t0': t0, 't1': t1, 'text': text, 'key': key, 'ch': ch, 'li': li})
+        emph.append({'t0': t0, 't1': t1, 'text': text, 'key': key, 'ch': ch, 'li': li, 'opt': row[4] if len(row) > 4 else {}, 'line': l['text']})
     emph.sort(key=lambda e: e['t0'])
+    prev = []
+    for e in emph:
+        tpl, icon = pick_tpl(e, prev, last_ch)
+        e['tpl'], e['icon'] = tpl, icon
+        e['num'] = e['opt'].get('num')
+        prev.append(tpl)
+        nf = max(1, int(round((e['t1'] - e['t0']) * FPS)))
+        hh = hashlib.md5(json.dumps([e['text'], e['key'], e['num'], icon], ensure_ascii=False).encode()).hexdigest()[:6]
+        e['frames'] = nf
+        e['dir'] = f'{ASSETS}/telop/{e["ch"]:02d}_{e["li"]:02d}_{tpl}_{nf}_{hh}'
     # 字幕
     subs = []
     for c in tl['chapters']:
@@ -194,7 +215,68 @@ def schedule():
     return _sched
 
 
-# ---------------------------------------------------------------- 強調テロップ
+# ---------------------------------------------------------------- 強調テロップの型（社長指示 2026-11-30「強調テロップのパターンが全て同じなので変えたい」）
+ICONS = [('津波', 'wave'), ('新幹線', 'train'), ('電車', 'train'), ('列車', 'train'), ('地下鉄', 'train'), ('滑走路', 'plane'), ('エンジン', 'plane'),
+         ('欠航', 'plane'), ('エレベーター', 'building'), ('おにぎり', 'shelf'), ('棚', 'shelf'), ('店', 'shelf'), ('荷物', 'shelf'), ('電池', 'bolt'),
+         ('停電', 'bolt'), ('発電', 'bolt'), ('電気', 'bolt'), ('非常', 'bolt'), ('噴火', 'volcano'), ('灰', 'ash'), ('電話', 'phone'), ('スマホ', 'phone'),
+         ('屋根', 'house'), ('家', 'house'), ('ビル', 'building'), ('時間', 'clock'), ('昼', 'clock'), ('夜', 'clock'), ('火', 'flame'), ('雨', 'drop'),
+         ('水', 'drop'), ('波', 'wave'), ('川', 'wave'), ('海', 'wave')]  # 先にあるものほど優先
+PLACES = ['東京', '大阪', '名古屋', '宮城', '伊勢湾', '江戸', '酒匂川', '公園', '下流の村', '東と西', '東へ', '日本中', '日本の', '高知', '駅に',
+          '地下', '自分の町', '真下の海', '高い所へ']
+WARN = ['津波です', '巨大地震', '噴火し', '逃げ', '時間がない', '止まる', '止まって', '停電', '崩れ', '押し寄せ', '堤防', '立っていられない',
+        '警戒', '注意', '鳴り出す', 'のまれ', '奪って', 'つぶれていく', '飢え', '一揆', '切り離', '電気を通す', 'あふれ', '取り残']
+TURN = ('けれど', 'ところが', 'それでも', 'でも', 'そのうち', 'だから', 'よく見ると', 'ある夏')
+DECISIVE = ('ない', 'ではない', '初めて', '初めてではない', '終わりません', 'いない', '戻らないで', '高い所へ', '始まる', 'とどまる', 'ひとつずつ\n直されていく')
+
+
+def pick_tpl(e, prev, last_ch):
+    """文言から型を選ぶ。EMPH の5つ目の指定が最優先。続けて同じ型にしない（直前2つも避けられるなら避ける）"""
+    o = e.get('opt') or {}
+    flat = e['text'].replace('\n', '')
+    icon = o.get('icon')
+    if not icon:
+        for w, ic in ICONS:
+            if w in flat:
+                icon = ic
+                break
+    if o.get('tpl'):
+        return o['tpl'], icon
+    cand = []
+    if '\n' not in e['text'] and len(flat) <= 8 or any(w in flat for w in ('大動脈', '噴火しました', '終わりました', '巨大地震警戒', '二回目')):
+        cand.append('title')
+    if any(w in flat for w in WARN):
+        cand.append('warn')
+    if re.search(r'のか(\n|、|$)', e['text']) or '？' in flat or e['line'].startswith(TURN) or 'まだ' in flat:
+        cand.append('question')
+    if any(w in flat for w in PLACES):
+        cand.append('map')
+    if flat.endswith(DECISIVE) or e['ch'] >= last_ch - 1:
+        cand.append('stamp')
+    if icon:
+        cand.append('icon')
+    fallback = (['icon'] if icon else []) + ['stamp', 'title']
+    for pool in (cand, cand + fallback, ['icon' if icon else 'stamp', 'title', 'stamp', 'question']):
+        for avoid in (prev[-2:], prev[-1:]):
+            for c in pool:
+                if c not in avoid:
+                    return c, (icon or 'clock') if c == 'icon' else icon
+    return 'stamp', icon
+
+
+_tlc = {}
+def telop_frame(e, t):
+    """Remotion で描いたテロップ（透明 PNG の連番）のその時刻のコマ。なければ None"""
+    if e['dir'] not in _tlc:
+        _tlc[e['dir']] = os.path.exists(f'{e["dir"]}/.done')
+    if not _tlc[e['dir']]:
+        return None
+    k = max(0, min(e['frames'] - 1, int(round((t - e['t0']) * FPS))))
+    p = f'{e["dir"]}/{k:04d}.png'
+    if not os.path.exists(p):
+        return None
+    return Image.open(p).convert('RGBA')
+
+
 _emc = {}
 def emph_layer(text, key):
     """中央の大きな文字：要の語は赤→オレンジ、ほかは白。黒の太いフチ。最大2行"""
@@ -638,12 +720,18 @@ def frame(S, row, idx, i, src):
         fade = (i + 1) / 12
     if i >= n - 8 and row['end'] >= ch['end'] - 1e-6:
         fade = min(fade, (n - i) / 9)
-    # AI 画像
+    # 自作イラスト（Remotion で描いた連番。ゆっくりした寄り・横移動は絵の中に入っている）
     img_a, img = 0.0, None
     for im in S['images']:
         if im['t0'] <= t < im['t1']:
+            k = max(0, min(im['frames'] - 1, int(round((t - im['t0']) * FPS))))
+            pth = f'{im["dir"]}/{k:04d}.jpg'
+            if not os.path.exists(pth):
+                break
             img = im; img_a = smooth(min((t - im['t0']) / 0.45, (im['t1'] - t) / 0.45))
-            kb = kb_frame(im, t)
+            kb = cv2.imread(pth, cv2.IMREAD_COLOR)[:, :, ::-1]
+            if kb.shape[1] != W:
+                kb = cv2.resize(kb, (W, H), interpolation=cv2.INTER_LINEAR)
             big = (big.astype(np.float32) * (1 - img_a) + kb.astype(np.float32) * img_a)
             break
     if fade < 1:
@@ -697,16 +785,17 @@ def frame(S, row, idx, i, src):
     # 強調テロップ
     for e in S['emph']:
         if e['t0'] <= t < e['t1']:
-            draw_emph(base, e, t)
+            lay = telop_frame(e, t)
+            if lay is not None:
+                base.alpha_composite(lay, (0, TELOP_TOP))
+            else:
+                draw_emph(base, e, t)
     # 字幕（1行・白文字＋黒の太いフチ）
     for s0, s1, txt in S['subs']:
         if s0 <= t < s1:
             a = min(1, (t - s0) / 0.12, (s1 - t) / 0.12)
             C.paste(base, C.sub_layer(txt), W / 2, H - 135, a)
-    # AI 画像の表示（左下）
-    if img is not None and img_a > 0.01:
-        lab = ai_label(img['label'])
-        C.paste(base, lab, 36, H - 22 - lab.height, img_a, anchor='tl')
+    # 自作イラストなので、左下の「〇〇のイメージ（AI）」は出さない（社長指示 2026-11-30 の差し替え）
     return np.asarray(base.convert('RGB'))
 
 
@@ -802,20 +891,34 @@ def plan():
         return f'{int(t // 60)}:{t % 60:05.2f}'
     lines.append(f'# 強調テロップ {len(S["emph"])} 個（{S["tl"]["duration"] / 60:.1f} 分 → 1分あたり {len(S["emph"]) / (S["tl"]["duration"] / 60):.2f}）')
     for e in S['emph']:
-        lines.append(f'  {hm(e["t0"])}〜{hm(e["t1"])} 章{e["ch"]} 行{e["li"]}  {e["text"].replace(chr(10), " / ")}  ［{e["key"]}］')
+        lines.append(f'  {hm(e["t0"])}〜{hm(e["t1"])} 章{e["ch"]} 行{e["li"]}  {e["tpl"]:8s}{("(" + e["icon"] + ")") if e["tpl"] == "icon" else ""}  {e["text"].replace(chr(10), " / ")}  ［{e["key"]}］'
+                     + (f'  数字 {e["num"]["fmt"].replace("{}", str(e["num"]["to"]))}' if e.get('num') else ''))
+    from collections import Counter
+    lines.append('  型の数: ' + ', '.join(f'{k} {v}' for k, v in Counter(e['tpl'] for e in S['emph']).most_common()))
     lines.append(f'# 図解 {len(S["figs"])} 個')
     for f in S['figs']:
         sp = f['spec']
         lines.append(f'  {hm(f["t0"])}〜{hm(f["t1"])} 章{f["ch"]} 行{f["li"]}  {sp["type"]}  {sp.get("cap", "")}  → {fmt_count(sp, 1.0)}')
-    lines.append(f'# AI 画像 {len(S["images"])} 枚（あるもの）')
+    lines.append(f'# 自作イラスト {len(S["images"])} 場面（Remotion、AI 画像の差し替え）')
     for im in S['images']:
-        lines.append(f'  {hm(im["t0"])}〜{hm(im["t1"])} {im["no"]:02d} {im["label"]}  {im["path"]}')
+        lines.append(f'  {hm(im["t0"])}〜{hm(im["t1"])} {im["id"]}  {im["frames"]}コマ  {"済" if os.path.exists(im["dir"] + "/.done") else "未"}')
     lines.append(f'# 要点カード（残したもの）{len(S["cards"])} 枚')
     lines.append('# 記録')
     lines += ['  ' + l for l in S['log']]
     txt = '\n'.join(lines)
     open(f'{OUT}/overlay_plan.txt', 'w').write(txt + '\n')
     print(txt)
+
+
+def assets():
+    """Remotion で描くものの表（render_v6_assets.mjs が読む）"""
+    S = schedule()
+    jobs = {'illus': [{'id': im['id'], 'frames': im['frames'], 'dir': im['dir']} for im in S['images']],
+            'telops': [{'tpl': e['tpl'], 'text': e['text'], 'keyw': e['key'] or '', 'num': e.get('num'), 'icon': e['icon'] if e['tpl'] == 'icon' else None,
+                        'frames': e['frames'], 'dir': e['dir']} for e in S['emph']]}
+    dst = f'{OUT}/v6_assets.json'
+    json.dump(jobs, open(dst, 'w'), ensure_ascii=False, indent=1)
+    print(dst, len(jobs['illus']), len(jobs['telops']))
 
 
 def final():
@@ -842,5 +945,7 @@ if __name__ == '__main__':
         still([float(x) for x in sys.argv[2:]])
     elif cmd == 'plan':
         plan()
+    elif cmd == 'assets':
+        assets()
     elif cmd == 'final':
         final()
