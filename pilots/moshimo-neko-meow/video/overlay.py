@@ -187,8 +187,9 @@ def schedule():
         emph.append({'t0': t0, 't1': t1, 'text': text, 'key': key, 'ch': ch, 'li': li, 'opt': row[4] if len(row) > 4 else {}, 'line': l['text']})
     emph.sort(key=lambda e: e['t0'])
     prev = []
-    for e in emph:
-        tpl, icon = pick_tpl(e, prev, last_ch)
+    for i, e in enumerate(emph):
+        nxt = emph[i + 1]['opt'].get('tpl') if i + 1 < len(emph) else None  # 次が型を固定していれば、それとも同じにしない
+        tpl, icon = pick_tpl(e, prev, last_ch, nxt)
         e['tpl'], e['icon'] = tpl, icon
         e['num'] = e['opt'].get('num')
         prev.append(tpl)
@@ -230,7 +231,7 @@ TURN = ('けれど', 'ところが', 'それでも', 'でも', 'そのうち', '
 DECISIVE = ('ない', 'ではない', '初めて', '初めてではない', '終わりません', 'いない', '戻らないで', '高い所へ', '始まる', 'とどまる', 'ひとつずつ\n直されていく')
 
 
-def pick_tpl(e, prev, last_ch):
+def pick_tpl(e, prev, last_ch, nxt=None):
     """文言から型を選ぶ。EMPH の5つ目の指定が最優先。続けて同じ型にしない（直前2つも避けられるなら避ける）"""
     o = e.get('opt') or {}
     flat = e['text'].replace('\n', '')
@@ -257,7 +258,7 @@ def pick_tpl(e, prev, last_ch):
         cand.append('icon')
     fallback = (['icon'] if icon else []) + ['stamp', 'title']
     for pool in (cand, cand + fallback, ['icon' if icon else 'stamp', 'title', 'stamp', 'question']):
-        for avoid in (prev[-2:], prev[-1:]):
+        for avoid in (prev[-2:] + [nxt], prev[-1:] + [nxt]):
             for c in pool:
                 if c not in avoid:
                     return c, (icon or 'clock') if c == 'icon' else icon

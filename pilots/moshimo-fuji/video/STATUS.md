@@ -30,10 +30,11 @@
 
 ## v6：全チャンネル共通の動画の演出ルール（2026-11-30）
 社長指示（2026-11-30）`docs/動画の演出ルール.md` に合わせ、第1版から v6 で作る（旧方式の途中の描画 46 カットは捨てた）。ナレーション（timeline.json・narration.wav）は作り直さない。
-- 仕組みは南海トラフと同じ（`pilots/moshimo-nankai/video/STATUS.md`「第2版（v6）」）：3D は文字なしで `$NEKO_OUT/clean/` に描き、字幕（1行・白文字＋黒の太いフチ）・強調テロップ・数字の図解（カウントアップ）・AI 画像は `overlay.py` で重ねる
-- 企画の設定 `ovl_fuji.py`：強調テロップ 61（1分あたり約2.5）、図解 22、AI 画像 14 枠（`../08_ai_images.md`）
+- 仕組みは南海トラフと同じ（`pilots/moshimo-nankai/video/STATUS.md`「第2版（v6）」）：3D は文字なしで `$NEKO_OUT/clean/` に描き、字幕（1行・白文字＋黒の太いフチ）・強調テロップ・数字の図解（カウントアップ）・自作イラストは `overlay.py` で重ねる
+- 企画の設定 `ovl_fuji.py`：強調テロップ 61（1分あたり約2.5）、図解 22、画像の枠 14（自作イラスト。場面は `../08_ai_images.md`）
 - 通し制作：`make_v6.sh`
   - 3D：`JOBS=3 nohup setsid bash make_v6.sh clean > /home/user/work_neko/out_fuji/v6_clean.log 2>&1 < /dev/null &`（できたカットは飛ばす）
   - 仕上げ：`nohup setsid bash make_v6.sh finish > /home/user/work_neko/out_fuji/v6_finish.log 2>&1 < /dev/null &` → `../outputs/fuji_v1_full_1080p.mp4`・`fuji_v1_preview_720p.mp4`
-  - AI 画像が届いたら（`/home/user/work_neko/ai_images/fuji/01.png`〜`14.png`）：`REDO=1 bash make_v6.sh ovl > /home/user/work_neko/out_fuji/v6_ovl.log 2>&1`
+  - テロップやイラストを直したら：`REDO=1 bash make_v6.sh ovl > /home/user/work_neko/out_fuji/v6_ovl.log 2>&1`
 - 2026-11-30 南海トラフの 3D のあとに続けて描く（206カット・約3.5万コマ）。3D の終わりの見込み 23:30 UTC ごろ、完成版 12/1 00:30 UTC ごろ（09:30 JST ごろ）
+- 2026-11-30 社長指示で差し替え（南海トラフと同じ。`pilots/moshimo-nankai/video/STATUS.md`）：AI 画像の 14 枠 → Remotion の自作イラスト・アニメーション（`video/src/v6/illusFuji.tsx` の f01〜f14、江戸の場面は絵巻風、左下の（AI）表示なし）。強調テロップは6つの型で使い分け（21-2「噴火が終わりました」は「噴火から15日後」をカウント）。61 個の内訳：icon 17・stamp 16・warn 9・title 8・map 6・question 5。イラスト・テロップは描き済み（13:20 UTC）
