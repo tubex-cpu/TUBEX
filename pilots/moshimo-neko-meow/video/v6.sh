@@ -50,6 +50,7 @@ ovl)
   [ -d $VD/node_modules/@remotion ] || (cd $VD && npm ci --no-audit --no-fund) > $NEKO_OUT/logs/npm.log 2>&1
   echo "ASSETS START $(date -u +%T)"
   (cd $VD && V6_CONC=${V6_CONC:-3} node scripts/render_v6_assets.mjs $NEKO_OUT/v6_assets.json) > $NEKO_OUT/logs/assets.log 2>&1 || { echo "ASSETS FAIL（$NEKO_OUT/logs/assets.log）"; exit 1; }
+  $PY overlay.py pack >> $NEKO_OUT/logs/assets.log 2>&1 || { echo "PACK FAIL"; exit 1; }
   echo "ASSETS DONE $(date -u +%T)"
   $PY overlay.py plan > /dev/null 2>&1; grep -A40 "^# 記録" $NEKO_OUT/overlay_plan.txt
   echo "OVL START $(date -u +%T)"

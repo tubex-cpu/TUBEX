@@ -294,7 +294,7 @@ export const Telop: React.FC<TelopProps> = ({tpl, text, keyw, num, icon}) => {
           <div style={{position: 'absolute', top: -40, bottom: -40, width: 160, left: `${-20 + sheen * 120}%`, background: 'linear-gradient(90deg, transparent, rgba(255,240,200,0.22), transparent)', transform: 'skewX(-20deg)', opacity: sheen > 0 && sheen < 1 ? 1 : 0}} />
         </div>
         {num ? (
-          <div style={{marginTop: 34, display: 'flex', alignItems: 'center', gap: 26, opacity: cl((t - 0.25) / 0.2), transform: `rotate(-1deg)`}}>
+          <div style={{marginTop: 30, display: 'flex', alignItems: 'center', gap: 26, padding: '6px 34px 10px', background: 'rgba(18,13,8,0.82)', borderRadius: 8, opacity: cl((t - 0.25) / 0.2), transform: `rotate(-1deg)`}}>
             <div style={{width: 90, height: 3, background: GOLD}} />
             <div style={{fontFamily: SERIF, fontSize: 84, color: CREAM, letterSpacing: '0.04em', textShadow: '0 4px 14px rgba(0,0,0,0.8), 0 0 3px #000', WebkitTextStroke: '1px rgba(0,0,0,0.4)'}}>{numTxt}</div>
             <div style={{width: 90, height: 3, background: GOLD}} />

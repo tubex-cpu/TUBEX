@@ -7,6 +7,7 @@
   python overlay.py final             … ovl/*.mp4 をつなぎ、mix.wav を合わせて neko_full.mp4
   python overlay.py plan              … 強調テロップ・図解・画像の時刻表と、重なり・欠けた画像の記録（$NEKO_OUT/overlay_plan.txt）
   python overlay.py still <秒>...     … その時刻の1コマを $NEKO_OUT/test/v6_<秒>.png に書く（clean/ のカットが必要）
+  python overlay.py pack              … 描いたテロップ（透明 PNG）を切り抜いた WebP にまとめる（ディスク節約）
   python overlay.py assets            … 自作イラストと強調テロップの書き出し表 $NEKO_OUT/v6_assets.json（../../../video/scripts/render_v6_assets.mjs が Remotion で描く）
 
 社長指示 2026-11-30：「AI生成の画像待ち →これは画像生成ではなく、Remotionで制作したイラストやアニメーションで対応してみてください」
@@ -265,16 +266,50 @@ def pick_tpl(e, prev, last_ch):
 
 _tlc = {}
 def telop_frame(e, t):
-    """Remotion で描いたテロップ（透明 PNG の連番）のその時刻のコマ。なければ None"""
-    if e['dir'] not in _tlc:
-        _tlc[e['dir']] = os.path.exists(f'{e["dir"]}/.done')
-    if not _tlc[e['dir']]:
-        return None
+    """Remotion で描いたテロップのその時刻のコマと貼る位置。pack 済みなら切り抜いた WebP。なければ (None, None)"""
+    d = e['dir']
+    if d not in _tlc:
+        if os.path.exists(f'{d}/.packed'):
+            _tlc[d] = ('webp', json.load(open(f'{d}/.packed')))
+        elif os.path.exists(f'{d}/.done'):
+            _tlc[d] = ('png', [0, 0])
+        else:
+            _tlc[d] = None
+    if not _tlc[d]:
+        return None, None
+    ext, off = _tlc[d]
     k = max(0, min(e['frames'] - 1, int(round((t - e['t0']) * FPS))))
-    p = f'{e["dir"]}/{k:04d}.png'
+    p = f'{d}/{k:04d}.{ext}'
     if not os.path.exists(p):
-        return None
-    return Image.open(p).convert('RGBA')
+        return None, None
+    return Image.open(p).convert('RGBA'), (int(off[0]), TELOP_TOP + int(off[1]))
+
+
+def pack_dir(d):
+    """透明 PNG の連番を、全コマの不透明な範囲で切り抜いた WebP にする（ディスクを約3分の1に）"""
+    if os.path.exists(f'{d}/.packed') or not os.path.exists(f'{d}/.done'):
+        return False
+    fs = sorted(glob.glob(f'{d}/*.png'))
+    box = None
+    for f in fs:
+        b = Image.open(f).getchannel('A').getbbox()
+        if b:
+            box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+    box = box or (0, 0, 2, 2)
+    for f in fs:
+        Image.open(f).crop(box).save(f[:-4] + '.webp', quality=92, alpha_quality=100, method=4)
+    json.dump([box[0], box[1]], open(f'{d}/.packed', 'w'))
+    for f in fs:
+        os.remove(f)
+    return True
+
+
+def pack():
+    n = 0
+    for d in sorted(glob.glob(f'{ASSETS}/telop/*')):
+        if not d.endswith('.tmp') and pack_dir(d):
+            n += 1
+    print('packed', n)
 
 
 _emc = {}
@@ -785,9 +820,9 @@ def frame(S, row, idx, i, src):
     # 強調テロップ
     for e in S['emph']:
         if e['t0'] <= t < e['t1']:
-            lay = telop_frame(e, t)
+            lay, pos = telop_frame(e, t)
             if lay is not None:
-                base.alpha_composite(lay, (0, TELOP_TOP))
+                base.alpha_composite(lay, pos)
             else:
                 draw_emph(base, e, t)
     # 字幕（1行・白文字＋黒の太いフチ）
@@ -947,5 +982,7 @@ if __name__ == '__main__':
         plan()
     elif cmd == 'assets':
         assets()
+    elif cmd == 'pack':
+        pack()
     elif cmd == 'final':
         final()
