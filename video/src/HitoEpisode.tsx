@@ -1,7 +1,7 @@
 // ヒト図鑑：研究と統計をもとにした架空の2人を、左右の二面対比で追うレイアウト。
 // 映像の元データは episodes/<id>/script.json のみ（layout / chapter / left / right / bigNumber / source）。
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Character, EpisodeScript, Scene} from './types';
 import {HitoFigure} from './HitoFigure';
 
@@ -120,10 +120,22 @@ const Duo: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: number
   );
 };
 
+// チャンネルの案内役キャラ（社長提供の画像 public/hito/mascot.png）。画面の下端から上半身をのぞかせる。
+const Mascot: React.FC<{t: number; height: number; right?: number; left?: number; enter: number}> = ({t, height, right, left, enter}) => {
+  const bob = Math.sin(t / 22) * 6;
+  const tilt = Math.sin(t / 37) * 2;
+  return (
+    <div style={{position: 'absolute', bottom: -height * 0.06, right, left, height, transform: `translateY(${(1 - enter) * height * 0.6 + bob}px) rotate(${tilt}deg)`, transformOrigin: 'bottom center', filter: 'drop-shadow(0 0 40px rgba(170,190,255,0.25))'}}>
+      <Img src={staticFile('hito/mascot.png')} style={{height: '100%'}} />
+    </div>
+  );
+};
+
 const Fact: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: number; enter: number; textIn: number; numberPop: number}> = ({scene, chars, t, enter, textIn, numberPop}) => (
   <AbsoluteFill style={{padding: '150px 120px 90px', display: 'flex', flexDirection: 'column'}}>
+    <Mascot t={t} height={330} right={60} enter={enter} />
     {chars ? (
-      <div style={{position: 'absolute', right: 80, top: 250, display: 'flex', gap: 10, opacity: 0.9 * enter}}>
+      <div style={{position: 'absolute', right: 330, top: 300, display: 'flex', gap: 10, opacity: 0.9 * enter}}>
         {(['left', 'right'] as const).map((side) => (
           <div key={side} style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
             <div style={{fontSize: 30, fontWeight: 900, color: '#fff', background: side === 'left' ? c.red : c.navy, padding: '4px 16px', borderRadius: 8}}>{chars[side].label}</div>
@@ -160,8 +172,9 @@ const TitleCard: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: 
   </AbsoluteFill>
 );
 
-const Plain: React.FC<{scene: Scene; textIn: number}> = ({scene, textIn}) => (
-  <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '120px 140px'}}>
+const Plain: React.FC<{scene: Scene; textIn: number; t: number; enter: number}> = ({scene, textIn, t, enter}) => (
+  <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '120px 560px 120px 140px'}}>
+    <Mascot t={t} height={640} right={40} enter={enter} />
     <div style={{background: c.gold, color: c.bg1, fontWeight: 900, fontSize: 38, padding: '8px 26px', borderRadius: 999, marginBottom: 36}}>{scene.kicker}</div>
     <Headline text={scene.headline} size={86} appear={textIn} />
     {scene.credit ? <div style={{position: 'absolute', bottom: 40, fontSize: 22, color: c.sub, opacity: 0.8}}>{scene.credit}</div> : null}
@@ -181,7 +194,7 @@ const HitoScene: React.FC<{scene: Scene; chars: EpisodeScript['characters']; dur
       {layout === 'duo' ? <Duo scene={scene} chars={chars} t={frame} enter={enter} textIn={textIn} /> : null}
       {layout === 'fact' ? <Fact scene={scene} chars={chars} t={frame} enter={enter} textIn={textIn} numberPop={numberPop} /> : null}
       {layout === 'title' ? <TitleCard scene={scene} chars={chars} t={frame} textIn={textIn} /> : null}
-      {layout === 'summary' || layout === 'outro' ? <Plain scene={scene} textIn={textIn} /> : null}
+      {layout === 'summary' || layout === 'outro' ? <Plain scene={scene} textIn={textIn} t={frame} enter={enter} /> : null}
       <Chapter text={scene.chapter} />
     </AbsoluteFill>
   );
