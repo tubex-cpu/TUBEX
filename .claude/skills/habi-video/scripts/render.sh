@@ -16,7 +16,7 @@ export NODE_OPTIONS=--max-old-space-size=8192
 cd "$P"
 C=out/c1080; mkdir -p $C
 TOTAL=$(grep -o 'TOTAL_FRAMES = [0-9]*' src/data/timeline.ts | grep -o '[0-9]*$')
-CH=18000; N=$(( (TOTAL + CH - 1) / CH ))
+CH=${CH:-18000}; N=$(( (TOTAL + CH - 1) / CH ))
 # CRF：書き出し途中の画質（大きいほど軽い）。VB：投稿用1080pの映像ビットレート（フィルムの粒子があるときは高めに）
 CRF=${CRF:-17}; VB=${VB:-1150}
 : > $C/list.txt; : > $C/alist.txt
