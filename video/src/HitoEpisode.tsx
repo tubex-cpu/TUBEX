@@ -66,6 +66,9 @@ const Chapter: React.FC<{text?: string}> = ({text}) =>
     </div>
   ) : null;
 
+// 文字の表示優先順位（社長指示 2026-11-30）：強調テロップ → テロップ → 字幕。同時に出すのは一番上の1つだけ
+const PunchActive = React.createContext(false);
+
 const Label: React.FC<{text: string; color: string; size?: number}> = ({text, color, size = 46}) => (
   <div style={{background: color, color: '#fff', fontWeight: 900, fontSize: size, padding: '8px 28px', borderRadius: 10, border: '4px solid #fff', boxShadow: '0 6px 0 rgba(0,0,0,0.35)', whiteSpace: 'nowrap'}}>{text}</div>
 );
@@ -91,13 +94,20 @@ const Rich: React.FC<{text: string}> = ({text}) => (
 // 1行テロップ。beats があれば順番に切り替え、切り替わるたびにポンと出る
 const Telop: React.FC<{scene: Scene; t: number; dur: number; size: number; maxW: number; align?: 'center' | 'left'}> = ({scene, t, dur, size, maxW, align = 'center'}) => {
   const {fps} = useVideoConfig();
-  const lines = (scene.beats && scene.beats.length ? scene.beats : [scene.headline]).map(oneLine);
+  const punchOn = React.useContext(PunchActive);
+  const strip = (x: string) => oneLine(x).replace(/[*？?！!、。\s]/g, '');
+  const punchTexts = (scene.punch ?? []).map((p) => strip(p.text));
+  const all = (scene.beats && scene.beats.length ? scene.beats : [scene.headline]).map(oneLine);
+  // 強調テロップと同じ内容のテロップは出さない（重複を避ける）
+  const kept = all.filter((l) => !punchTexts.includes(strip(l)));
+  const lines = kept.length ? kept : all;
   const seg = dur / lines.length;
   const i = Math.min(lines.length - 1, Math.floor(t / seg));
   const local = t - i * seg;
   const pop = spring({frame: local - 4, fps, config: {damping: 11, mass: 0.7}});
   const plain = lines[i].replace(/\*/g, '');
   const fs = fitSize(plain, maxW, size);
+  if (punchOn) return null;
   return (
     <div style={{fontWeight: 900, fontSize: fs, lineHeight: 1.2, whiteSpace: 'nowrap', textAlign: align, color: c.ink, textShadow: stroke(Math.max(3, fs / 14)), opacity: Math.min(1, pop * 1.5), transform: `scale(${0.85 + 0.15 * pop})`, transformOrigin: align === 'center' ? 'center' : 'left center'}}>
       <Rich text={lines[i]} />
@@ -314,7 +324,14 @@ const HitoScene: React.FC<{scene: Scene; chars: EpisodeScript['characters']; dur
   const t = Math.max(0, frame - delay);
   const enter2 = delay ? spring({frame: t, fps, config: {damping: 14}}) : enter;
   const dur = durationInFrames - delay;
+  const punchOn = (scene.punch ?? []).some((it) => {
+    const at = Math.round((it.at ?? 0.08) * dur);
+    return t >= at && t <= at + Math.round((it.dur ?? 3.2) * fps);
+  });
+  // テロップがある画面（タイトル・数字・まとめ）では字幕を出さない
+  const hasTelop = layout === 'title' || layout === 'fact' || layout === 'summary' || layout === 'outro';
   return (
+    <PunchActive.Provider value={punchOn}>
     <AbsoluteFill style={{opacity: Math.min(fade, fadeIn), fontFamily: font, color: c.ink}}>
       <AbsoluteFill style={{transform: `scale(${zoom}) translateX(${(1 - fadeIn) * 60}px)`}}>
         {layout === 'duo' ? <Duo scene={scene} chars={chars} t={t} dur={dur} enter={enter2} textIn={delay ? interpolate(t, [6, 20], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : textIn} /> : null}
@@ -324,15 +341,13 @@ const HitoScene: React.FC<{scene: Scene; chars: EpisodeScript['characters']; dur
         {layout === 'image' && scene.image ? <ImageScene image={scene.image} t={frame} dur={durationInFrames} /> : null}
       </AbsoluteFill>
       {scene.punch ? <PunchTelop items={scene.punch} t={t} dur={dur} /> : null}
-      {(scene.punch ?? []).some((it) => {
-        const at = Math.round((it.at ?? 0.08) * dur);
-        return t >= at && t <= at + Math.round((it.dur ?? 3.2) * fps);
-      }) ? null : (
+      {punchOn || hasTelop ? null : (
         <Subtitles narration={scene.narration} t={frame} start={Math.round(0.4 * fps)} voice={Math.round((scene.voiceSeconds ?? Math.max(1, scene.seconds - 1.4)) * fps)} />
       )}
       <Chapter text={scene.chapter} />
       {chapterStart && age ? <AgeCard ages={ages} current={Number(age[1])} t={frame} /> : null}
     </AbsoluteFill>
+    </PunchActive.Provider>
   );
 };
 
