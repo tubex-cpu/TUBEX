@@ -324,7 +324,12 @@ const HitoScene: React.FC<{scene: Scene; chars: EpisodeScript['characters']; dur
         {layout === 'image' && scene.image ? <ImageScene image={scene.image} t={frame} dur={durationInFrames} /> : null}
       </AbsoluteFill>
       {scene.punch ? <PunchTelop items={scene.punch} t={t} dur={dur} /> : null}
-      <Subtitles narration={scene.narration} t={frame} start={Math.round(0.4 * fps)} voice={Math.round((scene.voiceSeconds ?? Math.max(1, scene.seconds - 1.4)) * fps)} />
+      {(scene.punch ?? []).some((it) => {
+        const at = Math.round((it.at ?? 0.08) * dur);
+        return t >= at && t <= at + Math.round((it.dur ?? 3.2) * fps);
+      }) ? null : (
+        <Subtitles narration={scene.narration} t={frame} start={Math.round(0.4 * fps)} voice={Math.round((scene.voiceSeconds ?? Math.max(1, scene.seconds - 1.4)) * fps)} />
+      )}
       <Chapter text={scene.chapter} />
       {chapterStart && age ? <AgeCard ages={ages} current={Number(age[1])} t={frame} /> : null}
     </AbsoluteFill>
