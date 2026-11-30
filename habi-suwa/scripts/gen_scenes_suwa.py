@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODS = {m: set(re.findall(r'^export const (\w+)', (ROOT / f'src/components/{m}.tsx').read_text(), re.M)) for m in ('SokushinArt', 'IzumoKit', 'IzumoMap', 'KagamiArt', 'JomonArt')}
 
-from suwa_spec import S
+from suwa_spec import S, NEW_RULES
 
 INTRO_PHOTOS = set()
 for f in ('JudgeEntrance', 'Summary'):
@@ -25,6 +25,13 @@ def ncaps(var):
     return caps[a:caps.index('];', a)].count('"startMs"')
 
 
+def emph(b):
+    # 演出ルール：強調テロップ（7番目の要素。[ ] は赤くする語、\n で2行まで）
+    if len(b) > 6 and b[6]:
+        return f'\n\t\t\t\t<Emphasis text={{{json.dumps(b[6], ensure_ascii=False)}}} />'
+    return ''
+
+
 used_p, used_a, errors = list(INTRO_PHOTOS), [], []
 for scene, (label, title, beats) in S.items():
     var = scene[0].lower() + scene[1:] + 'Captions'
@@ -32,6 +39,7 @@ for scene, (label, title, beats) in S.items():
     imps = {m: set() for m in MODS}
     body = []
     has_v = False
+    new = scene in NEW_RULES
     for b in beats:
         fr, to, kind = b[0], b[1], b[2]
         if fr >= n or (to is not None and to >= n):
@@ -48,7 +56,10 @@ for scene, (label, title, beats) in S.items():
             if pid in used_p:
                 errors.append(f'{scene}: 写真の重複 {pid}')
             used_p.append(pid)
-            body.append(f'\t\t\t<Beat name="{lab}" captions={{c}} {rng}>\n\t\t\t\t<Photo id="{pid}" move="{mv}" label="{lab}" />\n\t\t\t</Beat>')
+            if new:
+                body.append(f'\t\t\t<Beat name="{lab}" captions={{c}} {rng}>\n\t\t\t\t<Photo id="{pid}" move="{mv}" />{emph(b)}\n\t\t\t</Beat>')
+            else:
+                body.append(f'\t\t\t<Beat name="{lab}" captions={{c}} {rng}>\n\t\t\t\t<Photo id="{pid}" move="{mv}" label="{lab}" />\n\t\t\t</Beat>')
         else:
             jsx, lab, bottom = b[3], b[4], b[5]
             if jsx in used_a:
@@ -62,7 +73,10 @@ for scene, (label, title, beats) in S.items():
                 imps[mod].add(comp)
             if re.search(r'\bP\.', jsx):
                 imps['IzumoMap'].add('P')
-            body.append(f'\t\t\t<Beat name="{lab}" captions={{c}} {rng}>\n\t\t\t\t<Stage label="{lab}"{" labelBottom" if bottom else ""}>\n\t\t\t\t\t{jsx}\n\t\t\t\t</Stage>\n\t\t\t</Beat>')
+            if new:
+                body.append(f'\t\t\t<Beat name="{lab}" captions={{c}} {rng}>\n\t\t\t\t<Stage>\n\t\t\t\t\t{jsx}\n\t\t\t\t</Stage>{emph(b)}\n\t\t\t</Beat>')
+            else:
+                body.append(f'\t\t\t<Beat name="{lab}" captions={{c}} {rng}>\n\t\t\t\t<Stage label="{lab}"{" labelBottom" if bottom else ""}>\n\t\t\t\t\t{jsx}\n\t\t\t\t</Stage>\n\t\t\t</Beat>')
     imports = []
     if has_v:
         imports.append("import {useVideoConfig} from 'remotion';")
@@ -76,6 +90,8 @@ for scene, (label, title, beats) in S.items():
             imports.append(f"import {{{', '.join(sorted(imps[m]))}}} from '../components/{m}';")
     if has_v:
         imports.append("import {GavelVerdict} from '../components/GavelVerdict';")
+    if new and any(len(b) > 6 and b[6] for b in beats):
+        imports.append("import {Emphasis} from '../components/Emphasis';")
     imports.append("import {Photo} from '../components/Photo';")
     imports.append("import {SceneFrame} from '../components/SceneFrame';")
     imports.append(f"import {{{var} as c}} from '../data/captions';")

@@ -6,18 +6,21 @@
 ISTL = "[[137.86, 37.04], [137.9, 36.6], [137.97, 36.24], [138.06, 36.07], [138.16, 35.93], [138.3, 35.72], [138.42, 35.45], [138.38, 34.98]]"
 MTL = "[[138.14, 35.93], [138.12, 35.72], [137.95, 35.45], [137.82, 35.21], [137.6, 35.0], [137.38, 34.86]]"
 
+# 演出ルール（CLAUDE.md・2026-11-30）で作り直した場面：上のテロップ帯をやめ、要所だけ中央に強調テロップを出す
+NEW_RULES = {'Intro'}
+
 S = {
  'Intro': ('', '', [
   (0, 0, 'p', 'open-sunrise-yatsugatake', '2026年2月4日 立春の朝', 'in'),
   (1, 1, 'p', 'open-frozen-lake', '長野県 諏訪湖', 'in'),
-  (2, 2, 'p', 'open-aerial-winter', '今年も、現れなかった', 'in'),
+  (2, 2, 'p', 'open-aerial-winter', '今年も、現れなかった', 'in', '今年も[御神渡り]は\n現れなかった'),
   (3, 3, 'p', 'open-omiwatari-03', '御神渡り', 'in'),
   (4, 4, 'a', "<ReliefMap view='suwa' zoom={1.05} pins={[{at: P.honmiya, name: '上社', sub: '男の神', big: true, t: 6}, {at: P.akimiya, name: '下社', sub: '女の神', big: true, t: 30}]} lines={[{pts: [P.honmiya, P.akimiya], t: 50, len: 60, color: '#bfe8ff', dash: true, arrow: true, bend: 0.12, label: '神の通い路'}]} />", '湖を渡る神', True),
   (5, 5, 'a', "<BigYears value={8} unit='季' caption='御神渡りが現れない冬' tone='sea' />", '室町時代の記録に並んだ', False),
-  (6, 6, 'p', 'spare-kamisuwa-lakeside', '渡れなくなった神とは', 'in'),
+  (6, 6, 'p', 'spare-kamisuwa-lakeside', '渡れなくなった神とは', 'in', '湖を渡れなくなった神は\n[何者]なのか'),
   (7, 7, 'p', 'spare-nunobashi', '諏訪大社に祀られる神', 'in'),
-  (8, 8, 'p', 'open-kojiki', '1300年前の古事記', 'in'),
-  (9, 9, 'a', "<Cards cards={[{head: '出雲の国譲り', body: '力くらべに\\n投げ飛ばされる'}, {head: '諏訪の湖', body: '追いつめられ\\n命ごい', tone: 'red'}]} tone='ink' size={48} height={340} top={360} />", '負けて逃げてきた神？', False),
+  (8, 8, 'a', "<BigYears value={1300} unit='年前' caption='古事記が書かれたのは712年' tone='ink' />", '1300年前の古事記', False),
+  (9, 9, 'p', 'open-kojiki', '負けて逃げてきた神？', 'in', '負けて[逃げてきた]神？'),
   (10, 10, 'p', 'open-shingen-print', 'その神が、戦の神に？', 'in'),
   (11, 11, 'a', "<Figures figs={[{value: '約1万社', label: '諏訪の神を祀る神社', accent: true}]} tone='shrine' />", '全国に', False),
   (12, 12, 'a', "<Cards cards={[{head: '古事記', body: '国譲りに\\n登場する'}, {head: '日本書紀', body: '名前が\\n一度も出てこない？', tone: 'red'}]} tone='night' size={48} height={340} top={360} />", '同じ国譲りの話なのに', False),
@@ -380,5 +383,5 @@ for _scene, (_l, _t, _beats) in S.items():
     _k = 0
     for _i, _b in enumerate(_beats):
         if _b[2] == 'p' and _b[5] == 'in':
-            _beats[_i] = _b[:5] + (_MOVES[_k % len(_MOVES)],)
+            _beats[_i] = _b[:5] + (_MOVES[_k % len(_MOVES)],) + _b[6:]
             _k += 1
