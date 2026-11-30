@@ -1,8 +1,9 @@
 import type React from 'react';
-import {Audio} from '@remotion/media';
-import {AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {Audio, Video} from '@remotion/media';
+import {AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Beat} from '../components/Beat';
 import {Stage} from '../components/Cinema';
+import {Emphasis} from '../components/Emphasis';
 import {Cards} from '../components/IzumoKit';
 import {CourtImage} from '../components/CourtImage';
 import {Photo} from '../components/Photo';
@@ -52,7 +53,11 @@ const DoorReveal: React.FC = () => {
 	const open = interpolate(frame, [8, 58], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.45, 0, 0.2, 1)});
 	return (
 		<AbsoluteFill>
-			<CourtImage shot="court-bow" />
+			{/* 承認済みの絵 court-listen をもとに、Gemini（Veo）で動かした10秒の映像。少しゆっくり流して判事席の場面いっぱいに使う */}
+			<AbsoluteFill style={{overflow: 'hidden'}}>
+				<Video src={staticFile('habi/habi-entrance.mp4')} muted playbackRate={0.88} style={{width: '100%', height: '100%', objectFit: 'cover', scale: String(interpolate(frame, [0, 330], [1.0, 1.06], {extrapolateRight: 'clamp'}))}} />
+			</AbsoluteFill>
+			<AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)'}} />
 			<AbsoluteFill style={{background: `rgba(0,0,0,${0.75 * (1 - open)})`}} />
 			{open < 1 ? (
 				<AbsoluteFill style={{opacity: interpolate(open, [0.85, 1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
@@ -87,26 +92,34 @@ const NamePlate: React.FC = () => {
 	);
 };
 
+// 名札は扉が開ききって、判事がこちらを見たころに出す
+const NamePlateLater: React.FC = () => (
+	<Sequence from={110} layout="none">
+		<NamePlate />
+	</Sequence>
+);
+
 // ハビ判事登場：扉が開くと、夜の法廷の判事席にハビ判事。今夜の問いと、たどる手がかり（書物・神社の記録・湖の氷の記録）を置く
 export const JudgeEntrance = () => (
 	<SceneFrame captions={c} voice="JudgeEntrance">
-		<Beat name="扉が開く" captions={c} from={0} to={0}>
+		<Beat name="扉が開く・ハビ判事" captions={c} from={0} to={1}>
 			<DoorReveal />
+			<NamePlateLater />
 		</Beat>
-		<Beat name="諏訪大社に挑む" captions={c} from={1} to={2}>
+		<Beat name="今夜の問いは" captions={c} from={2} to={2}>
 			<CourtImage shot="court-think" />
-			<NamePlate />
 		</Beat>
 		<Beat name="今夜の問い" captions={c} from={3} to={3}>
-			<Photo id="judge-lake-dusk" move="in" label="出雲から逃げてきた神は、何者だったのか" />
+			<Photo id="judge-lake-dusk" move="in" />
+			<Emphasis text={'[出雲から逃げてきた神]は\n何者だったのか'} variant="band" delay={14} />
 		</Beat>
 		<Beat name="手がかり" captions={c} from={4} to={4}>
-			<Stage label="三つの記録">
+			<Stage>
 				<Cards cards={[{head: '古い書物', body: '古事記・\n日本書紀・絵詞'}, {head: '神社の記録', body: '祭り・お札・\n古文書'}, {head: '湖の氷の記録', body: '580年あまり\n書き継がれた', tone: 'red'}]} tone="night" size={46} height={340} top={360} />
 			</Stage>
 		</Beat>
 		<Beat name="最初の手がかり" captions={c} from={5}>
-			<Photo id="spare-izumo-snow-2" move="in" label="すべての始まり" />
+			<Photo id="spare-izumo-snow-2" move="in" />
 		</Beat>
 	</SceneFrame>
 );
