@@ -72,16 +72,18 @@
 ナレーション：VOICEVOX:玄野武宏
 BGM・効果音：オリジナル
 地図：Mapzen Terrain Tiles（SRTM ほか）の標高データをもとに作成
+風景・神話の場面のイラストとアニメーション：独自に制作
+ハビ判事の登場シーンの映像：画像生成AI（Google Gemini）で制作
 写真・資料（Wikimedia Commons ほか）
-CC BY-SA 4.0：Kzu06、G41rn8、Alpsdake、Koda6029、Pat457、掬茶、Fred Cherrygarden、そらみみ、Asturio Cantabrio、Tmv、Daniel Lu、Tab-chan、Chris Light、Kpravin2、Alpharigid、kallerna、縞野ねこ
-CC BY-SA 3.0：Koichi Shibata、YOSHIFUMI OGISO、Lilly M、Kiku-zou、そらみみ、Σ64、Takuma-sa、Qurren、C1815
-CC BY-SA 2.0：Big Ben in Japan、Ann Lee、Sei F、Koichi Hayakawa、m-louis、Kenta Mabuchi
-CC BY 4.0：Σ64、Kouij Ohnishi/IAU OAE、Immanuelle、Zairon、Arczi、ノボホショコロトソ、SHori、Jakub Hałun、Araisyohei、作者不明、Mikko J. Putkonen
-CC BY 3.0：kajikawa、z tanuki、gundam2345、Fumihiko Ueno、pakku、Ozawajun、Corey Coyle、浅野ます道、Σ64、田附宏秀
+CC BY-SA 4.0：G41rn8、Pat457、掬茶、Fred Cherrygarden、そらみみ、Asturio Cantabrio、Daniel Lu、Alpharigid
+CC BY-SA 3.0：Lilly M、Kiku-zou、Takuma-sa、Koichi Shibata、C1815、Qurren
+CC BY-SA 2.0：Big Ben in Japan、Sei F、m-louis、Kenta Mabuchi
+CC BY 4.0：Σ64、Immanuelle、Zairon、Arczi、ノボホショコロトソ、Jakub Hałun、Araisyohei、作者不明
+CC BY 3.0：gundam2345、Fumihiko Ueno、田附宏秀
 CC BY 2.5：663highland
-CC BY 2.0：Raita Futo、dj skyriser、inunami、雷太
+CC BY 2.0：Raita Futo
 出典表示：国土交通省
-パブリックドメイン・CC0：古文書・古写真・浮世絵（古事記 真福寺本、日本書紀の古写本、諏訪大明神絵詞、北斎・広重・国芳 ほか）、写真：Saigen Jiro、先従隗始、C1815、Pat457、Haa900、Utagawa Kuniyoshi、Hiart、Keisai Eisen
+パブリックドメイン・CC0：古文書・古写真・浮世絵（古事記 真福寺本、日本書紀の古写本、諏訪大明神絵詞、北斎・広重・国芳 ほか）、写真：Saigen Jiro、C1815、Pat457、Haa900、Utagawa Kuniyoshi、Hiart、Keisai Eisen
 写真ごとの出典の一覧：https://github.com/tubex-cpu/TUBEX/blob/claude/nice-wright-du0dch/habi-suwa/写真クレジット一覧.md
 
 #諏訪大社 #御神渡り #御柱祭 #建御名方神 #古事記 #日本の神話 #ハビ判事

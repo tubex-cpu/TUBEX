@@ -125,6 +125,8 @@ md = f'''# YouTube 投稿用テキスト：諏訪大社判決
 ナレーション：VOICEVOX:玄野武宏
 BGM・効果音：オリジナル
 地図：Mapzen Terrain Tiles（SRTM ほか）の標高データをもとに作成
+風景・神話の場面のイラストとアニメーション：独自に制作
+ハビ判事の登場シーンの映像：画像生成AI（Google Gemini）で制作
 写真・資料（Wikimedia Commons ほか）
 {credits}
 写真ごとの出典の一覧：https://github.com/tubex-cpu/TUBEX/blob/claude/nice-wright-du0dch/habi-suwa/写真クレジット一覧.md
