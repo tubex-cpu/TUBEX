@@ -315,7 +315,7 @@ const OnePunch: React.FC<{it: PunchItem; style: PunchStyle; local: number; len: 
     return (
       <AbsoluteFill style={{opacity: out}}>
         <Dim o={1} />
-        <div style={{position: 'absolute', right: 60, bottom: -40, height: 640, transform: `translateY(${(1 - Math.min(1, p)) * 300}px)`}}>
+        <div style={{position: 'absolute', right: 60, bottom: -40, height: 520, transform: `translateY(${(1 - Math.min(1, p)) * 300}px)`}}>
           <Img src={staticFile('hito/mascot.png')} style={{height: '100%'}} />
         </div>
         <div style={{position: 'absolute', left: 160, top: 240, transform: `scale(${p})`, transformOrigin: 'bottom right', background: '#fff', borderRadius: 60, padding: '50px 70px', boxShadow: '0 20px 50px rgba(0,0,0,0.5)'}}>

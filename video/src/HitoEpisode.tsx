@@ -247,7 +247,7 @@ const Fact: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: numbe
   const leftW = hasDiagram ? 900 : 1150;
   return (
     <AbsoluteFill style={{padding: '150px 90px 90px 120px'}}>
-      {!hasDiagram ? <Mascot t={t} height={330} right={60} enter={enter} /> : null}
+      {!hasDiagram ? <Mascot t={t} height={280} right={60} enter={enter} /> : null}
       <div style={{position: 'absolute', right: hasDiagram ? 70 : 330, top: hasDiagram ? 150 : 300, bottom: hasDiagram ? 90 : undefined, width: hasDiagram ? 860 : undefined, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: enter, transform: `translateX(${(1 - enter) * 200}px)`}}>
         {scene.diagram ? <DiagramView d={scene.diagram} t={t} fps={fps} /> : chars ? <KidsPair chars={chars} t={t} enter={enter} /> : null}
       </div>
@@ -267,7 +267,7 @@ const Fact: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: numbe
 const TitleCard: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: number; dur: number; enter: number}> = ({scene, chars, t, dur, enter}) => (
   <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
     {/* 冒頭から案内役キャラを出す（社長指示 2026-11-30） */}
-    <Mascot t={t} height={560} right={30} enter={enter} />
+    <Mascot t={t} height={340} right={30} enter={enter} />
     <div style={{display: 'flex', gap: 220, alignItems: 'flex-end'}}>
       {(['left', 'right'] as const).map((side) => (
         <div key={side} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, transform: `translateX(${(1 - enter) * (side === 'left' ? -400 : 400)}px)`}}>
@@ -286,8 +286,8 @@ const TitleCard: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: 
 const Plain: React.FC<{scene: Scene; t: number; dur: number; enter: number}> = ({scene, t, dur, enter}) => {
   const {fps} = useVideoConfig();
   return (
-    <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '120px 560px 120px 100px'}}>
-      <Mascot t={t} height={640} right={40} enter={enter} />
+    <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '120px 440px 120px 100px'}}>
+      <Mascot t={t} height={460} right={40} enter={enter} />
       <div style={{background: c.gold, color: c.bg1, fontWeight: 900, fontSize: 38, padding: '8px 26px', borderRadius: 999, marginBottom: 36, whiteSpace: 'nowrap'}}>{scene.kicker}</div>
       {scene.diagram ? <div style={{marginBottom: 30}}><DiagramView d={scene.diagram} t={t} fps={fps} /></div> : null}
       <Telop scene={scene} t={t} dur={dur} size={86} maxW={1240} />
