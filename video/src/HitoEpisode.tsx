@@ -266,6 +266,8 @@ const Fact: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: numbe
 
 const TitleCard: React.FC<{scene: Scene; chars: EpisodeScript['characters']; t: number; dur: number; enter: number}> = ({scene, chars, t, dur, enter}) => (
   <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+    {/* 冒頭から案内役キャラを出す（社長指示 2026-11-30） */}
+    <Mascot t={t} height={560} right={30} enter={enter} />
     <div style={{display: 'flex', gap: 220, alignItems: 'flex-end'}}>
       {(['left', 'right'] as const).map((side) => (
         <div key={side} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, transform: `translateX(${(1 - enter) * (side === 'left' ? -400 : 400)}px)`}}>
@@ -386,7 +388,6 @@ export const HitoEpisode: React.FC<EpisodeScript> = (props) => {
         return seq;
       })}
       {props.bgm ? <Audio src={staticFile(props.bgm)} volume={0.12} /> : null}
-      <div style={{position: 'absolute', left: 0, bottom: 0, height: 8, width: `${(frame / Math.max(1, total)) * 100}%`, background: c.gold}} />
     </AbsoluteFill>
   );
 };

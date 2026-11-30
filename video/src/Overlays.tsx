@@ -5,6 +5,8 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, spring, staticFile, useVideoConfig} from 'remotion';
 
+const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+
 // 文字の黒枠は使わない（社長指示 2026-11-30）。読みやすさは柔らかい影だけで出す
 const soft = '0 3px 14px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.55)';
 const serif = '"Noto Serif JP", serif';
@@ -75,7 +77,7 @@ const Rich: React.FC<{text: string; color?: string}> = ({text, color = '#ff4a2e'
   </>
 );
 
-export type PunchStyle = 'band' | 'plate' | 'question' | 'stamp' | 'type' | 'versus' | 'number';
+export type PunchStyle = 'band' | 'plate' | 'question' | 'stamp' | 'type' | 'versus' | 'number' | 'scroll' | 'neon' | 'newspaper' | 'sticky' | 'shutter' | 'chalk' | 'magnify' | 'speech' | 'warning' | 'spotlight' | 'film';
 export type PunchItem = {text: string; at?: number; dur?: number; style?: PunchStyle; sub?: string};
 
 const plainOf = (s: string) => s.replace(/\*/g, '');
@@ -97,7 +99,7 @@ const OnePunch: React.FC<{it: PunchItem; style: PunchStyle; local: number; len: 
   const longest = Math.max(...lines.map((l) => units(plainOf(l))));
   const fit = (max: number, w: number) => Math.min(max, Math.floor(w / Math.max(1, longest * 1.05)));
   const Lines: React.FC<{color?: string; emph?: string; fs: number; font?: string}> = ({color = '#fff', emph, fs, font}) => (
-    <div style={{textAlign: 'center', fontWeight: 900, fontSize: fs, lineHeight: 1.2, color, fontFamily: font, textShadow: soft, whiteSpace: 'nowrap'}}>
+    <div style={{position: 'relative', textAlign: 'center', fontWeight: 900, fontSize: fs, lineHeight: 1.2, color, fontFamily: font, textShadow: soft, whiteSpace: 'nowrap'}}>
       {lines.map((l, k) => (
         <div key={k}>
           <Rich text={l} color={emph} />
@@ -171,7 +173,7 @@ const OnePunch: React.FC<{it: PunchItem; style: PunchStyle; local: number; len: 
     return (
       <AbsoluteFill style={{...center, opacity: out}}>
         <Dim o={1} />
-        <div style={{textAlign: 'center', fontWeight: 900, fontSize: fs, lineHeight: 1.25, color: '#fff', fontFamily: serif, textShadow: soft, whiteSpace: 'nowrap', minHeight: fs * lines.length * 1.25}}>
+        <div style={{position: 'relative', textAlign: 'center', fontWeight: 900, fontSize: fs, lineHeight: 1.25, color: '#fff', fontFamily: serif, textShadow: soft, whiteSpace: 'nowrap', minHeight: fs * lines.length * 1.25}}>
           {lines.map((l, k) => (
             <div key={k}>
               <Rich text={cut(l)} color="#ffcf4a" />
@@ -195,6 +197,173 @@ const OnePunch: React.FC<{it: PunchItem; style: PunchStyle; local: number; len: 
         {box(l ?? '', '#b3262d', pl, -1)}
         <div style={{fontSize: 90, fontWeight: 900, color: '#ffcf4a', fontStyle: 'italic', textShadow: soft, transform: `scale(${pr})`}}>VS</div>
         {box(r ?? '', '#1f3f8f', pr, 1)}
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'scroll') {
+    // 巻物が横に開く
+    const open = interpolate(local, [0, 16], [0, 1], cl);
+    const fs = fit(110, 1300);
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <Dim o={1} />
+        <div style={{position: 'relative', width: 1500 * open + 40, height: lines.length * fs * 1.3 + 120, background: 'linear-gradient(180deg, #efe2c2, #d9c497)', boxShadow: '0 20px 60px rgba(0,0,0,0.6)', overflow: 'hidden', ...center}}>
+          <div style={{opacity: interpolate(local, [10, 20], [0, 1], cl)}}>
+            <Lines color="#2a1a0e" emph="#b3261e" fs={fs} font={serif} />
+          </div>
+        </div>
+        {[-1, 1].map((d) => (
+          <div key={d} style={{position: 'absolute', left: `calc(50% + ${d * (750 * open + 20)}px - 22px)`, width: 44, height: lines.length * fs * 1.3 + 170, background: 'linear-gradient(90deg, #5a3a1e, #8a5a2e, #5a3a1e)', borderRadius: 22}} />
+        ))}
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'neon') {
+    const flicker = local < 14 ? (Math.sin(local * 5) > 0 ? 1 : 0.25) : 0.92 + 0.08 * Math.sin(local / 2);
+    const fs = fit(120, 1500);
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <AbsoluteFill style={{background: 'rgba(4,2,12,0.9)'}} />
+        <div style={{position: 'relative', opacity: flicker, textAlign: 'center', fontWeight: 900, fontSize: fs, lineHeight: 1.25, color: '#ffe9ff', whiteSpace: 'nowrap', textShadow: '0 0 8px #ff4fd8, 0 0 24px #ff4fd8, 0 0 60px #b026ff'}}>
+          {lines.map((l, k) => (
+            <div key={k}>
+              <Rich text={l} color="#7ff6ff" />
+            </div>
+          ))}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'newspaper') {
+    const p = spring({frame: local, fps, config: {damping: 13, mass: 1}});
+    const fs = fit(110, 1150);
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <Dim o={1} />
+        <div style={{transform: `rotate(${-4 + (1 - p) * 30}deg) scale(${0.3 + 0.7 * p})`, background: '#f4f0e6', padding: '30px 60px 40px', boxShadow: '0 30px 80px rgba(0,0,0,0.7)', width: 1300}}>
+          <div style={{borderBottom: '6px double #222', fontFamily: serif, fontWeight: 900, fontSize: 40, color: '#222', paddingBottom: 8, marginBottom: 20}}>ヒト図鑑 新聞</div>
+          <Lines color="#111" emph="#c4161c" fs={fs} font={serif} />
+          {[0, 1, 2].map((k) => (
+            <div key={k} style={{height: 10, background: '#cfc8b8', marginTop: 16, width: `${90 - k * 15}%`}} />
+          ))}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'sticky') {
+    const p = spring({frame: local, fps, config: {damping: 8, mass: 0.6}});
+    const fs = fit(100, 900);
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <Dim o={0.9} />
+        <div style={{position: 'relative', transform: `rotate(3deg) scale(${p})`, background: '#ffe066', padding: '70px 70px 60px', boxShadow: '8px 20px 40px rgba(0,0,0,0.55)'}}>
+          <div style={{position: 'absolute', top: -26, left: '50%', marginLeft: -110, width: 220, height: 52, background: 'rgba(255,255,255,0.55)', transform: 'rotate(-4deg)'}} />
+          <Lines color="#2b2b2b" emph="#d6336c" fs={fs} />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'shutter') {
+    const o2 = interpolate(local, [4, 18], [0, 1], cl);
+    const fs = fit(130, 1600);
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <AbsoluteFill style={{background: '#0b1022'}} />
+        <Lines fs={fs} emph="#ff7a45" />
+        <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: `${50 * (1 - o2)}%`, background: '#ffcf4a'}} />
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: `${50 * (1 - o2)}%`, background: '#ffcf4a'}} />
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'chalk') {
+    const all = plainOf(it.text).replace(/\n/g, '');
+    const reveal = interpolate(local, [0, Math.min(len * 0.5, all.length * 3)], [0, 100], cl);
+    const fs = fit(110, 1300);
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <Dim o={1} />
+        <div style={{background: '#1f3b2c', border: '22px solid #6b4a2b', borderRadius: 8, padding: '50px 80px', boxShadow: '0 20px 60px rgba(0,0,0,0.6)'}}>
+          <div style={{position: 'relative', clipPath: `inset(0 ${100 - reveal}% 0 0)`, textAlign: 'center', fontWeight: 900, fontSize: fs, lineHeight: 1.25, color: '#f2f2ea', whiteSpace: 'nowrap', textShadow: '0 0 2px rgba(255,255,255,0.6)', letterSpacing: 4}}>
+            {lines.map((l, k) => (
+              <div key={k}>
+                <Rich text={l} color="#ffd86b" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'magnify') {
+    const fs = fit(110, 1400);
+    const mx = interpolate(local, [0, 20], [-500, 0], {...cl, easing: (x) => 1 - Math.pow(1 - x, 3)});
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <Dim o={1} />
+        <Lines fs={fs} emph="#ffcf4a" />
+        <svg width="420" height="420" viewBox="0 0 420 420" style={{position: 'absolute', left: `calc(50% + ${mx + 260}px)`, top: '50%', marginTop: -60}}>
+          <circle cx="170" cy="170" r="130" fill="rgba(180,220,255,0.12)" stroke="#e8e8e8" strokeWidth="22" />
+          <path d="M 262 262 L 380 380" stroke="#8a5a2e" strokeWidth="40" strokeLinecap="round" />
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'speech') {
+    // 案内役キャラがしゃべる大きな吹き出し
+    const p = spring({frame: local, fps, config: {damping: 10, mass: 0.6}});
+    const fs = fit(96, 1000);
+    return (
+      <AbsoluteFill style={{opacity: out}}>
+        <Dim o={1} />
+        <div style={{position: 'absolute', right: 60, bottom: -40, height: 640, transform: `translateY(${(1 - Math.min(1, p)) * 300}px)`}}>
+          <Img src={staticFile('hito/mascot.png')} style={{height: '100%'}} />
+        </div>
+        <div style={{position: 'absolute', left: 160, top: 240, transform: `scale(${p})`, transformOrigin: 'bottom right', background: '#fff', borderRadius: 60, padding: '50px 70px', boxShadow: '0 20px 50px rgba(0,0,0,0.5)'}}>
+          <Lines color="#151515" emph="#e8322a" fs={fs} />
+          <div style={{position: 'absolute', right: -60, bottom: 60, width: 0, height: 0, borderTop: '30px solid transparent', borderBottom: '30px solid transparent', borderLeft: '80px solid #fff'}} />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'warning') {
+    const slide = interpolate(local, [0, 12], [-1, 0], {...cl, easing: (x) => 1 - Math.pow(1 - x, 3)});
+    const fs = fit(110, 1500);
+    const tape = (top: number, dir: number) => (
+      <div style={{position: 'absolute', left: -100, right: -100, top, height: 60, transform: `translateX(${slide * 2000 * dir + ((local * 4) % 120) * dir}px) rotate(${dir * -2}deg)`, background: 'repeating-linear-gradient(45deg, #ffcf00 0 40px, #111 40px 80px)'}} />
+    );
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <Dim o={1} />
+        {tape(260, 1)}
+        {tape(760, -1)}
+        <div style={{transform: `scale(${0.8 + 0.2 * pop})`}}>
+          <Lines fs={fs} emph="#ffcf00" />
+        </div>
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'spotlight') {
+    const r = interpolate(local, [0, 16], [0, 700], cl);
+    const fs = fit(110, 1300);
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <AbsoluteFill style={{background: 'rgba(5,6,12,0.93)'}} />
+        <AbsoluteFill style={{background: `radial-gradient(circle at 50% 50%, rgba(255,236,190,0.22) 0, rgba(255,236,190,0.08) ${r * 0.6}px, rgba(0,0,0,0) ${r}px)`}} />
+        <Lines fs={fs} emph="#ffcf4a" font={serif} />
+      </AbsoluteFill>
+    );
+  }
+  if (style === 'film') {
+    const bar = interpolate(local, [0, 10], [0, 190], cl);
+    const fs = fit(96, 1500);
+    return (
+      <AbsoluteFill style={{...center, opacity: out}}>
+        <AbsoluteFill style={{background: 'rgba(4,4,8,0.9)'}} />
+        <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: bar, background: '#000'}} />
+        <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, height: bar, background: '#000'}} />
+        <div style={{position: 'relative', letterSpacing: 10, opacity: interpolate(local, [8, 20], [0, 1], cl)}}>
+          <Lines fs={fs} color="#f4ead8" emph="#e8b84a" font={serif} />
+        </div>
       </AbsoluteFill>
     );
   }
