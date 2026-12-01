@@ -311,8 +311,8 @@ const jurorMotion = (t: number, seat: number, talkLit: number) => {
 	};
 };
 
-const JurorRow: React.FC<{readonly t: number; readonly talking: JurorId | null; readonly lit: number; readonly baseY: number; readonly s: number; readonly highlight: number}> = ({t, talking, lit, baseY, s, highlight}) => {
-	const talkSeat = talking ? JUROR_SEAT[talking] : -1;
+const JurorRow: React.FC<{readonly t: number; readonly talking: JurorId | null; readonly lit: number; readonly baseY: number; readonly s: number; readonly highlight: number; readonly seats?: Record<JurorId, number>}> = ({t, talking, lit, baseY, s, highlight, seats = JUROR_SEAT}) => {
+	const talkSeat = talking ? seats[talking] : -1;
 	return (
 		<g>
 			{SEAT_X.map((x, i) => (
@@ -345,16 +345,18 @@ type BenchProps = {
 	readonly highlightEmpty?: boolean | number;
 	// 全体を暗くする（評決カードの下に敷くとき）
 	readonly dim?: number;
+	// 裁判員A・Bが座る席の番号（0〜5。評議ごとに変えて、毎回ちがう人が話すようにする）
+	readonly seats?: Record<JurorId, number>;
 };
 
 // 夜の法廷の裁判員席：手前に6人の裁判員と空いた7人目の席、後ろに傍聴席。ゆっくりカメラが寄る
-export const JuryBench: React.FC<BenchProps> = ({talking = null, talkingSince, highlightEmpty = false, dim = 0}) => {
+export const JuryBench: React.FC<BenchProps> = ({talking = null, talkingSince, highlightEmpty = false, dim = 0, seats = JUROR_SEAT}) => {
 	const t = useCurrentFrame();
 	const len = useBeatLength();
 	const lit = talking ? (talkingSince === undefined ? 1 : interpolate(t - talkingSince, [0, 8], [0, 1], clamp)) : 0;
 	const hl = highlightEmpty === false ? 0 : highlightEmpty === true ? 1 : interpolate(t - highlightEmpty, [0, 18], [0, 1], clamp);
 	const zoom = interpolate(t, [0, Math.max(60, len)], [1, 1.06], clamp);
-	const tagSeat = talking ? JUROR_SEAT[talking] : -1;
+	const tagSeat = talking ? seats[talking] : -1;
 	return (
 		<AbsoluteFill style={{overflow: 'hidden', background: '#05070d'}}>
 			<svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{position: 'absolute', scale: String(zoom), transformOrigin: '50% 62%'}}>
@@ -366,7 +368,7 @@ export const JuryBench: React.FC<BenchProps> = ({talking = null, talkingSince, h
 				{Array.from({length: 40}).map((_, i) => (
 					<rect key={i} x={i * 50 + 18} y={786} width={12} height={50} fill="#3a2414" />
 				))}
-				<JurorRow t={t} talking={talking} lit={lit} baseY={DESK_Y} s={1} highlight={hl} />
+				<JurorRow t={t} talking={talking} lit={lit} baseY={DESK_Y} s={1} highlight={hl} seats={seats} />
 				<Desk glowSeat={hl} />
 				{talking ? <NameTag x={SEAT_X[tagSeat]} y={404} who={talking} on={lit} /> : null}
 				{dim ? <rect x={0} y={0} width={1920} height={1080} fill="#000" opacity={dim} /> : null}
@@ -459,9 +461,11 @@ type DeliberationProps = {
 	readonly to: number;
 	// 評決カード（data/speakers.ts の verdictCards[シーンID][n]）
 	readonly card?: VerdictCardData;
+	// 裁判員A・Bの席（評議ごとに変える）
+	readonly seats?: Record<JurorId, number>;
 };
 
-const DeliberationInner: React.FC<DeliberationProps & {readonly start: number; readonly duration: number}> = ({captions, speakers, from, to, card, start, duration}) => {
+const DeliberationInner: React.FC<DeliberationProps & {readonly start: number; readonly duration: number}> = ({captions, speakers, from, to, card, start, duration, seats}) => {
 	const f = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const ms = ((f + start) / fps) * 1000;
@@ -479,7 +483,7 @@ const DeliberationInner: React.FC<DeliberationProps & {readonly start: number; r
 	const fade = interpolate(f, [0, 12, duration - 12, duration], [0, 1, 1, 0], clamp);
 	return (
 		<AbsoluteFill style={{opacity: fade}}>
-			<JuryBench talking={f >= cardFrom ? null : talking} talkingSince={since} dim={dim} />
+			<JuryBench talking={f >= cardFrom ? null : talking} talkingSince={since} dim={dim} seats={seats} />
 			{card ? (
 				<Sequence from={cardFrom} layout="none">
 					<VerdictCard items={card.items} />
