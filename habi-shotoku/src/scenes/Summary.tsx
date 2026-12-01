@@ -1,85 +1,85 @@
-import {useVideoConfig} from 'remotion';
-import {Beat, captionFrame} from '../components/Beat';
-import {Stage} from '../components/Cinema';
-import {VerdictBoard} from '../components/VerdictBoard';
-import {Emphasis} from '../components/Emphasis';
-import {Land} from '../components/SuwaLand';
-import {Photo} from '../components/Photo';
+import {Beat} from '../components/Beat';
+import {InkWord, RecapCard} from '../components/ShotokuKit';
 import {SceneFrame} from '../components/SceneFrame';
 import {summaryCaptions as c} from '../data/captions';
 
-type Row = {q: string; v: 'right' | 'half' | 'wrong'};
-const g0: Row[] = [
-	{q: '負けて逃げてきた神？', v: 'right'},
-	{q: '日本書紀にも書かれている？', v: 'wrong'},
-	{q: '逆らった唯一の神？', v: 'half'},
-	{q: '出雲大社より古い？', v: 'wrong'},
-	{q: '本殿がない？', v: 'half'},
-	{q: '神が半年ごとに引っ越す？', v: 'right'},
-	{q: '御神体は守屋山？', v: 'half'},
-];
-const g1: Row[] = [
-	{q: '神の体は子どもだった？', v: 'right'},
-	{q: '前に別の神がいた？', v: 'half'},
-	{q: '洩矢の神の子孫が続く？', v: 'half'},
-	{q: 'ミシャグジは縄文から？', v: 'wrong'},
-	{q: '縄文の中心地だった？', v: 'right'},
-	{q: '75頭の鹿の頭？', v: 'right'},
-	{q: '七不思議はいまも？', v: 'half'},
-];
-const g2: Row[] = [
-	{q: '少年がいけにえに？', v: 'wrong'},
-	{q: '肉を食べることを許した？', v: 'right'},
-	{q: '武士の戦の神になった？', v: 'right'},
-	{q: '龍になって元寇へ？', v: 'half'},
-	{q: '武士が全国に広めた？', v: 'half'},
-	{q: '正体は蛇だった？', v: 'half'},
-	{q: '御柱祭は7年に一度？', v: 'half'},
-];
-const g3: Row[] = [
-	{q: '前回は人が曳かなかった？', v: 'right'},
-	{q: '個人の森から切り出す？', v: 'right'},
-	{q: '説明できない現象？', v: 'wrong'},
-	{q: '記録は580年以上？', v: 'half'},
-	{q: '8季続けて現れず？', v: 'right'},
-	{q: '気候研究に使われた？', v: 'right'},
-	{q: '大地が裂けてできた湖？', v: 'right'},
-];
-
-// まとめ：28の判決を、7つずつ4つのまとまりで、ナレーションに合わせて1つずつ灯す
-export const Summary = () => {
-	const {fps} = useVideoConfig();
-	const at = (rows: Row[], from: number, first: number) => rows.map((_, i) => captionFrame(c, from, first + i, fps));
-	return (
-		<SceneFrame captions={c} voice="Summary">
-			<Beat name="神話と、神社の姿" captions={c} from={0} to={7}>
-				<Stage>
-					<VerdictBoard title="神話と、神社の姿" rows={g0} first={1} startAt={at(g0, 0, 1)} />
-				</Stage>
+// Summary（scripts/gen_scenes_shotoku.py が scripts/shotoku_spec.py から作る。手で直さない）
+export const Summary = () => (
+	<SceneFrame captions={c} voice="Summary">
+			<Beat name="では、今夜の判決を振り返ろう。" captions={c} from={0} startMs={0} endMs={3422}>
+				<InkWord word={"今夜の判決"} hue="#f3d58a" />
 			</Beat>
-			<Beat name="生き神と、古い神々" captions={c} from={8} to={14}>
-				<Stage>
-					<VerdictBoard title="生き神と、古い神々" rows={g1} first={8} startAt={at(g1, 8, 8)} />
-				</Stage>
+			<Beat name="救世観音は、布で巻かれて封印され" captions={c} from={0} startMs={3422} endMs={7838}>
+				<RecapCard n={1} q="救世観音は、布で巻かれて封印されていた" v="proven" />
 			</Beat>
-			<Beat name="鹿の祭りと、戦の神" captions={c} from={15} to={21}>
-				<Stage>
-					<VerdictBoard title="鹿の祭りと、戦の神" rows={g2} first={15} startAt={at(g2, 15, 15)} />
-				</Stage>
+			<Beat name="200年誰も見ていなかったという" captions={c} from={0} startMs={7838} endMs={13865}>
+				<RecapCard n={2} q="200年、誰も見ていなかった" v="insufficient" />
 			</Beat>
-			<Beat name="御柱と、湖の記録" captions={c} from={22} to={28}>
-				<Stage>
-					<VerdictBoard title="御柱と、湖の記録" rows={g3} first={22} startAt={at(g3, 22, 22)} />
-				</Stage>
+			<Beat name="救世観音は、太子の等身の像。証拠" captions={c} from={0} startMs={13865} endMs={18334}>
+				<RecapCard n={3} q="救世観音は、太子の等身の像" v="insufficient" />
 			</Beat>
-			<Beat name="一柱の神ではなかった" captions={c} from={29} to={30}>
-				<Photo id="end-honmiya-snow" move="in" />
-				<Emphasis text={'重ね合わせられた\n[いくつもの神]の姿'} variant="band" delay={20} />
+			<Beat name="法隆寺は、太子の怨霊を封じる寺。" captions={c} from={0} startMs={18334} endMs={22761}>
+				<RecapCard n={4} q="法隆寺は、太子の怨霊を封じる寺" v="refuted" />
 			</Beat>
-			<Beat name="本当の話" captions={c} from={31}>
-				<Land sky="sunset" sun={[1450, 380]} clouds={4} mtns={[{y: 560, amp: 200, seed: 'sm', snow: true}, {y: 640, amp: 50, seed: 'sm2', n: 28}]} lake={{top: 650}} town={{y: 652, x0: 0, x1: 1100, lights: true}} birds={3} move="out" />
-				<Emphasis text={'本当の話は\n作り話に[負けないくらい面白い]'} variant="stamp" delay={20} />
+			<Beat name="聖徳太子は、生きていたころから、" captions={c} from={0} startMs={22761} endMs={28297}>
+				<RecapCard n={5} q="生きていたころから、聖徳太子と呼ばれた" v="refuted" />
 			</Beat>
-		</SceneFrame>
-	);
-};
+			<Beat name="太子は、キリストと同じように、馬" captions={c} from={0} startMs={28297} endMs={33801}>
+				<RecapCard n={6} q="キリストと同じく、馬小屋で生まれた" v="insufficient" />
+			</Beat>
+			<Beat name="太子は、10人の話を聞き分けた。" captions={c} from={0} startMs={33801} endMs={38227}>
+				<RecapCard n={7} q="10人の話を聞き分けた" v="insufficient" />
+			</Beat>
+			<Beat name="太子は、黒駒で富士山を越えた。証" captions={c} from={0} startMs={38227} endMs={42633}>
+				<RecapCard n={8} q="黒駒で富士山を越えた" v="insufficient" />
+			</Beat>
+			<Beat name="太子が出会った男の墓から、遺体が" captions={c} from={0} startMs={42633} endMs={47433}>
+				<RecapCard n={9} q="男の墓から、遺体が消えた" v="insufficient" />
+			</Beat>
+			<Beat name="秦氏は、ユダヤから来た。反証あり" captions={c} from={0} startMs={47433} endMs={50995}>
+				<RecapCard n={10} q="秦氏は、ユダヤから来た" v="refuted" />
+			</Beat>
+			<Beat name="十七条憲法は、太子がつくった。審" captions={c} from={0} startMs={50995} endMs={55347}>
+				<RecapCard n={11} q="十七条憲法は、太子がつくった" v="pending" />
+			</Beat>
+			<Beat name="日出づる処の天子の手紙は、太子が" captions={c} from={0} startMs={55347} endMs={60222}>
+				<RecapCard n={12} q="日出づる処の手紙は、太子が書いた" v="pending" />
+			</Beat>
+			<Beat name="太子と馬子は、日本の歴史書をつく" captions={c} from={0} startMs={60222} endMs={64691}>
+				<RecapCard n={13} q="太子と馬子は、歴史書をつくった" v="insufficient" />
+			</Beat>
+			<Beat name="聖徳太子は、実在しなかった。反証" captions={c} from={0} startMs={64691} endMs={68745}>
+				<RecapCard n={14} q="聖徳太子は、実在しなかった" v="refuted" />
+			</Beat>
+			<Beat name="お札の顔は、太子本人を描いたもの" captions={c} from={0} startMs={68745} endMs={73385}>
+				<RecapCard n={15} q="お札の顔は、太子本人" v="insufficient" />
+			</Beat>
+			<Beat name="法隆寺は、太子が建てたままの寺。" captions={c} from={0} startMs={73385} endMs={77513}>
+				<RecapCard n={16} q="法隆寺は、太子が建てたまま" v="refuted" />
+			</Beat>
+			<Beat name="五重塔の心柱は、焼ける前の木。立" captions={c} from={0} startMs={77513} endMs={81833}>
+				<RecapCard n={17} q="心柱は、焼ける前の木" v="proven" />
+			</Beat>
+			<Beat name="母と妃と太子は、2か月のうちに相" captions={c} from={0} startMs={81833} endMs={87219}>
+				<RecapCard n={18} q="母と妃と太子が、相次いで亡くなった" v="pending" />
+			</Beat>
+			<Beat name="太子の一族は、20年ほどで滅んだ" captions={c} from={0} startMs={87219} endMs={91475}>
+				<RecapCard n={19} q="太子の一族は、20年ほどで滅んだ" v="proven" />
+			</Beat>
+			<Beat name="太子の墓には、3人が眠っている。" captions={c} from={0} startMs={91475} endMs={95977}>
+				<RecapCard n={20} q="太子の墓には、3人が眠る" v="insufficient" />
+			</Beat>
+			<Beat name="太子は、未来を予言していた。証拠" captions={c} from={0} startMs={95977} endMs={99998}>
+				<RecapCard n={21} q="太子は、未来を予言していた" v="insufficient" />
+			</Beat>
+			<Beat name="太子は、亡くなってすぐ、観音の化" captions={c} from={0} startMs={99998} endMs={105395}>
+				<RecapCard n={22} q="亡くなってすぐ、観音の化身に" v="refuted" />
+			</Beat>
+			<Beat name="金堂の壁画は、火事で失われ、20" captions={c} from={0} startMs={105395} endMs={111849}>
+				<RecapCard n={23} q="金堂の壁画は、火事で失われた" v="proven" />
+			</Beat>
+			<Beat name="聖徳太子は、いまも祈られている。" captions={c} from={0} startMs={111849} endMs={116766}>
+				<RecapCard n={24} q="聖徳太子は、いまも祈られている" v="proven" />
+			</Beat>
+	</SceneFrame>
+);

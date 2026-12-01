@@ -1,4 +1,4 @@
-"""public/photos/credits.json から src/data/photos.ts を作る（諏訪大社判決）。
+"""public/photos/credits.json から src/data/photos.ts を作る（聖徳太子判決）。
   python3 scripts/gen_photos.py
 説明（desc）は写真リストを作ったときの表（scripts/photo-desc.json）を使う。"""
 import json, re
@@ -6,12 +6,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 cr = json.loads((ROOT / 'public/photos/credits.json').read_text())
-desc = json.loads((ROOT / 'scripts/photo-desc.json').read_text())
+_d = ROOT / 'scripts/photo-desc.json'
+desc = json.loads(_d.read_text()) if _d.exists() else {}
 # 縦長・極端な横長・地図は全体を見せる（contain）。人物の顔がある写真と地図は、テロップを下に置く
-CONTAIN = {'c10-sanagi-bells', 'c16-kajikimen', 'c15-onie-pillar'}
+CONTAIN = set()
 # 明るい地図は、夜の画面に合うよう色を反転させる
 FILTER = {}
-FACE = set(json.loads((ROOT / 'scripts/photo-face.json').read_text()))
+_f = ROOT / 'scripts/photo-face.json'
+FACE = set(json.loads(_f.read_text())) if _f.exists() else set()
 lines = []
 for pid, c in cr.items():
     w, h = c.get('size', [1, 1])

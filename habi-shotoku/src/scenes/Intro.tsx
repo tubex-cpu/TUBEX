@@ -1,124 +1,97 @@
-import {Beat} from '../components/Beat';
-import {Stage} from '../components/Cinema';
-import {Cards, Figures, TimeBar} from '../components/IzumoKit';
-import {BigYears} from '../components/SokushinArt';
-import {GodAtLakeshore, GodCrossingIce, PowerContest, PriestAtDawn, Takeminakata} from '../components/SuwaFigures';
-import {IceRidgeRise, Land} from '../components/SuwaLand';
-import {ChildGod, IconCount} from '../components/SuwaStory';
+import {Beat, Shots} from '../components/Beat';
+import {HiddenRecordsGap, MonksFear} from '../components/ShotokuArt';
+import {InkWord, NumberShot, Quote, YearMark} from '../components/ShotokuKit';
+import {P, ReliefMap} from '../components/IzumoMap';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {introCaptions as c} from '../data/captions';
 
-// Intro（素材はすべてこの場面だけで使う。scripts/gen_scenes_suwa.py が作る）
-export const Intro = () => {
-	return (
-		<SceneFrame captions={c} voice="Intro" >
-			<Beat name="本殿が、ない" captions={c} from={0} to={0}>
-				<Photo id="open-honmiya-heihaiden" move="in" />
+// Intro（scripts/gen_scenes_shotoku.py が scripts/shotoku_spec.py から作る。手で直さない）
+export const Intro = () => (
+	<SceneFrame captions={c} voice="Intro">
+			<Beat name="明治17年、1884年の夏。奈良" captions={c} from={0} startMs={0} endMs={6889}>
+				<YearMark year={1884} text={"奈良・斑鳩の法隆寺"} sub={"明治17年の夏"} />
 			</Beat>
-			<Beat name="神の体とされたのは？" captions={c} from={1} to={1}>
-				<Stage>
-					<ChildGod variant='night' />
-				</Stage>
+			<Beat name="八角形のお堂、夢殿の扉の前で、僧" captions={c} from={0} startMs={6889} endMs={12809}>
+				<Photo id="yumedono-1" move="in" />
+				<Emphasis text={"扉の奥に、[何]が？"} variant="stamp" />
 			</Beat>
-			<Beat name="75頭分の鹿の頭" captions={c} from={2} to={2}>
-				<Stage>
-					<IconCount n={75} kind='deer' unit='頭分' label='春の祭りに供えられた鹿の頭' />
-				</Stage>
+			<Beat name="この扉を開ければ、災いが起こる。" captions={c} from={0} startMs={12809} endMs={18505}>
+				<MonksFear />
+				<Emphasis text={"開ければ[災い]が起こる"} variant="type" />
 			</Beat>
-			<Beat name="何が祀られてきたのか" captions={c} from={3} to={3}>
-				<Stage>
-					<Land sky='morning' clouds={4} mtns={[{y: 560, amp: 180, seed: 'lm'}, {y: 610, amp: 40, seed: 'lm2', n: 26}]} lake={{top: 612}} shrine={{x: 1560, y: 900, s: 0.8}} shore='right' fog birds={6} move='left' />
-				</Stage>
-				<Emphasis text={"いったい諏訪には\n[何が]祀られてきたのか"} variant="band" />
+			<Beat name="それでも、国から調査を頼まれてい" captions={c} from={0} startMs={18505} endMs={26931}>
+				<Shots>
+					<Photo id="fenollosa" move="in" />
+					<Photo id="okakura" move="in" />
+				</Shots>
 			</Beat>
-			<Beat name="諏訪大社に祀られる神" captions={c} from={4} to={4}>
-				<Stage>
-					<Takeminakata />
-				</Stage>
+			<Beat name="中にあったのは、白い木綿の布で、" captions={c} from={0} startMs={26931} endMs={33438}>
+				<Quote src={"フェノロサの記録"} text={"白い木綿の布で／ぐるぐると巻かれた／人の背丈ほどの何か"} />
 			</Beat>
-			<Beat name="1300年前の古事記" captions={c} from={5} to={5}>
-				<Stage>
-					<BigYears value={1300} unit='年前' caption='古事記が書かれたのは712年' tone='ink' />
-				</Stage>
+			<Beat name="布の長さは、およそ450メートル" captions={c} from={0} startMs={33438} endMs={40617}>
+				<NumberShot to={450} unit={"メートル"} caption={"仏を巻いていた布の長さ"} />
 			</Beat>
-			<Beat name="負けて逃げてきた神？" captions={c} from={6} to={6}>
-				<Stage>
-					<PowerContest />
-				</Stage>
-				<Emphasis text={"負けて[逃げてきた]神？"} variant="slide" delay={196} />
+			<Beat name="飛鳥時代の仏像、救世観音。法隆寺" captions={c} from={0} startMs={40617} endMs={49150}>
+				<Shots>
+					<Photo id="guze-1910-2" move="up" />
+					<Photo id="guze-1910-2" move="in" crop={[50, 18, 2.0]} />
+				</Shots>
 			</Beat>
-			<Beat name="その神が、戦の神に？" captions={c} from={7} to={7}>
-				<Photo id="open-shingen-print" move="up" />
+			<Beat name="いま、この仏像は、日本に実在する" captions={c} from={0} startMs={49150} endMs={55838}>
+				<InkWord word={"特級呪物"} sub={"日本に実在する？"} hue="#ff9b5e" />
 			</Beat>
-			<Beat name="全国に" captions={c} from={8} to={8}>
-				<Stage>
-					<Figures figs={[{value: '約1万社', label: '諏訪の神を祀る神社', accent: true}]} tone='shrine' />
-				</Stage>
+			<Beat name="なぜ人々は、この仏を布で巻き、封" captions={c} from={0} startMs={55838} endMs={63881}>
+				<Shots>
+					<HiddenRecordsGap />
+					<InkWord word={"理由を書いた記録は、ない"} />
+				</Shots>
+				<Emphasis text={"なぜ[封じた]のか"} variant="slide" />
 			</Beat>
-			<Beat name="同じ国譲りの話なのに" captions={c} from={9} to={9}>
-				<Stage>
-					<Cards cards={[{head: '古事記', body: '国譲りに\n登場する'}, {head: '日本書紀', body: '名前が\n一度も出てこない？', tone: 'red'}]} tone='night' size={48} height={340} top={360} />
-				</Stage>
+			<Beat name="そして、この仏の姿のもとになった" captions={c} from={0} startMs={63881} endMs={69737}>
+				<Photo id="toubon-kano" move="in" />
 			</Beat>
-			<Beat name="2026年2月4日 立春の朝" captions={c} from={10} to={10}>
-				<Stage>
-					<Land sky='dawn' sun={[1300, 400]} clouds={3} mtns={[{y: 600, amp: 230, seed: 'yt', snow: true}, {y: 660, amp: 50, seed: 'yt2', n: 30}]} lake={{top: 660, frozen: true}} town={{y: 664, x0: 0, x1: 820, lights: true}} move='in' />
-				</Stage>
+			<Beat name="1万円札の顔として、誰もが知って" captions={c} from={0} startMs={69737} endMs={74355}>
+				<InkWord word={"一万円札の顔"} />
 			</Beat>
-			<Beat name="湖のほとりの宮司" captions={c} from={11} to={11}>
-				<Stage>
-					<PriestAtDawn />
-				</Stage>
+			<Beat name="ところが、生きていたころ、聖徳太" captions={c} from={0} startMs={74355} endMs={80051}>
+				<InkWord word={"聖徳太子"} sub={"生きていたころの記録に、この名はない"} vertical />
 			</Beat>
-			<Beat name="今年も、現れなかった" captions={c} from={12} to={12}>
-				<Stage>
-					<Land sky='snowy' mtns={[{y: 520, amp: 170, seed: 'aw', snow: true}]} lake={{top: 540, frozen: true, ridge: 'ghost', path: 1}} snow={90} shore='full' move='out' />
-				</Stage>
-				<Emphasis text={"今年も[御神渡り]は\n現れなかった"} variant="slide" />
+			<Beat name="中国の歴史書は、このころの倭の王" captions={c} from={0} startMs={80051} endMs={89801}>
+				<Shots>
+					<Quote src={"隋書"} text={"倭の王には／妻がいる"} tone="stone" />
+					<ReliefMap view="eastasia" pins={[{at: P.choan, name: "隋", big: true, t: 12}, {at: P.asuka, name: "倭", t: 26}]} />
+				</Shots>
 			</Beat>
-			<Beat name="御神渡り" captions={c} from={13} to={13}>
-				<Stage>
-					<IceRidgeRise sky='overcast' seed='op' />
-				</Stage>
+			<Beat name="日本書紀は、太子が出会った不思議" captions={c} from={0} startMs={89801} endMs={98334}>
+				<Shots>
+					<Quote src={"日本書紀"} text={"墓を開くと／遺体は消えていた"} />
+					<InkWord word={"衣だけが、残っていた"} />
+				</Shots>
 			</Beat>
-			<Beat name="湖を渡る神" captions={c} from={14} to={14}>
-				<Stage>
-					<GodCrossingIce />
-				</Stage>
+			<Beat name="そして、建て直されたはずの法隆寺" captions={c} from={0} startMs={98334} endMs={107507}>
+				<Shots>
+					<Photo id="chumon-pagoda" move="in" />
+					<NumberShot to={76} unit={"年前"} caption={"寺が焼ける前に切られた木"} />
+				</Shots>
+				<Emphasis text={"焼ける[76年]も前の木"} variant="band" />
 			</Beat>
-			<Beat name="室町時代の記録に並んだ" captions={c} from={15} to={15}>
-				<Stage>
-					<BigYears value={8} unit='季' caption='御神渡りが現れない冬' tone='sea' />
-				</Stage>
+			<Beat name="それを明らかにしたのは、木の年輪" captions={c} from={0} startMs={107507} endMs={114046}>
+				<InkWord word={"年輪"} sub={"切られた年を、1年単位で割り出す"} />
 			</Beat>
-			<Beat name="渡れなくなった神とは" captions={c} from={16} to={16}>
-				<Stage>
-					<GodAtLakeshore />
-				</Stage>
-				<Emphasis text={"湖を渡れなくなった神は\n[何者]なのか"} variant="type" delay={30} />
+			<Beat name="さらに2026年。焼けた法隆寺の" captions={c} from={0} startMs={114046} endMs={123390}>
+				<Shots>
+					<YearMark year={2026} text={"焼けた壁画の色が、よみがえる"} from={1935} />
+					<InkWord word={"90年前の、ガラスの写真"} />
+				</Shots>
 			</Beat>
-			<Beat name="手がかりは、湖そのものに" captions={c} from={17} to={17}>
-				<Stage>
-					<Land sky='night' moon={[1500, 180]} stars mtns={[{y: 560, amp: 150, seed: 'nl'}]} lake={{top: 600, frozen: true, ridge: 'crack', path: 2}} town={{y: 602, x0: 200, x1: 1700, lights: true}} move='in' />
-				</Stage>
+			<Beat name="封印された仏と、1万円札の偉人。" captions={c} from={0} startMs={123390} endMs={132166}>
+				<Shots>
+					<Photo id="guze-1910-2" move="out" crop={[50, 12, 2.6]} />
+					<Photo id="toubon-kano" move="in" crop={[50, 28, 1.9]} />
+				</Shots>
+				<Emphasis text={"[最新の技術]が残した手がかり"} variant="stamp" />
 			</Beat>
-			<Beat name="室町時代からの記録" captions={c} from={18} to={18}>
-				<Stage>
-					<TimeBar stops={[{label: '1443年', sub: '書き継がれた記録'}, {label: '580年あまり', sub: '神職たちが残す'}, {label: '2026年', sub: '8季続けて現れず', accent: true}]} tone='sea' />
-				</Stage>
-			</Beat>
-			<Beat name="浮かび上がった結果は？" captions={c} from={19} to={19}>
-				<Stage>
-					<Cards cards={[{head: '統計の手法', body: '海外の\n科学者たちが分析'}, {head: '世界的な科学誌', body: '2016年に\n発表', tone: 'red'}]} tone='night' size={48} height={340} top={360} />
-				</Stage>
-			</Beat>
-			<Beat name="出雲から逃げてきた神は、何者だったのか" captions={c} from={20}>
-				<Stage>
-					<Land sky='dusk' mtns={[{y: 640, amp: 300, seed: 'yr', snow: true, n: 10}, {y: 820, amp: 80, seed: 'yr2'}]} figs={[{kind: 'deity', x: 960, y: 1010, s: 0.55}]} shore='full' snow={40} move='up' />
-				</Stage>
-			</Beat>
-		</SceneFrame>
-	);
-};
+	</SceneFrame>
+);

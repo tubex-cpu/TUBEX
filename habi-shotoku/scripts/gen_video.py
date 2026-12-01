@@ -1,14 +1,14 @@
-"""諏訪大社判決：本編（src/HabiSuwaVideo.tsx）とコンポジション一覧（src/Root.tsx）を作る。
+"""聖徳太子判決：本編（src/HabiShotokuVideo.tsx）とコンポジション一覧（src/Root.tsx）を作る。
   python3 scripts/gen_video.py
 場面の並びは scripts/build-voice.py の IDS、場面名は scripts/script.txt の見出し。"""
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ids = eval(re.search(r'IDS = (\[.*?\])', (ROOT / 'scripts/build-voice.py').read_text(), re.S).group(1))
+ids = eval(re.search(r'^IDS = (.*)$', (ROOT / 'scripts/build-voice.py').read_text(), re.M).group(1))
 heads = [l[5:] for l in (ROOT / 'scripts/script.txt').read_text().splitlines() if l.startswith('0:00 ')]
 assert len(ids) == len(heads), (len(ids), len(heads))
-MID, LATE = 'Clue10Moriyake', 'Clue21Onbashira'
+MID, LATE = 'Clue9', 'Clue17'
 
 imp = '\n'.join(f"import {{{s}}} from './scenes/{s}';" for s in sorted(ids))
 seq = []
@@ -28,7 +28,7 @@ import {{sceneDurations as d, TRANSITION_FRAMES as T}} from './data/timeline';
 
 const BGM_VOLUME = 0.12;
 
-// BGMの区間：前半（冒頭〜第9の手がかり）、中盤（第10〜第20の手がかり）、後半（第21の手がかり〜締め）。scripts/gen_video.py が作る
+// BGMの区間：前半（冒頭〜第8の手がかり）、中盤（第9〜第16の手がかり）、後半（第17の手がかり〜締め）。scripts/gen_video.py が作る
 export const midStart = {mid};
 export const lateStart = {late};
 
@@ -36,39 +36,39 @@ export const lateStart = {late};
 const fadeVolume = (length: number, fps: number) => (f: number) =>
 	BGM_VOLUME * interpolate(f, [0, 2 * fps, length - 2 * fps, length], [0, 1, 1, 0], {{extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}});
 
-// ハビ判事：諏訪大社判決（本編）。シーンの長さは scripts/build-voice.py がナレーション音声から計算する
-export const HabiSuwaVideo = () => {{
+// ハビ判事：聖徳太子判決（本編）。シーンの長さは scripts/build-voice.py がナレーション音声から計算する
+export const HabiShotokuVideo = () => {{
 	const {{fps, durationInFrames}} = useVideoConfig();
 	return (
 		<>
 			<TransitionSeries>
 {chr(10).join(seq)}
 			</TransitionSeries>
-			<Audio name="BGM 前半「湖」" src={{staticFile('bgm/bgm1-mizuumi.mp3')}} durationInFrames={{midStart + fps}} volume={{fadeVolume(midStart + fps, fps)}} premountFor={{fps}} />
-			<Audio name="BGM 中盤「社」" src={{staticFile('bgm/bgm2-yashiro.mp3')}} from={{midStart - fps}} durationInFrames={{lateStart - midStart + 2 * fps}} volume={{fadeVolume(lateStart - midStart + 2 * fps, fps)}} premountFor={{fps}} />
-			<Audio name="BGM 後半「御神渡り」" src={{staticFile('bgm/bgm3-omiwatari.mp3')}} from={{lateStart - fps}} durationInFrames={{durationInFrames - lateStart + fps}} volume={{fadeVolume(durationInFrames - lateStart + fps, fps)}} premountFor={{fps}} />
+			<Audio name="BGM 前半「斑鳩」" src={{staticFile('bgm/bgm1-ikaruga.mp3')}} durationInFrames={{midStart + fps}} volume={{fadeVolume(midStart + fps, fps)}} premountFor={{fps}} />
+			<Audio name="BGM 中盤「夢殿」" src={{staticFile('bgm/bgm2-yumedono.mp3')}} from={{midStart - fps}} durationInFrames={{lateStart - midStart + 2 * fps}} volume={{fadeVolume(lateStart - midStart + 2 * fps, fps)}} premountFor={{fps}} />
+			<Audio name="BGM 後半「天寿国」" src={{staticFile('bgm/bgm3-tenjukoku.mp3')}} from={{lateStart - fps}} durationInFrames={{durationInFrames - lateStart + fps}} volume={{fadeVolume(durationInFrames - lateStart + fps, fps)}} premountFor={{fps}} />
 		</>
 	);
 }};
 """
-(ROOT / 'src/HabiSuwaVideo.tsx').write_text(video)
+(ROOT / 'src/HabiShotokuVideo.tsx').write_text(video)
 comps = '\n'.join(f'\t\t\t<Composition id="{s}" component={{{s}}} durationInFrames={{d.{s}}} fps={{30}} width={{1920}} height={{1080}} />' for s in ids)
 root = f"""import {{AbsoluteFill, Composition, Folder}} from 'remotion';
-import {{HabiSuwaVideo}} from './HabiSuwaVideo';
+import {{HabiShotokuVideo}} from './HabiShotokuVideo';
 import {{sceneDurations as d, TOTAL_FRAMES}} from './data/timeline';
 {imp}
 
 // 確認版用の720p（1920×1080の画面をそのまま縮小）
-const HabiSuwa720 = () => (
+const HabiShotoku720 = () => (
 	<AbsoluteFill style={{{{width: 1920, height: 1080, transform: 'scale(0.6666667)', transformOrigin: 'top left'}}}}>
-		<HabiSuwaVideo />
+		<HabiShotokuVideo />
 	</AbsoluteFill>
 );
 
 export const RemotionRoot: React.FC = () => (
 	<>
-		<Composition id="HabiSuwa" component={{HabiSuwaVideo}} durationInFrames={{TOTAL_FRAMES}} fps={{30}} width={{1920}} height={{1080}} />
-		<Composition id="HabiSuwa720" component={{HabiSuwa720}} durationInFrames={{TOTAL_FRAMES}} fps={{30}} width={{1280}} height={{720}} />
+		<Composition id="HabiShotoku" component={{HabiShotokuVideo}} durationInFrames={{TOTAL_FRAMES}} fps={{30}} width={{1920}} height={{1080}} />
+		<Composition id="HabiShotoku720" component={{HabiShotoku720}} durationInFrames={{TOTAL_FRAMES}} fps={{30}} width={{1280}} height={{720}} />
 		<Folder name="Scenes">
 {comps}
 		</Folder>

@@ -10,6 +10,9 @@ type Props = {
 	readonly from: number;
 	// この字幕の終わりまで表示（省略時はシーンの最後まで）
 	readonly to?: number;
+	// 字幕の番号ではなく、時刻（ミリ秒）で区切るとき（scripts/gen_scenes_shotoku.py が使う）
+	readonly startMs?: number;
+	readonly endMs?: number;
 	readonly children: React.ReactNode;
 };
 
@@ -37,13 +40,15 @@ const BeatFade: React.FC<{readonly duration: number; readonly children: React.Re
 };
 
 // ナレーションの字幕番号に合わせて、画面中央のビジュアルを切り替える
-export const Beat: React.FC<Props> = ({name, captions, from, to, children}) => {
+export const Beat: React.FC<Props> = ({name, captions, from, to, startMs, endMs, children}) => {
 	const {fps, durationInFrames} = useVideoConfig();
-	const start = Math.max(0, Math.round((captions[from].startMs / 1000) * fps) - 6);
+	const start = startMs !== undefined ? Math.max(0, Math.round((startMs / 1000) * fps)) : Math.max(0, Math.round((captions[from].startMs / 1000) * fps) - 6);
 	const end =
-		to === undefined
-			? durationInFrames
-			: Math.round(((captions[to].endMs + 300) / 1000) * fps);
+		endMs !== undefined
+			? Math.min(durationInFrames, Math.round((endMs / 1000) * fps) + FADE)
+			: to === undefined
+				? durationInFrames
+				: Math.round(((captions[to].endMs + 300) / 1000) * fps);
 	const duration = Math.max(1, end - start);
 
 	return (

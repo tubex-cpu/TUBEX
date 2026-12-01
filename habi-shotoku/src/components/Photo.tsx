@@ -11,10 +11,12 @@ type Props = {
 	// カメラの動き（in: 寄る / out: 引く / left・right: 横に流す / up・down: 縦に流す / scroll: 横長の絵巻を端から端までたどる）
 	readonly move?: 'in' | 'out' | 'left' | 'right' | 'up' | 'down' | 'scroll';
 	readonly label?: string;
+	// 寄りの画：[横%, 縦%, 倍率]。写真の一部に寄って、別のカットとして見せる
+	readonly crop?: readonly [number, number, number];
 };
 
 // 実写真：映画のように色を整え、ビートの長さいっぱいを使ってゆっくりカメラを動かす（出典は概要欄に載せ、画面には出さない）
-export const Photo: React.FC<Props> = ({id, children, move = 'in', label}) => {
+export const Photo: React.FC<Props> = ({id, children, move = 'in', label, crop}) => {
 	const frame = useCurrentFrame();
 	const length = useBeatLength();
 	const photo = photos[id];
@@ -25,7 +27,17 @@ export const Photo: React.FC<Props> = ({id, children, move = 'in', label}) => {
 	const src = staticFile(`photos/${photo.file}`);
 	const grade = photo.filter ?? 'contrast(1.08) saturate(0.88) brightness(0.94)';
 	let body: React.ReactNode;
-	if (move === 'scroll') {
+	if (crop) {
+		const [cx, cy, z] = crop;
+		const zz = z * (move === 'out' ? 1.08 - 0.08 * t : 1 + 0.08 * t);
+		const dx = move === 'left' ? 40 - 80 * t : move === 'right' ? -40 + 80 * t : 0;
+		body = (
+			<Img
+				src={src}
+				style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${cx}% ${cy}%`, transformOrigin: `${cx}% ${cy}%`, filter: grade, scale: String(zz), translate: `${dx}px 0px`}}
+			/>
+		);
+	} else if (move === 'scroll') {
 		// 横長の絵巻：高さいっぱいに置き、左から右へたどる
 		body = (
 			<AbsoluteFill style={{overflow: 'hidden'}}>
