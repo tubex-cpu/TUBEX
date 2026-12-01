@@ -1,158 +1,137 @@
 // scripts/build-voice.py で自動生成。手で編集しないこと。
 import type {Caption} from '@remotion/captions';
 
-// 0:00 謎の先出し（3662フレーム）
+// 0:00 謎の先出し（3965フレーム）
 export const introCaptions: Caption[] = [
   {
-    "text": "諏訪大社の三つの宮には、神をまつる本殿がない。",
+    "text": "明治17年、1884年の夏。奈良、斑鳩の法隆寺。",
     "startMs": 500,
-    "endMs": 4084,
+    "endMs": 6559,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "かつて、この神の体とされたのは、幼い男の子だった。",
-    "startMs": 4564,
-    "endMs": 8927,
+    "text": "八角形のお堂、夢殿の扉の前で、僧侶たちが顔色を変えていた。",
+    "startMs": 7039,
+    "endMs": 12479,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "そして春の祭りには、75頭分の鹿の頭が供えられたと伝えられる。",
-    "startMs": 9407,
-    "endMs": 14505,
+    "text": "この扉を開ければ、災いが起こる。寺では、そう信じられてきた。",
+    "startMs": 12959,
+    "endMs": 18175,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "いったい、諏訪には、何が祀られてきたのか。",
-    "startMs": 14985,
-    "endMs": 18388,
+    "text": "それでも、国から調査を頼まれていたアメリカ人、フェノロサと、若き岡倉天心は、扉を開けさせた。",
+    "startMs": 18655,
+    "endMs": 26601,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪大社に祀られる神、建御名方神。",
-    "startMs": 18868,
-    "endMs": 22089,
+    "text": "中にあったのは、白い木綿の布で、ぐるぐると巻かれた、人の背丈ほどの何か。",
+    "startMs": 27081,
+    "endMs": 33108,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "1300年前の古事記には、この神が、戦いに負けて逃げてきた神として書かれている。",
-    "startMs": 22569,
-    "endMs": 28553,
+    "text": "布の長さは、およそ450メートル。ほどいていくと、金色に光る顔が現れた。",
+    "startMs": 33588,
+    "endMs": 40287,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "出雲の国譲りで、天の神の使いに力比べを挑み、投げ飛ばされ、諏訪の湖まで追いつめられて、命ごいをした神だ。",
-    "startMs": 29033,
-    "endMs": 37993,
+    "text": "飛鳥時代の仏像、救世観音。法隆寺が、聖徳太子の等身の姿として伝えてきた、秘仏だ。",
+    "startMs": 40767,
+    "endMs": 48820,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "ところが、その負けた神が、のちに武士たちがこぞって祈る、戦の神になった。",
-    "startMs": 38473,
-    "endMs": 43988,
+    "text": "いま、この仏像は、日本に実在する「特級呪物」とまで呼ばれている。",
+    "startMs": 49300,
+    "endMs": 55508,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪の神を祀る神社は、いま全国に約1万社あるという。",
-    "startMs": 44468,
-    "endMs": 48692,
+    "text": "なぜ人々は、この仏を布で巻き、封じたのか。その理由を書いた記録は、ひとつも見つかっていない。",
+    "startMs": 55988,
+    "endMs": 63551,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "しかも、同じ国譲りの話を書いた日本書紀には、この神の名前が一度も出てこない。",
-    "startMs": 49172,
-    "endMs": 55231,
+    "text": "そして、この仏の姿のもとになった聖徳太子とは、何者だったのか。",
+    "startMs": 64031,
+    "endMs": 69407,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "2026年2月4日、立春の朝。長野県、諏訪湖。",
-    "startMs": 55711,
-    "endMs": 60831,
+    "text": "1万円札の顔として、誰もが知っている聖徳太子。",
+    "startMs": 69887,
+    "endMs": 74025,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "湖のほとりに立った神社の宮司が、静かに告げた。",
-    "startMs": 61311,
-    "endMs": 64927,
+    "text": "ところが、生きていたころ、聖徳太子と呼ばれた記録は、ひとつもない。",
+    "startMs": 74505,
+    "endMs": 79721,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "今年も、御神渡りは現れなかった。",
-    "startMs": 65407,
-    "endMs": 68095,
+    "text": "中国の歴史書は、このころの倭の王を、妻を持つ男の王として書いている。だが、そのとき日本の天皇は、女性だった。",
+    "startMs": 80201,
+    "endMs": 89471,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "御神渡り。真冬の諏訪湖に張った氷が、ごう音とともに裂けてせり上がり、湖を横切る氷の道になる。",
-    "startMs": 68575,
-    "endMs": 76180,
+    "text": "日本書紀は、太子が出会った不思議な男の墓を開けると、遺体が消え、衣だけが残っていた、と書いている。",
+    "startMs": 89951,
+    "endMs": 98004,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "それは、湖の南に祀られた男の神が、北に祀られた女の神のもとへ通った跡だと、言い伝えられてきた。",
-    "startMs": 76660,
-    "endMs": 84703,
+    "text": "そして、建て直されたはずの法隆寺の五重塔。その中心の柱は、寺が焼ける76年も前に切られた木だった。",
+    "startMs": 98484,
+    "endMs": 107177,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "その道が現れない冬が、これで8季続いた。室町時代の記録に残る、最も長い記録に並んだのだ。",
-    "startMs": 85183,
-    "endMs": 92681,
+    "text": "それを明らかにしたのは、木の年輪から、切られた年を1年単位で割り出す技術だ。",
+    "startMs": 107657,
+    "endMs": 113716,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "では、湖を渡れなくなった、その男の神とは、何者なのか。",
-    "startMs": 93161,
-    "endMs": 98175,
+    "text": "さらに2026年。焼けた法隆寺の壁画の色が、90年前のガラスの写真から、デジタルの技術でよみがえった。",
+    "startMs": 114196,
+    "endMs": 123060,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "その手がかりは、湖そのものにあった。",
-    "startMs": 98655,
-    "endMs": 101407,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神職たちが、室町時代から580年あまり書き継いできた、御神渡りの記録。",
-    "startMs": 101887,
-    "endMs": 107871,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その記録を、海外の科学者たちが統計の手法で分析し、世界的な科学誌に発表すると、驚くべき結果が浮かび上がった。",
-    "startMs": 108351,
-    "endMs": 117375,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "出雲から逃げてきた神は、何者だったのか。",
-    "startMs": 117855,
-    "endMs": 120841,
+    "text": "封印された仏と、1万円札の偉人。その正体に、最新の技術が残した手がかりから迫る。",
+    "startMs": 123540,
+    "endMs": 130953,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 ハビ判事登場（923フレーム）
+// 0:00 ハビ判事登場（1315フレーム）
 export const judgeEntranceCaptions: Caption[] = [
   {
     "text": "こんばんは。閉園後の法廷にようこそ。ハビ判事です。",
@@ -162,3278 +141,2726 @@ export const judgeEntranceCaptions: Caption[] = [
     "confidence": null
   },
   {
-    "text": "今夜は、日本中に分社を持ちながら、謎に包まれた神社、諏訪大社に挑む。",
+    "text": "その席に座るのは、画面の前の、あなただ。",
     "startMs": 5097,
-    "endMs": 10932,
+    "endMs": 8543,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "今夜の問いは、これだ。",
-    "startMs": 11412,
-    "endMs": 13172,
+    "startMs": 9023,
+    "endMs": 10783,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "出雲から逃げてきた神は、何者だったのか。",
-    "startMs": 13652,
-    "endMs": 16639,
+    "text": "布で封じられた仏のモデル、聖徳太子とは、何者だったのか。",
+    "startMs": 11263,
+    "endMs": 15935,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "古い書物と、神社の記録と、湖の氷の記録をもとに、手がかりを、ひとつずつたどっていく。",
-    "startMs": 17119,
-    "endMs": 24543,
+    "text": "古い歴史書と、仏像に刻まれた文字と、木の年輪をもとに、手がかりを、ひとつずつ裁いていく。",
+    "startMs": 16415,
+    "endMs": 23764,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "最初の手がかりは、すべての始まり、古事記の国譲りの場面だ。",
-    "startMs": 25023,
-    "endMs": 29556,
+    "text": "判決は、4つ。立証、証拠不十分、反証あり、そして、審理継続。",
+    "startMs": 24244,
+    "endMs": 31423,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "答えの出ない謎は、裁判員たちと、あなたに、評議してもらう。",
+    "startMs": 31903,
+    "endMs": 36724,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "最初の手がかりは、すべての始まり、夢殿の扉が開かれた、あの日だ。",
+    "startMs": 37204,
+    "endMs": 42612,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 第1の手がかり 諏訪の神は、国譲りで負けて逃げてきた神？（3345フレーム）
-export const clue1KuniyuzuriCaptions: Caption[] = [
+// 0:00 第1の手がかり 救世観音は、布で巻かれて封印されていた？（2823フレーム）
+export const clue1Captions: Caption[] = [
   {
-    "text": "古事記は、712年にまとめられた、現存する日本で最も古い歴史書だ。",
+    "text": "夢殿は、法隆寺の東の奥に建つ、八角形のお堂だ。国宝に指定されている。",
     "startMs": 500,
-    "endMs": 6164,
+    "endMs": 7039,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "その上巻に、国譲りと呼ばれる場面がある。",
-    "startMs": 6644,
-    "endMs": 9769,
+    "text": "奈良時代の739年ごろ、行信という僧が、聖徳太子の住まいだった斑鳩宮の跡に、このお堂を建てた、と寺の記録は伝える。",
+    "startMs": 7519,
+    "endMs": 17855,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "天の神々は、地上の国を治めていた大国主神に、国を譲るよう求め、使いとして建御雷神を出雲へ送った。",
-    "startMs": 10249,
-    "endMs": 19071,
+    "text": "昭和のはじめの修理では、お堂の下から、飛鳥時代の建物の柱の跡が見つかり、ここが太子の宮の跡だと確かめられた。",
+    "startMs": 18335,
+    "endMs": 27369,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "大国主神は、自分の子どもたちに答えさせた。兄の事代主神は、すぐに国を譲ることを受け入れた。",
-    "startMs": 19551,
-    "endMs": 27241,
+    "text": "その夢殿の本尊が、救世観音だ。",
+    "startMs": 27849,
+    "endMs": 30825,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "そこへ、もう一人の子、建御名方神が、千人がかりでやっと動くような大岩を、手の先で持ち上げながら現れる。",
-    "startMs": 27721,
-    "endMs": 36361,
+    "text": "飛鳥時代、7世紀につくられた、クスノキの一本の木から彫り出した像で、全身に金箔がはられている。高さは、およそ179センチ。",
+    "startMs": 31305,
+    "endMs": 41951,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "「誰だ、わが国に来て、こそこそと話をしているのは。ならば、力くらべをしよう」。",
-    "startMs": 36841,
-    "endMs": 43071,
+    "text": "国の観光の解説文は、1884年に、フェノロサと岡倉天心が、僧侶たちの厳しい警告にもかかわらず、その封印を解いた、と書いている。",
+    "startMs": 42431,
+    "endMs": 54175,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "建御名方神は、建御雷神の手をつかんだ。すると、その手は氷の柱に変わり、さらに剣の刃に変わった。",
-    "startMs": 43551,
-    "endMs": 51849,
+    "text": "フェノロサが書き残したところによれば、像は、立ったまま、500ヤード、およそ450メートルもの木綿の布で巻かれていた。",
+    "startMs": 54655,
+    "endMs": 63839,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "恐れた建御名方神が手を引くと、今度は建御雷神が、その手を若い葦をつかむように握りつぶし、投げ飛ばした。",
-    "startMs": 52329,
-    "endMs": 60756,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "建御名方神は逃げ出した。建御雷神は追いかけ、科野の国の、すわの海まで追いつめた。",
-    "startMs": 61236,
-    "endMs": 68255,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "殺されそうになった建御名方神は、こう申し出た。",
-    "startMs": 68735,
-    "endMs": 72276,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "「恐れ入りました。殺さないでください。この地を除いては、ほかの所へは行きません」。",
-    "startMs": 72756,
-    "endMs": 78612,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "「父の大国主神の言葉にも、兄の事代主神の言葉にも背きません。この国は、天の神の御子に献上します」。",
-    "startMs": 79092,
-    "endMs": 87743,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "科野は、いまの長野県。すわの海は、諏訪湖のことだと考えられている。",
-    "startMs": 88223,
-    "endMs": 93716,
+    "text": "布をほどき終えたときのことを、フェノロサは、こう書いている。驚くべき、世界にふたつとない彫像が、たちまち目の前に現れた、と。",
+    "startMs": 64319,
+    "endMs": 74249,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 94196,
-    "endMs": 95625,
+    "startMs": 74729,
+    "endMs": 76159,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "正しい。",
-    "startMs": 96105,
-    "endMs": 96745,
+    "text": "立証。",
+    "startMs": 76639,
+    "endMs": 77268,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "古事記の建御名方神は、力くらべに負けて諏訪まで逃げ、そこから出ないと誓った神として描かれている。",
-    "startMs": 97225,
-    "endMs": 104127,
+    "text": "救世観音は、長く扉の奥に閉ざされ、布で巻かれていた。明治に、僧侶たちの反対を押して、その布がほどかれた。",
+    "startMs": 77748,
+    "endMs": 86473,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "では、同じ時代に書かれた、もう一つの歴史書は、この神をどう書いているのか。",
-    "startMs": 104607,
-    "endMs": 110292,
+    "text": "では、この仏は、いったいどれほどの長いあいだ、人の目から隠されていたのか。",
+    "startMs": 86953,
+    "endMs": 92873,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 第2の手がかり 日本書紀にも、建御名方神の国譲りが書かれている？（2969フレーム）
-export const clue2ShokiCaptions: Caption[] = [
+// 0:00 第2の手がかり 救世観音は、200年以上、誰も見ていなかった？（2286フレーム）
+export const clue2Captions: Caption[] = [
   {
-    "text": "古事記の8年後、720年にまとめられたのが、日本書紀だ。",
+    "text": "フェノロサの記録には、この像は、200年以上、誰の目にも触れていない、と書かれている。",
     "startMs": 500,
-    "endMs": 5193,
+    "endMs": 7188,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "日本書紀にも、国譲りの場面がある。ところが、その中身は少し違う。",
-    "startMs": 5673,
-    "endMs": 11017,
+    "text": "だが、この200年という数字は、扉を開けたときに、フェノロサが僧侶から聞いた話だ。",
+    "startMs": 7668,
+    "endMs": 14303,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "天から遣わされたのは、経津主神と武甕槌神の二柱の神。二柱は出雲の浜に降り立ち、大国主神に国を譲るよう迫る。",
-    "startMs": 11497,
-    "endMs": 21513,
+    "text": "記録をたどると、救世観音は、鎌倉時代の1227年の時点で、すでに、まったく公開されない秘仏になっていた。",
+    "startMs": 14783,
+    "endMs": 24041,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "大国主神は、子の事代主神に問わせる。事代主神が受け入れて身を隠すと、大国主神は、自分の広い矛を二柱に渡して、国を譲った。",
-    "startMs": 21993,
-    "endMs": 33855,
+    "text": "平安時代の終わりには、僧侶でさえ、厨子の扉を開けることを禁じられていた。",
+    "startMs": 24521,
+    "endMs": 30132,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "そこに、建御名方神は出てこない。",
-    "startMs": 34335,
-    "endMs": 37076,
+    "text": "では、この仏は、本当は何百年、闇の中にいたのか。",
+    "startMs": 30612,
+    "endMs": 35668,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "力くらべも、諏訪まで逃げる場面も、日本書紀の本文には、一行も書かれていないのだ。",
-    "startMs": 37556,
-    "endMs": 43871,
+    "text": "扉が開かれた年にも、1884年のほかに、1886年とする奈良県の資料がある。",
+    "startMs": 36148,
+    "endMs": 44052,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "ただし、日本書紀に、諏訪がまったく出てこないわけではない。",
-    "startMs": 44351,
-    "endMs": 48457,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "持統天皇の5年、691年。日本書紀は、朝廷が使いを送り、信濃の須波の神を祀らせたと記している。",
-    "startMs": 48937,
-    "endMs": 58057,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ここに書かれているのは、須波の神という呼び名だけで、建御名方神という名前ではない。",
-    "startMs": 58537,
-    "endMs": 64404,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この須波の神は、もともと諏訪の土地にいた神ではないか、と考える研究者もいる。",
-    "startMs": 64884,
-    "endMs": 70484,
+    "text": "開ければ雷が落ちる、という話もよく語られる。だが、その古い出どころは、確かめられなかった。",
+    "startMs": 44532,
+    "endMs": 52116,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 70964,
-    "endMs": 72393,
+    "startMs": 52596,
+    "endMs": 54025,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "まちがい。",
-    "startMs": 72873,
-    "endMs": 73535,
+    "text": "証拠不十分。",
+    "startMs": 54505,
+    "endMs": 55604,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "日本書紀の国譲りの本文に、建御名方神は登場しない。諏訪の神は、691年の記事に、須波の神として現れるだけだ。",
-    "startMs": 74015,
-    "endMs": 84009,
+    "text": "長く秘仏だったのは確かだ。だが、200年という数字は、僧侶から聞いた話にすぎない。1227年から数えれば、扉が開くまで、650年以上たっている。",
+    "startMs": 56084,
+    "endMs": 68927,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "同じ国譲りの話なのに、なぜ古事記にだけ、この神がいるのか。その謎は、最後まで残る。",
-    "startMs": 84489,
-    "endMs": 91348,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、古事記の建御名方神は、国譲りに逆らった、ただ一人の神だったのか。",
-    "startMs": 91828,
-    "endMs": 97737,
+    "text": "では、なぜ、この仏は、聖徳太子の姿だと信じられてきたのか。",
+    "startMs": 69407,
+    "endMs": 74975,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 第3の手がかり 建御名方神は、国譲りに逆らった唯一の神？（2076フレーム）
-export const clue3HoshiCaptions: Caption[] = [
+// 0:00 第3の手がかり 救世観音は、聖徳太子の等身の像？（2417フレーム）
+export const clue3Captions: Caption[] = [
   {
-    "text": "インターネットでは、建御名方神を、国譲りに反対したただ一人の神、と紹介することがある。",
+    "text": "法隆寺は、救世観音を、聖徳太子と同じ背の高さでつくられた、太子の等身の像として伝えてきた。",
     "startMs": 500,
-    "endMs": 7497,
+    "endMs": 8169,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "古事記の中で見れば、たしかに、大国主神の子のうち、天の神の使いに逆らったのは建御名方神だけだ。",
-    "startMs": 7977,
-    "endMs": 15785,
+    "text": "高さ、およそ179センチ。飛鳥時代の人としては、かなりの長身だ。",
+    "startMs": 8649,
+    "endMs": 14868,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "ところが、日本書紀を見ると、話が変わる。",
-    "startMs": 16265,
-    "endMs": 19615,
+    "text": "太子の背丈を写したという仏は、もうひとつある。",
+    "startMs": 15348,
+    "endMs": 18964,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "日本書紀の本文では、経津主神と武甕槌神が国を平らげたあとも、ただ一柱、従わない神がいた。",
-    "startMs": 20095,
-    "endMs": 28105,
+    "text": "法隆寺の金堂の本尊、釈迦三尊像の背中の光背には、196の文字が刻まれている。",
+    "startMs": 19444,
+    "endMs": 26655,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "星の神、香香背男だ。",
-    "startMs": 28585,
-    "endMs": 30527,
+    "text": "そこには、太子が病に倒れたとき、妃や王子たちが、太子の背の高さと同じ釈迦の像をつくると誓った、と書かれている。",
+    "startMs": 27135,
+    "endMs": 36191,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "天の神々は、この星の神を従わせるために、さらに別の神を遣わしたと書かれている。",
-    "startMs": 31007,
-    "endMs": 37129,
+    "text": "太子の背丈を写した仏が、法隆寺には二つあることになる。",
+    "startMs": 36671,
+    "endMs": 41076,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "つまり、国譲りに最後まで逆らった神は、書物によって違うのだ。",
-    "startMs": 37609,
-    "endMs": 42548,
+    "text": "だが、救世観音が太子の背丈を写したものだと記した、飛鳥時代の記録は残っていない。",
+    "startMs": 41556,
+    "endMs": 48148,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "古事記では、地上の神の子、建御名方神。日本書紀では、空の星の神、香香背男。",
-    "startMs": 43028,
-    "endMs": 50271,
+    "text": "太子を救世観音の生まれ変わりとする話が、書物に初めて現れるのは、10世紀のはじめの、聖徳太子伝暦という伝記だ。太子が亡くなってから、およそ300年後のことだ。",
+    "startMs": 48628,
+    "endMs": 61417,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 50751,
-    "endMs": 52180,
+    "startMs": 61897,
+    "endMs": 63327,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "半分正しい。",
-    "startMs": 52660,
-    "endMs": 53727,
+    "text": "証拠不十分。",
+    "startMs": 63807,
+    "endMs": 64905,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "古事記の中では、天の使いに逆らったのは建御名方神だけだが、日本書紀には、ほかにも従わなかった神が書かれている。",
-    "startMs": 54207,
-    "endMs": 62484,
+    "text": "救世観音を太子の等身の像とするのは、寺に伝わる話だ。それを裏づける、つくられた当時の記録はない。",
+    "startMs": 65385,
+    "endMs": 73023,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "では、この神を祀る諏訪大社は、出雲大社よりも古い神社なのか。",
-    "startMs": 62964,
-    "endMs": 67977,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第4の手がかり 諏訪大社は、出雲大社よりも古い？（3154フレーム）
-export const clue4IzumoCaptions: Caption[] = [
-  {
-    "text": "諏訪大社の公式の説明によれば、その始まりは、古事記の国譲りの神話にまでさかのぼり、最も古い神社の一つとされる。",
-    "startMs": 500,
-    "endMs": 9076,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "鎮座した年代は詳しく分からないが、少なくとも1500年から2000年前と言われている、と神社は書いている。",
-    "startMs": 9556,
-    "endMs": 16895,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "一方、出雲大社も、神代に始まったと伝えられる神社だ。",
-    "startMs": 17375,
-    "endMs": 22036,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、どちらが古いのか。",
-    "startMs": 22516,
-    "endMs": 24457,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "書物に初めて現れた時期で比べると、出雲の神の宮は、日本書紀の、7世紀なかばの斉明天皇の時代の記事に現れるとされる。",
-    "startMs": 24937,
-    "endMs": 34228,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の神は、さきほどの持統天皇5年、691年の記事。どちらも、7世紀だ。",
-    "startMs": 34708,
-    "endMs": 41961,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神話の中では、国譲りの結果として出雲に大国主神の宮が建てられ、同じ場面で、建御名方神が諏訪に鎮まる。つまり、物語の上では、ほぼ同時なのだ。",
-    "startMs": 42441,
-    "endMs": 54772,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "平安時代の延喜式という記録には、南方刀美神社という名前で、信濃の国の神社の筆頭に書かれている。古くから特別な神社だったことは、間違いない。",
-    "startMs": 55252,
-    "endMs": 66121,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神の位は、最も高い正一位。大正時代には、国が定めた神社の格で最も上の、官幣大社となった。",
-    "startMs": 66601,
-    "endMs": 75156,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "戦後、神社の格付けがなくなると、昭和23年ごろから、諏訪大社という名前を名乗るようになった。",
-    "startMs": 75636,
-    "endMs": 82889,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "だが、諏訪大社が出雲大社より古いと言い切れる記録は、今回の調査では見つからなかった。",
-    "startMs": 83369,
-    "endMs": 89695,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 90175,
-    "endMs": 91604,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "まちがい。",
-    "startMs": 92084,
-    "endMs": 92745,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大社も出雲大社も、始まった年は分からない。どちらが古いかを決められる証拠はない。",
-    "startMs": 93225,
-    "endMs": 99412,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、諏訪大社とは、いったいどんな姿の神社なのか。",
-    "startMs": 99892,
-    "endMs": 103903,
+    "text": "では、太子の姿として伝わる仏を、人々はなぜ、布で封じたのか。",
+    "startMs": 73503,
+    "endMs": 79348,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 第5の手がかり 諏訪大社には、本殿がない？（4413フレーム）
-export const clue5HondenCaptions: Caption[] = [
+// 0:00 第4の手がかり 法隆寺は、聖徳太子の怨霊を封じる寺？（4826フレーム）
+export const clue4Captions: Caption[] = [
   {
-    "text": "諏訪大社は、ひとつの建物ではない。",
+    "text": "1972年、ひとりの哲学者が、法隆寺について、衝撃的な説を発表した。",
     "startMs": 500,
-    "endMs": 3135,
+    "endMs": 7785,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪湖の南に、上社の本宮と前宮。湖の北に、下社の春宮と秋宮。湖をはさんで、四つの宮がある。",
-    "startMs": 3615,
-    "endMs": 12735,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "もともとは、上諏訪神社と下諏訪神社という別々の神社で、明治のはじめに、一つの神社にまとめられた。",
-    "startMs": 13215,
-    "endMs": 20841,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "上社の本宮から前宮までは、東へ約2キロ。下社の春宮から上社までは、湖をへだてて約13キロある。",
-    "startMs": 21321,
-    "endMs": 29599,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "かつての諏訪湖は、いまより水位が高く、上社も下社も、湖のほとりにあったとも言われている。",
-    "startMs": 30079,
-    "endMs": 36895,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神社の紋は、梶の葉。根の数が4本なのが上社、5本なのが下社の紋だ。",
-    "startMs": 37375,
-    "endMs": 43252,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "四つの宮では、1年に200以上の神事が行われ、境内の内外には、70あまりの小さな社がある。",
-    "startMs": 43732,
-    "endMs": 51412,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "祀られているのは、本宮が建御名方神、前宮が妻の八坂刀売神。春宮と秋宮には、この二柱に、兄の事代主神を加えた三柱だ。",
-    "startMs": 51892,
-    "endMs": 63337,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして、この神社のいちばんの特徴は、神をまつる本殿がないことだと言われる。",
-    "startMs": 63817,
-    "endMs": 69289,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大社の公式の説明では、本宮、春宮、秋宮の三つの宮は本殿を持たず、自然そのものを御神体とする。",
-    "startMs": 69769,
-    "endMs": 78601,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "上社が拝むのは、山。下社の春宮は杉の木、秋宮はイチイの木を、御神木としている。",
-    "startMs": 79081,
-    "endMs": 86132,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ところが、四つの宮のうち、前宮には本殿がある。",
-    "startMs": 86612,
-    "endMs": 90708,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "いまの前宮の本殿は、昭和7年に建てられたもので、伊勢神宮の式年遷宮で出た古い木材を受けて造られた、と神社は説明している。",
-    "startMs": 91188,
-    "endMs": 100745,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "一方、本殿のない本宮では、いま、大がかりな修理が続いている。",
-    "startMs": 101225,
-    "endMs": 106676,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2019年11月から、国の重要文化財11棟の保存修理が順に進められ、神楽殿は、建物ごと一度横へ動かして、地盤と耐震の工事をしたうえで、元の場所に戻された。",
-    "startMs": 107156,
-    "endMs": 120884,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2026年11月には、屋根の葺き替えが進む神楽殿が、足場の上から一般に公開された。",
-    "startMs": 121364,
-    "endMs": 128457,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 128937,
-    "endMs": 130367,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 130847,
-    "endMs": 131913,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "四つの宮のうち三つには本殿がなく、山や木を拝む。だが、前宮には本殿がある。",
-    "startMs": 132393,
-    "endMs": 138836,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、本殿のない宮で、神はどこにいるのか。下社には、不思議な祭りが伝わっている。",
-    "startMs": 139316,
-    "endMs": 145887,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第6の手がかり 下社の神は、半年ごとに引っ越している？（2115フレーム）
-export const clue6SenzaCaptions: Caption[] = [
-  {
-    "text": "下社には、春宮と秋宮という、二つの宮がある。1キロほど離れた、この二つの宮のあいだを、神は季節ごとに行き来するとされている。",
-    "startMs": 500,
-    "endMs": 10452,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "毎年2月1日、遷座祭という祭りで、神の霊を宿したものが、秋宮から春宮へ移される。",
-    "startMs": 10932,
-    "endMs": 18260,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして8月1日、今度は春宮から秋宮へ戻される。この夏の祭りは、お舟祭と呼ばれる。",
-    "startMs": 18740,
-    "endMs": 26111,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "青い柴で作った大きな舟に、翁と媼、つまり老人の夫婦の人形を乗せ、氏子たちが春宮から秋宮まで曳いていく。",
-    "startMs": 26591,
-    "endMs": 35380,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "下社の御作田社では、6月30日に田植えの神事が行われる。その苗が、わずか1か月後の8月1日には、実った稲として神前に供えられるという。",
-    "startMs": 35860,
-    "endMs": 46996,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御作田の早稲と呼ばれ、これも七不思議の一つに数えられている。",
-    "startMs": 47476,
-    "endMs": 51711,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 52191,
-    "endMs": 53620,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 54100,
-    "endMs": 54740,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "下社の神は、2月に秋宮から春宮へ、8月に春宮から秋宮へと、半年ごとに宮を移るとされ、いまもその祭りが続いている。",
-    "startMs": 55220,
-    "endMs": 65087,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、上社が拝んでいる山とは、どの山なのか。",
-    "startMs": 65567,
-    "endMs": 69289,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第7の手がかり 上社の御神体は、守屋山？（2350フレーム）
-export const clue7MoriyaCaptions: Caption[] = [
-  {
-    "text": "上社の本宮は、守屋山という山のふもとにある。",
-    "startMs": 500,
-    "endMs": 3967,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "本やインターネットでは、この守屋山こそが上社の御神体だ、とよく紹介される。",
-    "startMs": 4447,
-    "endMs": 10068,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ところが、諏訪大社の公式の説明は、少し違う。",
-    "startMs": 10548,
-    "endMs": 14420,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "公式は、本宮について、本殿がなく、神体山を拝むことが大きな特徴だと書き、本宮は守屋山の山麓に鎮座する、と書いている。",
-    "startMs": 14900,
-    "endMs": 25023,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神体山という言葉と、守屋山という名前は出てくる。だが、守屋山が御神体だと、はっきり書いてはいない。",
-    "startMs": 25503,
-    "endMs": 33684,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "研究者の中には、江戸時代の書物には守屋山を上社の神体山とする記述がなく、そうした見方はむしろ明治時代以降に現れる、と指摘する人もいる。",
-    "startMs": 34164,
-    "endMs": 44639,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、中世の上社の御神体は、何だったのか。",
-    "startMs": 45119,
-    "endMs": 48959,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "中世の上社で、神の体とされたのは、山ではなく、人だった。生き神とされた、一人の神官だ。",
-    "startMs": 49439,
-    "endMs": 57236,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 57716,
-    "endMs": 59145,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 59625,
-    "endMs": 60692,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "上社が神体山を拝むことは、公式の説明どおりだ。だが、それを守屋山と言い切る古い記録は確かめられず、明治以降の見方だと指摘する研究者もいる。",
-    "startMs": 61172,
-    "endMs": 72372,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、生き神とされた神官とは、どんな人物だったのか。",
-    "startMs": 72852,
-    "endMs": 77119,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第8の手がかり 諏訪の神の体は、人間の子どもだった？（2969フレーム）
-export const clue8OhoriCaptions: Caption[] = [
-  {
-    "text": "諏訪大社の上社には、大祝と呼ばれる、いちばん位の高い神職がいた。",
-    "startMs": 500,
-    "endMs": 5972,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪市の説明によれば、大祝は、諏訪明神の依り代、つまり神が宿るもので、生き神様として、上社の頂点に立つ神職だった。",
-    "startMs": 6452,
-    "endMs": 16500,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "大祝の家は、古代から江戸時代の終わりまで世襲され、諏方氏を名乗った。",
-    "startMs": 16980,
-    "endMs": 22239,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪市の広報誌は、こう書いている。諏訪明神には神体がなく、大祝をもって神体とする、と言われた。",
-    "startMs": 22719,
-    "endMs": 30473,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして、けがれがないという理由で、多くは8歳くらいの男の子が選ばれたようだ、と。",
-    "startMs": 30953,
-    "endMs": 37257,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神の体は、像でも鏡でもなく、生きた子どもだったのだ。",
-    "startMs": 37737,
-    "endMs": 41993,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "大祝の住まいは神殿と呼ばれ、神聖な場所とされた。いまも諏訪市に、江戸時代の天保年間に建て直された屋敷が残っている。",
-    "startMs": 42473,
-    "endMs": 51348,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "中世までは前宮のふもとにあったが、遅くとも安土桃山時代には、いまの場所に移ったとされる。かつての敷地は、約3000坪あったという。",
-    "startMs": 51828,
-    "endMs": 61940,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "生き神を祀る信仰が明治の改革まで続いた神社は、全国的にも珍しい、と諏訪市は紹介している。",
-    "startMs": 62420,
-    "endMs": 69823,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その屋敷は、最後の当主が2002年に亡くなったあと、市が管理している。そして2026年、地元の協議会が、この屋敷を整え、生かす取り組みを始めた。",
-    "startMs": 70303,
-    "endMs": 82409,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 82889,
-    "endMs": 84319,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 84799,
-    "endMs": 85439,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の上社では、生き神とされた大祝が神の体とされ、多くは幼い男の子が選ばれた。",
-    "startMs": 85919,
-    "endMs": 92607,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、建御名方神が来る前の諏訪には、神はいなかったのか。",
-    "startMs": 93087,
-    "endMs": 97737,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第9の手がかり 諏訪には、建御名方神より前に、別の神がいた？（2292フレーム）
-export const clue9MoreyaCaptions: Caption[] = [
-  {
-    "text": "諏訪には、古事記とは別の、もう一つの神話が伝わっている。",
-    "startMs": 500,
-    "endMs": 4767,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "それは、建御名方神が、外からやって来た神だという話だ。",
-    "startMs": 5247,
-    "endMs": 9887,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "室町時代の1356年、諏訪円忠という人物が、諏訪の神の由来と祭りを絵巻にまとめた。諏訪大明神絵詞だ。",
-    "startMs": 10367,
-    "endMs": 19647,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その中に、こんな言い伝えが書かれているとされる。",
-    "startMs": 20127,
-    "endMs": 23348,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の神が来たとき、もとからこの地にいた洩矢という神が、それを拒んだ。",
-    "startMs": 23828,
-    "endMs": 28948,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "洩矢の神は鉄の輪を手に、諏訪の神は藤の枝を手に争い、諏訪の神が勝った。",
-    "startMs": 29428,
-    "endMs": 35295,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "さらに古い、1249年の文書にも、藤と鉄で引き合う、よく似た話があるとされる。",
-    "startMs": 35775,
-    "endMs": 42825,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "これは、古事記には書かれていない、諏訪の地元の神話だ。",
-    "startMs": 43305,
-    "endMs": 47423,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "古事記では、建御名方神は追いつめられて逃げてきた神。ところが諏訪では、その神が、もとからいた神を打ち負かした勝者として語られている。",
-    "startMs": 47903,
-    "endMs": 57599,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 58079,
-    "endMs": 59508,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 59988,
-    "endMs": 61055,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "建御名方神より前に、洩矢の神がいたという話は、中世の諏訪の書物に残る言い伝えだ。史実として確かめられるものではない。",
-    "startMs": 61535,
-    "endMs": 70559,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、負けた洩矢の神は、そのあと、どうなったのか。",
-    "startMs": 71039,
-    "endMs": 75188,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第10の手がかり 負けた洩矢の神の子孫が、いまも続いている？（2823フレーム）
-export const clue10MoriyakeCaptions: Caption[] = [
-  {
-    "text": "諏訪の言い伝えでは、敗れた洩矢の神は、新しい神に従い、その祭りを仕切る役目についた。",
-    "startMs": 500,
-    "endMs": 7465,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その子孫とされるのが、守矢家だ。",
-    "startMs": 7945,
-    "endMs": 10345,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "守矢家は、中世から明治5年まで、上社の神職の一つ、神長官をつとめた。神長官は、祭りの中で、神を降ろす役目を担った。",
-    "startMs": 10825,
-    "endMs": 21364,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "守矢家の系譜は、洩矢の神を、自分たちの先祖としている。",
-    "startMs": 21844,
-    "endMs": 26175,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2011年の論文では、当代の守矢早苗さんが、守矢家の78代と紹介されている。",
-    "startMs": 26655,
-    "endMs": 33353,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "長野県茅野市には、守矢家の敷地の中に、神長官守矢史料館が建っている。1991年に開館し、設計は建築家の藤森照信氏だ。",
-    "startMs": 33833,
-    "endMs": 45033,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "入り口の屋根を貫く4本の柱には、地元のイチイの木が使われ、屋根には、地元でとれる鉄平石という石が葺かれている。",
-    "startMs": 45513,
-    "endMs": 54047,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "展示の一つのテーマは、鉄鐸。祭りで神を降ろすときに鳴らした、鉄の鈴だ。",
-    "startMs": 54527,
-    "endMs": 60308,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "守矢家に伝わる古文書は、1618点。その中で、中世の文書として最も多いのは、武田信玄の手紙だという。",
-    "startMs": 60788,
-    "endMs": 69983,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そのうち155点は、長野県の宝に指定されている。",
-    "startMs": 70463,
-    "endMs": 74484,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 74964,
-    "endMs": 76393,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 76873,
-    "endMs": 77940,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "守矢家が洩矢の神の子孫だというのは、家の系譜に残る言い伝えだ。だが、守矢家が長く上社の祭りを担ってきたことは、古文書で確かめられる。",
-    "startMs": 78420,
-    "endMs": 88596,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、守矢家がまつってきた神とは、どんな神なのか。",
-    "startMs": 89076,
-    "endMs": 92895,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第11の手がかり ミシャグジは、縄文時代から続く神？（2363フレーム）
-export const clue11MishagujiCaptions: Caption[] = [
-  {
-    "text": "諏訪の古い祭りには、ミシャグジと呼ばれる神が登場する。",
-    "startMs": 500,
-    "endMs": 4361,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "研究者の論文によれば、ミシャグジは、石や木に降りてくる神とされ、神長官が鉄の鈴を鳴らして、神の使いとなる子どもにミシャグジを降ろした。",
-    "startMs": 4841,
-    "endMs": 14751,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "冬には、御室と呼ばれる場所で、神長官がミシャグジをまつる神事が行われたことも、中世の記録から分かっている。",
-    "startMs": 15231,
-    "endMs": 23241,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "こうした石の神は、社宮司などの字をあてて、各地でまつられてきた。",
-    "startMs": 23721,
-    "endMs": 28447,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "明治43年、1910年には、民俗学者の柳田國男が、石神問答という本で、各地の石の神をめぐる手紙のやりとりをまとめている。",
-    "startMs": 28927,
-    "endMs": 39871,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして、ミシャグジは縄文時代から続く神だ、と語られることも多い。",
-    "startMs": 40351,
-    "endMs": 45247,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "だが、それを裏づける証拠はあるのか。",
-    "startMs": 45727,
-    "endMs": 48468,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "縄文時代には文字がない。どんな神をまつっていたのかを、直接知ることはできない。",
-    "startMs": 48948,
-    "endMs": 54719,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ミシャグジを縄文以来の神とするのは、研究者の考えの一つで、確かめられた事実ではない。その正体は、いまも分かっていないのだ。",
-    "startMs": 55199,
-    "endMs": 64639,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 65119,
-    "endMs": 66548,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "まちがい。",
-    "startMs": 67028,
-    "endMs": 67689,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ミシャグジが縄文時代から続く神だという証拠はない。ただし、諏訪のまわりが、縄文時代の大きな中心地だったことは、確かだ。",
-    "startMs": 68169,
-    "endMs": 77567,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第12の手がかり 諏訪のまわりは、縄文時代の中心地だった？（4219フレーム）
-export const clue12JomonCaptions: Caption[] = [
-  {
-    "text": "諏訪湖から南東へ、八ヶ岳のふもとに、茅野市がある。",
-    "startMs": 500,
-    "endMs": 4724,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "1986年、茅野市の棚畑遺跡で、工業団地の造成の前の発掘調査が行われた。",
-    "startMs": 5204,
-    "endMs": 12628,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その穴の一つから、高さ27センチの土偶が、横たわった完全な形で見つかった。縄文のビーナスだ。",
-    "startMs": 13108,
-    "endMs": 20585,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "1995年、縄文のビーナスは、縄文時代の遺跡から見つかったものとして、初めて国宝に指定された。",
-    "startMs": 21065,
-    "endMs": 29097,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "重さは2.14キロ。土に雲母がまじり、光を受けると金色に輝く。",
-    "startMs": 29577,
-    "endMs": 35412,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "日本で見つかる土偶の多くは、壊れた姿で出てくる。だが縄文のビーナスは、壊されずに、横たえて埋められていた。ほかの土偶とは、扱われ方が違っていたのかもしれない、と茅野市は説明している。",
-    "startMs": 35892,
-    "endMs": 50111,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2000年には、同じ茅野市の中ッ原遺跡から、もう一体の土偶が見つかる。顔に仮面をつけた、仮面の女神だ。",
-    "startMs": 50591,
-    "endMs": 58740,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "高さ34センチ、重さ2.7キロ。中が空洞になった土偶で、約4000年前のものとされる。",
-    "startMs": 59220,
-    "endMs": 66836,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "墓とみられる穴に横たえられ、右足は、人の手でわざと外されたと考えられている。仮面の女神も、2014年に国宝になった。",
-    "startMs": 67316,
-    "endMs": 76767,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "国宝の土偶を2体持つのは、茅野市だけだ。",
-    "startMs": 77247,
-    "endMs": 80297,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "さらに、諏訪湖の北、霧ヶ峰の星ヶ塔には、縄文時代の黒曜石の採掘跡が、193か所も残る。",
-    "startMs": 80777,
-    "endMs": 89289,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ここで掘られた黒曜石は、東北から東海まで運ばれた。昔の人は、黒曜石を夜空の星のかけらと考え、ホシクソと呼んだという。",
-    "startMs": 89769,
-    "endMs": 99412,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "採掘の跡は、標高約1500メートルの林の中にあり、縄文時代の前期と晩期のものだ。2015年に、国の史跡になった。",
-    "startMs": 99892,
-    "endMs": 109439,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2026年7月には、諏訪湖の西、岡谷市の海戸遺跡で、土器の縁を飾る顔の形の取っ手が、また新たに見つかった。約4500年前のものとみられている。",
-    "startMs": 109919,
-    "endMs": 121993,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 122473,
-    "endMs": 123903,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 124383,
-    "endMs": 125023,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪のまわりには、国宝の土偶と、黒曜石の大きな鉱山がある。諏訪は、縄文時代から、多くの人と物が行き交う土地だった。",
-    "startMs": 125503,
-    "endMs": 135103,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、そんな土地で、どんな祭りが行われてきたのか。",
-    "startMs": 135583,
-    "endMs": 139412,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第13の手がかり 諏訪の祭りでは、75頭の鹿の頭が供えられた？（3701フレーム）
-export const clue13OntouCaptions: Caption[] = [
-  {
-    "text": "毎年4月15日、上社の前宮で、御頭祭という祭りが行われる。古くは旧暦3月の酉の日に行われた、上社で最大の祭りだ。",
-    "startMs": 500,
-    "endMs": 11188,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大社の公式の説明によれば、この祭りでは、鹿の頭をはじめ、鳥や獣や魚が供えられる。",
-    "startMs": 11668,
-    "endMs": 18985,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして、昔は75頭分の鹿の頭が供えられ、その中には毎年必ず、耳の裂けた鹿があった。",
-    "startMs": 19465,
-    "endMs": 26996,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "これは、高野の耳裂鹿と呼ばれ、諏訪大社の七不思議の一つに数えられている。",
-    "startMs": 27476,
-    "endMs": 33140,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その姿を記録した人物がいる。江戸時代の旅人、菅江真澄だ。",
-    "startMs": 33620,
-    "endMs": 38676,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "菅江真澄は、天明4年、1784年に諏訪を訪れ、この祭りを実際に見て、絵と文で書き残したとされる。",
-    "startMs": 39156,
-    "endMs": 48191,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "菅江真澄は、1754年に生まれ、30歳ほどで故郷を旅立ち、信濃から越後、東北へと、各地の暮らしや祭りを記録して歩いた人物だ。",
-    "startMs": 48671,
-    "endMs": 60073,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "室町時代の諏訪大明神絵詞にも、祭りのごちそうとして、鳥や獣が高く盛られた、と書かれているという。中世から、獣を数多く供える祭りだったのだ。",
-    "startMs": 60553,
-    "endMs": 72009,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "研究者の北村皆雄氏は、村々から集められた鹿の頭は神の柱に捧げられ、肉は人々が食べた、と説明している。",
-    "startMs": 72489,
-    "endMs": 81076,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "茅野市の神長官守矢史料館には、そのスケッチをもとにした、御頭祭の復元展示がある。",
-    "startMs": 81556,
-    "endMs": 87871,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "鹿や猪の頭。串に刺した兎。鹿の脳を和えた料理。",
-    "startMs": 88351,
-    "endMs": 93012,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "いまの御頭祭では、剥製の鹿の頭が供えられている。",
-    "startMs": 93492,
-    "endMs": 97449,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 97929,
-    "endMs": 99359,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 99839,
-    "endMs": 100479,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "昔の御頭祭では75頭分の鹿の頭が供えられたと、神社自身が伝え、江戸時代の旅人も、その祭りを見て記録したとされる。ただし、耳の裂けた鹿が毎年必ずいたという話は、七不思議の言い伝えだ。",
-    "startMs": 100959,
-    "endMs": 116447,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "耳の裂けた鹿のように、諏訪大社には、ほかにも不思議な話が伝わっている。",
-    "startMs": 116927,
-    "endMs": 122143,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第14の手がかり 諏訪大社の七不思議は、いまも起きている？（2994フレーム）
-export const clue14FushigiCaptions: Caption[] = [
-  {
-    "text": "耳の裂けた鹿のほかにも、諏訪大社は、七つの不思議を伝えている。",
-    "startMs": 500,
-    "endMs": 5236,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その一つが、元旦の蛙狩りだ。1月1日、上社本宮の前を流れる川の氷を割って川底を掘ると、どんなに寒い年でも、必ず蛙が見つかる。その蛙を、柳の弓で射て、神に供える。",
-    "startMs": 5716,
-    "endMs": 21353,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "下社の春宮では、1月15日に、筒粥という神事がある。米と小豆を、葦の筒と一緒にひと晩炊き、筒の中のかゆの入り方で、43種の作物の出来と、世の中の吉凶を占う。",
-    "startMs": 21833,
-    "endMs": 36116,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "上社本宮の宝殿の屋根からは、どんな日照りの日でも、少なくとも三粒は水のしずくが落ちる、と伝えられる。",
-    "startMs": 36596,
-    "endMs": 44297,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "葛井神社の池に、大みそかの夜、御幣を沈めると、元日の朝には、遠く静岡の遠州にある池に浮かぶ、とも言われる。",
-    "startMs": 44777,
-    "endMs": 54239,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして、湖の御神渡りと、下社の御作田の早稲。これで七つだ。",
-    "startMs": 54719,
-    "endMs": 59881,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "本宮には、明治27年の夏の話も伝わる。大風で神馬の小屋が倒れたとき、木で作られた神の馬が、10メートルほど前に飛び出し、傷ひとつなかった。日清戦争が始まったときで、人々は、お諏訪さまが馬に乗って戦場へ向かったのだと語り合ったという。",
-    "startMs": 60361,
-    "endMs": 79135,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 79615,
-    "endMs": 81044,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 81524,
-    "endMs": 82591,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "七不思議にまつわる神事は、蛙狩りや筒粥など、いまも毎年行われている。だが、その不思議そのものは、神社が伝える言い伝えだ。",
-    "startMs": 83071,
-    "endMs": 93055,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、鹿の頭を供えた御頭祭では、人間もいけにえにされたのか。",
-    "startMs": 93535,
-    "endMs": 98569,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第15の手がかり 諏訪の祭りでは、少年がいけにえにされた？（3093フレーム）
-export const clue15OkouCaptions: Caption[] = [
-  {
-    "text": "御頭祭には、おこう、と呼ばれる少年が登場した。神の使いとされる子どもだ。",
-    "startMs": 500,
-    "endMs": 6665,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "研究者の論文によれば、おこうは、神長官から、御杖と呼ばれる柱を受け取り、馬に乗って、村々の神の場所を回った。",
-    "startMs": 7145,
-    "endMs": 16809,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この柱は、民間では、おんねん柱と呼ばれ、御贄柱、つまりいけにえの柱がなまったものだと考えられている。",
-    "startMs": 17289,
-    "endMs": 25577,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして諏訪には、こんな話が伝わってきた。祭りの夜、おこうは人々の手でひそかに殺された、と。",
-    "startMs": 26057,
-    "endMs": 33300,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "藤のつるで後ろ手に縛られ、その跡が消えず、3年のうちに命を落とした、という話もある。",
-    "startMs": 33780,
-    "endMs": 40607,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "江戸時代の信府統記という書物には、祭りの日、おこうを七日間前宮にこもらせたあと、つるで縛って馬に乗せ、馬場を引き回した、と書かれているという。",
-    "startMs": 41087,
-    "endMs": 51892,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "のちの時代の研究者の中には、おこうを柱に縛っておくのは、いけにえに備える意味だと考えた人もいた。",
-    "startMs": 52372,
-    "endMs": 59572,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "だが、この話を詳しく調べた研究者の北村皆雄氏は、2011年の論文で、これらはすべて江戸時代の伝承だと書いている。",
-    "startMs": 60052,
-    "endMs": 69204,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "しかも、おこうには、祭りの日に村々を回る役目があった。その日に殺されてしまえば、その役目は果たせない。話そのものに、食い違いがあるのだ。",
-    "startMs": 69684,
-    "endMs": 80319,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "少年が本当にいけにえにされたことを示す記録や遺物は、今回の調査では一つも見つからなかった。",
-    "startMs": 80799,
-    "endMs": 87263,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 87743,
-    "endMs": 89172,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "まちがい。",
-    "startMs": 89652,
-    "endMs": 90313,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "少年がいけにえにされたという話は、江戸時代に語られた伝承で、それを裏づける証拠はない。",
-    "startMs": 90793,
-    "endMs": 97375,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、鹿を供える神は、人々に何を許したのか。",
-    "startMs": 97855,
-    "endMs": 101876,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第16の手がかり 諏訪の神は、肉を食べることを許した？（2437フレーム）
-export const clue16KajikimenCaptions: Caption[] = [
-  {
-    "text": "かつての日本では、仏教の教えから、生き物を殺すことは罪とされ、獣の肉を食べることは、けがれとして避けられた。",
-    "startMs": 500,
-    "endMs": 9012,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ところが、諏訪大社の公式の説明によれば、諏訪の人々は、お諏訪さまから神のお札を授かり、生きるために鹿の肉を食べることを許された。",
-    "startMs": 9492,
-    "endMs": 19465,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "形だけ身を清める者よりも、ものを食べても真心をこめて祈る者を救おう。そういうお告げが信じられたという。",
-    "startMs": 19945,
-    "endMs": 27348,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "このお札は、鹿食免と呼ばれる。",
-    "startMs": 27828,
-    "endMs": 30260,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2025年の論文によれば、そのお札には、こんな意味の言葉が書かれていた。",
-    "startMs": 30740,
-    "endMs": 36233,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "命の尽きた生き物は、放っても長くは生きられない。だから人の体に宿り、人と同じく仏になれ。",
-    "startMs": 36713,
-    "endMs": 43945,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この言葉は、写しによって、文字が少しずつ違っている。",
-    "startMs": 44425,
-    "endMs": 48425,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "事典によれば、諏訪の神に仕える人々は、各地を旅して、獣の肉を食べてもけがれないとする箸を配り、その教えは江戸時代の終わりごろまで広まった。",
-    "startMs": 48905,
-    "endMs": 59593,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "いまも、神長官守矢史料館で、鹿食免のお札を見ることができる。",
-    "startMs": 60073,
-    "endMs": 65108,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 65588,
-    "endMs": 67017,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 67497,
-    "endMs": 68137,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "肉食が罪とされた時代に、諏訪の神は、鹿の肉を食べることを許すお札を出していた。",
-    "startMs": 68617,
-    "endMs": 74612,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、なぜ、諏訪の神のもとに、日本中の武士が集まったのか。",
-    "startMs": 75092,
-    "endMs": 80009,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第17の手がかり 負けて逃げた神が、武士の戦の神になった？（3152フレーム）
-export const clue17BushiCaptions: Caption[] = [
-  {
-    "text": "古事記では、力くらべに負けて逃げた建御名方神。",
-    "startMs": 500,
-    "endMs": 4084,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ところが、時代がくだると、諏訪の神は、東国でいちばんの戦の神として信じられるようになる。",
-    "startMs": 4564,
-    "endMs": 11337,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大社の公式の説明によれば、鎌倉時代以降、源頼朝をはじめ、北条氏、足利尊氏、武田信玄、徳川家康と、歴代の将軍たちが、諏訪の神を深く信仰した。",
-    "startMs": 11817,
-    "endMs": 26825,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "源頼朝は、諏訪に土地を寄進した。そして夏の終わりの御射山の祭りには、諸国の武将たちを連れて参列し、霧ヶ峰の高原で、武芸を競わせた。",
-    "startMs": 27305,
-    "endMs": 38591,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御射山の祭りは、いまも8月27日に行われ、青いススキの穂で仮の小屋を葺くことから、穂屋祭りとも呼ばれる。",
-    "startMs": 39071,
-    "endMs": 47188,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "とりわけ深く信じたのが、甲斐の武田信玄だ。",
-    "startMs": 47668,
-    "endMs": 50953,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "信玄は、社殿を造り、土地を寄進し、途絶えていた祭りを復活させた。戦に出るたびに諏訪に参り、諏方南宮法性大明神と書いた旗を先頭に押し立てて出陣した、と神社は伝えている。",
-    "startMs": 51433,
-    "endMs": 65268,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "信玄は、浄瑠璃や歌舞伎の本朝二十四孝で知られる、諏訪法性の兜も、諏訪に奉納したと伝えられる。",
-    "startMs": 65748,
-    "endMs": 73503,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "守矢家の古文書に、信玄の手紙が数多く残っているのも、この深い結びつきを物語っている。",
-    "startMs": 73983,
-    "endMs": 80543,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "いまも上社本宮に残る四脚門は、1608年、徳川家康が家臣に命じて造らせ、寄進したものだ。",
-    "startMs": 81023,
-    "endMs": 89183,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 89663,
-    "endMs": 91092,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 91572,
-    "endMs": 92212,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "古事記で負けた神は、鎌倉時代以降、頼朝や信玄が祈る、武士の戦の神になった。",
-    "startMs": 92692,
-    "endMs": 99199,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、その戦の神は、本当に戦場に現れたのか。",
-    "startMs": 99679,
-    "endMs": 103849,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第18の手がかり 元寇のとき、諏訪の神が龍になって戦った？（2905フレーム）
-export const clue18GenkoCaptions: Caption[] = [
-  {
-    "text": "鎌倉時代、モンゴル帝国の大軍が、二度にわたって九州に押し寄せた。元寇だ。",
-    "startMs": 500,
-    "endMs": 6815,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大明神絵詞には、このときの不思議な話が書かれている。",
-    "startMs": 7295,
-    "endMs": 11551,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の祭りの最中、昼間に異変が起き、大きな龍が雲に乗って、西へ向かうのを、参拝の人々が見た。",
-    "startMs": 12031,
-    "endMs": 19903,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "人々は、明神が大きな姿を現し、日本の国に力を添えようとしているのだと思った。",
-    "startMs": 20383,
-    "endMs": 26751,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その後、蒙古の大軍が攻めてくると、にわかに悪い風が吹き、敵の船はひっくり返り、あるいは砕けて、兵はみな沈んだ。",
-    "startMs": 27231,
-    "endMs": 36447,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "しかも、その神の姿は、九州の箱崎の社や博多の港でも、同時に見えたという。",
-    "startMs": 36927,
-    "endMs": 43401,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ただし、絵詞が書く出来事の年や日付は、史実の元寇の年や、嵐の日付とは合わない。",
-    "startMs": 43881,
-    "endMs": 50751,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "平安時代の初めには、坂上田村麻呂が東北へ向かう途中、諏訪の神に祈ると、梶の葉の紋をつけた一騎の武者が現れて先陣をつとめた、という話も、同じ絵詞に書かれている。",
-    "startMs": 51231,
-    "endMs": 64543,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その武者は、五騎に分身して矢を射かけ、敵の城を落としたとまで書かれている。絵詞は、諏訪の神を、東国で第一の戦の神と呼んでいる。",
-    "startMs": 65023,
-    "endMs": 75273,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 75753,
-    "endMs": 77183,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 77663,
-    "endMs": 78729,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の神が龍になって元寇に向かったという話は、室町時代の絵詞にたしかに書かれている。だが、それは神の力を伝える物語で、史実として確かめられるものではない。",
-    "startMs": 79209,
-    "endMs": 91231,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、諏訪の神は、どうやって全国に広まったのか。",
-    "startMs": 91711,
-    "endMs": 95604,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第19の手がかり 全国の諏訪神社は、武士が広めた？（3482フレーム）
-export const clue19BunshaCaptions: Caption[] = [
-  {
-    "text": "いま、全国の諏訪神社は、約1万社あるといわれる。北は北海道から、南は鹿児島まで、そのすべての総本社が、諏訪大社だ。",
-    "startMs": 500,
-    "endMs": 10836,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "なぜ、長野の山あいの神が、これほど全国に広まったのか。",
-    "startMs": 11316,
-    "endMs": 15849,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大社の公式の説明に、一つの答えがある。",
-    "startMs": 16329,
-    "endMs": 19807,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御射山の祭りに参列した武将たちは、諏訪の神の分霊をいただき、自分の領地に持ち帰って祀った。",
-    "startMs": 20287,
-    "endMs": 27348,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そのため、各地の諏訪神社では、例祭の日が、御射山の祭りに近い、秋の27日前後になっていることが多いという。",
-    "startMs": 27828,
-    "endMs": 36863,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "だが、広めたのは武士だけではない。",
-    "startMs": 37343,
-    "endMs": 39828,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の神に仕える人々は、各地を旅して、お札や、肉を食べてよいとする箸を配って歩いた。",
-    "startMs": 40308,
-    "endMs": 47369,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その中で語られたのが、甲賀三郎という物語だ。",
-    "startMs": 47849,
-    "endMs": 51519,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "南北朝時代、1358年ごろにまとめられた神道集という本に、この話が収められている。",
-    "startMs": 51999,
-    "endMs": 59295,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "主人公の甲賀三郎は、兄に裏切られて深い穴に落とされ、地の底の国々をさまよう。そして地上に戻ると、その姿は蛇になっていた。やがて三郎は、諏訪の神として現れる。",
-    "startMs": 59775,
-    "endMs": 73012,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "事典によれば、三郎がめぐった人穴は73。最後にたどり着いた地の底の国では、毎日、鹿狩りをする習わしがあったという。ここにも、鹿が出てくる。",
-    "startMs": 73492,
-    "endMs": 85225,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この物語は、室町時代の終わりから江戸時代にかけて、諏訪の本地という本や、人形浄瑠璃にもなり、広く人々に親しまれた。",
-    "startMs": 85705,
-    "endMs": 95007,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 95487,
-    "endMs": 96916,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 97396,
-    "endMs": 98463,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "武士たちが分霊を各地に祀ったことは、神社自身が伝えている。だが、諏訪の神を各地に広めたのは、武士だけではなく、旅をして歩いた神人たちでもあった。",
-    "startMs": 98943,
-    "endMs": 110025,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、物語に出てくる蛇の姿は、何を意味しているのか。",
-    "startMs": 110505,
-    "endMs": 114847,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第20の手がかり 諏訪の神の正体は、蛇だった？（1779フレーム）
-export const clue20HebiCaptions: Caption[] = [
-  {
-    "text": "甲賀三郎の物語では、諏訪の神は、蛇の姿で地上に戻ってきた。",
-    "startMs": 500,
-    "endMs": 5727,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "それだけではない。事典によれば、諏訪明神が姿を現すときに巨大な蛇の形をとることは、中世の諏訪大明神絵詞にも見えている。",
-    "startMs": 6207,
-    "endMs": 15881,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "元寇の話でも、諏訪の神は、龍となって西へ飛んだ。",
-    "startMs": 16361,
-    "endMs": 20660,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "湖の神。水の神。そして、蛇や龍の姿。",
-    "startMs": 21140,
-    "endMs": 25492,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の人々にとって、湖と深く結びついたこの神は、蛇や龍として思い描かれてきたのだ。",
-    "startMs": 25972,
-    "endMs": 32404,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、その正体は、本当に蛇だったのか。",
-    "startMs": 32884,
-    "endMs": 36255,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "それを確かめる方法は、ない。",
-    "startMs": 36735,
-    "endMs": 39113,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 39593,
-    "endMs": 41023,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 41503,
-    "endMs": 42569,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の神が蛇や龍の姿をとるという話は、中世の書物にくり返し現れる。だが、それは人々が思い描いた神の姿であって、正体ではない。",
-    "startMs": 43049,
-    "endMs": 53940,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "次の手がかりは、7年に一度の、あの祭りだ。",
-    "startMs": 54420,
-    "endMs": 58079,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第21の手がかり 御柱祭は、7年に一度？（4605フレーム）
-export const clue21OnbashiraCaptions: Caption[] = [
-  {
-    "text": "諏訪大社には、日本中に知られた、勇壮な祭りがある。御柱祭だ。",
-    "startMs": 500,
-    "endMs": 5865,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正式には、式年造営御柱大祭という。",
-    "startMs": 6345,
-    "endMs": 9769,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "山から16本のモミの大木を切り出し、人の力だけで里まで曳き、四つの宮の四隅に、4本ずつ建てる。",
-    "startMs": 10249,
-    "endMs": 18185,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大社の公式の説明によれば、大きな御柱は、長さ17メートル近く、重さは約13トン。車もコロも使わず、1本の柱につき、1000人から2000人が力を合わせて曳く。",
-    "startMs": 18665,
-    "endMs": 32585,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "急な坂を一気に滑り落とす木落し。冷たい川を渡す川越し。そして、人を乗せたまま、柱を垂直に立てる建御柱。",
-    "startMs": 33065,
-    "endMs": 42185,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪地方の20万人の氏子が、この祭りに関わるという。",
-    "startMs": 42665,
-    "endMs": 46740,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "上社の8本は、八ヶ岳のふもとから約25キロ。下社の8本は、霧ヶ峰につづく国有林から約20キロ。その道のりを、何日もかけて曳いていく。",
-    "startMs": 47220,
-    "endMs": 58537,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "柱は、一の柱が最も長く、二の柱、三の柱と、少しずつ短くなる。立てる前には、柱の先を三角すいの形に切り落とす、冠落しという儀式がある。",
-    "startMs": 59017,
-    "endMs": 71849,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして御柱祭には、もう一つの柱がある。社殿の一部を造り替えることだ。上社本宮の宝殿は、寅の年と申の年ごとに、東と西で交互に建て替えられる。",
-    "startMs": 72329,
-    "endMs": 84105,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "祭りの準備は、本番の何年も前から始まる。下社は3年前、上社は2年前に、山で候補の木を選ぶ。上社では、どの地区がどの柱を曳くかを、明治23年から、御柱の年の2月15日にくじで決めている。",
-    "startMs": 84585,
-    "endMs": 101161,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その始まりは、遠く古代にさかのぼると、神社は伝えている。804年、桓武天皇の時代からは、信濃の国をあげて奉仕するようになった、とも伝える。",
-    "startMs": 101641,
-    "endMs": 112959,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "坂上田村麻呂が、戦勝のお礼に社殿を造ったのが始まり、という言い伝えもあるが、祭りそのものは、さらに古いと考えられている。",
-    "startMs": 113439,
-    "endMs": 123060,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この祭りは、よく7年に一度と言われる。",
-    "startMs": 123540,
-    "endMs": 126399,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "だが、神社の説明は、寅の年と申の年の、七年目ごと。",
-    "startMs": 126879,
-    "endMs": 131913,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "数えで7年目という意味で、実際には、6年おきに行われているのだ。",
-    "startMs": 132393,
-    "endMs": 137577,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 138057,
-    "endMs": 139487,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 139967,
-    "endMs": 141033,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御柱祭は、数え年で7年目ごとに行われるが、実際の間隔は6年だ。",
-    "startMs": 141513,
-    "endMs": 147391,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、その御柱祭で、前回、何が起きたのか。",
-    "startMs": 147871,
-    "endMs": 152287,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第22の手がかり 前回の御柱祭では、御柱を人が曳かなかった？（2978フレーム）
-export const clue22TruckCaptions: Caption[] = [
-  {
-    "text": "前回の御柱祭は、2022年。新型コロナウイルスが広がるさなかだった。",
-    "startMs": 500,
-    "endMs": 6388,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2022年2月、上社と下社の大総代たちは、苦しい決断を発表する。春の山出しでは、人が御柱を曳かず、16本すべてを車で運ぶ、と。",
-    "startMs": 6868,
-    "endMs": 18921,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "4月2日、上社の御柱8本は、大型のトレーラーに載せられて、山を下りた。地元の新聞は、史上初めての車による運搬と伝えた。",
-    "startMs": 19401,
-    "endMs": 29897,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "トレーラーは、本来の曳行の道ではなく、八ヶ岳の山麓を走る道路と国道を通って、17.4キロを運んだ。",
-    "startMs": 30377,
-    "endMs": 38815,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "木落しも、川越しも行われなかった。川越しの代わりに、トレーラーは宮川の橋の上で止まり、ポンプでくみ上げた川の水を柱にかけて清めた。",
-    "startMs": 39295,
-    "endMs": 49663,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "下社では、クレーン2台で柱を受け渡し、所定の場所に置いた。1200年以上と言われる祭りの歴史で、初めての光景だった。",
-    "startMs": 50143,
-    "endMs": 59487,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ただし、5月の里曳きは、人の手で行われた。参加する人を登録制にし、見物の自粛を呼びかけながら、御柱は建てられた。",
-    "startMs": 59967,
-    "endMs": 69652,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "祭りの終わりを神に報告する8月の祭典で、当時の宮司は、こういう形で収めたのが良かったのかどうかは、疑問が残るかもしれない、と語り、頭を下げた。",
-    "startMs": 70132,
-    "endMs": 81727,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 82207,
-    "endMs": 83636,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 84116,
-    "endMs": 84756,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2022年の御柱祭では、山出しの御柱を人が曳かず、すべて車で運んだ。",
-    "startMs": 85236,
-    "endMs": 91252,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして、次の御柱祭に向けて、2026年、これまでにない動きが起きている。",
-    "startMs": 91732,
-    "endMs": 98036,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第23の手がかり 次の御柱は、初めて個人の森から切り出される？（5586フレーム）
-export const clue23TakatoCaptions: Caption[] = [
-  {
-    "text": "次の御柱祭は、2028年。上社の山出しは4月1日から、下社は4月8日からと、すでに日程が発表されている。",
-    "startMs": 500,
-    "endMs": 10132,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "上社の御柱は、本来、八ヶ岳のふもと、御小屋山という神社の山から切り出されてきた。前回の2022年も、原点に帰るとして、30年ぶりにこの山から出した。",
-    "startMs": 10612,
-    "endMs": 23572,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ところが2026年3月、地元の新聞が、こう伝えた。",
-    "startMs": 24052,
-    "endMs": 28745,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2028年の上社の御柱は、伊那市高遠町の、個人が持つ森から切り出す。",
-    "startMs": 29225,
-    "endMs": 35252,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神社は、個人の森から御柱を出すのは、記録が残る明治以降で初めてだ、としている。",
-    "startMs": 35732,
-    "endMs": 42153,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "上伊那の地域から上社の御柱を出すのは、2016年の辰野町以来。伊那市からは初めてで、伊那市長は、とても名誉なことだ、と語った。",
-    "startMs": 42633,
-    "endMs": 53140,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "理由は、御小屋山を休ませるためだ。近年は、鹿に木の皮をはがされる被害が大きい。標高が高く、木が育つのも遅い。神社は、御柱にふさわしい木に育つまで、30年ほど寝かせておきたい、と説明している。",
-    "startMs": 53620,
-    "endMs": 70057,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "かつて神に捧げられた鹿が、いま、神の柱を育てる森を傷つけている。",
-    "startMs": 70537,
-    "endMs": 75860,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2026年10月には、上社の氏子たちが、10年前に御柱を出した辰野町の国有林に、モミの若木10本を植えた。立ち会った森林管理署の署長は、こう語った。御用材になるのは何世代も後。我々は生き残っていないが、心は残っている。",
-    "startMs": 76340,
-    "endMs": 94825,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2026年5月18日、その森で、候補の木を選ぶ仮見立てが行われた。森の持ち主に迷惑をかけないよう人数をしぼり、約120人で、8本のモミを候補に決めた。",
-    "startMs": 95305,
-    "endMs": 108564,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "宮司が、この木を候補としてよいかと問いかけると、氏子たちが、異議なし、と声を合わせた。",
-    "startMs": 109044,
-    "endMs": 116041,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "下社は、5月25日に、霧ヶ峰につづく国有林で本見立てを行い、8本を正式に決めた。最も太い木は、幹回り3メートル15センチ、高さ約22メートル。",
-    "startMs": 116521,
-    "endMs": 129727,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして2026年11月、次の日程が発表された。2027年5月17日、上社の本見立てで、神聖な鎌を木に打ちこみ、正式な御柱とする。",
-    "startMs": 130207,
-    "endMs": 142559,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "同じ5月24日には、下社の木を切り倒す。前回は一部に機械ののこぎりを使ったが、次は斧と手引きののこぎり、人の力で切る見通しだ。",
-    "startMs": 143039,
-    "endMs": 153492,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2026年11月10日には、下社の山出しの道に沿う、御柱古道と呼ばれる山道の補修も、大学の研究室と地元の人々の手で始まった。",
-    "startMs": 153972,
-    "endMs": 164831,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "人が曳く山出しは、2016年以来、12年ぶりになる。",
-    "startMs": 165311,
-    "endMs": 169833,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 170313,
-    "endMs": 171743,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 172223,
-    "endMs": 172863,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2028年の上社の御柱は、明治以降で初めて、個人の森から切り出される。",
-    "startMs": 173343,
-    "endMs": 179337,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、御柱が立つ四つの宮を結ぶ、もう一つの神の道を見てみよう。",
-    "startMs": 179817,
-    "endMs": 184991,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第24の手がかり 御神渡りは、人の力では説明できない現象？（4023フレーム）
-export const clue24OmiwatariCaptions: Caption[] = [
-  {
-    "text": "冬の諏訪湖に現れる、御神渡り。",
-    "startMs": 500,
-    "endMs": 3028,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大社の七不思議の一つで、上社の男の神が、下社の女の神のもとへ通った道筋だと伝えられている。",
-    "startMs": 3508,
-    "endMs": 11060,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "本宮の神馬の小屋の説明には、御神渡りができた朝、神の馬の体が汗でぬれていて、人々はお諏訪さまが馬で湖を渡ったのだと恐れた、と中世の記録にある、と書かれている。",
-    "startMs": 11540,
-    "endMs": 24404,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御神渡りの姿を見届け、判定するのは、諏訪市の八剱神社だ。御神渡りが現れると、宮司や氏子たち約60人が氷の裂け目を見て回り、その形から、その年の作物の出来や世の中の吉凶を占う。",
-    "startMs": 24884,
-    "endMs": 39935,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、この氷の道は、どうしてできるのか。",
-    "startMs": 40415,
-    "endMs": 43764,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "事典や研究者の説明によれば、仕組みはこうだ。",
-    "startMs": 44244,
-    "endMs": 47711,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "湖が一面に凍ったあと、晴れた夜に強く冷えこむと、氷が縮んで割れ目ができる。そこに下の水が上がり、薄く凍る。",
-    "startMs": 48191,
-    "endMs": 57108,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "昼になって気温が上がると、氷はふくらむ。両側から押された割れ目の氷が、せり上がって、氷の堤になる。",
-    "startMs": 57588,
-    "endMs": 65684,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "氷が割れるときには、ごう音がひびく。氷点下10度を下回る日が数日つづくと、現れやすいとされる。",
-    "startMs": 66164,
-    "endMs": 73631,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "記録をまとめた地元の展示によれば、御神渡りが現れた時刻は、明け方から朝が7割近くをしめ、昼間はわずか3.6パーセントだった。夜の冷えこみが、神の道をつくるのだ。",
-    "startMs": 74111,
-    "endMs": 86932,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御神渡りは、北海道の屈斜路湖や摩周湖でも見られる。",
-    "startMs": 87412,
-    "endMs": 91167,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "だが、本州では、諏訪湖にしか現れないと言われる。",
-    "startMs": 91647,
-    "endMs": 95487,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "かつての諏訪湖は、冬になると当たり前のように凍った。環境団体の取材によれば、昭和45年ごろまでは、湖の上でスケートを楽しむ人の姿が当たり前に見られ、大正6年には、凍った湖の上で、飛行機の離着陸の訓練まで行われたという。",
-    "startMs": 95967,
-    "endMs": 114399,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 114879,
-    "endMs": 116308,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "まちがい。",
-    "startMs": 116788,
-    "endMs": 117449,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御神渡りは、氷が縮んだりふくらんだりしてできる自然の現象で、その仕組みは分かっている。だが、それを神の通った道として見つめてきたのが、諏訪の人々だった。",
-    "startMs": 117929,
-    "endMs": 129065,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、その記録は、いつから残っているのか。",
-    "startMs": 129545,
-    "endMs": 132895,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第25の手がかり 御神渡りの記録は、580年以上続いている？（5115フレーム）
-export const clue25KirokuCaptions: Caption[] = [
-  {
-    "text": "御神渡りの記録は、とても古い。",
-    "startMs": 500,
-    "endMs": 2943,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "室町時代、御神渡りの様子は、上社の大祝の家から幕府に報告された。その報告を、御渡注進状という。",
-    "startMs": 3423,
-    "endMs": 12223,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "現存する最も古い注進状の写しは、応永4年、1397年のものだ。",
-    "startMs": 12703,
-    "endMs": 19167,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そこには、11月21日の夜に湖が凍り、24日の早朝、上社の浜から下社の浜へ、明神が渡った、と記されている。",
-    "startMs": 19647,
-    "endMs": 30324,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして、当社神幸記という記録には、嘉吉3年、1443年から、江戸時代の初めまで、毎年の御神渡りが書き継がれている。",
-    "startMs": 30804,
-    "endMs": 41225,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その後も、御渡り帳、そして八剱神社の記録へと、受け継がれてきた。記録には、御神渡りだけでなく、作物の出来、米の値段、天気や災害まで書かれている。",
-    "startMs": 41705,
-    "endMs": 54452,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "英語の論文は、これを、少なくとも15世代の神職が1443年から記録してきたもの、と紹介している。",
-    "startMs": 54932,
-    "endMs": 63359,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "日本の地理学の研究者たちも、2024年、この記録を一つ一つ出典までさかのぼって確かめ、データベースにまとめる研究を発表している。",
-    "startMs": 63839,
-    "endMs": 73780,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ただし、まったく途切れずに続いてきたわけではない。戦国時代の初めには、10年ほど記録が欠けた時期があり、明治のなかばにも空白がある。",
-    "startMs": 74260,
-    "endMs": 84148,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして、御神渡りが現れなかった年も、記録には書き残されてきた。その年を、明けの海という。",
-    "startMs": 84628,
-    "endMs": 91903,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2025年、八剱神社の宮坂清宮司は、諏訪大社に報告する注進状に、筆でこう記した。明けの海となり、御渡、御座なく候。",
-    "startMs": 92383,
-    "endMs": 103860,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "宮坂宮司は、こう語っている。最初に、なかったことを書いた人の意識は、すごいと思う、と。",
-    "startMs": 104340,
-    "endMs": 111860,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "明けの海の年には、拝観式で使うはずだったしめ縄を神前でたき上げ、次の冬の出現を祈る。",
-    "startMs": 112340,
-    "endMs": 119071,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "宮坂宮司は、古い記録をもとに、明けの海の年を数え上げた。",
-    "startMs": 119551,
-    "endMs": 124436,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "1451年から1950年までの500年間、明けの海は、だいたい10年に一度だった。",
-    "startMs": 124916,
-    "endMs": 132361,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ところが、1951年から2000年までの50年間では、22回。2001年からの23年間では、すでに16回にのぼった。",
-    "startMs": 132841,
-    "endMs": 143252,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "かつては数日に一度だった湖の観察を、宮坂宮司は、明けの海が続くようになってから、毎日にしたという。",
-    "startMs": 143732,
-    "endMs": 151892,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 152372,
-    "endMs": 153801,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "半分正しい。",
-    "startMs": 154281,
-    "endMs": 155348,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御神渡りの記録は1443年からほぼ連続して残る、世界でもまれな記録だ。ただし、途中には欠けた時期もある。",
-    "startMs": 155828,
-    "endMs": 164436,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、2026年の冬、湖では何が起きたのか。",
-    "startMs": 164916,
-    "endMs": 169268,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第26の手がかり 2026年、御神渡りは8季続けて現れなかった？（3951フレーム）
-export const clue26AkenoumiCaptions: Caption[] = [
-  {
-    "text": "2026年1月5日、小寒の朝。八剱神社の宮坂清宮司らは、諏訪湖のほとりで、今季の観察を始めた。",
-    "startMs": 500,
-    "endMs": 9769,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "1月26日、湖が3季ぶりに、一面に凍った。宮司たちは、8季ぶりの御神渡りに期待を寄せた。",
-    "startMs": 10249,
-    "endMs": 18505,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大社も2月1日から、本宮と秋宮で、2枚を並べると男の神が女の神のもとへ通う絵になる、御神渡りの御朱印を授け始めた。",
-    "startMs": 18985,
-    "endMs": 28809,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "だが、湖が一面に凍っても、その後に強い冷えこみがつづかなければ、氷はせり上がらない。",
-    "startMs": 29289,
-    "endMs": 36105,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2月4日、立春の朝。水温は2.5度。岸に寄せた氷は、厚いところで18センチほどだった。",
-    "startMs": 36585,
-    "endMs": 44436,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "八剱神社は、今季も御神渡りの現れない、明けの海と判定した。",
-    "startMs": 44916,
-    "endMs": 49983,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2月12日、宮坂宮司は、注進状に、明けの海につき、御渡、御座なく候、と筆で書き入れた。注進状は、総代たちの押印を経て、諏訪大社に納められる。",
-    "startMs": 50463,
-    "endMs": 64340,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "最後に御神渡りが現れたのは、2018年。それから8季つづけて、神の道は現れていない。",
-    "startMs": 64820,
-    "endMs": 71967,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2018年2月5日、5年ぶりに現れた御神渡りの拝観式を執り行ったのも、宮坂宮司だった。",
-    "startMs": 72447,
-    "endMs": 79796,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "地元の新聞によれば、2026年の明けの海は、1443年から数えて82回目になる。",
-    "startMs": 80276,
-    "endMs": 87860,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2026年7月、御神渡りの観察を続けてきた八剱神社と氏子総代会は、長野県の文化や社会に尽くした人々に贈られる信毎賞を受けた。",
-    "startMs": 88340,
-    "endMs": 98740,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "地元の新聞によれば、これは室町時代、1507年からの8季連続に並ぶ、記録の上で最も長い明けの海だ。",
-    "startMs": 99220,
-    "endMs": 107999,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ただし、その室町時代の8年については、記録が欠けていただけではないか、と疑う研究者もいる。",
-    "startMs": 108479,
-    "endMs": 115775,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 116255,
-    "endMs": 117684,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 118164,
-    "endMs": 118804,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2026年、御神渡りは8季続けて現れず、記録の上で最も長い期間に並んだ。",
-    "startMs": 119284,
-    "endMs": 125908,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、この記録を、科学は、どう読み解いたのか。",
-    "startMs": 126388,
-    "endMs": 130473,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第27の手がかり 神社の記録が、世界の気候研究に使われた？（5404フレーム）
-export const clue27ScienceCaptions: Caption[] = [
-  {
-    "text": "2016年。世界的な科学誌、サイエンティフィック・リポーツに、一本の論文が発表された。",
-    "startMs": 500,
-    "endMs": 7508,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "カナダのヨーク大学のサプナ・シャルマ氏と、アメリカのウィスコンシン大学のジョン・マグナソン氏らの研究チームだ。",
-    "startMs": 7988,
-    "endMs": 15455,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "チームが分析したのは、二つの記録。フィンランドのトルネ川の、氷が解けた日の記録。そして、諏訪湖が凍った日の記録だ。",
-    "startMs": 15935,
-    "endMs": 25001,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "トルネ川の記録は、1693年から。こちらも、地元の人々が、300年以上にわたって書き継いできたものだ。どちらも、機械ではなく、人の目で見て書き残された記録だ。",
-    "startMs": 25481,
-    "endMs": 38740,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪湖の記録は、1443年から2014年まで、572年分。チームは、そのうち、湖が一面に凍った日の記録を使った。",
-    "startMs": 39220,
-    "endMs": 50420,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "すると、こんなことが分かった。",
-    "startMs": 50900,
-    "endMs": 53065,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "1443年から1683年まで、湖が凍る日は、10年でわずか0.19日ずつ遅くなっていた。",
-    "startMs": 53545,
-    "endMs": 62132,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ところが、1923年から2014年には、10年で4.6日ずつ遅くなっていた。遅れるはやさは、昔の約24倍だ。",
-    "startMs": 62612,
-    "endMs": 72639,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "湖が凍らなかった冬は、1443年から1700年までの255年間で、たった3回。それが、2005年から2014年までの10年間だけで、5回もあった。",
-    "startMs": 73119,
-    "endMs": 86281,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "研究チームは、凍る日の遅れが、大気中の二酸化炭素の増加と結びつくようになったのは、産業革命のあとだと分析している。",
-    "startMs": 86761,
-    "endMs": 95647,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "湖の底の温泉や、町のあたたかさだけでは、この変化は説明できない、とも書いている。",
-    "startMs": 96127,
-    "endMs": 102676,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "572年のあいだに、諏訪湖が凍らなかった冬は、あわせて37回。その多くが、20世紀の後半からに集中している。",
-    "startMs": 103156,
-    "endMs": 112799,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2026年2月には、環境団体のグリーンピース・ジャパンが、気象庁の諏訪の観測データを分析した報告をまとめた。それによれば、諏訪の冬の平均気温は、100年あたり約2.3度のペースで上がっている。",
-    "startMs": 113279,
-    "endMs": 128500,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "湖が一面に凍った冬の割合は、1901年からの25年間では96パーセント。それが、2001年からの25年間では、48パーセントに下がったという。",
-    "startMs": 128980,
-    "endMs": 141716,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして論文は、こう結ばれている。",
-    "startMs": 142196,
-    "endMs": 144713,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪湖は、もう毎年は凍らない。男の神タケミナカタは、もう毎年は、女の神ヤサカトメに会いに、湖を歩いて渡ることができない。",
-    "startMs": 145193,
-    "endMs": 155241,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "このまま気温が上がり続ければ、男の神は、もう二度と湖を渡れなくなるかもしれない。",
-    "startMs": 155721,
-    "endMs": 161791,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 162271,
-    "endMs": 163700,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 164180,
-    "endMs": 164820,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神職たちが書き継いだ御神渡りの記録は、世界の気候研究に使われ、湖が凍りにくくなっていることを明らかにした。",
-    "startMs": 165300,
-    "endMs": 173215,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、最後の手がかり。神が渡る湖は、どうやって生まれたのか。",
-    "startMs": 173695,
-    "endMs": 178900,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 第28の手がかり 諏訪湖は、大地が裂けてできた湖？（3642フレーム）
-export const clue28LakeCaptions: Caption[] = [
-  {
-    "text": "諏訪湖は、日本列島の地図で見ると、特別な場所にある。",
-    "startMs": 500,
-    "endMs": 4692,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "日本を東と西に分ける大きな断層、糸魚川・静岡構造線が、この湖の下を通っている。",
-    "startMs": 5172,
-    "endMs": 12180,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "地理学の研究者、藤森孝俊氏は、1991年の論文で、諏訪の盆地の成り立ちを、こう説明している。",
-    "startMs": 12660,
-    "endMs": 21375,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "大きな断層が横にずれ、その曲がり目のところで、大地が少しずつ開いていく。そうしてできたくぼみに、水がたまった。",
-    "startMs": 21855,
-    "endMs": 30089,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "盆地ができ始めたのは、約120万年から150万年前。1000年に約8メートルから10メートルの速さで、広がってきたと推定している。",
-    "startMs": 30569,
-    "endMs": 40617,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "湖の底には、400メートル以上もの土砂がたまっている。",
-    "startMs": 41097,
-    "endMs": 45076,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "いまの諏訪湖は、湖面の標高が759メートル、いちばん深い所でも7.6メートルほどの、浅い湖だ。",
-    "startMs": 45556,
-    "endMs": 53865,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "かつては南北に長い形だったが、流れこむ川の土砂で埋まり、いまは東西にやや長い形になっている。",
-    "startMs": 54345,
-    "endMs": 61588,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "さらに、西日本を東西に貫く中央構造線は、諏訪湖の南で、糸魚川・静岡構造線に断ち切られている。",
-    "startMs": 62068,
-    "endMs": 70196,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "中央構造線は、ここから紀伊半島、四国を通り、九州まで、約800キロにわたって続く大断層だ。",
-    "startMs": 70676,
-    "endMs": 78911,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ただし、二つの大きな断層が交わったから湖ができた、というわけではない。湖をつくったのは、糸魚川・静岡構造線のずれだと考えられている。",
-    "startMs": 79391,
-    "endMs": 90185,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "湖の東の岸の近くでは、湖の底から温泉がわき、冬でもそこだけは凍らない。",
-    "startMs": 90665,
-    "endMs": 96916,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その場所は、釜穴、あるいは七ッ釜と呼ばれてきた。大地の裂け目の上にある湖は、その底から、大地の熱を噴き出しているのだ。",
-    "startMs": 97396,
-    "endMs": 106868,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "この手がかりの判決。",
-    "startMs": 107348,
-    "endMs": 108777,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "正しい。",
-    "startMs": 109257,
-    "endMs": 109897,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪湖は、大きな断層のずれによって大地が開き、そこに水がたまってできた湖だと考えられている。",
-    "startMs": 110377,
-    "endMs": 117321,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "これで、すべての手がかりがそろった。",
-    "startMs": 117801,
-    "endMs": 120191,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 本当の物語（3666フレーム）
-export const rootsStoryCaptions: Caption[] = [
-  {
-    "text": "では、手がかりをつないで、諏訪の神の本当の物語をたどってみよう。",
-    "startMs": 500,
-    "endMs": 5556,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "はるか昔、大地が裂けてできた湖のまわりに、縄文の人々が暮らしていた。黒曜石を掘り、国宝となる土偶をつくった。",
-    "startMs": 6036,
-    "endMs": 15209,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その土地の古い祭りには、石や木に降りる神がいた。神官たちは、鉄の鈴を鳴らして、その神を子どもに降ろした。",
-    "startMs": 15689,
-    "endMs": 23775,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "やがて、古事記は、この土地を、出雲の国譲りで負けた神が、逃げ込んだ場所として書いた。",
-    "startMs": 24255,
-    "endMs": 30900,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "古事記では負けた神。だが、諏訪の人々は、その神を、もとからいた神を打ち負かした神として語った。そして、もとの神の子孫とされる家が、神を降ろす役目を守り続けた。",
-    "startMs": 31380,
-    "endMs": 44063,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神には体がなかった。だから、生きた子どもが、神の体となった。山と木が拝まれ、本殿は建てられなかった。",
-    "startMs": 44543,
-    "endMs": 52628,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "春には鹿の頭を並べ、狩りの恵みを神に返した。肉を食べることが罪とされた時代にも、諏訪の神は、鹿を食べることを許した。",
-    "startMs": 53108,
-    "endMs": 62495,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "鎌倉の武士たちは、狩りと戦の力を持つこの神を、東国の戦の神とあおいだ。頼朝が、信玄が、家康が、この神に祈った。",
-    "startMs": 62975,
-    "endMs": 73385,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "武将たちは分霊を領地に持ち帰り、神人たちは物語を語って歩いた。こうして、諏訪の神は、全国1万の神社に広がった。",
-    "startMs": 73865,
-    "endMs": 83295,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "出雲から逃げてきた神は、何者だったのか。",
-    "startMs": 83775,
-    "endMs": 86761,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "それは、一柱の神ではなかった。",
-    "startMs": 87241,
-    "endMs": 89780,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "外から来た神と、もとからいた神。狩りの神と、湖の神。負けた神と、戦の神。諏訪の人々が、1000年以上をかけて重ね合わせてきた、いくつもの神の姿だった。",
-    "startMs": 90260,
-    "endMs": 103689,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "そして、その神は、冬ごとに湖を渡った。人々は、その道を580年あまり、書き残した。",
-    "startMs": 104169,
-    "endMs": 112308,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "皮肉なことに、神を見つめ続けた人々の記録が、いま、湖が凍らなくなっていることを、世界に知らせている。",
-    "startMs": 112788,
-    "endMs": 120991,
-    "timestampMs": null,
-    "confidence": null
-  }
-];
-
-// 0:00 まだ解けていない謎（1854フレーム）
-export const unsolvedMysteryCaptions: Caption[] = [
-  {
-    "text": "それでも、諏訪の神には、まだ解けていない謎が残っている。",
-    "startMs": 500,
-    "endMs": 4756,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "まず、なぜ日本書紀には、建御名方神が出てこないのか。同じ国譲りの話で、古事記にだけこの神がいる理由は、分かっていない。",
-    "startMs": 5236,
+    "text": "梅原猛の、隠された十字架だ。この本は、その年の毎日出版文化賞を受けた。",
+    "startMs": 8265,
     "endMs": 14943,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "次に、もとからいた神の正体だ。洩矢の神とは何者か。ミシャグジとは、どんな神だったのか。文字のない時代の信仰は、いまも霧の中にある。",
+    "text": "梅原は、こう唱えた。法隆寺は、一族を滅ぼされた聖徳太子の怨霊を、封じ込めるための寺だ、と。",
     "startMs": 15423,
-    "endMs": 25897,
+    "endMs": 24063,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "そして、御神渡りの記録の中の謎。室町時代の8季連続の明けの海は、本当にあったのか、それとも記録が欠けていただけなのか。",
-    "startMs": 26377,
-    "endMs": 35700,
+    "text": "そして、救世観音を、秘められた呪いの人形だと書いた。",
+    "startMs": 24543,
+    "endMs": 28905,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "最後に、これからの謎だ。2027年の冬、9季ぶりに、神の道は現れるのか。",
-    "startMs": 36180,
-    "endMs": 42985,
+    "text": "梅原は、根拠をいくつもあげた。",
+    "startMs": 29385,
+    "endMs": 31935,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "2028年の春には、個人の森から切り出された御柱が、12年ぶりに人の手で山を下りる。2027年8月には、御神渡りを見つめる人々を記録した映画の完成も目指されている。",
-    "startMs": 43465,
-    "endMs": 56735,
+    "text": "法隆寺の中門は、入り口の真ん中に柱が立っている。梅原は、これを、怨霊が出てこられないようにするためだと読んだ。",
+    "startMs": 32415,
+    "endMs": 41481,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪の神の物語は、いまも書き続けられている。",
-    "startMs": 57215,
-    "endMs": 60575,
+    "text": "救世観音の背中は空洞で、人の形をしていない、とも書いた。",
+    "startMs": 41961,
+    "endMs": 46761,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "光背が、頭の後ろに、太い釘で打ちつけられているのは、呪いの表れだ、とも読んだ。",
+    "startMs": 47241,
+    "endMs": 54153,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、これらの根拠には、のちに多くの反論が出た。",
+    "startMs": 54633,
+    "endMs": 58804,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "救世観音の背中は、空洞ではない。背中まで丸ごと彫られている。空洞だというのは、フェノロサの誤った記述を、梅原が受け継いだものだった。",
+    "startMs": 59284,
+    "endMs": 69993,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "頭の後ろの釘は、光背を取りつけるための、ふつうの金具だ。法隆寺の四天王像などにも、同じつけ方がある。",
+    "startMs": 70473,
+    "endMs": 79103,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "歴史学者の坂本太郎は、怨霊を恐れて寺を建てる考え方が広まるのは奈良時代の終わりで、飛鳥時代の法隆寺には時代が合わない、と批判した。",
+    "startMs": 79583,
+    "endMs": 90271,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 90751,
+    "endMs": 92180,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "反証あり。",
+    "startMs": 92660,
+    "endMs": 93492,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "梅原猛があげた根拠には、事実の誤りがあった。ここまでは、言い切れる。",
+    "startMs": 93972,
+    "endMs": 99636,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、この法廷は、まだ閉じない。",
+    "startMs": 100116,
+    "endMs": 102985,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "なぜ、太子の姿として伝わる仏が、450メートルもの布で巻かれていたのか。その理由は、いまも誰にも分からない。",
+    "startMs": 103465,
+    "endMs": 111988,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "恐れ多いから隠したんだ。秘仏というのは、そういうものだろう。",
+    "startMs": 112468,
+    "endMs": 117087,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "でも、隠すだけなら、扉を閉めれば済むでしょう。どうして、体ごと布で巻く必要があったの？",
+    "startMs": 117567,
+    "endMs": 125300,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "布のおかげで、金箔がきれいに残った。仏を守るためだったんじゃないか。",
+    "startMs": 125780,
+    "endMs": 131124,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "守るためなら、なぜ僧侶たちは、開ければ災いが起こると恐れていたの？",
+    "startMs": 131604,
+    "endMs": 137268,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "敬いか。守りか。それとも、封印か。",
+    "startMs": 142728,
+    "endMs": 146472,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "7人目の裁判員として、あなたの評決を、コメント欄に番号で残してほしい。",
+    "startMs": 146952,
+    "endMs": 152840,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、封じられた仏のモデルになった人物は、生きていたころ、何と呼ばれていたのか。",
+    "startMs": 153320,
+    "endMs": 159667,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 まとめ（6092フレーム）
+// 0:00 第5の手がかり 聖徳太子は、生きていたころから聖徳太子と呼ばれていた？（2778フレーム）
+export const clue5Captions: Caption[] = [
+  {
+    "text": "聖徳太子は、574年に生まれた。父は用明天皇、母は穴穂部間人皇女だ。",
+    "startMs": 500,
+    "endMs": 8148,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、生きていたころに、聖徳太子と呼ばれた記録は、ひとつも残っていない。",
+    "startMs": 8628,
+    "endMs": 14377,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "720年にまとめられた国の歴史書、日本書紀では、厩戸豊聡耳皇子、あるいは上宮厩戸豊聡耳太子などと書かれている。",
+    "startMs": 14857,
+    "endMs": 25503,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "聖徳太子という呼び名が、書物に初めて現れるのは、751年の懐風藻という漢詩集だ。太子が亡くなってから、およそ130年後だ。",
+    "startMs": 25983,
+    "endMs": 37076,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "それより前、706年に完成した法起寺の三重塔の、てっぺんの金具に刻まれた文字には、聖徳皇という呼び名が見える。",
+    "startMs": 37556,
+    "endMs": 46505,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この銘文は、実物は残っていないが、鎌倉時代の本に書き写されて伝わり、研究者は信頼できる史料として扱っている。",
+    "startMs": 46985,
+    "endMs": 56468,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "いまの教科書で使われる厩戸王という名前も、実は、研究者が仮につけた呼び名から広まったものだ。",
+    "startMs": 56948,
+    "endMs": 64479,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "2017年には、文部科学省が、教科書の書き方を厩戸王に変える案を出した。だが、多くの反対の声が寄せられ、聖徳太子の名前は残った。",
+    "startMs": 64959,
+    "endMs": 76511,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 76991,
+    "endMs": 78420,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "反証あり。",
+    "startMs": 78900,
+    "endMs": 79732,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "聖徳太子という名前は、太子が亡くなってから、のちの人々が贈った呼び名だ。",
+    "startMs": 80212,
+    "endMs": 85556,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、厩戸という、もうひとつの名前には、どんな秘密があるのか。",
+    "startMs": 86036,
+    "endMs": 91380,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第6の手がかり 聖徳太子は、キリストと同じように、馬小屋で生まれた？（4097フレーム）
+export const clue6Captions: Caption[] = [
+  {
+    "text": "日本書紀は、太子の誕生を、こう書いている。",
+    "startMs": 500,
+    "endMs": 4105,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "母が、宮の中を見回っていて、馬を世話する役所に来たとき、厩の戸に当たって、苦しむことなく、太子を生んだ。",
+    "startMs": 4585,
+    "endMs": 13823,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "厩戸という名前は、ここから来ている。",
+    "startMs": 14303,
+    "endMs": 17140,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "馬小屋で生まれた、聖なる子。この話を聞いて、ある人物を思い浮かべる人は多いはずだ。",
+    "startMs": 17620,
+    "endMs": 24415,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "イエス・キリストだ。聖書は、キリストが生まれてすぐ、飼い葉おけに寝かされた、と書いている。",
+    "startMs": 24895,
+    "endMs": 32191,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "明治の歴史学者、久米邦武は、1905年の本で、太子の誕生の話には、キリスト教の影響がある、と唱えた。",
+    "startMs": 32671,
+    "endMs": 42463,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "唐の国には、635年、景教と呼ばれるキリスト教の一派が伝わっていた。唐に渡った僧たちが、その話を持ち帰ったのではないか、というのだ。",
+    "startMs": 42943,
+    "endMs": 54591,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、反論も強い。景教の知識が、飛鳥時代の日本に伝わったことを示す証拠は、ほかに見つかっていない。",
+    "startMs": 55071,
+    "endMs": 63700,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "厩戸という名前についても、育てた一族や、宮の名前から来ていると読む研究者が、何人もいる。",
+    "startMs": 64180,
+    "endMs": 71892,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 72372,
+    "endMs": 73801,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "証拠不十分。",
+    "startMs": 74281,
+    "endMs": 75380,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日本書紀が、太子は厩の戸の前で生まれたと書いているのは、確かだ。だが、それがキリストの話をもとにしたものだという証拠は、見つかっていない。",
+    "startMs": 75860,
+    "endMs": 86121,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "それでも、この法廷には、ひとつの問いが残る。",
+    "startMs": 86601,
+    "endMs": 90249,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ただの偶然だろう。馬のいる宮で生まれた、それだけのことだ。",
+    "startMs": 90729,
+    "endMs": 95369,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "でも、日本書紀ができたのは720年よ。景教が唐に伝わってから、80年以上たっている。話が届く時間は、あったんじゃない？",
+    "startMs": 95849,
+    "endMs": 107017,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "時間があったことと、伝わったことは別だ。証拠がない。",
+    "startMs": 107497,
+    "endMs": 111593,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "証拠がないことと、なかったことも、別でしょう？",
+    "startMs": 112073,
+    "endMs": 115988,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "偶然か。海を越えて伝わったのか。それとも、聖人をつくるための物語だったのか。",
+    "startMs": 121448,
+    "endMs": 128083,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "あなたなら、どう裁く。",
+    "startMs": 128563,
+    "endMs": 130483,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、その皇子には、どんな力があったと書かれているのか。",
+    "startMs": 130963,
+    "endMs": 135336,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第7の手がかり 聖徳太子は、一度に10人の話を聞き分けた？（1960フレーム）
+export const clue7Captions: Caption[] = [
+  {
+    "text": "聖徳太子といえば、一度に10人の話を聞き分けたという話が有名だ。",
+    "startMs": 500,
+    "endMs": 5897,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この話は、日本書紀にたしかに書かれている。",
+    "startMs": 6377,
+    "endMs": 9609,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日本書紀は、太子について、生まれてすぐに言葉を話し、聖人のような知恵があった、と書く。",
+    "startMs": 10089,
+    "endMs": 17364,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして、大人になると、一度に10人の訴えを聞いて、まちがえずに聞き分けた。だから、豊聡耳、つまり、よく聞こえる耳を持つ皇子と呼ばれた、と。",
+    "startMs": 17844,
+    "endMs": 29716,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "さらに日本書紀は、太子が、まだ起きていないことまで知っていた、とも書いている。",
+    "startMs": 30196,
+    "endMs": 36031,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ところが、ほかの書物では、人数が違う。",
+    "startMs": 36511,
+    "endMs": 39935,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "平安時代の上宮聖徳法王帝説や、聖徳太子伝暦では、聞き分けたのは8人だ。",
+    "startMs": 40415,
+    "endMs": 47241,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 47721,
+    "endMs": 49151,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "証拠不十分。",
+    "startMs": 49631,
+    "endMs": 50729,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "10人の話を聞き分けたという話は、日本書紀に書かれた伝説だ。ほかの書物では8人で、事実として確かめることはできない。",
+    "startMs": 51209,
+    "endMs": 59892,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、太子の不思議な話は、ほかにもあるのか。",
+    "startMs": 60372,
+    "endMs": 64127,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第8の手がかり 聖徳太子は、黒い馬で富士山を越えた？（2126フレーム）
+export const clue8Captions: Caption[] = [
+  {
+    "text": "太子が亡くなってから、およそ300年後に書かれた、聖徳太子伝暦。この伝記は、さらに不思議な話を書いている。",
+    "startMs": 500,
+    "endMs": 9193,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "598年、諸国から、よい馬が献上された。その中に、4本の脚だけが白い、甲斐の国の黒い馬がいた。",
+    "startMs": 9673,
+    "endMs": 19135,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子は、この馬を、神の馬だと見抜いた。",
+    "startMs": 19615,
+    "endMs": 22985,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "秋、太子がこの黒駒に乗ると、馬は天に駆け上がり、東へ飛んだ。",
+    "startMs": 23465,
+    "endMs": 29215,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "富士山を越え、信濃の国まで行き、3日後に都へ戻った、と伝暦は書く。",
+    "startMs": 29695,
+    "endMs": 35647,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "空を飛ぶ馬の話は、伝暦より前の、上宮聖徳太子伝補闕記という伝記にも見える。だが、日本書紀には、この話は一行もない。",
+    "startMs": 36127,
+    "endMs": 46772,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "いまも、斑鳩の町は、この黒駒を、太子の愛馬として大切にしている。",
+    "startMs": 47252,
+    "endMs": 52937,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 53417,
+    "endMs": 54847,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "証拠不十分。",
+    "startMs": 55327,
+    "endMs": 56425,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子が黒駒で富士山を越えたという話は、太子が亡くなってから何百年もあとの伝記に書かれた伝説だ。",
+    "startMs": 56905,
+    "endMs": 63721,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、日本書紀そのものに書かれた、いちばん不思議な話とは、何か。",
+    "startMs": 64201,
+    "endMs": 69652,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第9の手がかり 聖徳太子が出会った男の墓から、遺体が消えた？（4454フレーム）
+export const clue9Captions: Caption[] = [
+  {
+    "text": "日本書紀は、613年の冬の出来事として、こんな話を書いている。",
+    "startMs": 500,
+    "endMs": 6047,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子が、片岡という所を通りかかると、道ばたに、飢えた男が倒れていた。名前を聞いても、答えない。",
+    "startMs": 6527,
+    "endMs": 15220,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子は、食べ物と飲み物を与え、自分の着ていた衣を脱いで、男にかけてやった。",
+    "startMs": 15700,
+    "endMs": 22111,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "翌日、使いを見に行かせると、男は死んでいた。太子は深く悲しみ、男を葬らせた。",
+    "startMs": 22591,
+    "endMs": 29865,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "数日後、太子は、こう言った。あれは、ただの人ではない。真人、つまり聖人だったにちがいない。",
+    "startMs": 30345,
+    "endMs": 38537,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子は、使いに、墓を見に行かせた。",
+    "startMs": 39017,
+    "endMs": 42057,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "戻ってきた使いは、こう報告した。墓は、動かされた跡がない。だが、開けてみると、遺体は、骨さえも消えていた。",
+    "startMs": 42537,
+    "endMs": 52265,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "棺の上には、太子がかけてやった衣だけが、たたんで置かれていた、と。",
+    "startMs": 52745,
+    "endMs": 58388,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子は、その衣を持ち帰らせ、もとのように身につけた。人々は、聖人だけが聖人を見抜ける、と言って、太子をますます畏れた、と日本書紀は書いている。",
+    "startMs": 58868,
+    "endMs": 70953,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "奈良時代の終わりには、この飢えた男は、禅の祖、達磨大師だった、という言い伝えが生まれた。いまも奈良県王寺町には、この伝説の地として、達磨寺が建っている。",
+    "startMs": 71433,
+    "endMs": 83956,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 84436,
+    "endMs": 85865,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "証拠不十分。",
+    "startMs": 86345,
+    "endMs": 87444,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日本書紀に、この話が書かれているのは確かだ。だが、墓から遺体が消えたことを確かめる方法は、ない。",
+    "startMs": 87924,
+    "endMs": 95764,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "それでも、この話は、聞く人の心を、ざわつかせる。",
+    "startMs": 96244,
+    "endMs": 100756,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "墓が空っぽで、布だけが残っていた。これ、どこかで聞いた話じゃない？",
+    "startMs": 101236,
+    "endMs": 107209,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "キリストの復活か。たしかに、聖書でも、墓には亜麻布だけが残っていた。",
+    "startMs": 107689,
+    "endMs": 113535,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "馬小屋の誕生に、消えた遺体。偶然が、二つも重なるかしら。",
+    "startMs": 114015,
+    "endMs": 119497,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "中国には、死んだふりをして墓から抜け出し、仙人になる、という話もある。日本書紀は、それをまねたんじゃないか。",
+    "startMs": 119977,
+    "endMs": 129140,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "仙人か。達磨か。それとも、海の向こうの、あの物語か。",
+    "startMs": 134600,
+    "endMs": 140115,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "評決は、あなたにゆだねる。",
+    "startMs": 140595,
+    "endMs": 142877,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、太子のまわりには、どんな人々がいたのか。",
+    "startMs": 143357,
+    "endMs": 147240,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第10の手がかり 太子の右腕、秦氏は、ユダヤから来た？（3395フレーム）
+export const clue10Captions: Caption[] = [
+  {
+    "text": "日本書紀によれば、603年、太子は、家臣たちに、こう言った。尊い仏像がある。誰か、これを拝む者はいないか。",
+    "startMs": 500,
+    "endMs": 10601,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "進み出たのは、秦河勝という男だった。河勝はこの仏像を受け、蜂岡寺という寺を建てた。いまの京都、太秦の広隆寺だ。",
+    "startMs": 11081,
+    "endMs": 21407,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "秦氏は、海の向こうから渡ってきた一族で、土木や機織りの技術を持っていた。",
+    "startMs": 21887,
+    "endMs": 27977,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "その秦氏について、1908年、ひとりの学者が、驚くべき説を発表した。",
+    "startMs": 28457,
+    "endMs": 35124,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "佐伯好郎。秦氏は、ユダヤ人の景教徒だった、というのだ。",
+    "startMs": 35604,
+    "endMs": 40841,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "佐伯は、景教の経典で、ダビデを大闢と書くことに目をつけ、太秦にある大酒神社が、古くは大辟神と呼ばれていたことと結びつけた。",
+    "startMs": 41321,
+    "endMs": 52095,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太秦には、ほかにも不思議なものがある。木嶋神社の、三本の柱を三角形に組んだ鳥居だ。なぜ三本なのか、その起源は分かっていない。",
+    "startMs": 52575,
+    "endMs": 63167,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、佐伯の説は、当時の学界からは、ほとんど相手にされなかった。",
+    "startMs": 63647,
+    "endMs": 69300,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "景教が中国に伝わったのは635年。秦氏が日本に渡ってきたのは、それよりずっと前だ。",
+    "startMs": 69780,
+    "endMs": 77268,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "神社の大辟と、経典の大闢は、字も違う。",
+    "startMs": 77748,
+    "endMs": 81673,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "しかも、歴史家の服部之総は、佐伯が晩年、この説はユダヤの資本を日本に呼びこむための構想だった、と語ったと書いている。",
+    "startMs": 82153,
+    "endMs": 91743,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 92223,
+    "endMs": 93652,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "反証あり。",
+    "startMs": 94132,
+    "endMs": 94964,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "秦河勝が太子から仏像を授かったことは、日本書紀に書かれている。だが、秦氏がユダヤから来たという説には、年代の食い違いがある。",
+    "startMs": 95444,
+    "endMs": 105289,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、太子がつくったと教科書に書かれてきた、あの有名な決まりは、どうだろうか。",
+    "startMs": 105769,
+    "endMs": 111967,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第11の手がかり 十七条憲法は、聖徳太子がつくった？（4530フレーム）
+export const clue11Captions: Caption[] = [
+  {
+    "text": "604年。日本書紀は、皇太子が、自ら初めて憲法十七条をつくった、と書いている。",
+    "startMs": 500,
+    "endMs": 8095,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "和をもって貴しとなす、で始まる、十七条憲法だ。",
+    "startMs": 8575,
+    "endMs": 13023,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "第一条は、人々が和らぎ、争わないことを何よりも大切にせよ、と説く。",
+    "startMs": 13503,
+    "endMs": 19796,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "第二条は、あつく三宝を敬え。三宝とは、仏と、仏の教えと、僧のことだ。",
+    "startMs": 20276,
+    "endMs": 27359,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "第三条は、天皇の命令を受けたら、必ずつつしんで従え、と説く。",
+    "startMs": 27839,
+    "endMs": 33567,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "これは、いまの憲法のような国の決まりではなく、朝廷に仕える役人たちの心がまえを説いたものだった。",
+    "startMs": 34047,
+    "endMs": 41428,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "その前年、603年には、冠位十二階が定められた。家柄ではなく、働きによって位を与える仕組みだ。",
+    "startMs": 41908,
+    "endMs": 50580,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、十七条憲法が、本当に太子の時代につくられたのかについては、昔から疑問が出されてきた。",
+    "startMs": 51060,
+    "endMs": 58772,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "歴史学者の津田左右吉は、憲法の中に、国司という、のちの時代の役職の名前が出てくることを理由に、後の時代につくられたと唱えた。",
+    "startMs": 59252,
+    "endMs": 69503,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "これに対して、歴史学者の坂本太郎は、推古天皇の時代にも、そうした役職はあったと反論した。",
+    "startMs": 69983,
+    "endMs": 77567,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "言語学者の森博達は、憲法の漢文の書き方の癖から、日本書紀をまとめたときに書かれたものだと唱えた。",
+    "startMs": 78047,
+    "endMs": 85940,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "一方で、仏教学者の石井公成は、新しい資料と、コンピュータによる文章の分析から、憲法は太子がつくったと見てよい、と唱えている。",
+    "startMs": 86420,
+    "endMs": 97172,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 97652,
+    "endMs": 99081,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "審理継続。",
+    "startMs": 99561,
+    "endMs": 100607,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日本書紀は、太子が十七条憲法をつくったと書いている。だが、それが本当に太子の時代のものか、研究者の答えは、いまも分かれている。",
+    "startMs": 101087,
+    "endMs": 111401,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "コンピュータで文章の癖を調べて、太子の作だと出たんだ。それが答えだろう。",
+    "startMs": 111881,
+    "endMs": 117577,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "でも、漢文の癖から、のちの時代の作だと言う人もいる。同じ文章を調べて、答えが逆なのよ。",
+    "startMs": 118057,
+    "endMs": 126143,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "もし後の時代の作なら、誰が、何のために、太子の名前を使ったんだ。",
+    "startMs": 126623,
+    "endMs": 132543,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "それこそが、いちばんの謎ね。",
+    "startMs": 133023,
+    "endMs": 135391,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "あなたの評決は、何番か。",
+    "startMs": 140851,
+    "endMs": 143272,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、太子が中国の皇帝に送ったと教科書に書かれてきた、あの手紙はどうか。",
+    "startMs": 143752,
+    "endMs": 149789,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第12の手がかり 日出づる処の天子の手紙は、聖徳太子が書いた？（5058フレーム）
+export const clue12Captions: Caption[] = [
+  {
+    "text": "607年、倭の国から、隋の国へ、使いが送られた。遣隋使、小野妹子だ。",
+    "startMs": 500,
+    "endMs": 7711,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "中国の歴史書、隋書には、このとき倭の国の王が送った手紙の書き出しが記されている。",
+    "startMs": 8191,
+    "endMs": 14644,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日出づる処の天子、書を日没する処の天子に致す。恙無きや。",
+    "startMs": 15124,
+    "endMs": 20447,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日の昇る国の天子が、日の沈む国の天子に手紙を送ります。お元気ですか。",
+    "startMs": 20927,
+    "endMs": 26751,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "これを読んだ隋の皇帝、煬帝は、喜ばなかった。そして、無礼な手紙は二度と取り次ぐな、と命じた、と隋書は書いている。",
+    "startMs": 27231,
+    "endMs": 37033,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日の沈む国と書かれたからではない。倭の王が、中国の皇帝と同じ天子を名乗ったからだ、と読む研究者がいる。",
+    "startMs": 37513,
+    "endMs": 45833,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手紙は、聖徳太子が書いたものとして、教科書でも紹介されてきた。",
+    "startMs": 46313,
+    "endMs": 51732,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ところが、隋書には、聖徳太子の名前も、推古天皇の名前も出てこない。",
+    "startMs": 52212,
+    "endMs": 58143,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "隋書は、それより7年前、600年にも、倭の国から使いが来たと書いている。だが、日本書紀には、この600年の使いのことが、一行も書かれていない。",
+    "startMs": 58623,
+    "endMs": 70804,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "隋書は、倭の王の名を、多利思北孤と書く。",
+    "startMs": 71284,
+    "endMs": 74516,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして、王の妻は雞彌と呼ばれ、後宮には、600人から700人の女性がいた、とまで書いている。",
+    "startMs": 74996,
+    "endMs": 82633,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、このとき日本の天皇は、女性の推古天皇だった。",
+    "startMs": 83113,
+    "endMs": 87625,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 88105,
+    "endMs": 89535,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "審理継続。",
+    "startMs": 90015,
+    "endMs": 91060,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "手紙が隋書に記されているのは、確かだ。だが、隋書に太子の名前はない。そして、隋書が書く男の王が誰なのか、答えは出ていない。",
+    "startMs": 91540,
+    "endMs": 102015,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "隋の皇帝に手紙を送った、この男の王は、誰なのか。",
+    "startMs": 102495,
+    "endMs": 106836,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "多利思北孤は、名前じゃない。王を指す呼び名を、隋の役人が書き取ったんだ。そう読む研究者は多い。",
+    "startMs": 107316,
+    "endMs": 115135,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "でも、妻や後宮のことまで書いてあるのよ。本当に、男の王がいたんじゃない？",
+    "startMs": 115615,
+    "endMs": 122036,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "外交を仕切っていたのは太子だ。隋の側が、太子を王だと思い込んだんじゃないか。",
+    "startMs": 122516,
+    "endMs": 128351,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "隋書は、その国に阿蘇山がある、とも書いている。都は、本当に奈良だったのかしら。",
+    "startMs": 128831,
+    "endMs": 135711,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "歴史学者の古田武彦は、この王を、九州にあった、別の王朝の王だと唱えた。学界の多くは、この説をとっていない。だが、隋書と日本書紀の食い違いは、いまも埋まっていない。",
+    "startMs": 136191,
+    "endMs": 150271,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "推古天皇の時代に、隋と向き合っていた男の王。あなたは、誰だと裁く。",
+    "startMs": 155731,
+    "endMs": 161725,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、太子は、自分たちの国の歴史を、どう残そうとしたのか。",
+    "startMs": 162205,
+    "endMs": 167368,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第13の手がかり 聖徳太子は、日本の歴史書をつくった？（2135フレーム）
+export const clue13Captions: Caption[] = [
+  {
+    "text": "日本書紀によれば、620年、皇太子と蘇我馬子は、話し合って、天皇記と国記、そして豪族たちの記録をまとめた。",
+    "startMs": 500,
+    "endMs": 10313,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "これが本当なら、日本で最初の歴史書をつくったのは、聖徳太子だということになる。",
+    "startMs": 10793,
+    "endMs": 16852,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、この天皇記と国記は、いまに伝わっていない。",
+    "startMs": 17332,
+    "endMs": 21407,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日本書紀によれば、645年、乙巳の変で蘇我入鹿が討たれると、その父、蘇我蝦夷は、天皇記や国記、そして宝物を、自ら焼いた。",
+    "startMs": 21887,
+    "endMs": 33908,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、船史恵尺という人物が、焼かれる国記だけを取り出して、中大兄皇子に差し出した、と書かれている。",
+    "startMs": 34388,
+    "endMs": 42825,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子と馬子がまとめた歴史書に、何が書かれていたのか。それを知る手がかりは、名前のほかに、何も残っていない。",
+    "startMs": 43305,
+    "endMs": 51444,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 51924,
+    "endMs": 53353,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "証拠不十分。",
+    "startMs": 53833,
+    "endMs": 54932,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日本書紀は、太子と馬子が歴史書をまとめたと書いている。だが、その本は残っておらず、中身を確かめることはできない。",
+    "startMs": 55412,
+    "endMs": 63860,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、記録がこれほど食い違うなら、聖徳太子は、本当にいたのか。",
+    "startMs": 64340,
+    "endMs": 69940,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第14の手がかり 聖徳太子は、実在しなかった？（3258フレーム）
+export const clue14Captions: Caption[] = [
+  {
+    "text": "1999年、歴史学者の大山誠一が、聖徳太子の誕生という本を出した。",
+    "startMs": 500,
+    "endMs": 7476,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この本は、聖徳太子は実在しなかったのではないか、という議論を大きく巻き起こした。",
+    "startMs": 7956,
+    "endMs": 14100,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、大山の主張は、正確には、こうだ。",
+    "startMs": 14580,
+    "endMs": 18655,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "厩戸王という皇族がいたことは、否定しない。ただし、冠位十二階と遣隋使のほかの、太子の業績は、のちにつくられたものだ。",
+    "startMs": 19135,
+    "endMs": 29023,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして、聖人としての聖徳太子の姿は、720年ごろ、日本書紀をまとめた時代の権力者たちが、つくり上げたものだ、と。",
+    "startMs": 29503,
+    "endMs": 39615,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この説には、多くの反論が出た。",
+    "startMs": 40095,
+    "endMs": 42772,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "法隆寺に伝わる史料を、まとめて否定するのは無理がある、という反論。斑鳩に宮を構え、多くの人々を従えていた人物が、政治に関わらなかったはずがない、という反論だ。",
+    "startMs": 43252,
+    "endMs": 56884,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "歴史学者の倉本一宏は、厩戸王という人はいたわけです、と述べている。",
+    "startMs": 57364,
+    "endMs": 63156,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "2021年には、仏教学者の石井公成が、学界で大山説を積極的に認める論文は、この10年以上出ていない、と書いている。",
+    "startMs": 63636,
+    "endMs": 74153,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "2026年3月には、國學院大學で、聖徳太子像を問い直す、という研究者のシンポジウムも開かれた。太子をめぐる研究は、いまも動いている。",
+    "startMs": 74633,
+    "endMs": 86655,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 87135,
+    "endMs": 88564,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "反証あり。",
+    "startMs": 89044,
+    "endMs": 89876,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "厩戸王という人物がいたことは、虚構説を唱えた研究者も認めている。問われているのは、その業績と、聖人としての姿が、どこまで本当かだ。",
+    "startMs": 90356,
+    "endMs": 101396,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、1万円札に描かれていたあの顔は、本当に聖徳太子なのか。",
+    "startMs": 101876,
+    "endMs": 107380,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第15の手がかり お札の聖徳太子の顔は、本人を描いたもの？（2444フレーム）
+export const clue15Captions: Caption[] = [
+  {
+    "text": "聖徳太子は、1930年から1986年まで、7回にわたってお札の顔になった。お札に描かれた回数が、いちばん多い人物だ。",
+    "startMs": 500,
+    "endMs": 12031,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そのもとになったのは、唐本御影と呼ばれる、一枚の絵だ。中央に太子、その両わきに二人の王子が描かれている。",
+    "startMs": 12511,
+    "endMs": 20916,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この絵は、1878年に、法隆寺から皇室に献納され、いまは宮内庁が持っている。",
+    "startMs": 21396,
+    "endMs": 28799,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、この絵が描かれた時期には、7世紀の終わりから8世紀の前半まで、いくつもの説がある。",
+    "startMs": 29279,
+    "endMs": 36457,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "いちばん早い説でも、太子が亡くなってから60年以上あとだ。太子を目の前にして描いたものではない。",
+    "startMs": 36937,
+    "endMs": 44148,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "1983年には、ある歴史学者が、この絵に、川原寺と読める墨の文字があるとして、太子とは別の人物の絵ではないか、と問題を提起した。",
+    "startMs": 44628,
+    "endMs": 56137,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だがその後、この文字は、布に織りこまれた、康という字の銀の糸がはがれたものだと分かった。",
+    "startMs": 56617,
+    "endMs": 63316,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 63796,
+    "endMs": 65225,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "証拠不十分。",
+    "startMs": 65705,
+    "endMs": 66804,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "お札の顔は、太子が亡くなってから何十年もあとに描かれた絵がもとだ。本人の顔をそのまま写したものだという証拠はない。",
+    "startMs": 67284,
+    "endMs": 75348,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、太子が建てた法隆寺は、太子の時代のままなのか。",
+    "startMs": 75828,
+    "endMs": 80244,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第16の手がかり 法隆寺は、聖徳太子が建てたままの寺？（2613フレーム）
+export const clue16Captions: Caption[] = [
+  {
+    "text": "法隆寺は、現存する世界最古の木造建築として知られる。1993年、姫路城とともに、日本で初めての世界文化遺産になった。",
+    "startMs": 500,
+    "endMs": 11647,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "金堂の薬師如来像の光背には、推古天皇と聖徳太子が、607年にこの像を完成させた、と刻まれている。",
+    "startMs": 12127,
+    "endMs": 20937,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ところが、日本書紀には、670年の夜、法隆寺に火災が起き、一つの建物も残らなかった、と書かれている。",
+    "startMs": 21417,
+    "endMs": 30601,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、いまの法隆寺は、焼けたあとに建て直されたものなのか。それとも、焼け残った太子の時代のものなのか。",
+    "startMs": 31081,
+    "endMs": 39220,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "決着をつけたのは、1939年の発掘だった。いまの伽藍の南東から、別の寺の跡が見つかったのだ。若草伽藍と呼ばれる。",
+    "startMs": 39700,
+    "endMs": 49993,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "若草伽藍では、金堂と塔が、南北に一直線に並んでいた。いまの法隆寺は、金堂と塔が東西に並んでいる。並び方が、まったく違うのだ。",
+    "startMs": 50473,
+    "endMs": 62079,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "2004年には、若草伽藍の跡から、1000度を超える熱を受けた、壁画のかけらも見つかっている。",
+    "startMs": 62559,
+    "endMs": 69716,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 70196,
+    "endMs": 71625,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "反証あり。",
+    "startMs": 72105,
+    "endMs": 72937,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子が建てた最初の法隆寺は、670年に焼けた。いまの法隆寺は、そのあとに建て直されたものだ。",
+    "startMs": 73417,
+    "endMs": 80895,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、建て直された法隆寺には、何が使われていたのか。",
+    "startMs": 81375,
+    "endMs": 85887,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第17の手がかり 五重塔の中心の柱は、焼ける前の木？（4168フレーム）
+export const clue17Captions: Caption[] = [
+  {
+    "text": "木は、一年ごとに、年輪を一本ずつ刻む。その幅は、その年の天気によって、広くなったり狭くなったりする。",
+    "startMs": 500,
+    "endMs": 9481,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この幅の並びを、時代のわかる木の年輪と照らし合わせると、その木が何年に切られたのかを、1年単位で割り出すことができる。年輪年代法だ。",
+    "startMs": 9961,
+    "endMs": 20596,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "奈良文化財研究所の光谷拓実は、五重塔の中心の柱、心柱の根元を切った円盤を調べた。",
+    "startMs": 21076,
+    "endMs": 28884,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "数えた年輪は、351本。いちばん外側の年輪は、591年だった。",
+    "startMs": 29364,
+    "endMs": 36500,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "その外側にさらに3本の年輪が残っていたことから、この木が切られたのは、594年と割り出された。2001年のことだ。",
+    "startMs": 36980,
+    "endMs": 46431,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "法隆寺が焼けたのは、670年。建て直された塔の中心の柱は、焼ける76年も前に切られた木だったのだ。",
+    "startMs": 46911,
+    "endMs": 55892,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "しかも、そのあとの調べで、金堂の天井の板は667年から669年、五重塔のほかの部材は673年ごろに切られた木だと分かった。",
+    "startMs": 56372,
+    "endMs": 68191,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "塔のほかの木は、焼けたあとに切られている。心柱だけが、太子が生きていた時代の木なのだ。",
+    "startMs": 68671,
+    "endMs": 75401,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 75881,
+    "endMs": 77311,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "立証。",
+    "startMs": 77791,
+    "endMs": 78420,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "五重塔の心柱は、法隆寺が焼ける76年前、594年に切られた木だと、年輪年代法で割り出された。",
+    "startMs": 78900,
+    "endMs": 87785,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、なぜ、心柱だけが、こんなに古い木なのか。その答えは、まだ出ていない。",
+    "startMs": 88265,
+    "endMs": 94793,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "大きな柱になる木は、そう簡単には手に入らない。昔に切って、蓄えておいたんだろう。",
+    "startMs": 95273,
+    "endMs": 102121,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "80年近くも？ 594年といえば、太子がまだ20歳のころよ。",
+    "startMs": 102601,
+    "endMs": 108607,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ほかの寺の柱を、運んできたという見方もある。",
+    "startMs": 109087,
+    "endMs": 112553,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "もし、太子ゆかりの柱を、あえて塔の中心に据えたのだとしたら。誰が、何のために？",
+    "startMs": 113033,
+    "endMs": 120500,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "塔の真ん中に立つ、太子の時代の一本の木。あなたは、そこに何を見るか。",
+    "startMs": 125960,
+    "endMs": 131784,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、法隆寺には、太子の最期について、何が残されているのか。",
+    "startMs": 132264,
+    "endMs": 137725,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第18の手がかり 聖徳太子と母と妃は、2か月のうちに相次いで亡くなった？（4358フレーム）
+export const clue18Captions: Caption[] = [
+  {
+    "text": "日本書紀は、聖徳太子が、621年の2月5日に、斑鳩の宮で亡くなった、と書いている。",
+    "startMs": 500,
+    "endMs": 8489,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ところが、法隆寺の金堂の釈迦三尊像の光背には、違う日付が刻まれている。",
+    "startMs": 8969,
+    "endMs": 15124,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "その銘文によれば、621年の12月、太子の母が亡くなった。",
+    "startMs": 15604,
+    "endMs": 21343,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "翌年の正月、太子が病に倒れ、看病していた妃も、労疾、つまり疲れからくる病で、並んで床についた。",
+    "startMs": 21823,
+    "endMs": 31113,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして、2月21日に妃が、その翌日の2月22日に、太子が亡くなった。622年のことだ。",
+    "startMs": 31593,
+    "endMs": 40436,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "母、妃、そして太子。わずか2か月ほどのあいだに、3人が相次いで亡くなったのだ。",
+    "startMs": 40916,
+    "endMs": 47999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子が亡くなった日を2月22日とする記録は、中宮寺に伝わる天寿国繍帳の銘文にも残っている。",
+    "startMs": 48479,
+    "endMs": 55881,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "妃の橘大郎女が、太子が生まれ変わった天寿国のありさまを見たい、と推古天皇に願い出て、宮仕えの女性たちにつくらせた刺繍だ。",
+    "startMs": 56361,
+    "endMs": 66591,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "その銘文には、太子が残した言葉も記されている。世間虚仮、唯仏是真。この世は仮のもので、ただ仏だけが真実である。",
+    "startMs": 67071,
+    "endMs": 77055,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 77535,
+    "endMs": 78964,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "審理継続。",
+    "startMs": 79444,
+    "endMs": 80489,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "3人が2か月のうちに相次いで亡くなったことは、仏像の銘文に刻まれている。だが、何の病だったのかは、どこにも書かれていない。",
+    "startMs": 80969,
+    "endMs": 90388,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして、国の歴史書と寺の記録とで、太子の死は、1年ずれている。",
+    "startMs": 90868,
+    "endMs": 96159,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "同じ家で、同じ時期に倒れたんだ。うつる病だったと考えるのが自然だろう。",
+    "startMs": 96639,
+    "endMs": 102313,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日本書紀は、太子の少年時代、585年に、できものの病が国中にはやって、多くの人が死んだと書いている。太子の父も、病で亡くなっている。",
+    "startMs": 102793,
+    "endMs": 115455,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "疫病なら、銘文が病の名前を書かないのは、なぜだ。",
+    "startMs": 115935,
+    "endMs": 120319,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "それに、妃が亡くなった、まさに翌日よ。それは、偶然なのかしら。",
+    "startMs": 120799,
+    "endMs": 126857,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "2か月のうちに消えた、母と、妃と、太子。あなたの評決を聞かせてほしい。",
+    "startMs": 132317,
+    "endMs": 138792,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、残された太子の家族は、そのあと、どうなったのか。",
+    "startMs": 139272,
+    "endMs": 144040,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第19の手がかり 聖徳太子の一族は、20年ほどで滅んだ？（2332フレーム）
+export const clue19Captions: Caption[] = [
+  {
+    "text": "太子の子、山背大兄王は、太子が亡くなったあとも、斑鳩の宮で暮らしていた。",
+    "startMs": 500,
+    "endMs": 6825,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日本書紀によれば、643年の11月、蘇我入鹿が、兵を送って、斑鳩の宮を襲わせた。",
+    "startMs": 7305,
+    "endMs": 15753,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "山背大兄王は、いったん生駒の山へ逃れた。",
+    "startMs": 16233,
+    "endMs": 19945,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "家来の三輪文屋君は、東の国へ行って兵を集め、戦うよう勧めた。",
+    "startMs": 20425,
+    "endMs": 26132,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、山背大兄王は、こう言って断った、と日本書紀は書く。わが身ひとつのために、人々を苦しめることは望まない。",
+    "startMs": 26612,
+    "endMs": 35999,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして、斑鳩の寺に戻り、一族とともに、自ら命を絶った。",
+    "startMs": 36479,
+    "endMs": 41940,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "こうして、太子の一族、上宮王家は絶えた。太子が亡くなってから、わずか20年ほどのことだった。",
+    "startMs": 42420,
+    "endMs": 50121,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "山背大兄王の母は、蘇我馬子の娘だ。その一族を滅ぼしたのが、同じ蘇我氏の入鹿だった。そして入鹿もまた、その2年後、乙巳の変で討たれる。",
+    "startMs": 50601,
+    "endMs": 62655,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 63135,
+    "endMs": 64564,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "立証。",
+    "startMs": 65044,
+    "endMs": 65673,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "日本書紀によれば、太子の一族は、643年、蘇我入鹿に攻められて滅んだ。",
+    "startMs": 66153,
+    "endMs": 72788,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、太子は、どこに葬られたのか。",
+    "startMs": 73268,
+    "endMs": 76500,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第20の手がかり 聖徳太子の墓には、3人が眠っている？（2056フレーム）
+export const clue20Captions: Caption[] = [
+  {
+    "text": "大阪府の南部、その名も太子町に、叡福寺という寺がある。",
+    "startMs": 500,
+    "endMs": 5247,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "その境内にある丸い墓が、宮内庁が聖徳太子の墓として管理する、磯長墓だ。",
+    "startMs": 5727,
+    "endMs": 12255,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この墓には、太子と、母と、妃の3人が葬られている、という言い伝えがある。三骨一廟と呼ばれる。",
+    "startMs": 12735,
+    "endMs": 21396,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "2か月のうちに亡くなった、母、妃、そして太子。その3人が、ひとつの墓に眠っているというのだ。",
+    "startMs": 21876,
+    "endMs": 29983,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、墓に誰が葬られているのかについては、異なる説もある。宮内庁が管理する陵墓のため、中を調べることはできない。",
+    "startMs": 30463,
+    "endMs": 39689,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "鎌倉時代には、この墓に、空海、親鸞、日蓮といった、のちの宗派の祖となる僧たちが、こもって祈った、と寺は伝えている。",
+    "startMs": 40169,
+    "endMs": 50772,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 51252,
+    "endMs": 52681,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "証拠不十分。",
+    "startMs": 53161,
+    "endMs": 54260,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子の墓に3人が眠るというのは、言い伝えだ。被葬者には異説があり、確かめることはできない。",
+    "startMs": 54740,
+    "endMs": 61609,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、太子は、死んだあとの時代について、何かを残していたのか。",
+    "startMs": 62089,
+    "endMs": 67327,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第21の手がかり 聖徳太子は、未来を予言していた？（4597フレーム）
+export const clue21Captions: Caption[] = [
+  {
+    "text": "鎌倉幕府が倒れる少し前、1332年。ひとりの武将が、大阪の四天王寺を訪れた。楠木正成だ。",
+    "startMs": 500,
+    "endMs": 9716,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "軍記物語の太平記は、そのときの出来事を、こう書いている。",
+    "startMs": 10196,
+    "endMs": 14889,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "正成は、寺の老僧に頼んだ。太子が、未来のことを書き記した書があると聞く。いまの時代のところだけでも、見せてほしい。",
+    "startMs": 15369,
+    "endMs": 24756,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "老僧は、たやすく人に見せるものではない、と言いながら、秘密の蔵から、金の軸の巻物を一巻、取り出した。",
+    "startMs": 25236,
+    "endMs": 33929,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そこには、こう書かれていた。",
+    "startMs": 34409,
+    "endMs": 36596,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "人の王、95代にあたって、天下が一度乱れる。そのとき、東の魚がやって来て、四つの海を呑む。日は西の天に沈み、370日あまり。西の鳥がやって来て、東の魚を食う。",
+    "startMs": 37076,
+    "endMs": 52201,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "正成は、こう読んだ。95代の王は、いまの後醍醐天皇。東の魚は、鎌倉の北条氏。日が西に沈むのは、天皇が隠岐の島に流されること。そして、やがて北条を倒す者が現れる。",
+    "startMs": 52681,
+    "endMs": 68223,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして翌年、1333年。後醍醐天皇は隠岐を抜け出し、鎌倉幕府は滅んだ。",
+    "startMs": 68703,
+    "endMs": 76084,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、研究者は、太子の未来記が書物に現れるのは、太子が亡くなってからおよそ400年後、11世紀からだと指摘している。中世には、太子の名を借りた予言書が、いくつもつくられた。",
+    "startMs": 76564,
+    "endMs": 90900,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 91380,
+    "endMs": 92809,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "証拠不十分。",
+    "startMs": 93289,
+    "endMs": 94388,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太平記に、正成が太子の未来記を読んだと書かれているのは、確かだ。だが、太子が予言書を書いたという証拠は、見つかっていない。",
+    "startMs": 94868,
+    "endMs": 104372,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "それでも、日本書紀そのものが、太子は、まだ起きていないことまで知っていた、と書いているのだ。",
+    "startMs": 104852,
+    "endMs": 111529,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太平記は、物語だ。出来事が起きたあとで、予言を書き足したんだろう。",
+    "startMs": 112009,
+    "endMs": 117780,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "でも、日本書紀の時代から、太子は未来を知る人だと書かれていた。噂のもとは、最初からあったのよ。",
+    "startMs": 118260,
+    "endMs": 126271,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だから、のちの人が、その名前を借りやすかった。",
+    "startMs": 126751,
+    "endMs": 130516,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "それとも、太子の言葉が、本当にどこかの蔵に眠っていたとしたら？",
+    "startMs": 130996,
+    "endMs": 136308,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "1300年前の皇子は、未来を見ていたのか。あなたの評決は。",
+    "startMs": 141768,
+    "endMs": 146771,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、人々は、そんな太子を、どのように祀っていったのか。",
+    "startMs": 147251,
+    "endMs": 152008,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第22の手がかり 聖徳太子は、亡くなってすぐ、観音の化身とあがめられた？（2325フレーム）
+export const clue22Captions: Caption[] = [
+  {
+    "text": "太子は、いまでは、観音の化身として信じられている。",
+    "startMs": 500,
+    "endMs": 4671,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、そうした信仰は、少しずつ形づくられていった。",
+    "startMs": 5151,
+    "endMs": 9417,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "奈良時代のなかごろには、太子は、中国の高僧、慧思の生まれ変わりだという話が広まった。",
+    "startMs": 9897,
+    "endMs": 16777,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして、太子を救世観音の化身とする話がはっきりと書物に現れるのは、10世紀のはじめの聖徳太子伝暦だ。",
+    "startMs": 17257,
+    "endMs": 25449,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "鎌倉時代になると、太子への信仰は、さらに大きく広がる。",
+    "startMs": 25929,
+    "endMs": 30676,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "浄土真宗を開いた親鸞は、1201年、京都の六角堂にこもり、太子の夢のお告げを受けて、法然のもとへ向かった。",
+    "startMs": 31156,
+    "endMs": 40607,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "親鸞は、太子をたたえる歌を191首もつくり、太子を、和国の教主、日本の仏教の祖とたたえた。",
+    "startMs": 41087,
+    "endMs": 49524,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "研究者は、1322年の太子の700回忌のころを、太子信仰のいちばん盛んな時代とみている。",
+    "startMs": 50004,
+    "endMs": 57663,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 58143,
+    "endMs": 59572,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "反証あり。",
+    "startMs": 60052,
+    "endMs": 60884,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子を観音の化身とする話が書物に現れるのは、亡くなってからおよそ300年後のことだ。太子への信仰は、長い時間をかけて育っていった。",
+    "startMs": 61364,
+    "endMs": 71145,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、太子が建てた寺の宝は、どのように守られてきたのか。",
+    "startMs": 71625,
+    "endMs": 76297,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第23の手がかり 法隆寺の金堂の壁画は、火事で失われた？（3442フレーム）
+export const clue23Captions: Caption[] = [
+  {
+    "text": "法隆寺の金堂の内側には、飛鳥時代の終わりから奈良時代のはじめに描かれた、仏の世界の壁画があった。",
+    "startMs": 500,
+    "endMs": 8340,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、1949年1月26日の朝、解体修理中の金堂から火が出た。壁画の模写の作業が進められていた時期だった。この火事で、壁画の大半が焼けてしまった。",
+    "startMs": 8820,
+    "endMs": 22495,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "翌1950年、文化財保護法がつくられた。そして1955年、1月26日が、文化財防火デーと定められた。",
+    "startMs": 22975,
+    "endMs": 33471,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "焼けた壁画は、捨てられなかった。1952年に建てられた収蔵庫の中で、焼けた柱などとともに、元の形に組み上げられて、いまも眠っている。",
+    "startMs": 33951,
+    "endMs": 45300,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして2026年7月。焼ける前の壁画の色が、よみがえった。",
+    "startMs": 45780,
+    "endMs": 51241,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "手がかりは、火事の14年前、1935年に、京都の便利堂が撮った、ガラスの写真だった。",
+    "startMs": 51721,
+    "endMs": 59807,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "壁画を実物と同じ大きさで写した白黒のガラス原板と、色の情報を写した別のガラス原板。富士フイルムが、これをデジタルの技術で合わせ、焼ける前の色を復元した。",
+    "startMs": 60287,
+    "endMs": 72788,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "画像は、およそ8億画素。もとになった白黒の写真は、合わせて約300億画素にのぼる。",
+    "startMs": 73268,
+    "endMs": 80297,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この画像は、奈良国立博物館の特別展で、初めて一般に公開された。さらに10月には、収蔵庫に眠る焼けた壁画そのものが、寄付をした人たちに限って公開された。",
+    "startMs": 80777,
+    "endMs": 93844,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 94324,
+    "endMs": 95753,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "立証。",
+    "startMs": 96233,
+    "endMs": 96863,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "金堂の壁画は1949年の火事で焼けた。だが、焼けた壁画はいまも保管され、2026年には、残されていた写真から、その色がよみがえった。",
+    "startMs": 97343,
+    "endMs": 108777,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、聖徳太子への信仰は、いまも生きているのか。",
+    "startMs": 109257,
+    "endMs": 113513,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 第24の手がかり 聖徳太子は、いまも祈られている？（1504フレーム）
+export const clue24Captions: Caption[] = [
+  {
+    "text": "大阪の四天王寺。日本書紀が、聖徳太子が建て始めたと記す寺だ。",
+    "startMs": 500,
+    "endMs": 6036,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ここでは毎年11月22日、番匠堂という建物で、太子講と呼ばれる法要が行われる。",
+    "startMs": 6516,
+    "endMs": 13833,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "太子は、寺を建てる大工や職人たちの守り神として、古くから信仰されてきた。",
+    "startMs": 14313,
+    "endMs": 20297,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして夢殿の救世観音も、いまは春と秋の年2回、それぞれおよそ1か月のあいだ、扉が開かれている。",
+    "startMs": 20777,
+    "endMs": 28713,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "かつて布で封じられていた仏は、いま、人々が会いに行ける仏になっているのだ。",
+    "startMs": 29193,
+    "endMs": 34932,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この手がかりの判決。",
+    "startMs": 35412,
+    "endMs": 36841,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "立証。",
+    "startMs": 37321,
+    "endMs": 37951,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "聖徳太子への信仰は、職人たちの太子講や、四天王寺と法隆寺の行事として、いまも続いている。",
+    "startMs": 38431,
+    "endMs": 45929,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "これで、すべての手がかりがそろった。",
+    "startMs": 46409,
+    "endMs": 48927,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 本当の物語（3581フレーム）
+export const rootsStoryCaptions: Caption[] = [
+  {
+    "text": "では、手がかりをつないで、聖徳太子の物語をたどってみよう。",
+    "startMs": 500,
+    "endMs": 5311,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "574年。厩戸という名の皇子が生まれた。日本書紀は、馬小屋の戸の前で生まれた、と書いた。",
+    "startMs": 5791,
+    "endMs": 13684,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "皇子は、斑鳩に宮を構え、蘇我氏とともに、仏教を中心にした新しい国づくりに関わった。海の向こうの隋には、使いが送られた。",
+    "startMs": 14164,
+    "endMs": 24500,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "だが、隋の記録に残ったのは、皇子の名前ではなく、多利思北孤という、男の王の名だった。",
+    "startMs": 24980,
+    "endMs": 32159,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "622年の2月。母と、妃と、皇子が、2か月のうちに相次いで亡くなった。何の病だったのかは、どこにも書かれていない。",
+    "startMs": 32639,
+    "endMs": 43071,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "20年後、皇子の一族は滅び、皇子が建てた寺も、670年に焼けた。",
+    "startMs": 43551,
+    "endMs": 50015,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "寺は、別の場所に建て直された。その塔の中心には、皇子が生きていた時代の木が、据えられた。",
+    "startMs": 50495,
+    "endMs": 57919,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "皇子が亡くなってから、およそ100年。国の歴史書は、皇子を、10人の話を聞き分け、未来を知り、消えた聖人を見抜いた人として描いた。",
+    "startMs": 58399,
+    "endMs": 69364,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして、聖徳という呼び名が贈られた。",
+    "startMs": 69844,
+    "endMs": 72756,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "さらに時がたつと、人々は、皇子を観音の化身と信じ、空を飛ぶ馬に乗り、未来を書き記した人として語った。",
+    "startMs": 73236,
+    "endMs": 81951,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "皇子の宮の跡には夢殿が建ち、その奥で、ひとつの仏が、布に巻かれて、何百年も眠り続けた。",
+    "startMs": 82431,
+    "endMs": 90356,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ここまでが、手がかりから言えることだ。",
+    "startMs": 90836,
+    "endMs": 93503,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "その先は、読み方によって、まったく違う物語になる。",
+    "startMs": 93983,
+    "endMs": 98409,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "一人の皇子の上に、1400年の祈りが重なって生まれた、聖人の物語と読む人がいる。",
+    "startMs": 98889,
+    "endMs": 105663,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "権力者たちが、国の歴史書の中で、理想の皇子をつくり上げた物語と読む人もいる。",
+    "startMs": 106143,
+    "endMs": 112372,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "そして、日本書紀が書かなかった、もうひとりの王の物語を読む人もいる。",
+    "startMs": 112852,
+    "endMs": 118153,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 まとめ（3503フレーム）
 export const summaryCaptions: Caption[] = [
   {
     "text": "では、今夜の判決を振り返ろう。",
@@ -3443,225 +2870,236 @@ export const summaryCaptions: Caption[] = [
     "confidence": null
   },
   {
-    "text": "古事記の建御名方神は、力くらべに負けて諏訪まで逃げてきた神として描かれている。正しい。",
+    "text": "救世観音は、布で巻かれて封印されていた。立証。",
     "startMs": 3572,
-    "endMs": 9961,
+    "endMs": 7508,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "日本書紀の国譲りの本文に、建御名方神は登場しない。まちがい。",
-    "startMs": 10441,
-    "endMs": 15743,
+    "text": "200年誰も見ていなかったという数字は、僧侶から聞いた話だ。証拠不十分。",
+    "startMs": 7988,
+    "endMs": 13535,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "国譲りに逆らった神は、日本書紀にはほかにも書かれている。半分正しい。",
-    "startMs": 16223,
-    "endMs": 21492,
+    "text": "救世観音は、太子の等身の像。証拠不十分。",
+    "startMs": 14015,
+    "endMs": 18004,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪大社が出雲大社より古いと言える証拠はない。まちがい。",
-    "startMs": 21972,
-    "endMs": 26079,
+    "text": "法隆寺は、太子の怨霊を封じる寺。反証あり。",
+    "startMs": 18484,
+    "endMs": 22431,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "四つの宮のうち三つには本殿がないが、前宮には本殿がある。半分正しい。",
-    "startMs": 26559,
-    "endMs": 32265,
+    "text": "聖徳太子は、生きていたころから、その名で呼ばれていた。反証あり。",
+    "startMs": 22911,
+    "endMs": 27967,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "下社の神は、半年ごとに春宮と秋宮を移るとされ、その祭りがいまも続いている。正しい。",
-    "startMs": 32745,
-    "endMs": 39732,
+    "text": "太子は、キリストと同じように、馬小屋で生まれた。証拠不十分。",
+    "startMs": 28447,
+    "endMs": 33471,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "上社の神体山を守屋山と言い切る古い記録は確かめられない。半分正しい。",
-    "startMs": 40212,
-    "endMs": 45567,
+    "text": "太子は、10人の話を聞き分けた。証拠不十分。",
+    "startMs": 33951,
+    "endMs": 37897,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "上社では、生き神とされた大祝が神の体とされ、多くは幼い男の子が選ばれた。正しい。",
-    "startMs": 46047,
-    "endMs": 53215,
+    "text": "太子は、黒駒で富士山を越えた。証拠不十分。",
+    "startMs": 38377,
+    "endMs": 42303,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "建御名方神より前に洩矢の神がいたという話は、中世の書物に残る言い伝えだ。半分正しい。",
-    "startMs": 53695,
-    "endMs": 60895,
+    "text": "太子が出会った男の墓から、遺体が消えた。証拠不十分。",
+    "startMs": 42783,
+    "endMs": 47103,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "守矢家が洩矢の神の子孫だというのは、家の系譜に残る言い伝えだ。半分正しい。",
-    "startMs": 61375,
-    "endMs": 67316,
+    "text": "秦氏は、ユダヤから来た。反証あり。",
+    "startMs": 47583,
+    "endMs": 50665,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "ミシャグジが縄文時代から続く神だという証拠はない。まちがい。",
-    "startMs": 67796,
-    "endMs": 72137,
+    "text": "十七条憲法は、太子がつくった。審理継続。",
+    "startMs": 51145,
+    "endMs": 55017,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪のまわりには、国宝の土偶と黒曜石の鉱山がある、縄文の中心地だった。正しい。",
-    "startMs": 72617,
-    "endMs": 79359,
+    "text": "日出づる処の天子の手紙は、太子が書いた。審理継続。",
+    "startMs": 55497,
+    "endMs": 59892,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "昔の御頭祭では、75頭分の鹿の頭が供えられたと伝えられる。正しい。",
-    "startMs": 79839,
-    "endMs": 85961,
+    "text": "太子と馬子は、日本の歴史書をつくった。証拠不十分。",
+    "startMs": 60372,
+    "endMs": 64361,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "七不思議の神事はいまも続くが、不思議そのものは言い伝えだ。半分正しい。",
-    "startMs": 86441,
-    "endMs": 91849,
+    "text": "聖徳太子は、実在しなかった。反証あり。",
+    "startMs": 64841,
+    "endMs": 68415,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "少年がいけにえにされたという話は、江戸時代の伝承で、証拠はない。まちがい。",
-    "startMs": 92329,
-    "endMs": 98473,
+    "text": "お札の顔は、太子本人を描いたもの。証拠不十分。",
+    "startMs": 68895,
+    "endMs": 73055,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪の神は、鹿の肉を食べることを許すお札を出していた。正しい。",
-    "startMs": 98953,
-    "endMs": 103711,
+    "text": "法隆寺は、太子が建てたままの寺。反証あり。",
+    "startMs": 73535,
+    "endMs": 77183,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "負けた神は、頼朝や信玄が祈る、武士の戦の神になった。正しい。",
-    "startMs": 104191,
-    "endMs": 109609,
+    "text": "五重塔の心柱は、焼ける前の木。立証。",
+    "startMs": 77663,
+    "endMs": 81503,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪の神が龍になって元寇に向かったという話は、絵詞に書かれた物語だ。半分正しい。",
-    "startMs": 110089,
-    "endMs": 116777,
+    "text": "母と妃と太子は、2か月のうちに相次いで亡くなった。審理継続。",
+    "startMs": 81983,
+    "endMs": 86889,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪の神を全国に広めたのは、武士と、旅をした神人たちだった。半分正しい。",
-    "startMs": 117257,
-    "endMs": 123295,
+    "text": "太子の一族は、20年ほどで滅んだ。立証。",
+    "startMs": 87369,
+    "endMs": 91145,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "諏訪の神が蛇や龍の姿をとる話は、人々が思い描いた神の姿だ。半分正しい。",
-    "startMs": 123775,
-    "endMs": 130303,
+    "text": "太子の墓には、3人が眠っている。証拠不十分。",
+    "startMs": 91625,
+    "endMs": 95647,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "御柱祭は数えで7年目ごとだが、実際は6年おきに行われる。半分正しい。",
-    "startMs": 130783,
-    "endMs": 136959,
+    "text": "太子は、未来を予言していた。証拠不十分。",
+    "startMs": 96127,
+    "endMs": 99668,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "2022年の御柱祭では、山出しの御柱をすべて車で運んだ。正しい。",
-    "startMs": 137439,
-    "endMs": 143177,
+    "text": "太子は、亡くなってすぐ、観音の化身とあがめられた。反証あり。",
+    "startMs": 100148,
+    "endMs": 105065,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "2028年の上社の御柱は、明治以降で初めて、個人の森から切り出される。正しい。",
-    "startMs": 143657,
-    "endMs": 150559,
+    "text": "金堂の壁画は、火事で失われ、2026年に色がよみがえった。立証。",
+    "startMs": 105545,
+    "endMs": 111519,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "御神渡りは、氷が縮んだりふくらんだりしてできる自然の現象だ。まちがい。",
-    "startMs": 151039,
-    "endMs": 156127,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御神渡りの記録は1443年からほぼ連続して残るが、欠けた時期もある。半分正しい。",
-    "startMs": 156607,
-    "endMs": 163561,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "2026年、御神渡りは8季続けて現れず、記録の上で最も長い期間に並んだ。正しい。",
-    "startMs": 164041,
-    "endMs": 171540,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "神社の記録は、世界の気候研究に使われ、湖が凍りにくくなっていることを示した。正しい。",
-    "startMs": 172020,
-    "endMs": 179007,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪湖は、大きな断層のずれで大地が開いてできた湖だと考えられている。正しい。",
-    "startMs": 179487,
-    "endMs": 185556,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の神は、一柱の神ではなかった。",
-    "startMs": 186036,
-    "endMs": 188927,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "外から来た神と、もとからいた神。人々が重ね合わせてきたその姿は、いまも湖の記録の中に生きている。",
-    "startMs": 189407,
-    "endMs": 197225,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "本当の話は、作り話に負けないくらい、面白い。",
-    "startMs": 197705,
-    "endMs": 201844,
+    "text": "聖徳太子は、いまも祈られている。立証。",
+    "startMs": 111999,
+    "endMs": 115551,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 締め（449フレーム）
+// 0:00 最終評議（1757フレーム）
+export const finalDeliberationCaptions: Caption[] = [
+  {
+    "text": "閉廷の時間だ。だが、傍聴席のざわめきは、まだ止まない。",
+    "startMs": 500,
+    "endMs": 5577,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "今夜、答えの出なかった問いを、もう一度、並べておこう。",
+    "startMs": 6057,
+    "endMs": 10761,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "第一の問い。救世観音は、なぜ、450メートルの布で巻かれたのか。",
+    "startMs": 11241,
+    "endMs": 17311,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "第二の問い。隋に手紙を送った男の王、多利思北孤とは、誰なのか。",
+    "startMs": 17791,
+    "endMs": 23380,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "第三の問い。焼けたあとに建て直された塔の中心に、なぜ、太子の時代の木が立っているのか。",
+    "startMs": 23860,
+    "endMs": 30985,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "第四の問い。母と、妃と、太子。3人は、なぜ、2か月のうちに相次いで亡くなったのか。",
+    "startMs": 31465,
+    "endMs": 39700,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "この法廷の判決は、ここまでだ。最後の評決は、7人目の裁判員、あなたが下してほしい。",
+    "startMs": 45160,
+    "endMs": 52435,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "コメント欄に、問いの番号と、あなたの評決を残してほしい。",
+    "startMs": 52915,
+    "endMs": 57352,
+    "timestampMs": null,
+    "confidence": null
+  }
+];
+
+// 0:00 締め（526フレーム）
 export const closingCaptions: Caption[] = [
   {
     "text": "最後まで見てくれて、ありがとう。",
@@ -3671,23 +3109,23 @@ export const closingCaptions: Caption[] = [
     "confidence": null
   },
   {
-    "text": "感想は、ぜひコメントで聞かせてほしい。",
+    "text": "あなたは、どの説を取るか。その評決を、ぜひコメントで聞かせてほしい。",
     "startMs": 3231,
-    "endMs": 5897,
+    "endMs": 8447,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この法廷を応援してくれるなら、チャンネル登録をしておいてほしい。",
-    "startMs": 6377,
-    "endMs": 10591,
+    "startMs": 8927,
+    "endMs": 13140,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、また閉園後の法廷で会おう。",
-    "startMs": 11071,
-    "endMs": 13759,
+    "startMs": 13620,
+    "endMs": 16308,
     "timestampMs": null,
     "confidence": null
   }
