@@ -74,10 +74,10 @@ export const Clue21 = () => (
 				</Shots>
 			</Beat>
 			<Deliberation captions={c} speakers={captionSpeakers.Clue21} from={13} to={16} card={verdictCards.Clue21[0]} seats={{A: 4, B: 2}} />
-			<Beat name="1300年前の皇子は、未来を見て" captions={c} from={0} startMs={141618} endMs={147101}>
+			<Beat name="1300年前の皇子は、未来を見て" captions={c} from={0} startMs={141618} endMs={147090}>
 				<Photo id="kusunoki-shitennoji" move="out" crop={[50, 40, 1.6]} />
 			</Beat>
-			<Beat name="では、人々は、そんな太子を、どの" captions={c} from={0} startMs={147101} endMs={153233}>
+			<Beat name="では、人々は、そんな太子を、どの" captions={c} from={0} startMs={147090} endMs={153200}>
 				<InkWord word={"人々は、太子をどう祀ったか"} />
 			</Beat>
 	</SceneFrame>

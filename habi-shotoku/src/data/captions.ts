@@ -846,13 +846,13 @@ export const clue6Captions: Caption[] = [
   {
     "text": "では、その皇子には、どんな力があったと書かれているのか。",
     "startMs": 130963,
-    "endMs": 135336,
+    "endMs": 135347,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 第7の手がかり 聖徳太子は、一度に10人の話を聞き分けた？（1960フレーム）
+// 0:00 第7の手がかり 聖徳太子は、一度に10人の話を聞き分けた？（1961フレーム）
 export const clue7Captions: Caption[] = [
   {
     "text": "聖徳太子といえば、一度に10人の話を聞き分けたという話が有名だ。",
@@ -878,56 +878,56 @@ export const clue7Captions: Caption[] = [
   {
     "text": "そして、大人になると、一度に10人の訴えを聞いて、まちがえずに聞き分けた。だから、豊聡耳、つまり、よく聞こえる耳を持つ皇子と呼ばれた、と。",
     "startMs": 17844,
-    "endMs": 29716,
+    "endMs": 29748,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "さらに日本書紀は、太子が、まだ起きていないことまで知っていた、とも書いている。",
-    "startMs": 30196,
-    "endMs": 36031,
+    "startMs": 30228,
+    "endMs": 36063,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "ところが、ほかの書物では、人数が違う。",
-    "startMs": 36511,
-    "endMs": 39935,
+    "startMs": 36543,
+    "endMs": 39967,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "平安時代の上宮聖徳法王帝説や、聖徳太子伝暦では、聞き分けたのは8人だ。",
-    "startMs": 40415,
-    "endMs": 47241,
+    "startMs": 40447,
+    "endMs": 47273,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 47721,
-    "endMs": 49151,
+    "startMs": 47753,
+    "endMs": 49183,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "証拠不十分。",
-    "startMs": 49631,
-    "endMs": 50729,
+    "startMs": 49663,
+    "endMs": 50761,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "10人の話を聞き分けたという話は、日本書紀に書かれた伝説だ。ほかの書物では8人で、事実として確かめることはできない。",
-    "startMs": 51209,
-    "endMs": 59892,
+    "startMs": 51241,
+    "endMs": 59924,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、太子の不思議な話は、ほかにもあるのか。",
-    "startMs": 60372,
-    "endMs": 64127,
+    "startMs": 60404,
+    "endMs": 64159,
     "timestampMs": null,
     "confidence": null
   }
@@ -1623,42 +1623,42 @@ export const clue13Captions: Caption[] = [
   {
     "text": "だが、船史恵尺という人物が、焼かれる国記だけを取り出して、中大兄皇子に差し出した、と書かれている。",
     "startMs": 34388,
-    "endMs": 42825,
+    "endMs": 42847,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "太子と馬子がまとめた歴史書に、何が書かれていたのか。それを知る手がかりは、名前のほかに、何も残っていない。",
-    "startMs": 43305,
-    "endMs": 51444,
+    "startMs": 43327,
+    "endMs": 51465,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 51924,
-    "endMs": 53353,
+    "startMs": 51945,
+    "endMs": 53375,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "証拠不十分。",
-    "startMs": 53833,
-    "endMs": 54932,
+    "startMs": 53855,
+    "endMs": 54953,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "日本書紀は、太子と馬子が歴史書をまとめたと書いている。だが、その本は残っておらず、中身を確かめることはできない。",
-    "startMs": 55412,
-    "endMs": 63860,
+    "startMs": 55433,
+    "endMs": 63881,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、記録がこれほど食い違うなら、聖徳太子は、本当にいたのか。",
-    "startMs": 64340,
-    "endMs": 69940,
+    "startMs": 64361,
+    "endMs": 69961,
     "timestampMs": null,
     "confidence": null
   }
@@ -2357,7 +2357,7 @@ export const clue20Captions: Caption[] = [
   }
 ];
 
-// 0:00 第21の手がかり 聖徳太子は、未来を予言していた？（4597フレーム）
+// 0:00 第21の手がかり 聖徳太子は、未来を予言していた？（4596フレーム）
 export const clue21Captions: Caption[] = [
   {
     "text": "鎌倉幕府が倒れる少し前、1332年。ひとりの武将が、大阪の四天王寺を訪れた。楠木正成だ。",
@@ -2481,14 +2481,14 @@ export const clue21Captions: Caption[] = [
   {
     "text": "1300年前の皇子は、未来を見ていたのか。あなたの評決は。",
     "startMs": 141768,
-    "endMs": 146771,
+    "endMs": 146760,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、人々は、そんな太子を、どのように祀っていったのか。",
-    "startMs": 147251,
-    "endMs": 152008,
+    "startMs": 147240,
+    "endMs": 151997,
     "timestampMs": null,
     "confidence": null
   }
@@ -2744,7 +2744,7 @@ export const clue24Captions: Caption[] = [
   }
 ];
 
-// 0:00 本当の物語（3581フレーム）
+// 0:00 本当の物語（3984フレーム）
 export const rootsStoryCaptions: Caption[] = [
   {
     "text": "では、手がかりをつないで、聖徳太子の物語をたどってみよう。",
@@ -2756,105 +2756,119 @@ export const rootsStoryCaptions: Caption[] = [
   {
     "text": "574年。厩戸という名の皇子が生まれた。日本書紀は、馬小屋の戸の前で生まれた、と書いた。",
     "startMs": 5791,
-    "endMs": 13684,
+    "endMs": 13695,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "皇子は、斑鳩に宮を構え、蘇我氏とともに、仏教を中心にした新しい国づくりに関わった。海の向こうの隋には、使いが送られた。",
-    "startMs": 14164,
-    "endMs": 24500,
+    "startMs": 14175,
+    "endMs": 24489,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "だが、隋の記録に残ったのは、皇子の名前ではなく、多利思北孤という、男の王の名だった。",
-    "startMs": 24980,
-    "endMs": 32159,
+    "startMs": 24969,
+    "endMs": 32148,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "622年の2月。母と、妃と、皇子が、2か月のうちに相次いで亡くなった。何の病だったのかは、どこにも書かれていない。",
-    "startMs": 32639,
-    "endMs": 43071,
+    "startMs": 32628,
+    "endMs": 43049,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "20年後、皇子の一族は滅び、皇子が建てた寺も、670年に焼けた。",
-    "startMs": 43551,
-    "endMs": 50015,
+    "startMs": 43529,
+    "endMs": 49908,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "寺は、別の場所に建て直された。その塔の中心には、皇子が生きていた時代の木が、据えられた。",
-    "startMs": 50495,
-    "endMs": 57919,
+    "startMs": 50388,
+    "endMs": 57801,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "皇子が亡くなってから、およそ100年。国の歴史書は、皇子を、10人の話を聞き分け、未来を知り、消えた聖人を見抜いた人として描いた。",
-    "startMs": 58399,
-    "endMs": 69364,
+    "startMs": 58281,
+    "endMs": 69289,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "そして、聖徳という呼び名が贈られた。",
-    "startMs": 69844,
-    "endMs": 72756,
+    "startMs": 69769,
+    "endMs": 72681,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "さらに時がたつと、人々は、皇子を観音の化身と信じ、空を飛ぶ馬に乗り、未来を書き記した人として語った。",
-    "startMs": 73236,
-    "endMs": 81951,
+    "startMs": 73161,
+    "endMs": 81865,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "皇子の宮の跡には夢殿が建ち、その奥で、ひとつの仏が、布に巻かれて、何百年も眠り続けた。",
-    "startMs": 82431,
-    "endMs": 90356,
+    "startMs": 82345,
+    "endMs": 90271,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "聖徳太子とは、何者だったのか。",
+    "startMs": 90751,
+    "endMs": 93577,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "手がかりから言えるのは、斑鳩に宮を構え、蘇我氏とともに仏教の国づくりに関わった、厩戸という皇子が確かにいた、ということだ。",
+    "startMs": 94057,
+    "endMs": 103753,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "ここまでが、手がかりから言えることだ。",
-    "startMs": 90836,
-    "endMs": 93503,
+    "startMs": 104233,
+    "endMs": 106900,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "その先は、読み方によって、まったく違う物語になる。",
-    "startMs": 93983,
-    "endMs": 98409,
+    "startMs": 107380,
+    "endMs": 111807,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "一人の皇子の上に、1400年の祈りが重なって生まれた、聖人の物語と読む人がいる。",
-    "startMs": 98889,
-    "endMs": 105663,
+    "startMs": 112287,
+    "endMs": 119081,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "権力者たちが、国の歴史書の中で、理想の皇子をつくり上げた物語と読む人もいる。",
-    "startMs": 106143,
-    "endMs": 112372,
+    "startMs": 119561,
+    "endMs": 125801,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "そして、日本書紀が書かなかった、もうひとりの王の物語を読む人もいる。",
-    "startMs": 112852,
-    "endMs": 118153,
+    "startMs": 126281,
+    "endMs": 131583,
     "timestampMs": null,
     "confidence": null
   }

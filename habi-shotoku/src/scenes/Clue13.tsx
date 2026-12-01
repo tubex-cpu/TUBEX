@@ -27,27 +27,27 @@ export const Clue13 = () => (
 				</Shots>
 				<Emphasis text={"[歴史書]を自ら焼いた"} variant="type" />
 			</Beat>
-			<Beat name="だが、船史恵尺という人物が、焼か" captions={c} from={0} startMs={34238} endMs={43155}>
+			<Beat name="だが、船史恵尺という人物が、焼か" captions={c} from={0} startMs={34238} endMs={43177}>
 				<Shots>
 					<IsshiIncident />
 					<Quote src={"日本書紀"} text={"船史恵尺／焼かるる国記を取りて"} tone="gold" />
 				</Shots>
 				<Emphasis text={"焼かれる[国記]を取り出す"} variant="slide" />
 			</Beat>
-			<Beat name="太子と馬子がまとめた歴史書に、何" captions={c} from={0} startMs={43155} endMs={51774}>
+			<Beat name="太子と馬子がまとめた歴史書に、何" captions={c} from={0} startMs={43177} endMs={51795}>
 				<Shots>
 					<Photo id="asukadera" move="in" />
 					<InkWord word={"名前のほかに、何も残っていない"} />
 				</Shots>
 				<Emphasis text={"[何]が書かれていたのか"} variant="band" />
 			</Beat>
-			<Beat name="判決" captions={c} from={0} startMs={51774} endMs={57432}>
+			<Beat name="判決" captions={c} from={0} startMs={51795} endMs={57453}>
 				<GavelVerdict verdict="insufficient" strikeAt={62} />
 			</Beat>
-			<Beat name="判決の説明" captions={c} from={0} startMs={57432} endMs={64190}>
+			<Beat name="判決の説明" captions={c} from={0} startMs={57453} endMs={64211}>
 				<JudgeTalk shot="court-listen" framing="left" verdict="insufficient" />
 			</Beat>
-			<Beat name="では、記録がこれほど食い違うなら" captions={c} from={0} startMs={64190} endMs={71166}>
+			<Beat name="では、記録がこれほど食い違うなら" captions={c} from={0} startMs={64211} endMs={71166}>
 				<InkWord word={"聖徳太子は、本当にいたのか"} hue="#ff9b5e" />
 			</Beat>
 	</SceneFrame>

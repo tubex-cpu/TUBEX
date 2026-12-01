@@ -10,7 +10,7 @@ export const sceneDurations = {
 	Clue4: 4826,
 	Clue5: 2778,
 	Clue6: 4097,
-	Clue7: 1960,
+	Clue7: 1961,
 	Clue8: 2126,
 	Clue9: 4454,
 	Clue10: 3395,
@@ -24,14 +24,14 @@ export const sceneDurations = {
 	Clue18: 4358,
 	Clue19: 2332,
 	Clue20: 2056,
-	Clue21: 4597,
+	Clue21: 4596,
 	Clue22: 2325,
 	Clue23: 3442,
 	Clue24: 1504,
-	RootsStory: 3581,
+	RootsStory: 3984,
 	Summary: 3503,
 	FinalDeliberation: 1757,
 	Closing: 526,
 } as const;
 
-export const TOTAL_FRAMES = 90049;
+export const TOTAL_FRAMES = 90452;
