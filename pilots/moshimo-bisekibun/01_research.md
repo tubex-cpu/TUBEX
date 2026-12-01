@@ -13,6 +13,8 @@
 | F5 | 人工衛星の運動は、ニュートンの運動方程式を微分方程式として解いて求める | NICT 季報 https://www.nict.go.jp/publication/kiho/19/101/Kiho_Vol19_No101_pp129-138.pdf 、JAXA宇宙科学研究所の教材 https://www.isas.jaxa.jp/home/ebisawalab/ebisawa/TEACHING/2008Komaba/sixelements.pdf | 検索結果のみ |
 | F6 | ニュートンは1660年代末〜1670年代初めに「流率法」をまとめ、ライプニッツは1684年に最初の微分学の論文を公表した | 京都大学数理解析研究所 講究録 https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1677-17.pdf 、ナゾロジー https://nazology.kusuguru.co.jp/archives/70701 | 検索結果のみ |
 | F7 | 東寺の五重塔は高さ55m弱で、伝統的な木造建築では日本で最も高い | 国土交通省 観光多言語解説 https://www.mlit.go.jp/tagengo-db/en/R1-00304.html | 検索結果のみ |
+| F9 | 自動車のスピードメーターは微分（ある瞬間の速さ）の身近な例 | 東洋経済オンライン https://toyokeizai.net/articles/-/667007 | 検索結果のみ |
+| F10 | 微分は瞬間の変化の割合（グラフの接線の傾き）、積分は細かい部分を足し合わせて全体の量を求める考え方。微分と積分は互いに逆の計算（微積分学の基本定理） | Wikibooks 高等学校数学II https://ja.wikibooks.org/wiki/%E9%AB%98%E7%AD%89%E5%AD%A6%E6%A0%A1%E6%95%B0%E5%AD%A6II/%E5%BE%AE%E5%88%86%E3%83%BB%E7%A9%8D%E5%88%86%E3%81%AE%E8%80%83%E3%81%88 、Real Sound（永野裕之） https://realsound.jp/book/2026/05/post-2372718.html | 検索結果のみ |
 | F8 | 天気予報は、気温や風の瞬間的な変化を微分でとらえ、その後の変化を積分で求めて予測する（一般向けの説明） | 愛知県の資料 https://www.pref.aichi.jp/uploaded/attachment/603503.pdf | 検索結果のみ |
 
 ## 推論（もしもの仮定）
