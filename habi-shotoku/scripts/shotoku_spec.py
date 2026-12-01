@@ -405,8 +405,10 @@ S['RootsStory'] = ('', '', [
     (8, [W('聖徳', vertical=True, hue='#f3d58a')]),
     (9, [P('kurokoma-tanzan', 'in'), W('観音の化身・空飛ぶ馬・予言')]),
     (10, [P('yumedono-pano', 'in'), W('布に巻かれて、眠り続けた')], '[何百年]も眠り続けた'),
-    (11, [W('ここまでが、言えること'), W('その先は、読み方しだい')]),
-    ('X', 13, [A('<EmptySeatQuestion />')]),
+    (11, [W('聖徳太子とは、何者だったのか', hue='#f3d58a')]),
+    (12, [M('yamato', pins=[('ikaruga', '斑鳩宮', True), ('asuka', '飛鳥')], focus='ikaruga', zoom=1.25), W('厩戸という皇子は、確かにいた', hue='#f3d58a')]),
+    (13, [W('ここまでが、言えること'), W('その先は、読み方しだい')]),
+    ('X', 15, [A('<EmptySeatQuestion />')]),
 ])
 
 _RECAP = [
