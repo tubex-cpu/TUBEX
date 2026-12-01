@@ -54,3 +54,25 @@
 - 海外（英語・韓国語）の伸びているチャンネル：API の上限が戻る翌日以降に `--region US --lang en` などで再実行
 - 候補ごとの深掘り（上位30本の供給の混み具合、新規チャンネルが1,000人に届いた期間）：ゲート0 の5案を作るときに行う
 - 動画本編・字幕：未確認（恋と論文・ぬくぬく恋愛漫画の構成を見るときに確認する）
+
+## 6. チャンネルのリンク（2026-12-01 取得）
+| チャンネル | 型 | リンク |
+|---|---|---|
+| 恋と論文 | 非属人（3Dキャラ・恋愛心理学、長尺） | https://www.youtube.com/channel/UCw03rCCsCYYTb5y49_NV6NA |
+| ぬくぬく恋愛漫画 | 非属人（漫画、長尺） | https://www.youtube.com/channel/UCfGUvucFVkswpARPAklhD8w |
+| 恋愛漫画ラボラトリー【恋ラボ】 | 非属人（漫画、長尺） | https://www.youtube.com/channel/UCbgM8cl5tzVCi0sQwzsYvQQ |
+| トラブルバスターズ | 非属人（漫画スカッと、長尺） | https://www.youtube.com/channel/UC-6aa7WG4qz8PrsNBHGU1Iw |
+| こうどん | 非属人（イラストの実話風、ショート） | https://www.youtube.com/channel/UC2wt-yWaeUY_mMPMaFbPylg |
+| マイ部アニメ | 非属人（自作アニメ、ショート） | https://www.youtube.com/channel/UCP-tHjBlV6nx-G--uvMtoqQ |
+| 殿堂アニマル | 非属人（LINE画面のあるある、ショート） | https://www.youtube.com/channel/UCE2RSI7vSjzZy8nN_5h_LAg |
+| 平成フラミンゴ | 属人（芸能人） | https://www.youtube.com/channel/UCIOk-Q5kyDtSRaTIW7hIsng |
+| ジャックポット | 属人（実写・不倫の晒し） | https://www.youtube.com/channel/UCQgtvEFaIW150UlAyBzMkXg |
+| アンマスク | 実写の再現ドラマ（顔ぼかし） | https://www.youtube.com/channel/UC92Eq4HX1lc3AzT1dgp7XfQ |
+| 八田エミリの日常 | 属人（顔出し） | https://www.youtube.com/channel/UCNEJ5q9O3v45ioAkXVz1DPA |
+| ABEMA 恋愛【公式】 | テレビ局（婚活番組） | https://www.youtube.com/channel/UCfgQFWzaw7HfaKN-uVIf73Q |
+| フジテレビドキュメンタリー | テレビ局 | https://www.youtube.com/channel/UCvF8OEpJPsM-JWhTWzvX3fw |
+| 突然ですが占ってもいいですか?【公式】 | テレビ局（占い） | https://www.youtube.com/channel/UCVc4d29MB1SwTr3tSqKJZCw |
+| 双葉社公式コミックチャンネル | 出版社（ボイスコミック） | https://www.youtube.com/channel/UCBDrRXLfvoy77RVtWGTHl_Q |
+| にこ(インスタやばいよ) | 他者の映像の切り抜き | https://www.youtube.com/channel/UC0oNZaG0bLlmk2trVIQ-vcQ |
+| ゆか@恋愛 | テレビ番組の切り抜き | https://www.youtube.com/channel/UC0rzSu7DMrsRkEMAl84ey6Q |
+| ハヤテ@恋愛相談 | ドラマの切り抜き | https://www.youtube.com/channel/UCh0hB3NlOG0v7bjL-TfauNw |
