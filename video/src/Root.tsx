@@ -8,6 +8,8 @@ import {Thumbnail} from './Thumbnail';
 import {EpisodeScript} from './types';
 import {Illus, IllusProps} from './v6/Illus';
 import {Telop, TelopProps} from './v6/telop';
+import {CalcIntro, CalcProps} from './v6/calcIntro';
+import calcTimeline from '../../pilots/moshimo-bisekibun/video/intro_timeline.json';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -47,6 +49,17 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={72}
       defaultProps={{tpl: 'title', text: '巨大地震\n警戒', keyw: '警戒', num: null, icon: null, frames: 72} as TelopProps}
       calculateMetadata={({props}) => ({durationInFrames: props.frames})}
+    />
+    {/* 微分積分回の冒頭60秒（社長指示 2026-12-01） */}
+    <Composition
+      id="CalcIntro"
+      component={CalcIntro}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((calcTimeline as CalcProps).duration * 30)}
+      defaultProps={calcTimeline as CalcProps}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(props.duration * 30)})}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>
