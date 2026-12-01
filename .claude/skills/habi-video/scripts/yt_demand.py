@@ -34,7 +34,7 @@ def stats(ids):
     if not ids:
         return {}
     d = get('videos', part='statistics,snippet', id=','.join(ids))
-    return {v['id']: (int(v['statistics'].get('viewCount', 0)), v['snippet']['publishedAt'][:10], v['snippet']['title']) for v in d['items']}
+    return {v['id']: (int(v['statistics'].get('viewCount', 0)), v['snippet']['publishedAt'][:10], v['snippet']['title'], v['id'], v['snippet'].get('channelTitle', '')) for v in d['items']}
 
 
 now = dt.datetime.now(dt.timezone.utc)
@@ -50,10 +50,16 @@ for kw in sys.argv[1:]:
         if i in st:
             days = max(1, (now.date() - dt.date.fromisoformat(st[i][1])).days)
             per_day += st[i][0] / days
-    top = max((st[i] for i in rel if i in st), default=(0, '', ''))
-    rows.append((kw, int(statistics.median(views)) if views else 0, sum(sorted(views, reverse=True)[:3]), int(per_day), total, top))
+    top = max((st[i] for i in rel if i in st), default=(0, '', '', '', ''))
+    refs = sorted((st[i] for i in dict.fromkeys(rel + recent) if i in st), reverse=True)[:5]
+    rows.append((kw, int(statistics.median(views)) if views else 0, sum(sorted(views, reverse=True)[:3]), int(per_day), total, top, refs))
 
 print('| キーワード | 上位中央値 | 上位3本 | 直近1年（1日あたり） | 件数 | 最も見られている上位動画 |')
 print('|---|---:|---:|---:|---:|---|')
-for kw, med, top3, pd, total, top in sorted(rows, key=lambda r: -r[3]):
-    print(f'| {kw} | {med:,} | {top3:,} | {pd:,} | {total:,} | {top[2][:40]}（{top[0]:,}回・{top[1]}） |')
+for kw, med, top3, pd, total, top, refs in sorted(rows, key=lambda r: -r[3]):
+    print(f'| {kw} | {med:,} | {top3:,} | {pd:,} | {total:,} | [{top[2][:40]}](https://www.youtube.com/watch?v={top[3]})（{top[0]:,}回・{top[1]}） |')
+# 参考動画（企画提案のときは必ずリンクを渡す）
+for kw, med, top3, pd, total, top, refs in rows:
+    print(f'\n### 参考動画：{kw}')
+    for v in refs:
+        print(f'- [{v[2][:60]}](https://www.youtube.com/watch?v={v[3]})（{v[4]}・{v[0]:,}回・{v[1]}）')
