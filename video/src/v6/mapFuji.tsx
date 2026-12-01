@@ -246,7 +246,7 @@ const FM1: React.FC = () => {
 
 // 2. やがて、横浜の空に、灰色の帯がかかり始める（東京の空はまだ青い）
 const FM2: React.FC = () => {
-  const v = useView({lon: 139.36, lat: 35.47, span: 1.15}, {lon: 139.48, lat: 35.5, span: 0.98});
+  const v = useView({lon: 139.36, lat: 35.5, span: 1.15}, {lon: 139.48, lat: 35.545, span: 0.98});
   const head = lerp(0.46, 0.63, ease(clamp(v.u * 1.15)));
   const yk = v.S(P.yokohama);
   const reach = clamp((v.u - 0.45) / 0.3);
@@ -256,7 +256,7 @@ const FM2: React.FC = () => {
         <PrefLabel p={v.S([139.28, 35.6])} text="神奈川県" o={0.6} />
         <PrefLabel p={v.S([139.42, 35.76])} text="東京都" o={0.6} />
         <PrefLabel p={v.S([140.1, 35.42])} text="千葉県" o={0.6} />
-        <SeaLabel p={v.S([139.38, 35.15])} text="相模湾" />
+        <SeaLabel p={v.S([139.4, 35.25])} text="相模湾" />
         <SeaLabel p={v.S([139.86, 35.5])} text="東京湾" />
         <Wind v={v} t={v.t} o={0.6} />
         <AshBand v={v} head={head} t={v.t} />
@@ -329,15 +329,16 @@ const FM4: React.FC = () => {
   const t = f / fps, u = f / (durationInFrames - 1);
   const z = lerp(1.0, 1.06, ease(u));
   // 模式の座標（画面）
-  const loop = (a: number): [number, number] => [960 + 330 * Math.cos(a), 540 + 300 * Math.sin(a)];
+  const LC = 480; // 下の字幕と駅名が重ならないよう、少し上に
+  const loop = (a: number): [number, number] => [960 + 330 * Math.cos(a), LC + 270 * Math.sin(a)];
   const loopD = smooth(Array.from({length: 41}).map((_, k) => loop((2 * Math.PI * k) / 40)));
   const ST: [string, number][] = [['新宿', Math.PI], ['池袋', Math.PI * 1.32], ['上野', Math.PI * 1.75], ['東京', 0.05], ['品川', Math.PI * 0.55], ['渋谷', Math.PI * 0.82]];
-  const chuo: [number, number][] = [[-80, 560], [300, 545], [630, 540], [960, 530], [1290, 527]];
-  const keihin: [number, number][] = [[1170, -60], [1222, 300], [1322, 527], [1258, 760], [1040, 868], [960, 1150]];
+  const chuo: [number, number][] = [[-80, 500], [300, 487], [630, 480], [960, 472], [1290, 470]];
+  const keihin: [number, number][] = [[1170, -60], [1222, 270], [1322, 470], [1258, 680], [1040, 780], [960, 1150]];
   const lines = [
-    {d: loopD, c: '#7cc242', name: '山手線', stop: 0.12, lab: [960, 214] as [number, number]},
-    {d: smooth(chuo), c: '#f26b2a', name: '中央線', stop: 0.36, lab: [250, 512] as [number, number]},
-    {d: smooth(keihin), c: '#19a9e1', name: '京浜東北線', stop: 0.6, lab: [1420, 430] as [number, number]},
+    {d: loopD, c: '#7cc242', name: '山手線', stop: 0.12, lab: [960, 184] as [number, number]},
+    {d: smooth(chuo), c: '#f26b2a', name: '中央線', stop: 0.36, lab: [250, 452] as [number, number]},
+    {d: smooth(keihin), c: '#19a9e1', name: '京浜東北線', stop: 0.6, lab: [1430, 380] as [number, number]},
   ];
   const haze = 0.1 + 0.25 * ease(u);
   return (
@@ -387,7 +388,7 @@ const FM4: React.FC = () => {
           })}
           {ST.map(([nm, a], i) => {
             const [x, y] = loop(a);
-            const out = [x + (x - 960) * 0.16, y + (y - 540) * 0.16];
+            const out = [x + (x - 960) * 0.16, y + (y - LC) * 0.16];
             return (
               <g key={nm}>
                 <circle cx={x} cy={y} r={15} fill="#fff" stroke="#1d2228" strokeWidth={5} />
