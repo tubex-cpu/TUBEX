@@ -1,0 +1,31 @@
+<html><head><style>
+@font-face{font-family:N;src:url(NotoSerifJP-Black.ttf)}
+body{margin:0;width:1672px;height:941px;position:relative;overflow:hidden;background:#000}
+.bg{position:absolute;inset:0;background:url(shotoku-bg3.jpg) center/cover}
+.col{position:absolute;left:26px;width:930px;top:0;bottom:0}
+.ln{position:absolute;left:0;white-space:nowrap;line-height:1;font-family:N}
+.w{color:#fff;-webkit-text-stroke:0;paint-order:stroke fill}
+.s{position:absolute;left:0;white-space:nowrap;line-height:1;font-family:N;color:#000;-webkit-text-stroke:18px #000}
+.r{color:#e8100c}
+.sr{color:#fff;-webkit-text-stroke:16px #fff;text-shadow:0 8px 14px rgba(0,0,0,.9)}
+</style></head><body><div class=bg></div><div class=col id=col></div>
+<script>
+const W=930;
+const lines=[['法隆寺','w'],['布で巻かれ','w'],['封印された仏','w'],['何を恐れた？','r']];
+const col=document.getElementById('col');
+document.fonts.ready.then(()=>{
+  let y=34; const gaps=[22,10,26];
+  const B=1620;
+  lines.forEach(([t,k],i)=>{
+    const last=i==lines.length-1;
+    const sh=document.createElement('div'); sh.className='s'+(k=='r'?' sr':''); sh.textContent=t; col.appendChild(sh);
+    const fg=document.createElement('div'); fg.className='ln '+k; fg.textContent=t; col.appendChild(fg);
+    sh.style.fontSize=fg.style.fontSize='100px';
+    let px=Math.floor(100*(last?B:W)/fg.scrollWidth); if(i==0) px=Math.min(px,230); if(i==1||i==2) px=Math.min(px,150);
+    sh.style.fontSize=fg.style.fontSize=px+'px';
+    if(i==0){const l=(W-fg.scrollWidth)/2; sh.style.left=fg.style.left=l+'px';}
+    if(last){sh.style.top=fg.style.top=(941-20-px*1.0)+'px';} else {sh.style.top=fg.style.top=y+'px'; y+=px+(gaps[i]||0);}
+  });
+  document.body.dataset.done=1;
+});
+</script></body></html>
