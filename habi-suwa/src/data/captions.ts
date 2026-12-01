@@ -627,7 +627,7 @@ export const clue4IzumoCaptions: Caption[] = [
   }
 ];
 
-// 0:00 第5の手がかり 諏訪大社には、本殿がない？（4414フレーム）
+// 0:00 第5の手がかり 諏訪大社には、本殿がない？（4413フレーム）
 export const clue5HondenCaptions: Caption[] = [
   {
     "text": "諏訪大社は、ひとつの建物ではない。",
@@ -639,133 +639,133 @@ export const clue5HondenCaptions: Caption[] = [
   {
     "text": "諏訪湖の南に、上社の本宮と前宮。湖の北に、下社の春宮と秋宮。湖をはさんで、四つの宮がある。",
     "startMs": 3615,
-    "endMs": 12745,
+    "endMs": 12735,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "もともとは、上諏訪神社と下諏訪神社という別々の神社で、明治のはじめに、一つの神社にまとめられた。",
-    "startMs": 13225,
-    "endMs": 20852,
+    "startMs": 13215,
+    "endMs": 20841,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "上社の本宮から前宮までは、東へ約2キロ。下社の春宮から上社までは、湖をへだてて約13キロある。",
-    "startMs": 21332,
-    "endMs": 29620,
+    "startMs": 21321,
+    "endMs": 29599,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "かつての諏訪湖は、いまより水位が高く、上社も下社も、湖のほとりにあったとも言われている。",
-    "startMs": 30100,
-    "endMs": 36916,
+    "startMs": 30079,
+    "endMs": 36895,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "神社の紋は、梶の葉。根の数が4本なのが上社、5本なのが下社の紋だ。",
-    "startMs": 37396,
-    "endMs": 43273,
+    "startMs": 37375,
+    "endMs": 43252,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "四つの宮では、1年に200以上の神事が行われ、境内の内外には、70あまりの小さな社がある。",
-    "startMs": 43753,
-    "endMs": 51433,
+    "startMs": 43732,
+    "endMs": 51412,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "祀られているのは、本宮が建御名方神、前宮が妻の八坂刀売神。春宮と秋宮には、この二柱に、兄の事代主神を加えた三柱だ。",
-    "startMs": 51913,
-    "endMs": 63369,
+    "startMs": 51892,
+    "endMs": 63337,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "そして、この神社のいちばんの特徴は、神をまつる本殿がないことだと言われる。",
-    "startMs": 63849,
-    "endMs": 69321,
+    "startMs": 63817,
+    "endMs": 69289,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "諏訪大社の公式の説明では、本宮、春宮、秋宮の三つの宮は本殿を持たず、自然そのものを御神体とする。",
-    "startMs": 69801,
-    "endMs": 78623,
+    "startMs": 69769,
+    "endMs": 78601,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "上社が拝むのは、山。下社の春宮は杉の木、秋宮はイチイの木を、御神木としている。",
-    "startMs": 79103,
-    "endMs": 86153,
+    "startMs": 79081,
+    "endMs": 86132,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "ところが、四つの宮のうち、前宮には本殿がある。",
-    "startMs": 86633,
-    "endMs": 90729,
+    "startMs": 86612,
+    "endMs": 90708,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "いまの前宮の本殿は、昭和7年に建てられたもので、伊勢神宮の式年遷宮で出た古い木材を受けて造られた、と神社は説明している。",
-    "startMs": 91209,
-    "endMs": 100767,
+    "startMs": 91188,
+    "endMs": 100745,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "一方、本殿のない本宮では、いま、大がかりな修理が続いている。",
-    "startMs": 101247,
-    "endMs": 106708,
+    "startMs": 101225,
+    "endMs": 106676,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "2019年11月から、国の重要文化財11棟の保存修理が順に進められ、神楽殿は、建物ごと一度横へ動かして、地盤と耐震の工事をしたうえで、元の場所に戻された。",
-    "startMs": 107188,
-    "endMs": 120916,
+    "startMs": 107156,
+    "endMs": 120884,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "2026年11月には、屋根の葺き替えが進む神楽殿が、足場の上から一般に公開された。",
-    "startMs": 121396,
-    "endMs": 128489,
+    "startMs": 121364,
+    "endMs": 128457,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 128969,
-    "endMs": 130399,
+    "startMs": 128937,
+    "endMs": 130367,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "半分正しい。",
-    "startMs": 130879,
-    "endMs": 131945,
+    "startMs": 130847,
+    "endMs": 131913,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "四つの宮のうち三つには本殿がなく、山や木を拝む。だが、前宮には本殿がある。",
-    "startMs": 132425,
-    "endMs": 138868,
+    "startMs": 132393,
+    "endMs": 138836,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、本殿のない宮で、神はどこにいるのか。下社には、不思議な祭りが伝わっている。",
-    "startMs": 139348,
-    "endMs": 145919,
+    "startMs": 139316,
+    "endMs": 145887,
     "timestampMs": null,
     "confidence": null
   }
@@ -850,84 +850,84 @@ export const clue7MoriyaCaptions: Caption[] = [
   {
     "text": "上社の本宮は、守屋山という山のふもとにある。",
     "startMs": 500,
-    "endMs": 3977,
+    "endMs": 3967,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "本やインターネットでは、この守屋山こそが上社の御神体だ、とよく紹介される。",
-    "startMs": 4457,
-    "endMs": 10079,
+    "startMs": 4447,
+    "endMs": 10068,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "ところが、諏訪大社の公式の説明は、少し違う。",
-    "startMs": 10559,
-    "endMs": 14431,
+    "startMs": 10548,
+    "endMs": 14420,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "公式は、本宮について、本殿がなく、神体山を拝むことが大きな特徴だと書き、本宮は守屋山の山麓に鎮座する、と書いている。",
-    "startMs": 14911,
-    "endMs": 25012,
+    "startMs": 14900,
+    "endMs": 25023,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "神体山という言葉と、守屋山という名前は出てくる。だが、守屋山が御神体だと、はっきり書いてはいない。",
-    "startMs": 25492,
-    "endMs": 33673,
+    "startMs": 25503,
+    "endMs": 33684,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "研究者の中には、江戸時代の書物には守屋山を上社の神体山とする記述がなく、そうした見方はむしろ明治時代以降に現れる、と指摘する人もいる。",
-    "startMs": 34153,
-    "endMs": 44628,
+    "startMs": 34164,
+    "endMs": 44639,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、中世の上社の御神体は、何だったのか。",
-    "startMs": 45108,
-    "endMs": 48948,
+    "startMs": 45119,
+    "endMs": 48959,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "中世の上社で、神の体とされたのは、山ではなく、人だった。生き神とされた、一人の神官だ。",
-    "startMs": 49428,
-    "endMs": 57225,
+    "startMs": 49439,
+    "endMs": 57236,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 57705,
-    "endMs": 59135,
+    "startMs": 57716,
+    "endMs": 59145,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "半分正しい。",
-    "startMs": 59615,
-    "endMs": 60681,
+    "startMs": 59625,
+    "endMs": 60692,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "上社が神体山を拝むことは、公式の説明どおりだ。だが、それを守屋山と言い切る古い記録は確かめられず、明治以降の見方だと指摘する研究者もいる。",
-    "startMs": 61161,
-    "endMs": 72361,
+    "startMs": 61172,
+    "endMs": 72372,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、生き神とされた神官とは、どんな人物だったのか。",
-    "startMs": 72841,
-    "endMs": 77108,
+    "startMs": 72852,
+    "endMs": 77119,
     "timestampMs": null,
     "confidence": null
   }
@@ -1566,7 +1566,7 @@ export const clue13OntouCaptions: Caption[] = [
   }
 ];
 
-// 0:00 第14の手がかり 諏訪大社の七不思議は、いまも起きている？（2993フレーム）
+// 0:00 第14の手がかり 諏訪大社の七不思議は、いまも起きている？（2994フレーム）
 export const clue14FushigiCaptions: Caption[] = [
   {
     "text": "耳の裂けた鹿のほかにも、諏訪大社は、七つの不思議を伝えている。",
@@ -1578,70 +1578,70 @@ export const clue14FushigiCaptions: Caption[] = [
   {
     "text": "その一つが、元旦の蛙狩りだ。1月1日、上社本宮の前を流れる川の氷を割って川底を掘ると、どんなに寒い年でも、必ず蛙が見つかる。その蛙を、柳の弓で射て、神に供える。",
     "startMs": 5716,
-    "endMs": 21321,
+    "endMs": 21353,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "下社の春宮では、1月15日に、筒粥という神事がある。米と小豆を、葦の筒と一緒にひと晩炊き、筒の中のかゆの入り方で、43種の作物の出来と、世の中の吉凶を占う。",
-    "startMs": 21801,
-    "endMs": 36084,
+    "startMs": 21833,
+    "endMs": 36116,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "上社本宮の宝殿の屋根からは、どんな日照りの日でも、少なくとも三粒は水のしずくが落ちる、と伝えられる。",
-    "startMs": 36564,
-    "endMs": 44255,
+    "startMs": 36596,
+    "endMs": 44297,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "葛井神社の池に、大みそかの夜、御幣を沈めると、元日の朝には、遠く静岡の遠州にある池に浮かぶ、とも言われる。",
-    "startMs": 44735,
-    "endMs": 54196,
+    "startMs": 44777,
+    "endMs": 54239,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "そして、湖の御神渡りと、下社の御作田の早稲。これで七つだ。",
-    "startMs": 54676,
-    "endMs": 59839,
+    "startMs": 54719,
+    "endMs": 59881,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "本宮には、明治27年の夏の話も伝わる。大風で神馬の小屋が倒れたとき、木で作られた神の馬が、10メートルほど前に飛び出し、傷ひとつなかった。日清戦争が始まったときで、人々は、お諏訪さまが馬に乗って戦場へ向かったのだと語り合ったという。",
-    "startMs": 60319,
-    "endMs": 79124,
+    "startMs": 60361,
+    "endMs": 79135,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 79604,
-    "endMs": 81033,
+    "startMs": 79615,
+    "endMs": 81044,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "半分正しい。",
-    "startMs": 81513,
-    "endMs": 82580,
+    "startMs": 81524,
+    "endMs": 82591,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "七不思議にまつわる神事は、蛙狩りや筒粥など、いまも毎年行われている。だが、その不思議そのものは、神社が伝える言い伝えだ。",
-    "startMs": 83060,
-    "endMs": 93044,
+    "startMs": 83071,
+    "endMs": 93055,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、鹿の頭を供えた御頭祭では、人間もいけにえにされたのか。",
-    "startMs": 93524,
-    "endMs": 98559,
+    "startMs": 93535,
+    "endMs": 98569,
     "timestampMs": null,
     "confidence": null
   }
@@ -1912,35 +1912,35 @@ export const clue17BushiCaptions: Caption[] = [
   {
     "text": "いまも上社本宮に残る四脚門は、1608年、徳川家康が家臣に命じて造らせ、寄進したものだ。",
     "startMs": 81023,
-    "endMs": 89193,
+    "endMs": 89183,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 89673,
-    "endMs": 91103,
+    "startMs": 89663,
+    "endMs": 91092,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "正しい。",
-    "startMs": 91583,
-    "endMs": 92223,
+    "startMs": 91572,
+    "endMs": 92212,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "古事記で負けた神は、鎌倉時代以降、頼朝や信玄が祈る、武士の戦の神になった。",
-    "startMs": 92703,
-    "endMs": 99209,
+    "startMs": 92692,
+    "endMs": 99199,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、その戦の神は、本当に戦場に現れたのか。",
-    "startMs": 99689,
-    "endMs": 103860,
+    "startMs": 99679,
+    "endMs": 103849,
     "timestampMs": null,
     "confidence": null
   }
@@ -2299,77 +2299,77 @@ export const clue21OnbashiraCaptions: Caption[] = [
   {
     "text": "そして御柱祭には、もう一つの柱がある。社殿の一部を造り替えることだ。上社本宮の宝殿は、寅の年と申の年ごとに、東と西で交互に建て替えられる。",
     "startMs": 72329,
-    "endMs": 84095,
+    "endMs": 84105,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "祭りの準備は、本番の何年も前から始まる。下社は3年前、上社は2年前に、山で候補の木を選ぶ。上社では、どの地区がどの柱を曳くかを、明治23年から、御柱の年の2月15日にくじで決めている。",
-    "startMs": 84575,
-    "endMs": 101151,
+    "startMs": 84585,
+    "endMs": 101161,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "その始まりは、遠く古代にさかのぼると、神社は伝えている。804年、桓武天皇の時代からは、信濃の国をあげて奉仕するようになった、とも伝える。",
-    "startMs": 101631,
-    "endMs": 112948,
+    "startMs": 101641,
+    "endMs": 112959,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "坂上田村麻呂が、戦勝のお礼に社殿を造ったのが始まり、という言い伝えもあるが、祭りそのものは、さらに古いと考えられている。",
-    "startMs": 113428,
-    "endMs": 123049,
+    "startMs": 113439,
+    "endMs": 123060,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この祭りは、よく7年に一度と言われる。",
-    "startMs": 123529,
-    "endMs": 126388,
+    "startMs": 123540,
+    "endMs": 126399,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "だが、神社の説明は、寅の年と申の年の、七年目ごと。",
-    "startMs": 126868,
-    "endMs": 131903,
+    "startMs": 126879,
+    "endMs": 131913,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "数えで7年目という意味で、実際には、6年おきに行われているのだ。",
-    "startMs": 132383,
-    "endMs": 137567,
+    "startMs": 132393,
+    "endMs": 137577,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 138047,
-    "endMs": 139476,
+    "startMs": 138057,
+    "endMs": 139487,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "半分正しい。",
-    "startMs": 139956,
-    "endMs": 141023,
+    "startMs": 139967,
+    "endMs": 141033,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "御柱祭は、数え年で7年目ごとに行われるが、実際の間隔は6年だ。",
-    "startMs": 141503,
-    "endMs": 147380,
+    "startMs": 141513,
+    "endMs": 147391,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、その御柱祭で、前回、何が起きたのか。",
-    "startMs": 147860,
-    "endMs": 152276,
+    "startMs": 147871,
+    "endMs": 152287,
     "timestampMs": null,
     "confidence": null
   }
@@ -2607,7 +2607,7 @@ export const clue23TakatoCaptions: Caption[] = [
   }
 ];
 
-// 0:00 第24の手がかり 御神渡りは、人の力では説明できない現象？（4024フレーム）
+// 0:00 第24の手がかり 御神渡りは、人の力では説明できない現象？（4023フレーム）
 export const clue24OmiwatariCaptions: Caption[] = [
   {
     "text": "冬の諏訪湖に現れる、御神渡り。",
@@ -2626,105 +2626,105 @@ export const clue24OmiwatariCaptions: Caption[] = [
   {
     "text": "本宮の神馬の小屋の説明には、御神渡りができた朝、神の馬の体が汗でぬれていて、人々はお諏訪さまが馬で湖を渡ったのだと恐れた、と中世の記録にある、と書かれている。",
     "startMs": 11540,
-    "endMs": 24415,
+    "endMs": 24404,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "御神渡りの姿を見届け、判定するのは、諏訪市の八剱神社だ。御神渡りが現れると、宮司や氏子たち約60人が氷の裂け目を見て回り、その形から、その年の作物の出来や世の中の吉凶を占う。",
-    "startMs": 24895,
-    "endMs": 39945,
+    "startMs": 24884,
+    "endMs": 39935,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、この氷の道は、どうしてできるのか。",
-    "startMs": 40425,
-    "endMs": 43775,
+    "startMs": 40415,
+    "endMs": 43764,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "事典や研究者の説明によれば、仕組みはこうだ。",
-    "startMs": 44255,
-    "endMs": 47721,
+    "startMs": 44244,
+    "endMs": 47711,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "湖が一面に凍ったあと、晴れた夜に強く冷えこむと、氷が縮んで割れ目ができる。そこに下の水が上がり、薄く凍る。",
-    "startMs": 48201,
-    "endMs": 57119,
+    "startMs": 48191,
+    "endMs": 57108,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "昼になって気温が上がると、氷はふくらむ。両側から押された割れ目の氷が、せり上がって、氷の堤になる。",
-    "startMs": 57599,
-    "endMs": 65695,
+    "startMs": 57588,
+    "endMs": 65684,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "氷が割れるときには、ごう音がひびく。氷点下10度を下回る日が数日つづくと、現れやすいとされる。",
-    "startMs": 66175,
-    "endMs": 73641,
+    "startMs": 66164,
+    "endMs": 73631,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "記録をまとめた地元の展示によれば、御神渡りが現れた時刻は、明け方から朝が7割近くをしめ、昼間はわずか3.6パーセントだった。夜の冷えこみが、神の道をつくるのだ。",
-    "startMs": 74121,
-    "endMs": 86943,
+    "startMs": 74111,
+    "endMs": 86932,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "御神渡りは、北海道の屈斜路湖や摩周湖でも見られる。",
-    "startMs": 87423,
-    "endMs": 91177,
+    "startMs": 87412,
+    "endMs": 91167,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "だが、本州では、諏訪湖にしか現れないと言われる。",
-    "startMs": 91657,
-    "endMs": 95497,
+    "startMs": 91647,
+    "endMs": 95487,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "かつての諏訪湖は、冬になると当たり前のように凍った。環境団体の取材によれば、昭和45年ごろまでは、湖の上でスケートを楽しむ人の姿が当たり前に見られ、大正6年には、凍った湖の上で、飛行機の離着陸の訓練まで行われたという。",
-    "startMs": 95977,
-    "endMs": 114409,
+    "startMs": 95967,
+    "endMs": 114399,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 114889,
-    "endMs": 116319,
+    "startMs": 114879,
+    "endMs": 116308,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "まちがい。",
-    "startMs": 116799,
-    "endMs": 117460,
+    "startMs": 116788,
+    "endMs": 117449,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "御神渡りは、氷が縮んだりふくらんだりしてできる自然の現象で、その仕組みは分かっている。だが、それを神の通った道として見つめてきたのが、諏訪の人々だった。",
-    "startMs": 117940,
-    "endMs": 129076,
+    "startMs": 117929,
+    "endMs": 129065,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、その記録は、いつから残っているのか。",
-    "startMs": 129556,
-    "endMs": 132905,
+    "startMs": 129545,
+    "endMs": 132895,
     "timestampMs": null,
     "confidence": null
   }
@@ -2881,7 +2881,7 @@ export const clue25KirokuCaptions: Caption[] = [
   }
 ];
 
-// 0:00 第26の手がかり 2026年、御神渡りは8季続けて現れなかった？（3950フレーム）
+// 0:00 第26の手がかり 2026年、御神渡りは8季続けて現れなかった？（3951フレーム）
 export const clue26AkenoumiCaptions: Caption[] = [
   {
     "text": "2026年1月5日、小寒の朝。八剱神社の宮坂清宮司らは、諏訪湖のほとりで、今季の観察を始めた。",
@@ -2900,105 +2900,105 @@ export const clue26AkenoumiCaptions: Caption[] = [
   {
     "text": "諏訪大社も2月1日から、本宮と秋宮で、2枚を並べると男の神が女の神のもとへ通う絵になる、御神渡りの御朱印を授け始めた。",
     "startMs": 18985,
-    "endMs": 28777,
+    "endMs": 28809,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "だが、湖が一面に凍っても、その後に強い冷えこみがつづかなければ、氷はせり上がらない。",
-    "startMs": 29257,
-    "endMs": 36073,
+    "startMs": 29289,
+    "endMs": 36105,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "2月4日、立春の朝。水温は2.5度。岸に寄せた氷は、厚いところで18センチほどだった。",
-    "startMs": 36553,
-    "endMs": 44404,
+    "startMs": 36585,
+    "endMs": 44436,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "八剱神社は、今季も御神渡りの現れない、明けの海と判定した。",
-    "startMs": 44884,
-    "endMs": 49951,
+    "startMs": 44916,
+    "endMs": 49983,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "2月12日、宮坂宮司は、注進状に、明けの海につき、御渡、御座なく候、と筆で書き入れた。注進状は、総代たちの押印を経て、諏訪大社に納められる。",
-    "startMs": 50431,
-    "endMs": 64308,
+    "startMs": 50463,
+    "endMs": 64340,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "最後に御神渡りが現れたのは、2018年。それから8季つづけて、神の道は現れていない。",
-    "startMs": 64788,
-    "endMs": 71935,
+    "startMs": 64820,
+    "endMs": 71967,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "2018年2月5日、5年ぶりに現れた御神渡りの拝観式を執り行ったのも、宮坂宮司だった。",
-    "startMs": 72415,
-    "endMs": 79764,
+    "startMs": 72447,
+    "endMs": 79796,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "地元の新聞によれば、2026年の明けの海は、1443年から数えて82回目になる。",
-    "startMs": 80244,
-    "endMs": 87828,
+    "startMs": 80276,
+    "endMs": 87860,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "2026年7月、御神渡りの観察を続けてきた八剱神社と氏子総代会は、長野県の文化や社会に尽くした人々に贈られる信毎賞を受けた。",
-    "startMs": 88308,
-    "endMs": 98708,
+    "startMs": 88340,
+    "endMs": 98740,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "地元の新聞によれば、これは室町時代、1507年からの8季連続に並ぶ、記録の上で最も長い明けの海だ。",
-    "startMs": 99188,
-    "endMs": 107967,
+    "startMs": 99220,
+    "endMs": 107999,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "ただし、その室町時代の8年については、記録が欠けていただけではないか、と疑う研究者もいる。",
-    "startMs": 108447,
-    "endMs": 115743,
+    "startMs": 108479,
+    "endMs": 115775,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 116223,
-    "endMs": 117652,
+    "startMs": 116255,
+    "endMs": 117684,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "正しい。",
-    "startMs": 118132,
-    "endMs": 118772,
+    "startMs": 118164,
+    "endMs": 118804,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "2026年、御神渡りは8季続けて現れず、記録の上で最も長い期間に並んだ。",
-    "startMs": 119252,
-    "endMs": 125876,
+    "startMs": 119284,
+    "endMs": 125908,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、この記録を、科学は、どう読み解いたのか。",
-    "startMs": 126356,
-    "endMs": 130441,
+    "startMs": 126388,
+    "endMs": 130473,
     "timestampMs": null,
     "confidence": null
   }

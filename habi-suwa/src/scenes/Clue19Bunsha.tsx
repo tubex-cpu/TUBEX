@@ -4,6 +4,7 @@ import {Stage} from '../components/Cinema';
 import {TimeBar} from '../components/IzumoKit';
 import {P, ReliefMap} from '../components/IzumoMap';
 import {Flow} from '../components/SokushinArt';
+import {Travelers} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -22,7 +23,7 @@ export const Clue19Bunsha = () => {
 			</Beat>
 			<Beat name="なぜ、ここまで広まったのか" captions={c} from={1} to={1}>
 				<Photo id="c19-nagasaki-suwa-2" move="in" />
-				<Emphasis text={"[なぜ]、ここまで広まったのか"} variant="slide" />
+				<Emphasis text={"[なぜ]、ここまで広まったのか"} variant="type" />
 			</Beat>
 			<Beat name="神社の説明" captions={c} from={2} to={3}>
 				<Stage>
@@ -31,10 +32,12 @@ export const Clue19Bunsha = () => {
 			</Beat>
 			<Beat name="秋の27日前後の例祭" captions={c} from={4} to={4}>
 				<Photo id="c19-isshiki-suwa" move="left" />
-				<Emphasis text={"秋の[27日]前後の例祭"} variant="band" />
+				<Emphasis text={"秋の[27日]前後の例祭"} variant="slide" />
 			</Beat>
 			<Beat name="武士だけではない" captions={c} from={5} to={6}>
-				<Photo id="c19-chizu-suwa" move="out" />
+				<Stage>
+					<Travelers />
+				</Stage>
 			</Beat>
 			<Beat name="甲賀三郎の物語" captions={c} from={7} to={8}>
 				<Stage>
@@ -46,14 +49,14 @@ export const Clue19Bunsha = () => {
 			</Beat>
 			<Beat name="広く親しまれた物語" captions={c} from={11} to={11}>
 				<Photo id="c19-sutama-onbashira" move="up" />
-				<Emphasis text={"広く親しまれた[物語]"} variant="stamp" />
+				<Emphasis text={"広く親しまれた[物語]"} variant="band" />
 			</Beat>
 			<Beat name="判決" captions={c} from={12} to={14}>
 				<GavelVerdict verdict="half" strikeAt={captionFrame(c, 12, 13, fps)} />
 			</Beat>
 			<Beat name="蛇の姿の意味は？" captions={c} from={15}>
 				<Photo id="c20-hokusai-snakes" move="in" />
-				<Emphasis text={"蛇の姿の[意味]は？"} variant="type" />
+				<Emphasis text={"蛇の姿の[意味]は？"} variant="stamp" />
 			</Beat>
 		</SceneFrame>
 	);

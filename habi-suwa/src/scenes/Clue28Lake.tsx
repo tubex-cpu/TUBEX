@@ -5,9 +5,9 @@ import {Figures} from '../components/IzumoKit';
 import {P, ReliefMap} from '../components/IzumoMap';
 import {BigYears} from '../components/SokushinArt';
 import {Land, PullApartBasin} from '../components/SuwaLand';
+import {LakeSediment} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
-import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {clue28LakeCaptions as c} from '../data/captions';
 
@@ -32,8 +32,9 @@ export const Clue28Lake = () => {
 				</Stage>
 			</Beat>
 			<Beat name="400メートル以上の土砂" captions={c} from={5} to={5}>
-				<Photo id="c28-aerial-1975" move="left" />
-				<Emphasis text={"[400メートル]以上の土砂"} variant="slide" />
+				<Stage>
+					<LakeSediment />
+				</Stage>
 			</Beat>
 			<Beat name="浅い湖" captions={c} from={6} to={7}>
 				<Stage>
@@ -49,7 +50,7 @@ export const Clue28Lake = () => {
 				<Stage>
 					<Land sky='overcast' mtns={[{y: 500, amp: 220, seed: 'mt1'}, {y: 700, amp: 200, seed: 'mt2'}, {y: 900, amp: 120, seed: 'mt3'}]} fog move='right' />
 				</Stage>
-				<Emphasis text={"[湖]をつくったのは"} variant="band" />
+				<Emphasis text={"[湖]をつくったのは"} variant="type" />
 			</Beat>
 			<Beat name="湖の底から" captions={c} from={11} to={12}>
 				<Stage>
@@ -63,7 +64,7 @@ export const Clue28Lake = () => {
 				<Stage>
 					<Land sky='sunset' sun={[960, 420]} mtns={[{y: 600, amp: 200, seed: 'fm', snow: true}]} lake={{top: 640}} torii={{x: 960, y: 900, s: 0.6}} move='out' />
 				</Stage>
-				<Emphasis text={"すべての[手がかり]がそろった"} variant="stamp" />
+				<Emphasis text={"すべての[手がかり]がそろった"} variant="slide" />
 			</Beat>
 		</SceneFrame>
 	);

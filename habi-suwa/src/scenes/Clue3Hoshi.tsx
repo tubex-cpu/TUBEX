@@ -29,7 +29,7 @@ export const Clue3Hoshi = () => {
 				<Stage>
 					<Land sky='night' milky stars mtns={[{y: 860, amp: 160, seed: 'mz'}]} figs={[{kind: 'deity', x: 960, y: 1040, s: 0.36}]} shore='full' move='up' />
 				</Stage>
-				<Emphasis text={"従わない神が、もう[一柱]"} variant="band" />
+				<Emphasis text={"従わない神が、もう[一柱]"} variant="stamp" />
 			</Beat>
 			<Beat name="書物によって違う" captions={c} from={6} to={7}>
 				<Stage>
@@ -41,7 +41,7 @@ export const Clue3Hoshi = () => {
 			</Beat>
 			<Beat name="出雲大社より古い？" captions={c} from={11}>
 				<Photo id="spare-akimiya-heihaiden" move="out" />
-				<Emphasis text={"[出雲大社]より古い？"} variant="stamp" />
+				<Emphasis text={"[出雲大社]より古い？"} variant="type" />
 			</Beat>
 		</SceneFrame>
 	);

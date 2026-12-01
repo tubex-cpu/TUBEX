@@ -53,3 +53,30 @@ LAND = {
  'end-tateishi-panorama': "<Land sky='dusk' mtns={[{y: 520, amp: 180, seed: 'tp'}, {y: 640, amp: 60, seed: 'tp2', n: 26}]} lake={{top: 660}} town={{y: 662, x0: 0, x1: 1920, lights: true}} fog move='right' />",
  'end-kurumayama-pano': "<Land sky='sunset' sun={[1600, 380]} clouds={5} mtns={[{y: 540, amp: 140, seed: 'kr', snow: true}, {y: 760, amp: 70, seed: 'kr2', color: '#5a4030'}]} birds={4} move='out' />",
 }
+
+# 写真がナレーションと合わない場面 → 語りの出来事を描くアニメーション（2026-12-01）
+LAND.update({
+ 'spare-nunobashi-inside': "<ChildGod variant='night' />",
+ 'open-sika-deer': "<IconCount n={75} kind='deer' unit='頭分' label='春の祭りに供えられた鹿の頭' />",
+ 'c02-katori-honden': "<GodsDescend />",
+ 'c02-kashima-honden': "<SpearHandover />",
+ 'c02-kashima-lake-torii': "<Messengers />",
+ 'spare-kashima-romon': "<TwoBooks />",
+ 'c06-akimiya-torii': "<Procession />",
+ 'c06-harumiya-kaguraden': "<BoatFestival />",
+ 'c08-ohouri-gate': "<ChildGod variant='hall' />",
+ 'c08-suwa-myojin-print': "<ChildGod variant='dawn' />",
+ 'c10-moriya-museum-2': "<MoreyaServes />",
+ 'c10-shingen-letter': "<Figures figs={[{value: '1618点', label: '守矢家に伝わる古文書'}, {value: '155点', label: '長野県の宝', accent: true}]} tone='ink' />",
+ 'c12-togariishi-museum': "<DoguInPit />",
+ 'c12-obsidian': "<IconCount n={193} kind='pit' unit='か所' label='星ヶ塔に残る黒曜石の採掘跡' />",
+ 'c14-harumiya-heihaiden': "<TsutsuGayu />",
+ 'c14-shinmesha': "<HorseInStorm />",
+ 'c19-chizu-suwa': "<Travelers />",
+ 'c22-honmiya-ichi-log': "<TruckRoute />",
+ 'c23-momi-shrine': "<Planting />",
+ 'c24-honmiya-building': "<GodRidesIce />",
+ 'c25-takashima-castle': "<ShimenawaFire />",
+ 'c28-aerial-1975': "<LakeSediment />",
+ 'spare-mask-goddess': "<BellsDescend />",
+})

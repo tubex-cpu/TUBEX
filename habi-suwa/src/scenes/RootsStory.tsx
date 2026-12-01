@@ -4,6 +4,7 @@ import {Cards} from '../components/IzumoKit';
 import {MixStream} from '../components/JomonArt';
 import {BigYears, Flow} from '../components/SokushinArt';
 import {Land} from '../components/SuwaLand';
+import {BellsDescend} from '../components/SuwaStory';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
@@ -22,16 +23,18 @@ export const RootsStory = () => {
 				<Stage>
 					<Land sky='dawn' sun={[1500, 360]} mtns={[{y: 580, amp: 240, seed: 'ys', snow: true}]} lake={{top: 640}} forest={{y: 1000, n: 14, size: 260, x0: 1100, x1: 2020}} figs={[{kind: 'person', x: 400, y: 1010, s: 0.4}, {kind: 'person', x: 520, y: 1015, s: 0.36}, {kind: 'child', x: 610, y: 1015, s: 0.4}]} shore='left' move='left' />
 				</Stage>
-				<Emphasis text={"[大地]が裂けてできた湖"} variant="type" />
+				<Emphasis text={"[大地]が裂けてできた湖"} variant="band" />
 			</Beat>
 			<Beat name="石や木に降りる神" captions={c} from={2} to={2}>
-				<Photo id="spare-mask-goddess" move="out" />
+				<Stage>
+					<BellsDescend />
+				</Stage>
 			</Beat>
 			<Beat name="逃げ込んだ場所として" captions={c} from={3} to={3}>
 				<Stage>
 					<Land sky='snowy' mtns={[{y: 520, amp: 260, seed: 'yw', snow: true, n: 9}, {y: 760, amp: 80, seed: 'yw2', snow: true}]} figs={[{kind: 'walker', x: 300, y: 1000, s: 0.5, walk: 600}]} snow={120} shore='full' move='right' />
 				</Stage>
-				<Emphasis text={"[逃げ込んだ]場所として"} variant="slide" />
+				<Emphasis text={"[逃げ込んだ]場所として"} variant="stamp" />
 			</Beat>
 			<Beat name="体のない神" captions={c} from={4} to={5}>
 				<Stage>
@@ -53,7 +56,7 @@ export const RootsStory = () => {
 			</Beat>
 			<Beat name="何者だったのか" captions={c} from={9} to={10}>
 				<Photo id="end-akimiya-torii" move="left" />
-				<Emphasis text={"[何者]だったのか"} variant="band" />
+				<Emphasis text={"[何者]だったのか"} variant="type" />
 			</Beat>
 			<Beat name="いくつもの神の姿" captions={c} from={11} to={11}>
 				<Stage>
@@ -69,7 +72,7 @@ export const RootsStory = () => {
 				<Stage>
 					<Land sky='night' stars moon={[1600, 200]} mtns={[{y: 600, amp: 120, seed: 'ir3'}]} lake={{top: 640, ridge: 'ghost', path: 8}} town={{y: 642, x0: 100, x1: 1400, lights: true}} move='out' />
 				</Stage>
-				<Emphasis text={"神を見つめ続けた[記録]"} variant="stamp" />
+				<Emphasis text={"神を見つめ続けた[記録]"} variant="slide" />
 			</Beat>
 		</SceneFrame>
 	);

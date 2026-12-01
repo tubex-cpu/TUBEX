@@ -5,6 +5,7 @@ import {Cards, Figures, TimeBar} from '../components/IzumoKit';
 import {P, ReliefMap} from '../components/IzumoMap';
 import {BigYears, Flow} from '../components/SokushinArt';
 import {Land} from '../components/SuwaLand';
+import {Planting} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -30,7 +31,7 @@ export const Clue23Takato = () => {
 				<Stage>
 					<Land sky='autumn' mtns={[{y: 560, amp: 200, seed: 'tt'}]} forest={{y: 820, n: 24, size: 180, color: '#7a4a2a'}} town={{y: 980, x0: 200, x1: 1700}} shore='full' move='left' />
 				</Stage>
-				<Emphasis text={"記録が残る[明治以降]で初めて"} variant="band" />
+				<Emphasis text={"記録が残る[明治以降]で初めて"} variant="type" />
 			</Beat>
 			<Beat name="伊那市からは初めて" captions={c} from={5} to={5}>
 				<Stage>
@@ -39,7 +40,7 @@ export const Clue23Takato = () => {
 			</Beat>
 			<Beat name="御小屋山を休ませる" captions={c} from={6} to={6}>
 				<Photo id="c23-sika-fawn" move="out" />
-				<Emphasis text={"[御小屋山]を休ませる"} variant="stamp" />
+				<Emphasis text={"[御小屋山]を休ませる"} variant="slide" />
 			</Beat>
 			<Beat name="鹿と森" captions={c} from={7} to={7}>
 				<Stage>
@@ -47,8 +48,9 @@ export const Clue23Takato = () => {
 				</Stage>
 			</Beat>
 			<Beat name="モミの若木10本" captions={c} from={8} to={8}>
-				<Photo id="c23-momi-shrine" move="right" />
-				<Emphasis text={"モミの若木[10本]"} variant="type" />
+				<Stage>
+					<Planting />
+				</Stage>
 			</Beat>
 			<Beat name="2026年5月18日" captions={c} from={9} to={10}>
 				<Stage>
@@ -77,7 +79,7 @@ export const Clue23Takato = () => {
 				<Stage>
 					<Land sky='night' moon={[300, 160]} stars mtns={[{y: 560, amp: 120, seed: 'o1'}]} lake={{top: 580, frozen: true, ridge: 'line', path: 3}} shrine={{x: 1650, y: 600, s: 0.25}} move='out' />
 				</Stage>
-				<Emphasis text={"もう一つの[神の道]"} variant="slide" />
+				<Emphasis text={"もう一つの[神の道]"} variant="band" />
 			</Beat>
 		</SceneFrame>
 	);

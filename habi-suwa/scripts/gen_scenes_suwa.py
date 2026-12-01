@@ -9,7 +9,7 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODS = {m: set(re.findall(r'^export const (\w+)', (ROOT / f'src/components/{m}.tsx').read_text(), re.M)) for m in ('SokushinArt', 'IzumoKit', 'IzumoMap', 'KagamiArt', 'JomonArt', 'SuwaFigures', 'SuwaLand')}
+MODS = {m: set(re.findall(r'^export const (\w+)', (ROOT / f'src/components/{m}.tsx').read_text(), re.M)) for m in ('SokushinArt', 'IzumoKit', 'IzumoMap', 'KagamiArt', 'JomonArt', 'SuwaFigures', 'SuwaLand', 'SuwaStory')}
 
 from suwa_spec import S, NEW_RULES
 from land_map import LAND

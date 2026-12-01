@@ -24,7 +24,7 @@ export const Clue20Hebi = () => {
 			</Beat>
 			<Beat name="湖の神、水の神" captions={c} from={3} to={4}>
 				<Photo id="c20-dragons-screens" move="left" />
-				<Emphasis text={"湖の神、[水の神]"} variant="slide" />
+				<Emphasis text={"湖の神、[水の神]"} variant="type" />
 			</Beat>
 			<Beat name="正体は、蛇だったのか" captions={c} from={5} to={6}>
 				<Photo id="c20-hokusai-dragon" move="out" />
@@ -36,7 +36,7 @@ export const Clue20Hebi = () => {
 				<Stage>
 					<Land sky='day' clouds={3} mtns={[{y: 560, amp: 160, seed: 'kt'}]} forest={{y: 840, n: 26, size: 200}} pillars={[[700, 900, 340], [1250, 920, 300]]} figs={[{kind: 'person', x: 500, y: 1010, s: 0.3}, {kind: 'person', x: 600, y: 1020, s: 0.32}, {kind: 'person', x: 1400, y: 1010, s: 0.3}, {kind: 'person', x: 1500, y: 1020, s: 0.31}]} shore='full' move='in' />
 				</Stage>
-				<Emphasis text={"[7年]に一度の祭り"} variant="band" />
+				<Emphasis text={"[7年]に一度の祭り"} variant="slide" />
 			</Beat>
 		</SceneFrame>
 	);

@@ -20,11 +20,11 @@ export const Clue16Kajikimen = () => {
 			</Beat>
 			<Beat name="生きるために" captions={c} from={1} to={2}>
 				<Photo id="c16-bikuni-yamakujira" move="left" />
-				<Emphasis text={"[生きる]ために"} variant="type" />
+				<Emphasis text={"[生きる]ために"} variant="stamp" />
 			</Beat>
 			<Beat name="鹿食免" captions={c} from={3} to={3}>
 				<Photo id="c16-kajikimen" move="out" />
-				<Emphasis text={"[鹿食免]"} variant="slide" />
+				<Emphasis text={"[鹿食免]"} variant="type" />
 			</Beat>
 			<Beat name="お札の言葉" captions={c} from={4} to={6}>
 				<Stage>
@@ -48,7 +48,7 @@ export const Clue16Kajikimen = () => {
 				<Stage>
 					<Land sky='day' clouds={4} mtns={[{y: 560, amp: 140, seed: 'kg', color: '#6f8f6a'}, {y: 760, amp: 60, seed: 'kg2', color: '#4f7050'}]} figs={[{kind: 'rider', x: 200, y: 1000, s: 0.6, walk: 500}, {kind: 'rider', x: 600, y: 990, s: 0.55, walk: 500}, {kind: 'rider', x: 1000, y: 1005, s: 0.62, walk: 500}]} shore='full' move='in' />
 				</Stage>
-				<Emphasis text={"[武士]が集まった理由は？"} variant="band" />
+				<Emphasis text={"[武士]が集まった理由は？"} variant="slide" />
 			</Beat>
 		</SceneFrame>
 	);

@@ -4,6 +4,7 @@ import {Stage} from '../components/Cinema';
 import {Cards, Figures, TimeBar} from '../components/IzumoKit';
 import {P, ReliefMap} from '../components/IzumoMap';
 import {Land} from '../components/SuwaLand';
+import {DoguInPit, IconCount} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -21,8 +22,9 @@ export const Clue12Jomon = () => {
 				</Stage>
 			</Beat>
 			<Beat name="高さ27センチの土偶" captions={c} from={2} to={2}>
-				<Photo id="c12-togariishi-museum" move="in" />
-				<Emphasis text={"高さ[27センチ]の土偶"} variant="type" />
+				<Stage>
+					<DoguInPit />
+				</Stage>
 			</Beat>
 			<Beat name="縄文のビーナス" captions={c} from={3} to={4}>
 				<Photo id="c12-jomon-venus" move="left" />
@@ -41,8 +43,9 @@ export const Clue12Jomon = () => {
 				</Stage>
 			</Beat>
 			<Beat name="193か所の採掘跡" captions={c} from={10} to={11}>
-				<Photo id="c12-obsidian" move="right" />
-				<Emphasis text={"[193か所]の採掘跡"} variant="slide" />
+				<Stage>
+					<IconCount n={193} kind='pit' unit='か所' label='星ヶ塔に残る黒曜石の採掘跡' />
+				</Stage>
 			</Beat>
 			<Beat name="標高約1500メートルの林" captions={c} from={12} to={12}>
 				<Stage>
@@ -59,7 +62,7 @@ export const Clue12Jomon = () => {
 				<Stage>
 					<Land sky='sunset' sun={[1500, 330]} mtns={[{y: 560, amp: 260, seed: 'yd', snow: true}]} fields deer={[[1450, 990, 0.7], [1620, 1000, 0.55]]} move='left' />
 				</Stage>
-				<Emphasis text={"[どんな]祭りが？"} variant="band" />
+				<Emphasis text={"[どんな]祭りが？"} variant="stamp" />
 			</Beat>
 		</SceneFrame>
 	);

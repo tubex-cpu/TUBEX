@@ -4,6 +4,7 @@ import {Cards, Figures, TimeBar} from '../components/IzumoKit';
 import {BigYears} from '../components/SokushinArt';
 import {GodAtLakeshore, GodCrossingIce, PowerContest, PriestAtDawn, Takeminakata} from '../components/SuwaFigures';
 import {IceRidgeRise, Land} from '../components/SuwaLand';
+import {ChildGod, IconCount} from '../components/SuwaStory';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
@@ -83,10 +84,14 @@ export const Intro = () => {
 				<Photo id="open-honmiya-heihaiden" move="up" />
 			</Beat>
 			<Beat name="神の体とされたのは？" captions={c} from={14} to={14}>
-				<Photo id="spare-nunobashi-inside" move="in" />
+				<Stage>
+					<ChildGod variant='night' />
+				</Stage>
 			</Beat>
 			<Beat name="75頭分の鹿の頭" captions={c} from={15} to={15}>
-				<Photo id="open-sika-deer" move="left" />
+				<Stage>
+					<IconCount n={75} kind='deer' unit='頭分' label='春の祭りに供えられた鹿の頭' />
+				</Stage>
 			</Beat>
 			<Beat name="何が祀られてきたのか" captions={c} from={16} to={16}>
 				<Stage>

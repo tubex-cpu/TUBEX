@@ -152,7 +152,7 @@ const Shrine: React.FC<{readonly x: number; readonly y: number; readonly s: numb
 	</g>
 );
 
-const Horse: React.FC<{readonly t: number}> = ({t}) => {
+export const Horse: React.FC<{readonly t: number}> = ({t}) => {
 	const g = Math.sin(t / 5) * 8;
 	return (
 		<g>

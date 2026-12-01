@@ -4,6 +4,7 @@ import {Stage} from '../components/Cinema';
 import {Cards} from '../components/IzumoKit';
 import {Scroll, Table} from '../components/SokushinArt';
 import {Land} from '../components/SuwaLand';
+import {HorseInStorm, TsutsuGayu} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -24,8 +25,9 @@ export const Clue14Fushigi = () => {
 				<Photo id="c14-kawazugari" move="in" />
 			</Beat>
 			<Beat name="1月15日 筒粥" captions={c} from={2} to={2}>
-				<Photo id="c14-harumiya-heihaiden" move="left" />
-				<Emphasis text={"[1月]15日 筒粥"} variant="band" />
+				<Stage>
+					<TsutsuGayu />
+				</Stage>
 			</Beat>
 			<Beat name="宝殿の屋根から" captions={c} from={3} to={3}>
 				<Stage>
@@ -44,15 +46,16 @@ export const Clue14Fushigi = () => {
 				</Stage>
 			</Beat>
 			<Beat name="明治27年の夏" captions={c} from={6} to={6}>
-				<Photo id="c14-shinmesha" move="right" />
-				<Emphasis text={"明治[27年]の夏"} variant="type" />
+				<Stage>
+					<HorseInStorm />
+				</Stage>
 			</Beat>
 			<Beat name="判決" captions={c} from={7} to={9}>
 				<GavelVerdict verdict="half" strikeAt={captionFrame(c, 7, 8, fps)} />
 			</Beat>
 			<Beat name="人間も、いけにえに？" captions={c} from={10}>
 				<Photo id="c15-maemiya-sacred-site" move="up" />
-				<Emphasis text={"[人間]も、いけにえに？"} variant="slide" />
+				<Emphasis text={"[人間]も、いけにえに？"} variant="type" />
 			</Beat>
 		</SceneFrame>
 	);

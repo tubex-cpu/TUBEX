@@ -4,6 +4,7 @@ import {Stage} from '../components/Cinema';
 import {TimeBar} from '../components/IzumoKit';
 import {Scroll} from '../components/SokushinArt';
 import {Land} from '../components/SuwaLand';
+import {TruckRoute} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -24,14 +25,15 @@ export const Clue22Truck = () => {
 				</Stage>
 			</Beat>
 			<Beat name="史上初めての運び方" captions={c} from={2} to={3}>
-				<Photo id="c22-honmiya-ichi-log" move="left" />
-				<Emphasis text={"[史上初めて]の運び方"} variant="stamp" />
+				<Stage>
+					<TruckRoute />
+				</Stage>
 			</Beat>
 			<Beat name="宮川の橋の上で" captions={c} from={4} to={4}>
 				<Stage>
 					<Land sky='overcast' mtns={[{y: 520, amp: 140, seed: 'mb'}]} river bridge truck={{y: 640}} rain move='left' />
 				</Stage>
-				<Emphasis text={"[宮川]の橋の上で"} variant="type" />
+				<Emphasis text={"[宮川]の橋の上で"} variant="band" />
 			</Beat>
 			<Beat name="クレーン2台" captions={c} from={5} to={5}>
 				<Stage>
@@ -50,7 +52,7 @@ export const Clue22Truck = () => {
 				<Stage>
 					<Land sky='morning' clouds={2} mtns={[{y: 440, amp: 160, seed: 'yf', snow: true}]} forest={{y: 1080, n: 34, size: 520}} fog birds={4} move='up' />
 				</Stage>
-				<Emphasis text={"これまでにない[動き]"} variant="slide" />
+				<Emphasis text={"これまでにない[動き]"} variant="stamp" />
 			</Beat>
 		</SceneFrame>
 	);

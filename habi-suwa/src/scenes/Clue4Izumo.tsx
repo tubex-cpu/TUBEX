@@ -22,7 +22,7 @@ export const Clue4Izumo = () => {
 			</Beat>
 			<Beat name="出雲大社も、神代から" captions={c} from={2} to={2}>
 				<Photo id="c04-izumo-grand" move="in" />
-				<Emphasis text={"[出雲大社]も、神代から"} variant="type" />
+				<Emphasis text={"[出雲大社]も、神代から"} variant="slide" />
 			</Beat>
 			<Beat name="書物に初めて現れたのは" captions={c} from={3} to={5}>
 				<Stage>
@@ -36,7 +36,7 @@ export const Clue4Izumo = () => {
 			</Beat>
 			<Beat name="延喜式 南方刀美神社" captions={c} from={7} to={7}>
 				<Photo id="c04-engishiki-jinmyo" move="left" />
-				<Emphasis text={"延喜式 [南方刀美神社]"} variant="slide" />
+				<Emphasis text={"延喜式 [南方刀美神社]"} variant="band" />
 			</Beat>
 			<Beat name="正一位、官幣大社" captions={c} from={8} to={9}>
 				<Photo id="c04-kanpei-kamisha" move="out" />
@@ -51,7 +51,7 @@ export const Clue4Izumo = () => {
 			</Beat>
 			<Beat name="どんな姿の神社なのか" captions={c} from={14}>
 				<Photo id="c05-honmiya-heihaiden" move="right" />
-				<Emphasis text={"[どんな]姿の神社なのか"} variant="band" />
+				<Emphasis text={"[どんな]姿の神社なのか"} variant="stamp" />
 			</Beat>
 		</SceneFrame>
 	);

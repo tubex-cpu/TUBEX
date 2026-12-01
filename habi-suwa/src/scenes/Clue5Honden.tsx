@@ -50,21 +50,21 @@ export const Clue5Honden = () => {
 			</Beat>
 			<Beat name="本殿がない？" captions={c} from={8} to={8}>
 				<Photo id="c05-harumiya-heihaiden" move="left" />
-				<Emphasis text={"[本殿]がない？"} variant="stamp" />
+				<Emphasis text={"[本殿]がない？"} variant="type" />
 			</Beat>
 			<Beat name="自然そのものを御神体に" captions={c} from={9} to={9}>
 				<Photo id="c05-harumiya-sugi" move="out" />
 			</Beat>
 			<Beat name="山、杉、イチイ" captions={c} from={10} to={10}>
 				<Photo id="c05-akimiya-sacred-tree" move="right" />
-				<Emphasis text={"[山、杉、イチイ]"} variant="type" />
+				<Emphasis text={"[山、杉、イチイ]"} variant="slide" />
 			</Beat>
 			<Beat name="ところが、前宮には" captions={c} from={11} to={11}>
 				<Photo id="c05-maemiya-honden" move="up" />
 			</Beat>
 			<Beat name="伊勢から来た木材" captions={c} from={12} to={12}>
 				<Photo id="c05-ise-naiku" move="in" />
-				<Emphasis text={"[伊勢]から来た木材"} variant="slide" />
+				<Emphasis text={"[伊勢]から来た木材"} variant="band" />
 			</Beat>
 			<Beat name="本宮で続く大修理" captions={c} from={13} to={13}>
 				<Photo id="c05-honmiya-kaguraden" move="left" />
@@ -79,7 +79,7 @@ export const Clue5Honden = () => {
 			</Beat>
 			<Beat name="神は、どこにいるのか" captions={c} from={19}>
 				<Photo id="c06-harumiya-torii" move="out" />
-				<Emphasis text={"神は、[どこ]にいるのか"} variant="band" />
+				<Emphasis text={"神は、[どこ]にいるのか"} variant="stamp" />
 			</Beat>
 		</SceneFrame>
 	);

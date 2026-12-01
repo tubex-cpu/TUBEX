@@ -5,6 +5,7 @@ import {Cards} from '../components/IzumoKit';
 import {P, ReliefMap} from '../components/IzumoMap';
 import {Scroll} from '../components/SokushinArt';
 import {Land} from '../components/SuwaLand';
+import {ChildGod} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -50,8 +51,9 @@ export const Clue7Moriya = () => {
 				<GavelVerdict verdict="half" strikeAt={captionFrame(c, 8, 9, fps)} />
 			</Beat>
 			<Beat name="生き神とされた神官" captions={c} from={11}>
-				<Photo id="c08-ohouri-gate" move="right" />
-				<Emphasis text={"[生き神]とされた神官"} variant="stamp" />
+				<Stage>
+					<ChildGod variant='hall' />
+				</Stage>
 			</Beat>
 		</SceneFrame>
 	);

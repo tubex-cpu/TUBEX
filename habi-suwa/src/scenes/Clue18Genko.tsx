@@ -19,7 +19,7 @@ export const Clue18Genko = () => {
 			</Beat>
 			<Beat name="雲に乗る大きな龍" captions={c} from={1} to={3}>
 				<Photo id="c18-fuji-dragon" move="left" />
-				<Emphasis text={"雲に乗る[大きな龍]"} variant="stamp" />
+				<Emphasis text={"雲に乗る[大きな龍]"} variant="band" />
 			</Beat>
 			<Beat name="にわかに吹いた風" captions={c} from={4} to={4}>
 				<Photo id="c18-moko-sukenaga" move="out" />
@@ -42,7 +42,7 @@ export const Clue18Genko = () => {
 			</Beat>
 			<Beat name="どうやって全国に？" captions={c} from={12}>
 				<Photo id="c19-nagasaki-suwa" move="up" />
-				<Emphasis text={"どうやって[全国]に？"} variant="type" />
+				<Emphasis text={"どうやって[全国]に？"} variant="stamp" />
 			</Beat>
 		</SceneFrame>
 	);

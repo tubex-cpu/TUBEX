@@ -4,6 +4,7 @@ import {Stage} from '../components/Cinema';
 import {Cards} from '../components/IzumoKit';
 import {Scroll} from '../components/SokushinArt';
 import {Land} from '../components/SuwaLand';
+import {GodsDescend, Messengers, SpearHandover, TwoBooks} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -23,11 +24,14 @@ export const Clue2Shoki = () => {
 				<Emphasis text={"少し違う[中身]"} variant="slide" />
 			</Beat>
 			<Beat name="経津主神" captions={c} from={2} to={2}>
-				<Photo id="c02-katori-honden" move="out" />
+				<Stage>
+					<GodsDescend />
+				</Stage>
 			</Beat>
 			<Beat name="武甕槌神" captions={c} from={3} to={3}>
-				<Photo id="c02-kashima-honden" move="right" />
-				<Emphasis text={"[武甕槌神]"} variant="band" />
+				<Stage>
+					<SpearHandover />
+				</Stage>
 			</Beat>
 			<Beat name="建御名方神は？" captions={c} from={4} to={5}>
 				<Stage>
@@ -35,8 +39,9 @@ export const Clue2Shoki = () => {
 				</Stage>
 			</Beat>
 			<Beat name="諏訪は、まったく出てこない？" captions={c} from={6} to={6}>
-				<Photo id="c02-kashima-lake-torii" move="up" />
-				<Emphasis text={"[諏訪]は、まったく出てこない？"} variant="stamp" />
+				<Stage>
+					<Messengers />
+				</Stage>
 			</Beat>
 			<Beat name="691年の記事" captions={c} from={7} to={8}>
 				<Stage>
@@ -47,14 +52,15 @@ export const Clue2Shoki = () => {
 				<Stage>
 					<Land sky='snowy' mtns={[{y: 520, amp: 140, seed: 'ke', snow: true}, {y: 700, amp: 120, seed: 'ke2', snow: true}]} forest={{y: 960, n: 30, size: 200}} figs={[{kind: 'deity', x: 1300, y: 990, s: 0.42}]} fog snow={70} move='left' />
 				</Stage>
-				<Emphasis text={"[もとからいた]神？"} variant="type" />
+				<Emphasis text={"[もとからいた]神？"} variant="band" />
 			</Beat>
 			<Beat name="判決" captions={c} from={10} to={12}>
 				<GavelVerdict verdict="wrong" strikeAt={captionFrame(c, 10, 11, fps)} />
 			</Beat>
 			<Beat name="なぜ、古事記にだけ？" captions={c} from={13}>
-				<Photo id="spare-kashima-romon" move="left" />
-				<Emphasis text={"[なぜ]、古事記にだけ？"} variant="slide" />
+				<Stage>
+					<TwoBooks />
+				</Stage>
 			</Beat>
 		</SceneFrame>
 	);

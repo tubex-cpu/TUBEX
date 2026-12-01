@@ -5,6 +5,7 @@ import {TimeBar} from '../components/IzumoKit';
 import {CountBars} from '../components/KagamiArt';
 import {Relations, Scroll} from '../components/SokushinArt';
 import {Land} from '../components/SuwaLand';
+import {ShimenawaFire} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -51,8 +52,9 @@ export const Clue25Kiroku = () => {
 				</Stage>
 			</Beat>
 			<Beat name="しめ縄をたき上げる" captions={c} from={12} to={12}>
-				<Photo id="c25-takashima-castle" move="up" />
-				<Emphasis text={"[しめ縄]をたき上げる"} variant="type" />
+				<Stage>
+					<ShimenawaFire />
+				</Stage>
 			</Beat>
 			<Beat name="10年あたりの明けの海" captions={c} from={13} to={15}>
 				<Stage>
@@ -63,7 +65,7 @@ export const Clue25Kiroku = () => {
 				<Stage>
 					<Land sky='dawn' mtns={[{y: 560, amp: 140, seed: 'ws', snow: true}]} lake={{top: 600, frozen: true}} figs={[{kind: 'priest', x: 760, y: 1000, s: 0.5}, {kind: 'person', x: 900, y: 1010, s: 0.36}]} shore='left' snow={60} move='in' />
 				</Stage>
-				<Emphasis text={"[毎日]の観察"} variant="slide" />
+				<Emphasis text={"[毎日]の観察"} variant="type" />
 			</Beat>
 			<Beat name="判決" captions={c} from={17} to={19}>
 				<GavelVerdict verdict="half" strikeAt={captionFrame(c, 17, 18, fps)} />
@@ -72,7 +74,7 @@ export const Clue25Kiroku = () => {
 				<Stage>
 					<Land sky='morning' sun={[1500, 500]} mtns={[{y: 560, amp: 180, seed: 'ny', snow: true}]} lake={{top: 610}} birds={5} shore='full' move='out' />
 				</Stage>
-				<Emphasis text={"[2026年]の冬"} variant="band" />
+				<Emphasis text={"[2026年]の冬"} variant="slide" />
 			</Beat>
 		</SceneFrame>
 	);

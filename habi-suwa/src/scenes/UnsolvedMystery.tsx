@@ -29,7 +29,7 @@ export const UnsolvedMystery = () => {
 				<Stage>
 					<Land sky='sunset' sun={[1600, 380]} clouds={5} mtns={[{y: 540, amp: 140, seed: 'kr', snow: true}, {y: 760, amp: 70, seed: 'kr2', color: '#5a4030'}]} birds={4} move='out' />
 				</Stage>
-				<Emphasis text={"書き続けられる[物語]"} variant="type" />
+				<Emphasis text={"書き続けられる[物語]"} variant="band" />
 			</Beat>
 		</SceneFrame>
 	);

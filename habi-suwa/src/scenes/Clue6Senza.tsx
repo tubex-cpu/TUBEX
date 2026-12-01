@@ -4,9 +4,9 @@ import {Stage} from '../components/Cinema';
 import {TimeBar} from '../components/IzumoKit';
 import {P, ReliefMap} from '../components/IzumoMap';
 import {Land} from '../components/SuwaLand';
+import {BoatFestival, Procession} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
-import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {clue6SenzaCaptions as c} from '../data/captions';
 
@@ -21,11 +21,14 @@ export const Clue6Senza = () => {
 				</Stage>
 			</Beat>
 			<Beat name="2月1日 遷座祭" captions={c} from={1} to={1}>
-				<Photo id="c06-akimiya-torii" move="in" />
-				<Emphasis text={"[2月]1日 遷座祭"} variant="stamp" />
+				<Stage>
+					<Procession />
+				</Stage>
 			</Beat>
 			<Beat name="8月1日 お舟祭" captions={c} from={2} to={3}>
-				<Photo id="c06-harumiya-kaguraden" move="left" />
+				<Stage>
+					<BoatFestival />
+				</Stage>
 			</Beat>
 			<Beat name="わずか1か月で？" captions={c} from={4} to={5}>
 				<Stage>

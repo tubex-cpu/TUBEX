@@ -4,6 +4,7 @@ import {Stage} from '../components/Cinema';
 import {Figures} from '../components/IzumoKit';
 import {Flow} from '../components/SokushinArt';
 import {IceRidgeRise, Land} from '../components/SuwaLand';
+import {GodRidesIce} from '../components/SuwaStory';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -21,8 +22,9 @@ export const Clue24Omiwatari = () => {
 				</Stage>
 			</Beat>
 			<Beat name="汗にぬれた神の馬" captions={c} from={2} to={2}>
-				<Photo id="c24-honmiya-building" move="left" />
-				<Emphasis text={"汗にぬれた[神の馬]"} variant="band" />
+				<Stage>
+					<GodRidesIce />
+				</Stage>
 			</Beat>
 			<Beat name="八剱神社の判定" captions={c} from={3} to={3}>
 				<Stage>
