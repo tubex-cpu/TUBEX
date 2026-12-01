@@ -2,6 +2,7 @@ import type {Caption} from '@remotion/captions';
 import {Audio} from '@remotion/media';
 import type React from 'react';
 import {AbsoluteFill, staticFile, useVideoConfig} from 'remotion';
+import {subtitleSpeakers} from '../data/speakers';
 import {subtitles} from '../data/subtitles';
 import {ClueOpener, FilmLook} from './Cinema';
 import {CourtBackground} from './CourtBackground';
@@ -29,7 +30,7 @@ export const SceneFrame: React.FC<Props> = ({voice, label, title, tint, children
 			{label && title ? <SceneHeader label={label} title={title} /> : null}
 			{label && title ? <ClueOpener label={label} title={title} /> : null}
 			<FilmLook />
-			<Subtitles captions={subtitles[voice]} />
+			<Subtitles captions={subtitles[voice]} speakers={subtitleSpeakers[voice]} />
 			<Audio name="ナレーション" src={staticFile(`voice/${voice}.mp3`)} premountFor={fps} />
 		</AbsoluteFill>
 	);

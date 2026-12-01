@@ -1,11 +1,13 @@
 import {Audio} from '@remotion/media';
 import type React from 'react';
 import {AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {VerdictKind} from '../theme';
 import {CourtImage, type CourtShot} from './CourtImage';
 import {VerdictStamp} from './VerdictStamp';
 
 type Props = {
-	readonly verdict: 'correct' | 'half' | 'wrong';
+	// 立証 proven／証拠不十分 insufficient／反証あり refuted／審理継続 pending（correct/half/wrong は以前の回の値）
+	readonly verdict: VerdictKind;
 	// 判決（ハンコ）を出すフレーム（Beat内のローカル時間）
 	readonly strikeAt: number;
 };

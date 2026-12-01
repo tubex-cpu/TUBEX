@@ -1,8 +1,8 @@
 import type React from 'react';
 import {Easing, interpolate, Interactive, useCurrentFrame, type InteractivitySchema} from 'remotion';
-import {colors, gothicFamily, minchoFamily} from '../theme';
+import {colors, gothicFamily, minchoFamily, verdictInfo, type VerdictKind} from '../theme';
 
-type Verdict = 'correct' | 'half' | 'wrong';
+type Verdict = VerdictKind;
 
 type Props = {
 	readonly verdict: Verdict;
@@ -10,16 +10,14 @@ type Props = {
 	readonly style?: React.CSSProperties;
 };
 
-const verdictInfo: Record<Verdict, {label: string; color: string}> = {
-	correct: {label: '正しい', color: colors.correct},
-	half: {label: '半分正しい', color: '#d98a12'},
-	wrong: {label: 'まちがい', color: colors.wrong},
-};
-
 // 判決のハンコ：上から叩きつけるように押される
 const VerdictStampInner: React.FC<Props> = ({verdict, size = 380, style}) => {
 	const frame = useCurrentFrame();
 	const info = verdictInfo[verdict];
+	// 新しい4つの判決は、夜の法廷になじむ濃い地に色文字（金の縁どり）
+	const bg = info.dark ? 'linear-gradient(180deg, rgba(16,20,34,0.97), rgba(8,10,18,0.97))' : 'rgba(244, 236, 220, 0.96)';
+	const head = info.dark ? colors.goldSoft : colors.ink;
+	const fit = info.label.length >= 5 ? 0.25 : 0.3;
 
 	return (
 		<Interactive.Div
@@ -36,9 +34,11 @@ const VerdictStampInner: React.FC<Props> = ({verdict, size = 380, style}) => {
 					padding: `${size * 0.08}px ${size * 0.18}px`,
 					border: `${size * 0.035}px solid ${info.color}`,
 					borderRadius: size * 0.05,
-					background: 'rgba(244, 236, 220, 0.96)',
+					background: bg,
+					outline: info.dark ? `${size * 0.008}px solid ${info.color}` : undefined,
+					outlineOffset: info.dark ? -size * 0.06 : undefined,
 					rotate: '-6deg',
-					boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+					boxShadow: info.dark ? `0 20px 60px rgba(0,0,0,0.6), 0 0 ${size * 0.15}px ${info.color}55` : '0 20px 60px rgba(0,0,0,0.5)',
 					textAlign: 'center',
 					whiteSpace: 'nowrap',
 					scale: interpolate(frame, [0, 10, 16], [2.4, 0.92, 1], {
@@ -49,8 +49,8 @@ const VerdictStampInner: React.FC<Props> = ({verdict, size = 380, style}) => {
 					opacity: interpolate(frame, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
 				}}
 			>
-				<div style={{fontFamily: gothicFamily, fontWeight: 900, fontSize: size * 0.14, color: colors.ink, letterSpacing: 8}}>判決</div>
-				<div style={{fontFamily: minchoFamily, fontWeight: 800, fontSize: size * 0.3, lineHeight: 1.15, color: info.color}}>{info.label}</div>
+				<div style={{fontFamily: gothicFamily, fontWeight: 900, fontSize: size * 0.14, color: head, letterSpacing: 8}}>判決</div>
+				<div style={{fontFamily: minchoFamily, fontWeight: 800, fontSize: size * fit, lineHeight: 1.15, color: info.color, textShadow: info.dark ? `0 0 ${size * 0.06}px ${info.color}66` : undefined}}>{info.label}</div>
 			</div>
 		</Interactive.Div>
 	);
@@ -61,7 +61,7 @@ const verdictStampSchema = {
 		type: 'enum',
 		default: 'half',
 		description: '判決',
-		variants: {correct: {}, half: {}, wrong: {}},
+		variants: {proven: {}, insufficient: {}, refuted: {}, pending: {}, correct: {}, half: {}, wrong: {}},
 	},
 	size: {type: 'number', default: 380, min: 100, step: 10, description: 'ハンコの大きさ', hiddenFromList: false},
 } as const satisfies InteractivitySchema;

@@ -33,7 +33,28 @@ export const colors = {
 	wrong: '#3d8ee8',
 	japan: '#e8546b',
 	sumer: '#e2bb63',
+	// 判決の4つの言葉（証拠の強さ）。夜の法廷に映える落ち着いた色
+	proven: '#e2bb63',
+	insufficient: '#8fa8c8',
+	refuted: '#e0563f',
+	pending: '#a98be0',
+	// 裁判員の名札の色
+	jurorA: '#3fa79a',
+	jurorB: '#d9823b',
 } as const;
+
+// 判決：立証＝裏の取れた事実／証拠不十分＝書物にはあるが確かめられない／反証あり＝根拠に誤り／審理継続＝答えが出ていない
+// （'correct' | 'half' | 'wrong' は以前の回の値。新しい回では使わない）
+export type VerdictKind = 'proven' | 'insufficient' | 'refuted' | 'pending' | 'correct' | 'half' | 'wrong';
+export const verdictInfo: Record<VerdictKind, {label: string; color: string; dark: boolean}> = {
+	proven: {label: '立証', color: colors.proven, dark: true},
+	insufficient: {label: '証拠不十分', color: colors.insufficient, dark: true},
+	refuted: {label: '反証あり', color: colors.refuted, dark: true},
+	pending: {label: '審理継続', color: colors.pending, dark: true},
+	correct: {label: '正しい', color: colors.correct, dark: false},
+	half: {label: '半分正しい', color: '#d98a12', dark: false},
+	wrong: {label: 'まちがい', color: colors.wrong, dark: false},
+};
 
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
