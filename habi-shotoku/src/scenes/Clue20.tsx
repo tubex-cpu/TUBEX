@@ -15,7 +15,7 @@ export const Clue20 = () => (
 			</Beat>
 			<Beat name="その境内にある丸い墓が、宮内庁が" captions={c} from={0} startMs={5577} endMs={12585}>
 				<Photo id="eifukuji-funkyu" move="in" />
-				<Emphasis text={"宮内庁が管理する[墓]"} variant="stamp" />
+				<Emphasis text={"宮内庁が管理する[墓]"} variant="type" />
 			</Beat>
 			<Beat name="この墓には、太子と、母と、妃の3" captions={c} from={0} startMs={12585} endMs={21726}>
 				<Shots>
@@ -28,20 +28,20 @@ export const Clue20 = () => (
 					<NumberShot to={3} unit={"人"} caption={"ひとつの墓に眠る？"} />
 					<InkWord word={"母、妃、そして太子"} />
 				</Shots>
-				<Emphasis text={"母、妃、太子が\n[ひとつの墓]に"} variant="type" />
 			</Beat>
 			<Beat name="だが、墓に誰が葬られているのかに" captions={c} from={0} startMs={30313} endMs={40019}>
 				<Shots>
 					<Photo id="eifukuji-haisho" move="in" />
 					<InkWord word={"中を、調べることはできない"} />
 				</Shots>
+				<Emphasis text={"[中]は調べられない"} variant="slide" />
 			</Beat>
 			<Beat name="鎌倉時代には、この墓に、空海、親" captions={c} from={0} startMs={40019} endMs={51102}>
 				<Shots>
 					<Photo id="eifukuji-gobyo-2" move="in" />
 					<Quote src={"寺の伝え"} text={"空海／親鸞／日蓮"} tone="stone" />
 				</Shots>
-				<Emphasis text={"[空海・親鸞・日蓮]"} variant="slide" />
+				<Emphasis text={"[空海・親鸞・日蓮]"} variant="band" />
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={51102} endMs={56760}>
 				<GavelVerdict verdict="insufficient" strikeAt={62} />

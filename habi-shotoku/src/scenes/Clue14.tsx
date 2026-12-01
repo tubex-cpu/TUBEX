@@ -2,7 +2,6 @@ import {Beat, Shots} from '../components/Beat';
 import {ScholarDebate} from '../components/ShotokuArt';
 import {InkWord, JudgeTalk, NumberShot, Quote, Scholar, YearMark} from '../components/ShotokuKit';
 import {GavelVerdict} from '../components/GavelVerdict';
-import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {clue14Captions as c} from '../data/captions';
@@ -15,7 +14,6 @@ export const Clue14 = () => (
 			</Beat>
 			<Beat name="この本は、聖徳太子は実在しなかっ" captions={c} from={0} startMs={7806} endMs={14430}>
 				<Scholar name={"大山誠一"} role={"歴史学者"} claim={"聖人としての太子は、のちにつくられた"} year={"1999年"} />
-				<Emphasis text={"聖徳太子は\n[実在しなかった]？"} variant="stamp" />
 			</Beat>
 			<Beat name="だが、大山の主張は、正確には、こ" captions={c} from={0} startMs={14430} endMs={18985}>
 				<InkWord word={"大山説の、本当の中身"} />
@@ -38,7 +36,6 @@ export const Clue14 = () => (
 					<Photo id="chuguji-2" move="in" />
 					<Quote src={"反論"} text={"斑鳩に宮を構え／多くの人を従えた人物が／政治に関わらないはずがない"} tone="stone" />
 				</Shots>
-				<Emphasis text={"[反論]が相次ぐ"} variant="type" />
 			</Beat>
 			<Beat name="歴史学者の倉本一宏は、厩戸王とい" captions={c} from={0} startMs={57214} endMs={63486}>
 				<Scholar name={"倉本一宏"} role={"歴史学者"} claim={"厩戸王という人はいたわけです"} side="right" hue="#8fb8ff" />
@@ -54,7 +51,6 @@ export const Clue14 = () => (
 					<YearMark year={2026} text={"國學院大學で"} sub={"聖徳太子像を問い直すシンポジウム"} from={2021} />
 					<InkWord word={"研究は、いまも動いている"} />
 				</Shots>
-				<Emphasis text={"[2026年]、研究は動く"} variant="slide" />
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={86985} endMs={92376}>
 				<GavelVerdict verdict="refuted" strikeAt={62} />

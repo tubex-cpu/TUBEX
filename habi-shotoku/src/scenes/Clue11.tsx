@@ -68,7 +68,6 @@ export const Clue11 = () => (
 					<Scholar name={"石井公成"} role={"仏教学者"} claim={"新しい資料とコンピュータの分析から、太子の作と見てよい"} side="right" hue="#7fd1a8" />
 					<ScholarDebate left="のちの時代の作" right="太子の作" />
 				</Shots>
-				<Emphasis text={"同じ文章で\n答えが[逆]"} variant="stamp" />
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={97502} endMs={103107}>
 				<GavelVerdict verdict="pending" strikeAt={62} />

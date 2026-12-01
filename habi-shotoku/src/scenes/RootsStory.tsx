@@ -58,13 +58,14 @@ export const RootsStory = () => (
 					<Photo id="kurokoma-tanzan" move="in" />
 					<InkWord word={"観音の化身・空飛ぶ馬・予言"} />
 				</Shots>
+				<Emphasis text={"[伝説]が重なる"} variant="type" />
 			</Beat>
 			<Beat name="皇子の宮の跡には夢殿が建ち、その" captions={c} from={0} startMs={82281} endMs={90686}>
 				<Shots>
 					<Photo id="yumedono-pano" move="in" />
 					<InkWord word={"布に巻かれて、眠り続けた"} />
 				</Shots>
-				<Emphasis text={"[何百年]も眠り続けた"} variant="type" />
+				<Emphasis text={"[何百年]も眠り続けた"} variant="slide" />
 			</Beat>
 			<Beat name="ここまでが、手がかりから言えるこ" captions={c} from={0} startMs={90686} endMs={98739}>
 				<Shots>

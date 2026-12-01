@@ -18,7 +18,7 @@ export const Clue9 = () => (
 			</Beat>
 			<Beat name="太子が、片岡という所を通りかかる" captions={c} from={0} startMs={6377} endMs={15550}>
 				<Shots>
-					<ReliefMap view="yamato" pins={[{at: P.kataoka, name: "片岡", big: true, t: 12}, {at: P.ikaruga, name: "斑鳩", t: 26}]} focus={P.kataoka} zoom={1.5} />
+					<ReliefMap view="ikaruga" pins={[{at: P.kataoka, name: "片岡", big: true, t: 12}, {at: P.ikaruga, name: "斑鳩", t: 26}]} focus={P.kataoka} zoom={1.3} />
 					<EmptyTomb phase="roadside" />
 				</Shots>
 			</Beat>
@@ -27,7 +27,7 @@ export const Clue9 = () => (
 			</Beat>
 			<Beat name="翌日、使いを見に行かせると、男は" captions={c} from={0} startMs={22441} endMs={30195}>
 				<EmptyTomb phase="tomb" />
-				<Emphasis text={"翌日、男は[死んでいた]"} variant="slide" />
+				<Emphasis text={"翌日、男は[死んでいた]"} variant="stamp" />
 			</Beat>
 			<Beat name="数日後、太子は、こう言った。あれ" captions={c} from={0} startMs={30195} endMs={38867}>
 				<Shots>
@@ -43,7 +43,6 @@ export const Clue9 = () => (
 			</Beat>
 			<Beat name="棺の上には、太子がかけてやった衣" captions={c} from={0} startMs={52595} endMs={58718}>
 				<InkWord word={"衣だけが、棺の上に"} />
-				<Emphasis text={"[衣だけ]が残っていた"} variant="band" />
 			</Beat>
 			<Beat name="太子は、その衣を持ち帰らせ、もと" captions={c} from={0} startMs={58718} endMs={71283}>
 				<Shots>

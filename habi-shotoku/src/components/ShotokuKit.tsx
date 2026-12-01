@@ -33,11 +33,11 @@ export const JudgeTalk: React.FC<{readonly shot?: CourtShot; readonly framing?: 
 				<div
 					style={{
 						position: 'absolute',
-						left: 70,
-						top: 64,
+						right: 80,
+						top: 150,
 						padding: '14px 40px',
 						background: 'rgba(6,8,14,0.82)',
-						borderLeft: `14px solid ${v.color}`,
+						borderRight: `14px solid ${v.color}`,
 						fontFamily: minchoFamily,
 						fontWeight: 800,
 						fontSize: 64,
@@ -272,10 +272,10 @@ export const InkWord: React.FC<{readonly word: string; readonly sub?: string; re
 	const f = useCurrentFrame();
 	const len = useBeatLength();
 	const chars = [...word];
-	const size = vertical ? Math.min(170, 820 / chars.length) : Math.min(220, 1600 / chars.length);
+	const size = vertical ? Math.min(160, 700 / chars.length) : Math.min(200, 1500 / chars.length);
 	return (
 		<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #241a12 0%, #0c0906 70%, #040302 100%)', alignItems: 'center', justifyContent: 'center'}}>
-			<div style={{scale: String(interpolate(f, [0, Math.max(60, len)], [1, 1.08], easeInOut)), display: 'flex', flexDirection: vertical ? 'column' : 'row', alignItems: 'center'}}>
+			<div style={{scale: String(interpolate(f, [0, Math.max(60, len)], [1, 1.08], easeInOut)), display: 'flex', flexDirection: vertical ? 'column' : 'row', alignItems: 'center', marginTop: vertical ? -120 : -60}}>
 				{chars.map((ch, i) => {
 					const at = 6 + i * 5;
 					const jitter = (random(`iw${word}${i}`) - 0.5) * 6;
@@ -299,8 +299,12 @@ export const InkWord: React.FC<{readonly word: string; readonly sub?: string; re
 					);
 				})}
 			</div>
-			{sub ? (
-				<div style={{position: 'absolute', bottom: 260, width: '100%', textAlign: 'center', fontFamily: gothicFamily, fontWeight: 900, fontSize: 52, color: colors.goldSoft, opacity: interpolate(f, [20 + chars.length * 5, 34 + chars.length * 5], [0, 1], clamp)}}>
+			{sub && vertical ? (
+				<div style={{position: 'absolute', left: 960 - size / 2 - 230, top: 150, height: 700, writingMode: 'vertical-rl', fontFamily: gothicFamily, fontWeight: 900, fontSize: 46, letterSpacing: 6, color: colors.goldSoft, opacity: interpolate(f, [20 + chars.length * 5, 34 + chars.length * 5], [0, 1], clamp)}}>
+					{sub}
+				</div>
+			) : sub ? (
+				<div style={{position: 'absolute', bottom: 250, width: '100%', textAlign: 'center', fontFamily: gothicFamily, fontWeight: 900, fontSize: 52, color: colors.goldSoft, opacity: interpolate(f, [20 + chars.length * 5, 34 + chars.length * 5], [0, 1], clamp)}}>
 					{sub}
 				</div>
 			) : null}
@@ -329,7 +333,8 @@ export const RecapCard: React.FC<{readonly n: number; readonly q: string; readon
 					textAlign: side ? 'left' : 'right',
 					fontFamily: minchoFamily,
 					fontWeight: 800,
-					fontSize: q.length > 16 ? 92 : 112,
+					fontSize: q.length > 15 ? 84 : 104,
+					textWrap: 'balance',
 					lineHeight: 1.3,
 					color: '#fbf6ea',
 					opacity: interpolate(f, [4, 16], [0, 1], clamp),

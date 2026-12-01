@@ -16,6 +16,7 @@ export const Clue8 = () => (
 					<Photo id="eden-1" move="in" />
 					<Photo id="eden-1" move="in" crop={[30, 40, 1.8]} />
 				</Shots>
+				<Emphasis text={"[300年後]の伝記"} variant="stamp" />
 			</Beat>
 			<Beat name="598年、諸国から、よい馬が献上" captions={c} from={0} startMs={9523} endMs={19465}>
 				<Shots>
@@ -25,11 +26,11 @@ export const Clue8 = () => (
 			</Beat>
 			<Beat name="太子は、この馬を、神の馬だと見抜" captions={c} from={0} startMs={19465} endMs={23315}>
 				<Photo id="kurokoma-fuji" move="in" crop={[60, 30, 1.5]} />
-				<Emphasis text={"[神の馬]"} variant="stamp" />
+				<Emphasis text={"[神の馬]"} variant="type" />
 			</Beat>
 			<Beat name="秋、太子がこの黒駒に乗ると、馬は" captions={c} from={0} startMs={23315} endMs={29545}>
 				<BlackHorseFuji />
-				<Emphasis text={"馬は[天]に駆け上がった"} variant="type" />
+				<Emphasis text={"馬は[天]に駆け上がった"} variant="slide" />
 			</Beat>
 			<Beat name="富士山を越え、信濃の国まで行き、" captions={c} from={0} startMs={29545} endMs={35977}>
 				<ReliefMap view="chubu" pins={[{at: P.fuji, name: "富士山", big: true, t: 12}, {at: P.suwa, name: "信濃", t: 26}]} lines={[{pts: [P.kai, P.fuji, P.suwa], t: 20, arrow: true}]} />
@@ -39,6 +40,7 @@ export const Clue8 = () => (
 					<Photo id="kurokoma-fuji" move="in" crop={[85, 15, 3.0]} />
 					<InkWord word={"日本書紀には、一行もない"} />
 				</Shots>
+				<Emphasis text={"[空を飛ぶ馬]"} variant="band" />
 			</Beat>
 			<Beat name="いまも、斑鳩の町は、この黒駒を、" captions={c} from={0} startMs={47102} endMs={53267}>
 				<Photo id="kurokoma-fuji" move="out" crop={[80, 22, 2.0]} />

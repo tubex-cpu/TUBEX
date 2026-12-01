@@ -26,25 +26,26 @@ export const Clue4 = () => (
 					<Photo id="saiin-1" move="in" />
 					<InkWord word={"怨霊を封じる寺？"} hue="#ff9b5e" />
 				</Shots>
+				<Emphasis text={"[怨霊]を封じる寺？"} variant="slide" />
 			</Beat>
 			<Beat name="そして、救世観音を、秘められた呪" captions={c} from={0} startMs={24393} endMs={29235}>
 				<Photo id="guze-1910" move="in" crop={[50, 22, 2.0]} />
-				<Emphasis text={"[呪いの人形]？"} variant="slide" />
+				<Emphasis text={"[呪いの人形]？"} variant="band" />
 			</Beat>
 			<Beat name="梅原は、根拠をいくつもあげた。" captions={c} from={0} startMs={29235} endMs={41811}>
 				<Shots>
 					<UmeharaClaims step={1} />
 					<Photo id="chumon" move="in" />
 				</Shots>
-				<Emphasis text={"入り口の[真ん中]に柱"} variant="band" />
+				<Emphasis text={"入り口の[真ん中]に柱"} variant="stamp" />
 			</Beat>
 			<Beat name="救世観音の背中は空洞で、人の形を" captions={c} from={0} startMs={41811} endMs={47091}>
 				<UmeharaClaims step={2} />
-				<Emphasis text={"背中は[空洞]？"} variant="stamp" />
+				<Emphasis text={"背中は[空洞]？"} variant="type" />
 			</Beat>
 			<Beat name="光背が、頭の後ろに、太い釘で打ち" captions={c} from={0} startMs={47091} endMs={54483}>
 				<UmeharaClaims step={3} />
-				<Emphasis text={"頭の後ろに[太い釘]"} variant="type" />
+				<Emphasis text={"頭の後ろに[太い釘]"} variant="slide" />
 			</Beat>
 			<Beat name="だが、これらの根拠には、のちに多" captions={c} from={0} startMs={54483} endMs={59134}>
 				<ScholarDebate left="梅原猛" right="反論した研究者" />
@@ -54,7 +55,7 @@ export const Clue4 = () => (
 					<UmeharaClaims step={2} rebut />
 					<Photo id="guze-1910" move="up" />
 				</Shots>
-				<Emphasis text={"背中は[空洞ではない]"} variant="slide" />
+				<Emphasis text={"背中は[空洞ではない]"} variant="band" />
 			</Beat>
 			<Beat name="頭の後ろの釘は、光背を取りつける" captions={c} from={0} startMs={70323} endMs={79433}>
 				<Shots>

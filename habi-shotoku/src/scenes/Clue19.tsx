@@ -34,14 +34,13 @@ export const Clue19 = () => (
 			</Beat>
 			<Beat name="そして、斑鳩の寺に戻り、一族とと" captions={c} from={0} startMs={36329} endMs={42270}>
 				<Photo id="saiin-2" move="in" />
-				<Emphasis text={"[一族]とともに"} variant="slide" />
+				<Emphasis text={"[一族]とともに"} variant="stamp" />
 			</Beat>
 			<Beat name="こうして、太子の一族、上宮王家は" captions={c} from={0} startMs={42270} endMs={50451}>
 				<Shots>
 					<NumberShot to={20} unit={"年"} caption={"太子の死から、一族が絶えるまで"} />
 					<InkWord word={"上宮王家、絶える"} />
 				</Shots>
-				<Emphasis text={"[20年]で一族が絶えた"} variant="band" />
 			</Beat>
 			<Beat name="山背大兄王の母は、蘇我馬子の娘だ" captions={c} from={0} startMs={50451} endMs={62985}>
 				<Shots>

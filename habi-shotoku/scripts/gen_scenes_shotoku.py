@@ -88,6 +88,8 @@ def beat_block(name, start, end, shots, emph, scene, verdict, check=True):
     else:
         body = '\t\t\t\t<Shots>\n' + '\n'.join('\t\t\t\t\t' + x for x in inner) + '\n\t\t\t\t</Shots>'
     if emph:
+        if re.match(r'<(Quote|InkWord|Scholar|NumberShot|YearMark|RecapCard)', inner[0]):
+            errors.append(f'{scene} {name}: 強調テロップが文字の画（{inner[0][:20]}）に重なる')
         body += '\n\t\t\t\t' + emph_jsx(emph)
     return f'\t\t\t<Beat name={json.dumps(name, ensure_ascii=False)} captions={{c}} from={{0}} startMs={{{int(start)}}} endMs={{{int(end)}}}>\n{body}\n\t\t\t</Beat>'
 

@@ -18,7 +18,7 @@ export const Clue5 = () => (
 			</Beat>
 			<Beat name="だが、生きていたころに、聖徳太子" captions={c} from={0} startMs={8478} endMs={14707}>
 				<NameTimeline />
-				<Emphasis text={"[聖徳太子]の名は、いつから？"} variant="band" />
+				<Emphasis text={"[聖徳太子]の名は、いつから？"} variant="stamp" />
 			</Beat>
 			<Beat name="720年にまとめられた国の歴史書" captions={c} from={0} startMs={14707} endMs={25833}>
 				<Shots>
@@ -31,7 +31,6 @@ export const Clue5 = () => (
 					<YearMark year={751} text={"懐風藻"} sub={"「聖徳太子」の名が初めて現れる"} from={720} />
 					<NumberShot to={130} unit={"年後"} caption={"太子が亡くなってから"} />
 				</Shots>
-				<Emphasis text={"名前が現れたのは\n[130年後]"} variant="stamp" />
 			</Beat>
 			<Beat name="それより前、706年に完成した法" captions={c} from={0} startMs={37406} endMs={46835}>
 				<Shots>

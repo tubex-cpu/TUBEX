@@ -15,7 +15,7 @@ export const Clue22 = () => (
 			</Beat>
 			<Beat name="だが、そうした信仰は、少しずつ形" captions={c} from={0} startMs={5001} endMs={9747}>
 				<FaithSpread />
-				<Emphasis text={"信仰は[少しずつ]"} variant="band" />
+				<Emphasis text={"信仰は[少しずつ]"} variant="stamp" />
 			</Beat>
 			<Beat name="奈良時代のなかごろには、太子は、" captions={c} from={0} startMs={9747} endMs={17107}>
 				<InkWord word={"慧思"} sub={"中国の高僧の生まれ変わり？"} vertical />
@@ -28,20 +28,21 @@ export const Clue22 = () => (
 			</Beat>
 			<Beat name="鎌倉時代になると、太子への信仰は" captions={c} from={0} startMs={25779} endMs={31006}>
 				<Photo id="rokkakudo-ukiyoe" move="in" />
+				<Emphasis text={"京都の[六角堂]"} variant="type" />
 			</Beat>
 			<Beat name="浄土真宗を開いた親鸞は、1201" captions={c} from={0} startMs={31006} endMs={40937}>
 				<Shots>
 					<ShinranDream />
 					<Photo id="honen-kagami" move="in" />
 				</Shots>
-				<Emphasis text={"[夢のお告げ]"} variant="stamp" />
+				<Emphasis text={"[夢のお告げ]"} variant="slide" />
 			</Beat>
 			<Beat name="親鸞は、太子をたたえる歌を191" captions={c} from={0} startMs={40937} endMs={49854}>
 				<Shots>
 					<Photo id="shinran-eden" move="in" />
 					<NumberShot to={191} unit={"首"} caption={"親鸞が太子をたたえた歌"} />
 				</Shots>
-				<Emphasis text={"太子は[和国の教主]"} variant="type" />
+				<Emphasis text={"太子は[和国の教主]"} variant="band" />
 			</Beat>
 			<Beat name="研究者は、1322年の太子の70" captions={c} from={0} startMs={49854} endMs={57993}>
 				<Shots>

@@ -31,7 +31,6 @@ export const Clue10 = () => (
 			</Beat>
 			<Beat name="佐伯好郎。秦氏は、ユダヤ人の景教" captions={c} from={0} startMs={35454} endMs={41171}>
 				<Scholar name={"佐伯好郎"} role={"学者"} claim={"秦氏は、ユダヤ人の景教徒だった"} year={"1908年"} />
-				<Emphasis text={"秦氏は[ユダヤ]から？"} variant="stamp" />
 			</Beat>
 			<Beat name="佐伯は、景教の経典で、ダビデを大" captions={c} from={0} startMs={41171} endMs={52425}>
 				<Shots>

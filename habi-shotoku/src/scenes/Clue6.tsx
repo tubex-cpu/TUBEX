@@ -15,13 +15,14 @@ export const Clue6 = () => (
 	<SceneFrame captions={c} voice="Clue6" label="第6の手がかり" title="聖徳太子は、キリストと同じように、馬小屋で生まれた？">
 			<Beat name="日本書紀は、太子の誕生を、こう書" captions={c} from={0} startMs={0} endMs={4435}>
 				<Photo id="eden-met" move="in" crop={[50, 50, 1.3]} />
+				<Emphasis text={"日本書紀が描く[誕生]"} variant="slide" />
 			</Beat>
 			<Beat name="母が、宮の中を見回っていて、馬を" captions={c} from={0} startMs={4435} endMs={14153}>
 				<Shots>
 					<StableBirth />
 					<Quote src={"日本書紀"} text={"厩の戸に当りて／労みたまはずして／忽に産れませり"} />
 				</Shots>
-				<Emphasis text={"厩の[戸]の前で"} variant="slide" />
+				<Emphasis text={"厩の[戸]の前で"} variant="band" />
 			</Beat>
 			<Beat name="厩戸という名前は、ここから来てい" captions={c} from={0} startMs={14153} endMs={17470}>
 				<InkWord word={"厩戸"} vertical />
@@ -31,7 +32,7 @@ export const Clue6 = () => (
 			</Beat>
 			<Beat name="イエス・キリストだ。聖書は、キリ" captions={c} from={0} startMs={24745} endMs={32521}>
 				<Photo id="nativity-geertgen" move="in" />
-				<Emphasis text={"[飼い葉おけ]に寝かされた子"} variant="band" />
+				<Emphasis text={"[飼い葉おけ]に寝かされた子"} variant="stamp" />
 			</Beat>
 			<Beat name="明治の歴史学者、久米邦武は、19" captions={c} from={0} startMs={32521} endMs={42793}>
 				<Shots>
@@ -44,14 +45,14 @@ export const Clue6 = () => (
 					<Photo id="nestorian-stele" move="in" />
 					<ReliefMap view="eastasia" pins={[{at: P.choan, name: "唐の都・長安", big: true, t: 12}, {at: P.asuka, name: "飛鳥", t: 26}]} lines={[{pts: [P.choan, P.asuka], label: "伝わった？", t: 20, arrow: true}]} />
 				</Shots>
-				<Emphasis text={"[635年]、唐に景教"} variant="stamp" />
+				<Emphasis text={"[635年]、唐に景教"} variant="type" />
 			</Beat>
 			<Beat name="だが、反論も強い。景教の知識が、" captions={c} from={0} startMs={54921} endMs={64030}>
 				<Shots>
 					<Photo id="nestorian-rubbing" move="in" crop={[50, 30, 1.6]} />
 					<InkWord word={"証拠は、ほかにない"} />
 				</Shots>
-				<Emphasis text={"[証拠]はあるのか"} variant="type" />
+				<Emphasis text={"[証拠]はあるのか"} variant="slide" />
 			</Beat>
 			<Beat name="厩戸という名前についても、育てた" captions={c} from={0} startMs={64030} endMs={72222}>
 				<Shots>

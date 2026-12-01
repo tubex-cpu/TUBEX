@@ -18,7 +18,7 @@ export const Clue1 = () => (
 			<Beat name="奈良時代の739年ごろ、行信とい" captions={c} from={0} startMs={7369} endMs={18185}>
 				<Shots>
 					<YearMark year={739} text={"行信が夢殿を建てる"} sub={"聖徳太子の住まい、斑鳩宮の跡に"} />
-					<ReliefMap view="ikaruga" pins={[{at: P.yumedono, name: "夢殿", big: true, t: 12}, {at: P.horyuji, name: "法隆寺", t: 26}]} focus={P.yumedono} zoom={1.4} />
+					<ReliefMap view="yamato" pins={[{at: P.yumedono, name: "夢殿（斑鳩宮の跡）", big: true, t: 12}, {at: P.asuka, name: "飛鳥", t: 26}]} focus={P.yumedono} zoom={1.35} />
 				</Shots>
 			</Beat>
 			<Beat name="昭和のはじめの修理では、お堂の下" captions={c} from={0} startMs={18185} endMs={27699}>

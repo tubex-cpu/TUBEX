@@ -24,6 +24,7 @@ export const Clue17 = () => (
 					<Photo id="tree-rings" move="in" crop={[50, 50, 1.6]} />
 					<InkWord word={"年輪年代法"} />
 				</Shots>
+				<Emphasis text={"年輪で[年]を割り出す"} variant="band" />
 			</Beat>
 			<Beat name="奈良文化財研究所の光谷拓実は、五" captions={c} from={0} startMs={20926} endMs={29214}>
 				<Shots>
@@ -39,13 +40,13 @@ export const Clue17 = () => (
 					<NumberShot to={594} unit={"年"} caption={"この木が切られた年"} from={591} />
 					<YearMark year={2001} text={"年輪年代法が割り出す"} from={1990} />
 				</Shots>
-				<Emphasis text={"切られたのは[594年]"} variant="band" />
 			</Beat>
 			<Beat name="法隆寺が焼けたのは、670年。建" captions={c} from={0} startMs={46761} endMs={56222}>
 				<Shots>
 					<Photo id="pagoda-tall" move="up" />
 					<NumberShot to={76} unit={"年"} caption={"火事より前に、切られていた"} />
 				</Shots>
+				<Emphasis text={"心柱は[594年]の木"} variant="stamp" />
 			</Beat>
 			<Beat name="しかも、そのあとの調べで、金堂の" captions={c} from={0} startMs={56222} endMs={68521}>
 				<Shots>

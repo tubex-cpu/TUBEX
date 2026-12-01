@@ -18,8 +18,8 @@ export const Clue2 = () => (
 			</Beat>
 			<Beat name="記録をたどると、救世観音は、鎌倉" captions={c} from={0} startMs={14633} endMs={24371}>
 				<Shots>
-					<YearMark year={1227} text={"救世観音は、すでに秘仏"} sub={"鎌倉時代"} from={1180} />
 					<YearsHidden />
+					<YearMark year={1227} text={"救世観音は、すでに秘仏"} sub={"鎌倉時代"} from={1180} />
 				</Shots>
 				<Emphasis text={"[1227年]には、すでに秘仏"} variant="band" />
 			</Beat>
