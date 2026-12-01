@@ -1,4 +1,4 @@
-"""台本から VOICEVOX（玄野武宏）でナレーション音声を作り、字幕・尺・口パクのデータを書き出す。
+"""台本から VOICEVOX でナレーション（雀松朱司）・ハビ判事（玄野武宏）・裁判員A（青山龍星）・B（冥鳴ひまり）の音声を作り、字幕・尺・口パクのデータを書き出す。
 
   docker run -d --rm -p 50021:50021 voicevox/voicevox_engine:cpu-latest
   python3 scripts/build-voice.py
@@ -18,7 +18,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE = 'http://localhost:50021'
-SPEAKER = 11  # 玄野武宏（ノーマル）
+SPEAKERS = {'N': 52, '判事': 11, 'A': 13, 'B': 14}  # ナレーション=雀松朱司、判事=玄野武宏、裁判員A=青山龍星、B=冥鳴ひまり
+SPEAKER = 52
+CARD_MS = 4500  # 評決カード（＃評決：）を見せる無音の時間
 SPEED = 0.97
 RATE = 48000
 FPS = 30
@@ -27,10 +29,10 @@ HEAD_MS = 500
 GAP_MS = 480
 TAIL_MS = 1200
 
-IDS = ['Intro', 'JudgeEntrance', 'Clue1Kuniyuzuri', 'Clue2Shoki', 'Clue3Hoshi', 'Clue4Izumo', 'Clue5Honden', 'Clue6Senza', 'Clue7Moriya', 'Clue8Ohori', 'Clue9Moreya', 'Clue10Moriyake', 'Clue11Mishaguji', 'Clue12Jomon', 'Clue13Ontou', 'Clue14Fushigi', 'Clue15Okou', 'Clue16Kajikimen', 'Clue17Bushi', 'Clue18Genko', 'Clue19Bunsha', 'Clue20Hebi', 'Clue21Onbashira', 'Clue22Truck', 'Clue23Takato', 'Clue24Omiwatari', 'Clue25Kiroku', 'Clue26Akenoumi', 'Clue27Science', 'Clue28Lake', 'RootsStory', 'UnsolvedMystery', 'Summary', 'Closing']
+IDS = ['Intro', 'JudgeEntrance'] + [f'Clue{i}' for i in range(1, 25)] + ['RootsStory', 'Summary', 'FinalDeliberation', 'Closing']
 
 # 読み上げ用の置き換え（字幕はそのまま）。長いものから先に置き換える
-READING = [('御柱古道', 'オンバシラコドウ'), ('仏になれ', 'ホトケニナレ'), ('米と小豆', 'コメトアズキ'), ('重要文化財11棟', 'ジュウヨウブンカザイジュウイットウ'), ('神楽殿', 'カグラデン'), ('神体山', 'シンタイサン'), ('信毎賞', 'シンマイショウ'), ('鹿狩り', 'シカガリ'), ('お札', 'オフダ'), ('一柱', 'ヒトハシラ'), ('文書', 'モンジョ'), ('サイエンティフィック・リポーツ', 'サイエンティフィックリポーツ'), ('諏方南宮法性大明神', 'スワナングウホッショウダイミョウジン'), ('糸魚川・静岡構造線', 'イトイガワシズオカコウゾウセン'), ('神長官守矢史料館', 'ジンチョウカンモリヤシリョウカン'), ('式年造営御柱大祭', 'シキネンゾウエイオンバシラタイサイ'), ('諏訪大明神絵詞', 'スワダイミョウジンエコトバ'), ('南方刀美神社', 'ミナカタトミジンジャ'), ('本朝二十四孝', 'ホンチョウニジュウシコウ'), ('坂上田村麻呂', 'サカノウエノタムラマロ'), ('建御名方神', 'タケミナカタノカミ'), ('八坂刀売神', 'ヤサカトメノカミ'), ('御渡注進状', 'オワタリチュウシンジョウ'), ('当社神幸記', 'トウシャジンコウキ'), ('中央構造線', 'チュウオウコウゾウセン'), ('御座なく候', 'ゴザナクソウロウ'), ('諏訪の本地', 'スワノホンジ'), ('中ッ原遺跡', 'ナカッパライセキ'), ('建御雷神', 'タケミカヅチノカミ'), ('武甕槌神', 'タケミカヅチノカミ'), ('経津主神', 'フツヌシノカミ'), ('事代主神', 'コトシロヌシノカミ'), ('大国主神', 'オオクニヌシノカミ'), ('香香背男', 'カカセオ'), ('諏訪法性', 'スワホッショウ'), ('御神渡り', 'オミワタリ'), ('御渡り帳', 'オワタリチョウ'), ('明けの海', 'アケノウミ'), ('八剱神社', 'ヤツルギジンジャ'), ('葛井神社', 'クズイジンジャ'), ('御作田社', 'ミサクダシャ'), ('御小屋山', 'オコヤヤマ'), ('信府統記', 'シンプトウキ'), ('仮見立て', 'カリミタテ'), ('本見立て', 'ホンミタテ'), ('甲賀三郎', 'コウガサブロウ'), ('石神問答', 'イシガミモンドウ'), ('柳田國男', 'ヤナギタクニオ'), ('菅江真澄', 'スガエマスミ'), ('北村皆雄', 'キタムラミナオ'), ('藤森照信', 'フジモリテルノブ'), ('藤森孝俊', 'フジモリタカトシ'), ('守矢早苗', 'モリヤサナエ'), ('諏訪円忠', 'スワエンチュウ'), ('棚畑遺跡', 'タナバタケイセキ'), ('海戸遺跡', 'カイドイセキ'), ('顔面把手', 'ガンメンハシュ'), ('屈斜路湖', 'クッシャロコ'), ('トルネ川', 'トルネガワ'), ('すわの海', 'スワノウミ'), ('官幣大社', 'カンペイタイシャ'), ('持統天皇', 'ジトウテンノウ'), ('斉明天皇', 'サイメイテンノウ'), ('穂屋祭り', 'ホヤマツリ'), ('神長官', 'ジンチョウカン'), ('御神渡', 'オミワタリ'), ('御渡り', 'オワタリ'), ('御作田', 'ミサクダ'), ('御射山', 'ミサヤマ'), ('守屋山', 'モリヤサン'), ('諏方氏', 'スワシ'), ('御頭祭', 'オントウサイ'), ('御贄柱', 'オニエバシラ'), ('耳裂鹿', 'ミミサケジカ'), ('鹿食免', 'カジキメン'), ('御柱祭', 'オンバシラサイ'), ('建御柱', 'タテオンバシラ'), ('木落し', 'キオトシ'), ('川越し', 'カワコシ'), ('里曳き', 'サトビキ'), ('山出し', 'ヤマダシ'), ('冠落し', 'カンムリオトシ'), ('神道集', 'シントウシュウ'), ('社宮司', 'シャグウジ'), ('宮坂清', 'ミヤサカキヨシ'), ('星ヶ塔', 'ホシガトウ'), ('茅野市', 'チノシ'), ('鉄平石', 'テッペイセキ'), ('黒曜石', 'コクヨウセキ'), ('高遠町', 'タカトウマチ'), ('辰野町', 'タツノマチ'), ('上伊那', 'カミイナ'), ('摩周湖', 'マシュウコ'), ('七ッ釜', 'ナナツガマ'), ('延喜式', 'エンギシキ'), ('正一位', 'ショウイチイ'), ('翁と媼', 'オキナトオウナ'), ('遷座祭', 'センザサイ'), ('お舟祭', 'オフネマツリ'), ('蛙狩り', 'カエルガリ'), ('梶の葉', 'カジノハ'), ('依り代', 'ヨリシロ'), ('注進状', 'チュウシンジョウ'), ('拝観式', 'ハイカンシキ'), ('1万社', 'イチマンシャ'), ('遠州', 'エンシュウ'), ('御渡', 'オワタリ'), ('洩矢', 'モレヤ'), ('守矢', 'モリヤ'), ('大祝', 'オオホウリ'), ('御杖', 'オツエ'), ('御柱', 'オンバシラ'), ('曳行', 'エイコウ'), ('御室', 'ミムロ'), ('鉄鐸', 'テツタク'), ('釜穴', 'カマアナ'), ('科野', 'シナノ'), ('須波', 'スワ'), ('信濃', 'シナノ'), ('嘉吉', 'カキツ'), ('応永', 'オウエイ'), ('天明', 'テンメイ'), ('天保', 'テンポウ'), ('筒粥', 'ツツガユ'), ('氏子', 'ウジコ'), ('分霊', 'ブンレイ'), ('神人', 'ジニン'), ('神馬', 'シンメ'), ('上社', 'カミシャ'), ('下社', 'シモシャ'), ('本宮', 'ホングウ'), ('前宮', 'マエミヤ'), ('春宮', 'ハルミヤ'), ('秋宮', 'アキミヤ'), ('日本', 'ニホン'), ('○', ''), ('△', ''), ('×', '')]
+READING = [('書を', 'ショヲ'), ('上宮厩戸豊聡耳太子', 'カミツミヤノウマヤトノトヨトミミノヒツギノミコ'), ('厩戸豊聡耳皇子', 'ウマヤトノトヨトミミノミコ'), ('上宮聖徳太子伝補闕記', 'ジョウグウショウトクタイシデンホケツキ'), ('上宮聖徳法王帝説', 'ジョウグウショウトクホウオウテイセツ'), ('穴穂部間人皇女', 'アナホベノハシヒトノヒメミコ'), ('和をもって貴しとなす', 'ワヲモッテトウトシトナス'), ('日出づる処', 'ヒイヅルトコロ'), ('日没する処', 'ヒボッスルトコロ'), ('四つの海', 'ヨツノウミ'), ('東の魚', 'ヒガシノウオ'), ('西の鳥', 'ニシノトリ'), ('救世観音', 'クゼカンノン'), ('天寿国繍帳', 'テンジュコクシュウチョウ'), ('憲法十七条', 'ケンポウジュウシチジョウ'), ('十七条憲法', 'ジュウシチジョウケンポウ'), ('三輪文屋君', 'ミワノフミヤノキミ'), ('船史恵尺', 'フネノフヒトエサカ'), ('唐本御影', 'トウホンミエイ'), ('光谷拓実', 'ミツタニタクミ'), ('多利思北孤', 'タリシホコ'), ('木嶋神社', 'コノシマジンジャ'), ('大酒神社', 'オオサケジンジャ'), ('大辟神', 'オオサケノカミ'), ('服部之総', 'ハットリシソウ'), ('三骨一廟', 'サンコツイチビョウ'), ('唯仏是真', 'ユイブツゼシン'), ('上宮王家', 'ジョウグウオウケ'), ('石井公成', 'イシイコウセイ'), ('森博達', 'モリヒロミチ'), ('秦河勝', 'ハタノカワカツ'), ('川原寺', 'カワラデラ'), ('法起寺', 'ホッキジ'), ('聖徳皇', 'ショウトクオウ'), ('厩戸王', 'ウマヤトオウ'), ('厩の戸', 'ウマヤノト'), ('中宮寺', 'チュウグウジ'), ('叡福寺', 'エイフクジ'), ('磯長墓', 'シナガノハカ'), ('便利堂', 'ベンリドウ'), ('番匠堂', 'バンジョウドウ'), ('太子講', 'タイシコウ'), ('太平記', 'タイヘイキ'), ('亜麻布', 'アマヌノ'), ('雞彌', 'キミ'), ('大闢', 'ダイビャク'), ('大辟', 'ダイビャク'), ('秦氏', 'ハタウジ'), ('行信', 'ギョウシン'), ('心柱', 'シンバシラ'), ('労疾', 'ロウシツ'), ('斑鳩', 'イカルガ'), ('一行', 'イチギョウ'), ('棺', 'ヒツギ'), ('妃', 'キサキ'), ('真人', 'ヒジリ'), ('日本', 'ニホン')]
 
 # 字幕1行の最大文字数（字幕の幅と文字サイズに合わせる。84pxで19字）
 LINE_MAX = 19
@@ -39,7 +41,9 @@ CACHE = ROOT / 'scripts/.voice-cache'
 CACHE.mkdir(exist_ok=True)
 
 
-def synth(text: str) -> np.ndarray:
+def synth(text: str, sp: int = 52) -> np.ndarray:
+    global SPEAKER
+    SPEAKER = sp
     spoken = text
     for a, b in READING:
         spoken = spoken.replace(a, b)
@@ -140,6 +144,8 @@ ts_caps = "// scripts/build-voice.py で自動生成。手で編集しないこ�
 ts_mouth = '// scripts/build-voice.py で自動生成。1フレーム1文字、1=口が開く\n'
 ts_subs = "// scripts/build-voice.py で自動生成。画面下の字幕（1行ずつ）\nimport type {Caption} from '@remotion/captions';\n\nexport const subtitles: Record<string, Caption[]> = {\n"
 durations = {}
+speakers_ts, cards_ts = {}, {}
+sub_who = {}
 srt, srt_i, offset_ms = [], 1, 0.0
 
 
@@ -154,12 +160,22 @@ def fmt(ms):
 for sid, sc in zip(IDS, scenes):
     t = HEAD_MS
     caps, chunks = [], []
-    for text in sc['lines']:
-        audio = synth(text)
+    who_list, cards = [], []
+    for raw in sc['lines']:
+        if raw.startswith('＃評決：'):
+            cards.append({'startMs': round(t), 'endMs': round(t + CARD_MS), 'items': raw[4:].split('｜')})
+            t += CARD_MS + GAP_MS
+            continue
+        m = re.match(r'^(判事|A|B)：(.*)$', raw)
+        who, text = (m.group(1), m.group(2)) if m else ('N', raw)
+        audio = synth(text, SPEAKERS[who])
         dur = len(audio) / RATE * 1000
         caps.append({'text': text, 'startMs': round(t), 'endMs': round(t + dur), 'timestampMs': None, 'confidence': None})
+        who_list.append(who)
         chunks.append((t, audio))
         t += dur + GAP_MS
+    speakers_ts[sid] = who_list
+    cards_ts[sid] = cards
     total_ms = t - GAP_MS + TAIL_MS
     frames = int(np.ceil(total_ms / 1000 * FPS))
     durations[sid] = frames
@@ -183,8 +199,8 @@ for sid, sc in zip(IDS, scenes):
     ts_caps += f"// {sc['time']} {sc['title']}（{frames}フレーム）\nexport const {name}Captions: Caption[] = {json.dumps(caps, ensure_ascii=False, indent=2)};\n\n"
     ts_mouth += f"export const {name}Mouth = '{mouth}';\n"
     # 1行ずつの字幕：文の音声の長さを、各部分の読み上げ予測の比で配分する
-    subs = []
-    for c in caps:
+    subs, swho = [], []
+    for c, who in zip(caps, who_list):
         parts = split_line(c['text'])
         weights = [predicted_length(p) for p in parts]
         total_w = sum(weights)
@@ -192,8 +208,10 @@ for sid, sc in zip(IDS, scenes):
         for part, wgt in zip(parts, weights):
             t1 = t0 + (c['endMs'] - c['startMs']) * wgt / total_w
             subs.append({'text': part, 'startMs': round(t0), 'endMs': round(t1), 'timestampMs': None, 'confidence': None})
+            swho.append(who)
             t0 = t1
     ts_subs += f"\t{sid}: {json.dumps(subs, ensure_ascii=False)},\n"
+    sub_who[sid] = swho
     for c in subs:
         srt.append(f"{srt_i}\n{fmt(offset_ms + c['startMs'])} --> {fmt(offset_ms + c['endMs'])}\n{c['text']}\n")
         srt_i += 1
@@ -204,6 +222,11 @@ total = sum(durations.values()) - TRANSITION * (len(IDS) - 1)
 (ROOT / 'src/data/captions.ts').write_text(ts_caps, encoding='utf-8')
 (ROOT / 'src/data/mouth.ts').write_text(ts_mouth, encoding='utf-8')
 (ROOT / 'src/data/subtitles.ts').write_text(ts_subs + '};\n', encoding='utf-8')
+(ROOT / 'src/data/speakers.ts').write_text("// scripts/build-voice.py で自動生成。字幕・文ごとの話し手（N=ナレーション、判事、A、B）と評決カード\n"
+    + f"export const captionSpeakers: Record<string, string[]> = {json.dumps(speakers_ts, ensure_ascii=False)};\n"
+    + f"export const subtitleSpeakers: Record<string, string[]> = {json.dumps(sub_who, ensure_ascii=False)};\n"
+    + "export type VerdictCard = {startMs: number; endMs: number; items: string[]};\n"
+    + f"export const verdictCards: Record<string, VerdictCard[]> = {json.dumps(cards_ts, ensure_ascii=False)};\n", encoding='utf-8')
 (ROOT / 'public/narration.srt').write_text('\n'.join(srt), encoding='utf-8')
 tl = '// scripts/build-voice.py で自動生成。ナレーション音声の長さから決まるシーンの尺（フレーム）\n'
 tl += f'export const TRANSITION_FRAMES = {TRANSITION};\n\nexport const sceneDurations = {{\n'
