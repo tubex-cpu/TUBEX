@@ -1,0 +1,41 @@
+// scripts/build-voice.py で自動生成。ナレーション音声の長さから決まるシーンの尺（フレーム）
+export const TRANSITION_FRAMES = 20;
+
+export const sceneDurations = {
+	Intro: 3662,
+	JudgeEntrance: 923,
+	Clue1Kuniyuzuri: 3345,
+	Clue2Shoki: 2969,
+	Clue3Hoshi: 2076,
+	Clue4Izumo: 3154,
+	Clue5Honden: 4413,
+	Clue6Senza: 2115,
+	Clue7Moriya: 2350,
+	Clue8Ohori: 2969,
+	Clue9Moreya: 2292,
+	Clue10Moriyake: 2823,
+	Clue11Mishaguji: 2363,
+	Clue12Jomon: 4219,
+	Clue13Ontou: 3701,
+	Clue14Fushigi: 2994,
+	Clue15Okou: 3093,
+	Clue16Kajikimen: 2437,
+	Clue17Bushi: 3152,
+	Clue18Genko: 2905,
+	Clue19Bunsha: 3482,
+	Clue20Hebi: 1779,
+	Clue21Onbashira: 4605,
+	Clue22Truck: 2978,
+	Clue23Takato: 5586,
+	Clue24Omiwatari: 4023,
+	Clue25Kiroku: 5115,
+	Clue26Akenoumi: 3951,
+	Clue27Science: 5404,
+	Clue28Lake: 3642,
+	RootsStory: 3666,
+	UnsolvedMystery: 1854,
+	Summary: 6092,
+	Closing: 449,
+} as const;
+
+export const TOTAL_FRAMES = 109921;
