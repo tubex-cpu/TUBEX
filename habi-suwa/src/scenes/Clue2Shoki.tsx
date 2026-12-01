@@ -21,7 +21,7 @@ export const Clue2Shoki = () => {
 			</Beat>
 			<Beat name="少し違う中身" captions={c} from={1} to={1}>
 				<Photo id="c02-shoki-tanaka" move="left" />
-				<Emphasis text={"少し違う[中身]"} variant="slide" />
+				<Emphasis text={"少し違う[中身]"} variant="band" />
 			</Beat>
 			<Beat name="経津主神" captions={c} from={2} to={2}>
 				<Stage>
@@ -52,7 +52,7 @@ export const Clue2Shoki = () => {
 				<Stage>
 					<Land sky='snowy' mtns={[{y: 520, amp: 140, seed: 'ke', snow: true}, {y: 700, amp: 120, seed: 'ke2', snow: true}]} forest={{y: 960, n: 30, size: 200}} figs={[{kind: 'deity', x: 1300, y: 990, s: 0.42}]} fog snow={70} move='left' />
 				</Stage>
-				<Emphasis text={"[もとからいた]神？"} variant="band" />
+				<Emphasis text={"[もとからいた]神？"} variant="stamp" />
 			</Beat>
 			<Beat name="判決" captions={c} from={10} to={12}>
 				<GavelVerdict verdict="wrong" strikeAt={captionFrame(c, 10, 11, fps)} />

@@ -50,7 +50,7 @@ export const Clue28Lake = () => {
 				<Stage>
 					<Land sky='overcast' mtns={[{y: 500, amp: 220, seed: 'mt1'}, {y: 700, amp: 200, seed: 'mt2'}, {y: 900, amp: 120, seed: 'mt3'}]} fog move='right' />
 				</Stage>
-				<Emphasis text={"[湖]をつくったのは"} variant="type" />
+				<Emphasis text={"[湖]をつくったのは"} variant="slide" />
 			</Beat>
 			<Beat name="湖の底から" captions={c} from={11} to={12}>
 				<Stage>
@@ -64,7 +64,7 @@ export const Clue28Lake = () => {
 				<Stage>
 					<Land sky='sunset' sun={[960, 420]} mtns={[{y: 600, amp: 200, seed: 'fm', snow: true}]} lake={{top: 640}} torii={{x: 960, y: 900, s: 0.6}} move='out' />
 				</Stage>
-				<Emphasis text={"すべての[手がかり]がそろった"} variant="slide" />
+				<Emphasis text={"すべての[手がかり]がそろった"} variant="band" />
 			</Beat>
 		</SceneFrame>
 	);

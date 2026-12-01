@@ -26,7 +26,7 @@ export const Clue7Moriya = () => {
 				<Stage>
 					<Land sky='day' clouds={3} mtns={[{y: 380, amp: 120, seed: 'ak1', snow: true}, {y: 660, amp: 300, seed: 'ak2', n: 5}]} fog move='out' />
 				</Stage>
-				<Emphasis text={"[守屋山]こそ御神体？"} variant="slide" />
+				<Emphasis text={"[守屋山]こそ御神体？"} variant="band" />
 			</Beat>
 			<Beat name="公式の説明では" captions={c} from={2} to={4}>
 				<Stage>
@@ -37,7 +37,7 @@ export const Clue7Moriya = () => {
 				<Stage>
 					<Land sky='autumn' mtns={[{y: 600, amp: 120, seed: 'sl'}]} lake={{top: 700}} forest={{y: 1080, n: 26, size: 260}} move='right' />
 				</Stage>
-				<Emphasis text={"[明治時代以降]の見方？"} variant="band" />
+				<Emphasis text={"[明治時代以降]の見方？"} variant="stamp" />
 			</Beat>
 			<Beat name="中世の御神体は？" captions={c} from={6} to={6}>
 				<Photo id="c07-moriya-hokora" move="out" />

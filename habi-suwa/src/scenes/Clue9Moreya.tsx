@@ -19,7 +19,7 @@ export const Clue9Moreya = () => {
 			</Beat>
 			<Beat name="1356年 諏訪大明神絵詞" captions={c} from={2} to={3}>
 				<Photo id="c09-ekotoba" move="left" />
-				<Emphasis text={"[1356年] 諏訪大明神絵詞"} variant="band" />
+				<Emphasis text={"[1356年] 諏訪大明神絵詞"} variant="stamp" />
 			</Beat>
 			<Beat name="藤と鉄" captions={c} from={4} to={5}>
 				<Stage>
@@ -41,7 +41,7 @@ export const Clue9Moreya = () => {
 			</Beat>
 			<Beat name="負けた洩矢の神は？" captions={c} from={12}>
 				<Photo id="c10-moriya-museum" move="out" />
-				<Emphasis text={"負けた[洩矢の神]は？"} variant="stamp" />
+				<Emphasis text={"負けた[洩矢の神]は？"} variant="type" />
 			</Beat>
 		</SceneFrame>
 	);

@@ -37,14 +37,14 @@ export const Clue25Kiroku = () => {
 			</Beat>
 			<Beat name="2024年 データベースに" captions={c} from={7} to={7}>
 				<Photo id="c25-eisen-frozen" move="left" />
-				<Emphasis text={"[2024年] データベースに"} variant="band" />
+				<Emphasis text={"[2024年] データベースに"} variant="stamp" />
 			</Beat>
 			<Beat name="途切れずに続いた？" captions={c} from={8} to={8}>
 				<Photo id="c25-hiroshige-shimosuwa" move="out" />
 			</Beat>
 			<Beat name="明けの海" captions={c} from={9} to={9}>
 				<Photo id="c25-lake-1965" move="right" />
-				<Emphasis text={"[明けの海]"} variant="stamp" />
+				<Emphasis text={"[明けの海]"} variant="type" />
 			</Beat>
 			<Beat name="筆で記された言葉" captions={c} from={10} to={11}>
 				<Stage>
@@ -65,7 +65,7 @@ export const Clue25Kiroku = () => {
 				<Stage>
 					<Land sky='dawn' mtns={[{y: 560, amp: 140, seed: 'ws', snow: true}]} lake={{top: 600, frozen: true}} figs={[{kind: 'priest', x: 760, y: 1000, s: 0.5}, {kind: 'person', x: 900, y: 1010, s: 0.36}]} shore='left' snow={60} move='in' />
 				</Stage>
-				<Emphasis text={"[毎日]の観察"} variant="type" />
+				<Emphasis text={"[毎日]の観察"} variant="slide" />
 			</Beat>
 			<Beat name="判決" captions={c} from={17} to={19}>
 				<GavelVerdict verdict="half" strikeAt={captionFrame(c, 17, 18, fps)} />
@@ -74,7 +74,7 @@ export const Clue25Kiroku = () => {
 				<Stage>
 					<Land sky='morning' sun={[1500, 500]} mtns={[{y: 560, amp: 180, seed: 'ny', snow: true}]} lake={{top: 610}} birds={5} shore='full' move='out' />
 				</Stage>
-				<Emphasis text={"[2026年]の冬"} variant="slide" />
+				<Emphasis text={"[2026年]の冬"} variant="band" />
 			</Beat>
 		</SceneFrame>
 	);

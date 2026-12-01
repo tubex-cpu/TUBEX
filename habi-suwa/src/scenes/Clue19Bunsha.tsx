@@ -23,7 +23,7 @@ export const Clue19Bunsha = () => {
 			</Beat>
 			<Beat name="なぜ、ここまで広まったのか" captions={c} from={1} to={1}>
 				<Photo id="c19-nagasaki-suwa-2" move="in" />
-				<Emphasis text={"[なぜ]、ここまで広まったのか"} variant="type" />
+				<Emphasis text={"[なぜ]、ここまで広まったのか"} variant="slide" />
 			</Beat>
 			<Beat name="神社の説明" captions={c} from={2} to={3}>
 				<Stage>
@@ -32,7 +32,7 @@ export const Clue19Bunsha = () => {
 			</Beat>
 			<Beat name="秋の27日前後の例祭" captions={c} from={4} to={4}>
 				<Photo id="c19-isshiki-suwa" move="left" />
-				<Emphasis text={"秋の[27日]前後の例祭"} variant="slide" />
+				<Emphasis text={"秋の[27日]前後の例祭"} variant="band" />
 			</Beat>
 			<Beat name="武士だけではない" captions={c} from={5} to={6}>
 				<Stage>
@@ -49,14 +49,14 @@ export const Clue19Bunsha = () => {
 			</Beat>
 			<Beat name="広く親しまれた物語" captions={c} from={11} to={11}>
 				<Photo id="c19-sutama-onbashira" move="up" />
-				<Emphasis text={"広く親しまれた[物語]"} variant="band" />
+				<Emphasis text={"広く親しまれた[物語]"} variant="stamp" />
 			</Beat>
 			<Beat name="判決" captions={c} from={12} to={14}>
 				<GavelVerdict verdict="half" strikeAt={captionFrame(c, 12, 13, fps)} />
 			</Beat>
 			<Beat name="蛇の姿の意味は？" captions={c} from={15}>
 				<Photo id="c20-hokusai-snakes" move="in" />
-				<Emphasis text={"蛇の姿の[意味]は？"} variant="stamp" />
+				<Emphasis text={"蛇の姿の[意味]は？"} variant="type" />
 			</Beat>
 		</SceneFrame>
 	);

@@ -42,7 +42,7 @@ export const Clue6Senza = () => {
 				<Stage>
 					<Land sky='morning' clouds={2} mtns={[{y: 520, amp: 260, seed: 'mr', n: 6}]} lake={{top: 700}} shore='right' shrine={{x: 1600, y: 930, s: 0.6}} move='in' />
 				</Stage>
-				<Emphasis text={"上社が拝む[山]は？"} variant="type" />
+				<Emphasis text={"上社が拝む[山]は？"} variant="slide" />
 			</Beat>
 		</SceneFrame>
 	);

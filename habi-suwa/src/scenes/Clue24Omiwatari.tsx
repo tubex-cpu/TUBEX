@@ -35,7 +35,7 @@ export const Clue24Omiwatari = () => {
 				<Stage>
 					<IceRidgeRise sky='dawn' seed='how' />
 				</Stage>
-				<Emphasis text={"[どうして]できるのか"} variant="stamp" />
+				<Emphasis text={"[どうして]できるのか"} variant="type" />
 			</Beat>
 			<Beat name="氷の道ができる仕組み" captions={c} from={6} to={8}>
 				<Stage>
@@ -51,7 +51,7 @@ export const Clue24Omiwatari = () => {
 				<Stage>
 					<Land sky='snowy' mtns={[{y: 540, amp: 150, seed: 'ku', snow: true}]} lake={{top: 600, frozen: true, ridge: 'line', path: 4}} forest={{y: 610, n: 40, size: 90, color: '#3a4656'}} snow={50} caption='北海道・屈斜路湖' move='in' />
 				</Stage>
-				<Emphasis text={"[北海道]の湖でも"} variant="type" />
+				<Emphasis text={"[北海道]の湖でも"} variant="slide" />
 			</Beat>
 			<Beat name="本州では？" captions={c} from={11} to={11}>
 				<Stage>
@@ -68,7 +68,7 @@ export const Clue24Omiwatari = () => {
 				<Stage>
 					<Land sky='dusk' mtns={[{y: 560, amp: 160, seed: 'o8'}]} lake={{top: 600, frozen: true, ridge: 'grow', path: 5}} figs={[{kind: 'priest', x: 300, y: 1000, s: 0.5}]} move='right' />
 				</Stage>
-				<Emphasis text={"記録は、[いつ]から？"} variant="slide" />
+				<Emphasis text={"記録は、[いつ]から？"} variant="band" />
 			</Beat>
 		</SceneFrame>
 	);

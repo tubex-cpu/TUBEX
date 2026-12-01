@@ -29,7 +29,7 @@ export const Clue21Onbashira = () => {
 			</Beat>
 			<Beat name="木落し、川越し、建御柱" captions={c} from={4} to={4}>
 				<Photo id="c21-kawagoshi" move="left" />
-				<Emphasis text={"木落し、川越し、[建御柱]"} variant="band" />
+				<Emphasis text={"木落し、川越し、[建御柱]"} variant="stamp" />
 			</Beat>
 			<Beat name="20万人の氏子" captions={c} from={5} to={5}>
 				<Photo id="c21-kiotoshi-crowd" move="out" />
@@ -41,11 +41,11 @@ export const Clue21Onbashira = () => {
 			</Beat>
 			<Beat name="冠落し" captions={c} from={7} to={7}>
 				<Photo id="c21-tate-onbashira" move="right" />
-				<Emphasis text={"[冠落し]"} variant="stamp" />
+				<Emphasis text={"[冠落し]"} variant="type" />
 			</Beat>
 			<Beat name="寅の年と申の年" captions={c} from={8} to={8}>
 				<Photo id="c21-honmiya-ichi" move="up" />
-				<Emphasis text={"[寅]の年と申の年"} variant="type" />
+				<Emphasis text={"[寅]の年と申の年"} variant="slide" />
 			</Beat>
 			<Beat name="何年も前から" captions={c} from={9} to={9}>
 				<Photo id="c21-yamadashi-riders" move="in" />
@@ -65,7 +65,7 @@ export const Clue21Onbashira = () => {
 			</Beat>
 			<Beat name="前回、何が起きたのか" captions={c} from={18}>
 				<Photo id="c21-yamadashi-crowd" move="left" />
-				<Emphasis text={"前回、[何]が起きたのか"} variant="slide" />
+				<Emphasis text={"前回、[何]が起きたのか"} variant="band" />
 			</Beat>
 		</SceneFrame>
 	);

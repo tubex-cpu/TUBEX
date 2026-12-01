@@ -4,120 +4,120 @@ import type {Caption} from '@remotion/captions';
 // 0:00 謎の先出し（3662フレーム）
 export const introCaptions: Caption[] = [
   {
-    "text": "2026年2月4日、立春の朝。長野県、諏訪湖。",
-    "startMs": 500,
-    "endMs": 5620,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "湖のほとりに立った神社の宮司が、静かに告げた。",
-    "startMs": 6100,
-    "endMs": 9716,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "今年も、御神渡りは現れなかった。",
-    "startMs": 10196,
-    "endMs": 12884,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "御神渡り。真冬の諏訪湖に張った氷が、ごう音とともに裂けてせり上がり、湖を横切る氷の道になる。",
-    "startMs": 13364,
-    "endMs": 20969,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "それは、湖の南に祀られた男の神が、北に祀られた女の神のもとへ通った跡だと、言い伝えられてきた。",
-    "startMs": 21449,
-    "endMs": 29492,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "その道が現れない冬が、これで8季続いた。室町時代の記録に残る、最も長い記録に並んだのだ。",
-    "startMs": 29972,
-    "endMs": 37471,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "では、湖を渡れなくなった、その男の神とは、何者なのか。",
-    "startMs": 37951,
-    "endMs": 42964,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪大社に祀られる神、建御名方神。",
-    "startMs": 43444,
-    "endMs": 46665,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "1300年前の古事記には、この神が、戦いに負けて逃げてきた神として書かれている。",
-    "startMs": 47145,
-    "endMs": 53129,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "出雲の国譲りで、天の神の使いに力比べを挑み、投げ飛ばされ、諏訪の湖まで追いつめられて、命ごいをした神だ。",
-    "startMs": 53609,
-    "endMs": 62569,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "ところが、その負けた神が、のちに武士たちがこぞって祈る、戦の神になった。",
-    "startMs": 63049,
-    "endMs": 68564,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "諏訪の神を祀る神社は、いま全国に約1万社あるという。",
-    "startMs": 69044,
-    "endMs": 73268,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
-    "text": "しかも、同じ国譲りの話を書いた日本書紀には、この神の名前が一度も出てこない。",
-    "startMs": 73748,
-    "endMs": 79807,
-    "timestampMs": null,
-    "confidence": null
-  },
-  {
     "text": "諏訪大社の三つの宮には、神をまつる本殿がない。",
-    "startMs": 80287,
-    "endMs": 83871,
+    "startMs": 500,
+    "endMs": 4084,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "かつて、この神の体とされたのは、幼い男の子だった。",
-    "startMs": 84351,
-    "endMs": 88713,
+    "startMs": 4564,
+    "endMs": 8927,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "そして春の祭りには、75頭分の鹿の頭が供えられたと伝えられる。",
-    "startMs": 89193,
-    "endMs": 94292,
+    "startMs": 9407,
+    "endMs": 14505,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "いったい、諏訪には、何が祀られてきたのか。",
-    "startMs": 94772,
+    "startMs": 14985,
+    "endMs": 18388,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "諏訪大社に祀られる神、建御名方神。",
+    "startMs": 18868,
+    "endMs": 22089,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "1300年前の古事記には、この神が、戦いに負けて逃げてきた神として書かれている。",
+    "startMs": 22569,
+    "endMs": 28553,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "出雲の国譲りで、天の神の使いに力比べを挑み、投げ飛ばされ、諏訪の湖まで追いつめられて、命ごいをした神だ。",
+    "startMs": 29033,
+    "endMs": 37993,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "ところが、その負けた神が、のちに武士たちがこぞって祈る、戦の神になった。",
+    "startMs": 38473,
+    "endMs": 43988,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "諏訪の神を祀る神社は、いま全国に約1万社あるという。",
+    "startMs": 44468,
+    "endMs": 48692,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "しかも、同じ国譲りの話を書いた日本書紀には、この神の名前が一度も出てこない。",
+    "startMs": 49172,
+    "endMs": 55231,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "2026年2月4日、立春の朝。長野県、諏訪湖。",
+    "startMs": 55711,
+    "endMs": 60831,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "湖のほとりに立った神社の宮司が、静かに告げた。",
+    "startMs": 61311,
+    "endMs": 64927,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "今年も、御神渡りは現れなかった。",
+    "startMs": 65407,
+    "endMs": 68095,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "御神渡り。真冬の諏訪湖に張った氷が、ごう音とともに裂けてせり上がり、湖を横切る氷の道になる。",
+    "startMs": 68575,
+    "endMs": 76180,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "それは、湖の南に祀られた男の神が、北に祀られた女の神のもとへ通った跡だと、言い伝えられてきた。",
+    "startMs": 76660,
+    "endMs": 84703,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "その道が現れない冬が、これで8季続いた。室町時代の記録に残る、最も長い記録に並んだのだ。",
+    "startMs": 85183,
+    "endMs": 92681,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "では、湖を渡れなくなった、その男の神とは、何者なのか。",
+    "startMs": 93161,
     "endMs": 98175,
     "timestampMs": null,
     "confidence": null

@@ -33,7 +33,7 @@ export const Clue22Truck = () => {
 				<Stage>
 					<Land sky='overcast' mtns={[{y: 520, amp: 140, seed: 'mb'}]} river bridge truck={{y: 640}} rain move='left' />
 				</Stage>
-				<Emphasis text={"[宮川]の橋の上で"} variant="band" />
+				<Emphasis text={"[宮川]の橋の上で"} variant="stamp" />
 			</Beat>
 			<Beat name="クレーン2台" captions={c} from={5} to={5}>
 				<Stage>
@@ -52,7 +52,7 @@ export const Clue22Truck = () => {
 				<Stage>
 					<Land sky='morning' clouds={2} mtns={[{y: 440, amp: 160, seed: 'yf', snow: true}]} forest={{y: 1080, n: 34, size: 520}} fog birds={4} move='up' />
 				</Stage>
-				<Emphasis text={"これまでにない[動き]"} variant="stamp" />
+				<Emphasis text={"これまでにない[動き]"} variant="type" />
 			</Beat>
 		</SceneFrame>
 	);

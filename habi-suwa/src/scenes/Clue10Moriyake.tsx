@@ -38,7 +38,7 @@ export const Clue10Moriyake = () => {
 			</Beat>
 			<Beat name="鉄鐸" captions={c} from={7} to={7}>
 				<Photo id="c10-sanagi-bells" move="left" />
-				<Emphasis text={"[鉄鐸]"} variant="type" />
+				<Emphasis text={"[鉄鐸]"} variant="slide" />
 			</Beat>
 			<Beat name="1618点の古文書" captions={c} from={8} to={9}>
 				<Stage>
@@ -52,7 +52,7 @@ export const Clue10Moriyake = () => {
 				<Stage>
 					<Land sky='dawn' sun={[700, 340]} clouds={7} mtns={[{y: 470, amp: 120, seed: 'kc', snow: true}, {y: 900, amp: 90, seed: 'kc2'}]} fog forest={{y: 1050, n: 18, size: 220}} move='left' />
 				</Stage>
-				<Emphasis text={"まつってきた[神]は？"} variant="slide" />
+				<Emphasis text={"まつってきた[神]は？"} variant="band" />
 			</Beat>
 		</SceneFrame>
 	);

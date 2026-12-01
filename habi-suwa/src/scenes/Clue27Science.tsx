@@ -39,7 +39,7 @@ export const Clue27Science = () => {
 				<Stage>
 					<Land sky='overcast' forest={{y: 600, n: 60, size: 120, color: '#2e3644'}} lake={{top: 610, frozen: true}} figs={[{kind: 'person', x: 700, y: 900, s: 0.3}, {kind: 'person', x: 820, y: 910, s: 0.32}, {kind: 'person', x: 1300, y: 950, s: 0.36}]} snow={40} caption='フィンランド・トルネ川' move='right' />
 				</Stage>
-				<Emphasis text={"[分かった]ことは"} variant="slide" />
+				<Emphasis text={"[分かった]ことは"} variant="band" />
 			</Beat>
 			<Beat name="10年ごとの、凍る日の遅れ" captions={c} from={6} to={7}>
 				<Stage>
@@ -55,7 +55,7 @@ export const Clue27Science = () => {
 				<Stage>
 					<Land sky='day' clouds={5} forest={{y: 620, n: 56, size: 130, color: '#2f5244'}} lake={{top: 630}} town={{y: 622, x0: 1200, x1: 1800}} caption='トルネ川' move='left' />
 				</Stage>
-				<Emphasis text={"[産業革命]のあと"} variant="band" />
+				<Emphasis text={"[産業革命]のあと"} variant="stamp" />
 			</Beat>
 			<Beat name="572年のあいだに" captions={c} from={11} to={11}>
 				<Stage>
@@ -79,7 +79,7 @@ export const Clue27Science = () => {
 				<Stage>
 					<Land sky='dusk' mtns={[{y: 480, amp: 200, seed: 'td', snow: true}, {y: 620, amp: 90, seed: 'td2'}]} lake={{top: 660}} town={{y: 662, x0: 0, x1: 1920, lights: true}} move='out' />
 				</Stage>
-				<Emphasis text={"神が渡る湖は\n[どう]生まれたのか"} variant="stamp" />
+				<Emphasis text={"神が渡る湖は\n[どう]生まれたのか"} variant="type" />
 			</Beat>
 		</SceneFrame>
 	);

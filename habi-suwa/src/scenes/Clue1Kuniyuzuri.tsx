@@ -23,7 +23,7 @@ export const Clue1Kuniyuzuri = () => {
 			</Beat>
 			<Beat name="国譲り" captions={c} from={1} to={1}>
 				<Photo id="c01-izumo-honden" move="in" />
-				<Emphasis text={"[国譲り]"} variant="band" />
+				<Emphasis text={"[国譲り]"} variant="stamp" />
 			</Beat>
 			<Beat name="天の神々の求め" captions={c} from={2} to={2}>
 				<Stage>
@@ -57,7 +57,7 @@ export const Clue1Kuniyuzuri = () => {
 				<Stage>
 					<Land sky='day' clouds={5} mtns={[{y: 470, amp: 160, seed: 'am'}, {y: 540, amp: 60, seed: 'am2', n: 24}]} lake={{top: 560}} forest={{y: 1080, n: 22, size: 300, x0: -100, x1: 700}} birds={3} move='right' />
 				</Stage>
-				<Emphasis text={"[すわの海]とは"} variant="stamp" />
+				<Emphasis text={"[すわの海]とは"} variant="type" />
 			</Beat>
 			<Beat name="判決" captions={c} from={13} to={15}>
 				<GavelVerdict verdict="correct" strikeAt={captionFrame(c, 13, 14, fps)} />
@@ -66,7 +66,7 @@ export const Clue1Kuniyuzuri = () => {
 				<Stage>
 					<Land sky='sunset' sun={[1100, 610]} clouds={4} mtns={[{y: 620, amp: 70, seed: 'ib', n: 8}]} lake={{top: 640}} torii={{x: 1480, y: 760, s: 0.42}} shore='full' move='left' />
 				</Stage>
-				<Emphasis text={"もう一つの[歴史書]は？"} variant="type" />
+				<Emphasis text={"もう一つの[歴史書]は？"} variant="slide" />
 			</Beat>
 		</SceneFrame>
 	);

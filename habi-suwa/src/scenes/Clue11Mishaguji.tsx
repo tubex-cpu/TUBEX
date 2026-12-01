@@ -24,7 +24,7 @@ export const Clue11Mishaguji = () => {
 			</Beat>
 			<Beat name="冬の御室" captions={c} from={2} to={2}>
 				<Photo id="c11-mimurosha" move="left" />
-				<Emphasis text={"冬の[御室]"} variant="band" />
+				<Emphasis text={"冬の[御室]"} variant="stamp" />
 			</Beat>
 			<Beat name="1910年 石神問答" captions={c} from={3} to={4}>
 				<Photo id="c11-yanagita" move="out" />

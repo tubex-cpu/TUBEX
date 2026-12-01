@@ -22,7 +22,7 @@ export const Clue8Ohori = () => {
 			</Beat>
 			<Beat name="古代から江戸の終わりまで" captions={c} from={2} to={2}>
 				<Photo id="c08-ohouri-graves" move="in" />
-				<Emphasis text={"[古代]から江戸の終わりまで"} variant="stamp" />
+				<Emphasis text={"[古代]から江戸の終わりまで"} variant="type" />
 			</Beat>
 			<Beat name="神の体とされたのは" captions={c} from={3} to={3}>
 				<Stage>
@@ -36,7 +36,7 @@ export const Clue8Ohori = () => {
 			</Beat>
 			<Beat name="神殿と呼ばれた住まい" captions={c} from={6} to={7}>
 				<Photo id="c08-godono-site" move="out" />
-				<Emphasis text={"[神殿]と呼ばれた住まい"} variant="type" />
+				<Emphasis text={"[神殿]と呼ばれた住まい"} variant="slide" />
 			</Beat>
 			<Beat name="残された屋敷" captions={c} from={8} to={9}>
 				<Stage>
@@ -48,7 +48,7 @@ export const Clue8Ohori = () => {
 			</Beat>
 			<Beat name="その前の諏訪に、神は？" captions={c} from={13}>
 				<Photo id="c09-engi-emaki" move="right" />
-				<Emphasis text={"その前の諏訪に、[神]は？"} variant="slide" />
+				<Emphasis text={"その前の諏訪に、[神]は？"} variant="band" />
 			</Beat>
 		</SceneFrame>
 	);

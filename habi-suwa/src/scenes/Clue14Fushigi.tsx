@@ -38,7 +38,7 @@ export const Clue14Fushigi = () => {
 				<Stage>
 					<Land sky='night' moon={[600, 160]} stars mtns={[{y: 640, amp: 100, seed: 'kp'}]} lake={{top: 760}} forest={{y: 770, n: 30, size: 240}} torii={{x: 1400, y: 980, s: 0.5}} figs={[{kind: 'priest', x: 700, y: 1010, s: 0.45}]} shore='full' move='in' />
 				</Stage>
-				<Emphasis text={"元日の朝、[遠州の池]に？"} variant="stamp" />
+				<Emphasis text={"元日の朝、[遠州の池]に？"} variant="type" />
 			</Beat>
 			<Beat name="これで、七つ" captions={c} from={5} to={5}>
 				<Stage>
@@ -55,7 +55,7 @@ export const Clue14Fushigi = () => {
 			</Beat>
 			<Beat name="人間も、いけにえに？" captions={c} from={10}>
 				<Photo id="c15-maemiya-sacred-site" move="up" />
-				<Emphasis text={"[人間]も、いけにえに？"} variant="type" />
+				<Emphasis text={"[人間]も、いけにえに？"} variant="slide" />
 			</Beat>
 		</SceneFrame>
 	);

@@ -37,13 +37,13 @@ export const Clue26Akenoumi = () => {
 			</Beat>
 			<Beat name="八剱神社の判定" captions={c} from={5} to={6}>
 				<Photo id="open-yatsurugi" move="left" />
-				<Emphasis text={"[八剱神社]の判定"} variant="band" />
+				<Emphasis text={"[八剱神社]の判定"} variant="stamp" />
 			</Beat>
 			<Beat name="最後に現れたのは" captions={c} from={7} to={8}>
 				<Stage>
 					<Land sky='morning' clouds={3} mtns={[{y: 520, amp: 150, seed: 'o2', snow: true}]} lake={{top: 560, frozen: true, ridge: 'line', path: 7}} figs={[{kind: 'priest', x: 820, y: 900, s: 0.36}, {kind: 'priest', x: 940, y: 905, s: 0.36}, {kind: 'person', x: 1100, y: 910, s: 0.3}, {kind: 'person', x: 1180, y: 912, s: 0.3}]} move='in' />
 				</Stage>
-				<Emphasis text={"[最後]に現れたのは"} variant="stamp" />
+				<Emphasis text={"[最後]に現れたのは"} variant="type" />
 			</Beat>
 			<Beat name="2026年の明けの海" captions={c} from={9} to={9}>
 				<Stage>
@@ -62,7 +62,7 @@ export const Clue26Akenoumi = () => {
 				<Stage>
 					<IceRidgeRise sky='night' seed='thin' faint />
 				</Stage>
-				<Emphasis text={"[科学]は、どう読み解いたのか"} variant="type" />
+				<Emphasis text={"[科学]は、どう読み解いたのか"} variant="slide" />
 			</Beat>
 		</SceneFrame>
 	);

@@ -62,7 +62,7 @@ export const Clue12Jomon = () => {
 				<Stage>
 					<Land sky='sunset' sun={[1500, 330]} mtns={[{y: 560, amp: 260, seed: 'yd', snow: true}]} fields deer={[[1450, 990, 0.7], [1620, 1000, 0.55]]} move='left' />
 				</Stage>
-				<Emphasis text={"[どんな]祭りが？"} variant="stamp" />
+				<Emphasis text={"[どんな]祭りが？"} variant="type" />
 			</Beat>
 		</SceneFrame>
 	);

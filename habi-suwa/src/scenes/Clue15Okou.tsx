@@ -22,7 +22,7 @@ export const Clue15Okou = () => {
 			</Beat>
 			<Beat name="御贄柱" captions={c} from={2} to={2}>
 				<Photo id="c15-onie-pillar" move="left" />
-				<Emphasis text={"[御贄柱]"} variant="slide" />
+				<Emphasis text={"[御贄柱]"} variant="band" />
 			</Beat>
 			<Beat name="伝わってきた話" captions={c} from={3} to={4}>
 				<Stage>
@@ -49,7 +49,7 @@ export const Clue15Okou = () => {
 			</Beat>
 			<Beat name="神は、何を許したのか" captions={c} from={13}>
 				<Photo id="c16-jigoku-zoshi" move="out" />
-				<Emphasis text={"神は、[何]を許したのか"} variant="band" />
+				<Emphasis text={"神は、[何]を許したのか"} variant="stamp" />
 			</Beat>
 		</SceneFrame>
 	);

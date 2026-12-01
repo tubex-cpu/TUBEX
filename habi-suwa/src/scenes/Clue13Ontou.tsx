@@ -23,7 +23,7 @@ export const Clue13Ontou = () => {
 			</Beat>
 			<Beat name="1784年 菅江真澄" captions={c} from={4} to={6}>
 				<Photo id="c13-sugae-ontosai" move="left" />
-				<Emphasis text={"[1784年] 菅江真澄"} variant="type" />
+				<Emphasis text={"[1784年] 菅江真澄"} variant="slide" />
 			</Beat>
 			<Beat name="中世の記録にも" captions={c} from={7} to={7}>
 				<Stage>
@@ -37,14 +37,14 @@ export const Clue13Ontou = () => {
 			</Beat>
 			<Beat name="御頭祭の復元展示" captions={c} from={9} to={11}>
 				<Photo id="c13-ontosai-diorama" move="out" />
-				<Emphasis text={"御頭祭の[復元展示]"} variant="slide" />
+				<Emphasis text={"御頭祭の[復元展示]"} variant="band" />
 			</Beat>
 			<Beat name="判決" captions={c} from={12} to={14}>
 				<GavelVerdict verdict="correct" strikeAt={captionFrame(c, 12, 13, fps)} />
 			</Beat>
 			<Beat name="ほかにも、不思議な話が" captions={c} from={15}>
 				<Photo id="c14-frog" move="right" />
-				<Emphasis text={"ほかにも、[不思議]な話が"} variant="band" />
+				<Emphasis text={"ほかにも、[不思議]な話が"} variant="stamp" />
 			</Beat>
 		</SceneFrame>
 	);
