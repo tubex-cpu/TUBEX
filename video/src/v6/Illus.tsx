@@ -3,9 +3,10 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {NANKAI} from './illusNankai';
 import {FUJI} from './illusFuji';
+import {FUJI_MAP} from './mapFuji';
 
 export type IllusProps = {id: string; frames: number};
-export const ILLUS: Record<string, React.FC> = {...NANKAI, ...FUJI};
+export const ILLUS: Record<string, React.FC> = {...NANKAI, ...FUJI, ...FUJI_MAP};
 
 export const Illus: React.FC<IllusProps> = ({id}) => {
   const C = ILLUS[id];

@@ -292,7 +292,8 @@ def fBikeFall(n):  # 歩道では、靴が泥に沈み、自転車が滑って�
     rider = crowd_person((0, 0.0, 0.5), rnd, rot_z=-math.pi / 2, name='rider'); rider.parent = pv
     pv.keyframe_insert('location', frame=1); pv.location.x = 6; pv.keyframe_insert('location', frame=int(n * 0.45)); linear(pv, 'location')
     tip(pv, int(n * 0.45), axis=0, ang=-0.5, dur=10)
-    C(n, ((0, -8, 1.4), (4, -1.5, 0.6)), ((0.4, -7.6, 1.4), (5, -1.5, 0.6)), lens=30)
+    # 2026-12-01 社長「画面に何も出ずにバグっている」：カメラ (0,-8) が家（y=-9.5）の中だった → 道の上（家の手前）へ
+    C(n, ((-3.5, -3.0, 1.5), (4, -1.5, 0.5)), ((-3.0, -2.9, 1.5), (5, -1.5, 0.5)), lens=30)
     return NB('city', crash=[(int(n * 0.45) + 8, 0.15)])
 
 
