@@ -1,4 +1,4 @@
-# 01 リサーチ：hakusho-001-happy-marriage-affair（幸せな結婚をしている男が、なぜ不倫に惹かれるのか）
+# 01 リサーチ：rikutsu-001-happy-marriage-affair（幸せな結婚をしている男が、なぜ不倫に惹かれるのか）
 
 - 2026-12-01 Claude。**すべて⚠**：論文の本文はこのセッションから開けない（Springer・Psychology Today など出版社のサイトが DNS で遮断）。Web 検索の要約・二次資料で確認した段階。公開前に本文と照合する
 | # | 事実 | 出典 | 状態 |

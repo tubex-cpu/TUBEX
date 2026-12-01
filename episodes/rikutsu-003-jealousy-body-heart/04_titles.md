@@ -1,4 +1,4 @@
-# タイトル：hakusho-003-jealousy-body-heart
+# タイトル：rikutsu-003-jealousy-body-heart
 
 ## 3組（2026-12-01）
 | 組 | 訴求 | サムネのコピー | タイトル | 本編の回収 |

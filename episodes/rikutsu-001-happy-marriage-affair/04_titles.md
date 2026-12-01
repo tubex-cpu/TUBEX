@@ -1,4 +1,4 @@
-# タイトル：hakusho-001-happy-marriage-affair
+# タイトル：rikutsu-001-happy-marriage-affair
 
 ## 3組（2026-12-01）
 企画の全容は `03_plan.md`。各組でコピーとタイトルに同じ語を使わない

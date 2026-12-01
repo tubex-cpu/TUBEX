@@ -1,13 +1,13 @@
-# STATUS：hakusho-001-happy-marriage-affair
+# STATUS：rikutsu-002-nine-enders
 
-- チャンネル：男の恋愛白書（`channels/new-romance/`）。仮題：幸せな結婚をしている男が、なぜ不倫に惹かれるのか
-- 経緯：`channels/new-romance/03_name_and_first_plans.md` の企画2。社長「企画2採用」2026-12-01＝ゲートA 承認（企画の方向）
+- チャンネル：理屈でする恋（`channels/new-romance/`）。仮題：39歳・49歳の男は、なぜ不倫サイトに多いのか
+- 経緯：`channels/new-romance/03_name_and_first_plans.md` の案4。社長「案4、6採用 他は保留」＝ゲートA 承認（企画の方向）
 - 扱う範囲：`channels/new-romance/CHANNEL.md`「扱う・扱わない」（お金の話・だます手口・操作の手口・露骨な描写は扱わない）
 
 | 工程 | 状態 | 成果物 |
 |---|---|---|
 | 競合調査 | 手元のデータで作成（2026-12-01）。API の検索は上限のため未実施で、戻ったら追加 | `02_competitors.md` |
-| リサーチ | 作成（2026-12-01）。すべて⚠（論文の本文は出版社のサイトが遮断され未読）。男性56%・女性34%は二次情報で、照合できるまで使わない | `01_research.md` |
+| リサーチ | 作成（2026-12-01）。すべて⚠（PNAS の本文は未読）。反論の研究（Kühne ほか 2015）があり、両論で構成 | `01_research.md` |
 | 企画書 | 作成（2026-12-01、社長「API復帰を待たずに、リサーチ、企画書制作を進めて」）。社長の確認待ち | `03_plan.md`、`04_titles.md` |
 | 台本 | 未着手 | `05_script.md` |
 | 動画・サムネ | 未着手 | — |

@@ -94,7 +94,7 @@
 
 ## 社長の決定（2026-12-01、追加案）
 - 社長「案4、6採用 他は保留」
-- 採用：案4（`episodes/hakusho-002-nine-enders/`）、案6（`episodes/hakusho-003-jealousy-body-heart/`）。企画2は `episodes/hakusho-001-happy-marriage-affair/`
+- 採用：案4（`episodes/rikutsu-002-nine-enders/`）、案6（`episodes/rikutsu-003-jealousy-body-heart/`）。企画2は `episodes/rikutsu-001-happy-marriage-affair/`
 - 保留：企画1・企画3・案5・案7
 
 ## 5. チャンネル名の再考（2026-12-01、社長「その前にチャンネル名を再考したい」）
@@ -185,3 +185,7 @@
 | 6 | **理屈で解く恋** | 研究で解く中身がいちばん伝わる | 硬い |
 | 7 | **恋を理屈で** | 余白を残した言い方（5字） | 何をするのかが曖昧 |
 - ハンドルは 2026-12-01 に YouTube API で検索し、7案とも既存チャンネルは見つからなかった
+
+## チャンネル名の決定（2026-12-01）
+- 社長「理屈でする恋で決定」。正式名＝**理屈でする恋**、ハンドル案 @理屈でする恋
+- エピソード ID を rikutsu-001〜003 に変更

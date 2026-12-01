@@ -1,6 +1,6 @@
-# 企画書：hakusho-001-happy-marriage-affair
+# 企画書：rikutsu-001-happy-marriage-affair
 
-- チャンネル：男の恋愛白書（`channels/new-romance/`）。ゲートA：社長「企画2採用」（2026-12-01）
+- チャンネル：理屈でする恋（`channels/new-romance/`）。ゲートA：社長「企画2採用」（2026-12-01）
 - 尺の目安：20分前後（競合の長尺は19〜43分）
 - **事実の状態**：すべて⚠（`01_research.md`）。R06（男性56%・女性34%）は二次情報で、本文で確かめるまで使わない。確かめられないときの構成も下に書く
 
