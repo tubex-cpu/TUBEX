@@ -1,5 +1,5 @@
 import type {Caption} from '@remotion/captions';
-import type React from 'react';
+import React, {useContext} from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
 import {BeatLength} from './Cinema';
 
@@ -58,3 +58,21 @@ export const Beat: React.FC<Props> = ({name, captions, from, to, children}) => {
 // 字幕番号の開始フレーム（Beat内のローカル時間で使う）
 export const captionFrame = (captions: Caption[], from: number, index: number, fps: number) =>
 	Math.round(((captions[index].startMs - captions[from].startMs) / 1000) * fps) + 6;
+
+// 1つのビートの中で、画を数秒ごとに切り替える（1カット8秒まで。同じ画を10秒以上続けない）
+export const Shots: React.FC<{readonly children: React.ReactNode[]}> = ({children}) => {
+	const len = useContext(BeatLength) ?? 1;
+	const n = children.length;
+	const each = len / n;
+	return (
+		<>
+			{children.map((ch, i) => (
+				<Sequence key={i} from={Math.round(i * each)} durationInFrames={Math.round(each + (i < n - 1 ? FADE : 0))} layout="none">
+					<BeatLength.Provider value={Math.round(each + FADE)}>
+						<BeatFade duration={Math.round(each + (i < n - 1 ? FADE : 0))}>{ch}</BeatFade>
+					</BeatLength.Provider>
+				</Sequence>
+			))}
+		</>
+	);
+};
