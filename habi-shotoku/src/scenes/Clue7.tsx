@@ -11,7 +11,7 @@ export const Clue7 = () => (
 	<SceneFrame captions={c} voice="Clue7" label="第7の手がかり" title="聖徳太子は、一度に10人の話を聞き分けた？">
 			<Beat name="聖徳太子といえば、一度に10人の" captions={c} from={0} startMs={0} endMs={6227}>
 				<TenVoices />
-				<Emphasis text={"一度に[10人]"} variant="band" />
+				<Emphasis text={"一度に[10人]"} variant="type" />
 			</Beat>
 			<Beat name="この話は、日本書紀にたしかに書か" captions={c} from={0} startMs={6227} endMs={9939}>
 				<InkWord word={"日本書紀に、たしかに"} />

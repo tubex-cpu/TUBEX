@@ -34,7 +34,7 @@ export const Clue19 = () => (
 			</Beat>
 			<Beat name="そして、斑鳩の寺に戻り、一族とと" captions={c} from={0} startMs={36329} endMs={42270}>
 				<Photo id="saiin-2" move="in" />
-				<Emphasis text={"[一族]とともに"} variant="stamp" />
+				<Emphasis text={"[一族]とともに"} variant="slide" />
 			</Beat>
 			<Beat name="こうして、太子の一族、上宮王家は" captions={c} from={0} startMs={42270} endMs={50451}>
 				<Shots>

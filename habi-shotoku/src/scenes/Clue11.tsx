@@ -22,7 +22,7 @@ export const Clue11 = () => (
 			</Beat>
 			<Beat name="第一条は、人々が和らぎ、争わない" captions={c} from={0} startMs={13353} endMs={20126}>
 				<SeventeenArticles />
-				<Emphasis text={"[争わない]ことを、何より"} variant="band" />
+				<Emphasis text={"[争わない]ことを、何より"} variant="type" />
 			</Beat>
 			<Beat name="第二条は、あつく三宝を敬え。三宝" captions={c} from={0} startMs={20126} endMs={27689}>
 				<Quote src={"十七条憲法 第二条"} text={"篤く三宝を敬へ／三宝とは仏法僧なり"} />

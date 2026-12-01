@@ -21,7 +21,7 @@ export const Clue23 = () => (
 					<Photo id="kondo-1949" move="in" />
 					<YearMark year={1949} text={"1月26日の朝、金堂から火"} from={1940} />
 				</Shots>
-				<Emphasis text={"壁画の[大半]が焼けた"} variant="stamp" />
+				<Emphasis text={"壁画の[大半]が焼けた"} variant="slide" />
 			</Beat>
 			<Beat name="翌1950年、文化財保護法がつく" captions={c} from={0} startMs={22825} endMs={33801}>
 				<Shots>
@@ -34,25 +34,25 @@ export const Clue23 = () => (
 					<Photo id="mural6-after" move="in" />
 					<Photo id="mural-wada" move="in" />
 				</Shots>
-				<Emphasis text={"焼けた壁画は[捨てられなかった]"} variant="type" />
+				<Emphasis text={"焼けた壁画は[捨てられなかった]"} variant="band" />
 			</Beat>
 			<Beat name="そして2026年7月。焼ける前の" captions={c} from={0} startMs={45630} endMs={51571}>
 				<MuralColor />
-				<Emphasis text={"[2026年]、色がよみがえる"} variant="slide" />
+				<Emphasis text={"[2026年]、色がよみがえる"} variant="stamp" />
 			</Beat>
 			<Beat name="手がかりは、火事の14年前、19" captions={c} from={0} startMs={51571} endMs={60137}>
 				<Shots>
 					<GlassPlateCamera />
 					<YearMark year={1935} text={"便利堂が、ガラス原板に撮影"} from={1930} />
 				</Shots>
-				<Emphasis text={"[1935年]のガラス写真"} variant="band" />
+				<Emphasis text={"[1935年]のガラス写真"} variant="type" />
 			</Beat>
 			<Beat name="壁画を実物と同じ大きさで写した白" captions={c} from={0} startMs={60137} endMs={73118}>
 				<Shots>
 					<Photo id="mural6-top" move="in" />
 					<Photo id="mural-apsara" move="in" />
 				</Shots>
-				<Emphasis text={"[白黒]と[色]のガラス原板"} variant="stamp" />
+				<Emphasis text={"[白黒]と[色]のガラス原板"} variant="slide" />
 			</Beat>
 			<Beat name="画像は、およそ8億画素。もとにな" captions={c} from={0} startMs={73118} endMs={80627}>
 				<NumberShot to={8} unit={"億画素"} caption={"よみがえった画像"} />

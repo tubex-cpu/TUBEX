@@ -13,7 +13,7 @@ export const Clue3 = () => (
 			<Beat name="法隆寺は、救世観音を、聖徳太子と" captions={c} from={0} startMs={0} endMs={8499}>
 				<Shots>
 					<Photo id="guze-1900" move="up" />
-					<Photo id="guze-1900" move="in" crop={[50, 25, 1.8]} />
+					<Photo id="guze-1900" move="in" crop={[45, 12, 1.25]} />
 				</Shots>
 			</Beat>
 			<Beat name="高さ、およそ179センチ。飛鳥時" captions={c} from={0} startMs={8499} endMs={15198}>
@@ -27,7 +27,7 @@ export const Clue3 = () => (
 					<Photo id="shaka-inscription" move="in" />
 					<NumberShot to={196} unit={"字"} caption={"光背に刻まれた文字"} />
 				</Shots>
-				<Emphasis text={"光背に刻まれた[196字]"} variant="stamp" />
+				<Emphasis text={"光背に刻まれた[196字]"} variant="band" />
 			</Beat>
 			<Beat name="そこには、太子が病に倒れたとき、" captions={c} from={0} startMs={26985} endMs={36521}>
 				<Shots>
@@ -37,10 +37,10 @@ export const Clue3 = () => (
 			</Beat>
 			<Beat name="太子の背丈を写した仏が、法隆寺に" captions={c} from={0} startMs={36521} endMs={41406}>
 				<HeightCompare />
-				<Emphasis text={"太子の背丈の仏が\n[二つ]"} variant="type" />
+				<Emphasis text={"太子の背丈の仏が\n[二つ]"} variant="stamp" />
 			</Beat>
 			<Beat name="だが、救世観音が太子の背丈を写し" captions={c} from={0} startMs={41406} endMs={48478}>
-				<Photo id="guze-1900" move="out" crop={[50, 60, 1.5]} />
+				<Photo id="guze-1900" move="out" crop={[45, 50, 1.15]} />
 			</Beat>
 			<Beat name="太子を救世観音の生まれ変わりとす" captions={c} from={0} startMs={48478} endMs={61747}>
 				<Shots>
@@ -55,7 +55,7 @@ export const Clue3 = () => (
 				<JudgeTalk shot="court-verdict" framing="right" verdict="insufficient" />
 			</Beat>
 			<Beat name="では、太子の姿として伝わる仏を、" captions={c} from={0} startMs={73353} endMs={80566}>
-				<Photo id="guze-1900" move="in" crop={[50, 18, 2.4]} />
+				<Photo id="guze-1900" move="in" crop={[40, 30, 1.15]} />
 			</Beat>
 	</SceneFrame>
 );

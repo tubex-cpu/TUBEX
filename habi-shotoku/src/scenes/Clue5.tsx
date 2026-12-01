@@ -18,7 +18,7 @@ export const Clue5 = () => (
 			</Beat>
 			<Beat name="だが、生きていたころに、聖徳太子" captions={c} from={0} startMs={8478} endMs={14707}>
 				<NameTimeline />
-				<Emphasis text={"[聖徳太子]の名は、いつから？"} variant="stamp" />
+				<Emphasis text={"[聖徳太子]の名は、いつから？"} variant="slide" />
 			</Beat>
 			<Beat name="720年にまとめられた国の歴史書" captions={c} from={0} startMs={14707} endMs={25833}>
 				<Shots>
@@ -37,7 +37,7 @@ export const Clue5 = () => (
 					<Photo id="hokkiji-to" move="up" />
 					<Quote src={"法起寺の塔の銘"} text={"上宮太子聖徳皇"} tone="gold" />
 				</Shots>
-				<Emphasis text={"[706年]の銘文"} variant="type" />
+				<Emphasis text={"[706年]の銘文"} variant="band" />
 			</Beat>
 			<Beat name="この銘文は、実物は残っていないが" captions={c} from={0} startMs={46835} endMs={56798}>
 				<Shots>

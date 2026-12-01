@@ -12,7 +12,7 @@ export const RootsStory = () => (
 	<SceneFrame captions={c} voice="RootsStory">
 			<Beat name="では、手がかりをつないで、聖徳太" captions={c} from={0} startMs={0} endMs={5641}>
 				<Photo id="nandaimon" move="in" />
-				<Emphasis text={"[手がかり]をつなぐ"} variant="type" />
+				<Emphasis text={"[手がかり]をつなぐ"} variant="band" />
 			</Beat>
 			<Beat name="574年。厩戸という名の皇子が生" captions={c} from={0} startMs={5641} endMs={14014}>
 				<Shots>
@@ -25,7 +25,7 @@ export const RootsStory = () => (
 					<Photo id="asukadera-2" move="in" />
 					<ReliefMap view="eastasia" pins={[{at: P.ikaruga, name: "斑鳩", big: true, t: 12}, {at: P.choan, name: "隋", t: 26}]} lines={[{pts: [P.ikaruga, P.choan], t: 20, arrow: true}]} />
 				</Shots>
-				<Emphasis text={"[仏教]の国づくり"} variant="slide" />
+				<Emphasis text={"[仏教]の国づくり"} variant="stamp" />
 			</Beat>
 			<Beat name="だが、隋の記録に残ったのは、皇子" captions={c} from={0} startMs={24830} endMs={32489}>
 				<InkWord word={"多利思北孤"} sub={"隋の記録に残った、男の王の名"} hue="#ff9b5e" />
@@ -41,14 +41,14 @@ export const RootsStory = () => (
 			</Beat>
 			<Beat name="寺は、別の場所に建て直された。そ" captions={c} from={0} startMs={50345} endMs={58249}>
 				<Photo id="kondo-to" move="in" />
-				<Emphasis text={"塔の中心に\n[太子の時代の木]"} variant="band" />
+				<Emphasis text={"塔の中心に\n[太子の時代の木]"} variant="type" />
 			</Beat>
 			<Beat name="皇子が亡くなってから、およそ10" captions={c} from={0} startMs={58249} endMs={69694}>
 				<Shots>
 					<Photo id="tamamushi-interior" move="in" />
 					<Quote src={"日本書紀が描いた皇子"} text={"十人の訴えを聞き分け／未来を知り／聖人を見抜く"} tone="gold" />
 				</Shots>
-				<Emphasis text={"[聖人]として描かれた"} variant="stamp" />
+				<Emphasis text={"[聖人]として描かれた"} variant="slide" />
 			</Beat>
 			<Beat name="そして、聖徳という呼び名が贈られ" captions={c} from={0} startMs={69694} endMs={73086}>
 				<InkWord word={"聖徳"} vertical hue="#f3d58a" />
@@ -58,14 +58,14 @@ export const RootsStory = () => (
 					<Photo id="kurokoma-tanzan" move="in" />
 					<InkWord word={"観音の化身・空飛ぶ馬・予言"} />
 				</Shots>
-				<Emphasis text={"[伝説]が重なる"} variant="type" />
+				<Emphasis text={"[伝説]が重なる"} variant="band" />
 			</Beat>
 			<Beat name="皇子の宮の跡には夢殿が建ち、その" captions={c} from={0} startMs={82281} endMs={90686}>
 				<Shots>
 					<Photo id="yumedono-pano" move="in" />
 					<InkWord word={"布に巻かれて、眠り続けた"} />
 				</Shots>
-				<Emphasis text={"[何百年]も眠り続けた"} variant="slide" />
+				<Emphasis text={"[何百年]も眠り続けた"} variant="stamp" />
 			</Beat>
 			<Beat name="ここまでが、手がかりから言えるこ" captions={c} from={0} startMs={90686} endMs={98739}>
 				<Shots>

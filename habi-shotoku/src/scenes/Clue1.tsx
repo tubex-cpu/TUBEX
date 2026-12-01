@@ -33,10 +33,9 @@ export const Clue1 = () => (
 			</Beat>
 			<Beat name="飛鳥時代、7世紀につくられた、ク" captions={c} from={0} startMs={31155} endMs={42281}>
 				<Shots>
-					<Photo id="guze-ogawa" move="up" crop={[50, 30, 1.7]} />
+					<Photo id="guze-ogawa" move="up" crop={[50, 59, 1.15]} />
 					<Quote src={"寺の伝え"} text={"クスノキの一木から彫り出し／全身に金箔"} tone="gold" />
 				</Shots>
-				<Emphasis text={"高さ[179センチ]"} variant="stamp" />
 			</Beat>
 			<Beat name="国の観光の解説文は、1884年に" captions={c} from={0} startMs={42281} endMs={54505}>
 				<Shots>
@@ -49,14 +48,14 @@ export const Clue1 = () => (
 					<ClothUnwrap reveal={false} />
 					<Quote src={"フェノロサの記録"} text={"500ヤードの／木綿の布"} />
 				</Shots>
-				<Emphasis text={"布の長さ\n[450メートル]"} variant="type" />
+				<Emphasis text={"布の長さ\n[450メートル]"} variant="stamp" />
 			</Beat>
 			<Beat name="布をほどき終えたときのことを、フ" captions={c} from={0} startMs={64169} endMs={74579}>
 				<Shots>
 					<ClothUnwrap />
-					<Photo id="guze-ogawa" move="out" crop={[50, 22, 2.2]} />
+					<Photo id="guze-ogawa" move="out" crop={[50, 75, 1.1]} />
 				</Shots>
-				<Emphasis text={"世界にふたつとない[彫像]"} variant="slide" />
+				<Emphasis text={"世界にふたつとない[彫像]"} variant="type" />
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={74579} endMs={79768}>
 				<GavelVerdict verdict="proven" strikeAt={62} />

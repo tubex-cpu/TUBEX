@@ -36,7 +36,7 @@ export const Intro = () => (
 			<Beat name="飛鳥時代の仏像、救世観音。法隆寺" captions={c} from={0} startMs={40617} endMs={49150}>
 				<Shots>
 					<Photo id="guze-1910-2" move="up" />
-					<Photo id="guze-1910-2" move="in" crop={[50, 18, 2.0]} />
+					<Photo id="guze-1910-2" move="in" crop={[50, 20, 1.15]} />
 				</Shots>
 			</Beat>
 			<Beat name="いま、この仏像は、日本に実在する" captions={c} from={0} startMs={49150} endMs={55838}>
@@ -88,8 +88,8 @@ export const Intro = () => (
 			</Beat>
 			<Beat name="封印された仏と、1万円札の偉人。" captions={c} from={0} startMs={123390} endMs={132166}>
 				<Shots>
-					<Photo id="guze-1910-2" move="out" crop={[50, 12, 2.6]} />
-					<Photo id="toubon-kano" move="in" crop={[50, 28, 1.9]} />
+					<Photo id="guze-1910-2" move="out" crop={[50, 57, 1.1]} />
+					<Photo id="toubon-kano" move="in" crop={[55, 0, 1.2]} />
 				</Shots>
 				<Emphasis text={"[最新の技術]が残した手がかり"} variant="stamp" />
 			</Beat>

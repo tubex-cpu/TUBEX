@@ -37,14 +37,14 @@ export const Clue10 = () => (
 					<DavidCharacters />
 					<Photo id="osake-torii" move="in" />
 				</Shots>
-				<Emphasis text={"ダビデ＝[大闢]？"} variant="type" />
+				<Emphasis text={"ダビデ＝[大闢]？"} variant="band" />
 			</Beat>
 			<Beat name="太秦には、ほかにも不思議なものが" captions={c} from={0} startMs={52425} endMs={63497}>
 				<Shots>
 					<TripleTorii />
 					<Photo id="kaiko-mihashira" move="in" />
 				</Shots>
-				<Emphasis text={"なぜ[三本]なのか"} variant="slide" />
+				<Emphasis text={"なぜ[三本]なのか"} variant="stamp" />
 			</Beat>
 			<Beat name="だが、佐伯の説は、当時の学界から" captions={c} from={0} startMs={63497} endMs={69630}>
 				<InkWord word={"学界は、相手にしなかった"} />

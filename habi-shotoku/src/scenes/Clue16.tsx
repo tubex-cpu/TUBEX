@@ -15,7 +15,7 @@ export const Clue16 = () => (
 					<Photo id="saiin-pano" move="in" />
 					<YearMark year={1993} text={"日本で初めての世界文化遺産"} sub={"姫路城とともに"} from={1980} />
 				</Shots>
-				<Emphasis text={"[世界最古]の木造建築"} variant="stamp" />
+				<Emphasis text={"[世界最古]の木造建築"} variant="slide" />
 			</Beat>
 			<Beat name="金堂の薬師如来像の光背には、推古" captions={c} from={0} startMs={11977} endMs={21267}>
 				<Shots>
@@ -28,7 +28,7 @@ export const Clue16 = () => (
 					<Photo id="shoki-670" move="in" />
 					<YearMark year={670} text={"法隆寺、全焼"} sub={"日本書紀「一屋も余ること無し」"} from={660} />
 				</Shots>
-				<Emphasis text={"[一つの建物]も残らなかった"} variant="type" />
+				<Emphasis text={"[一つの建物]も残らなかった"} variant="band" />
 			</Beat>
 			<Beat name="では、いまの法隆寺は、焼けたあと" captions={c} from={0} startMs={30931} endMs={39550}>
 				<Shots>
@@ -41,18 +41,18 @@ export const Clue16 = () => (
 					<Photo id="wakakusa-1939" move="in" />
 					<Photo id="wakakusa-site" move="in" />
 				</Shots>
-				<Emphasis text={"[1939年]の発掘"} variant="slide" />
+				<Emphasis text={"[1939年]の発掘"} variant="stamp" />
 			</Beat>
 			<Beat name="若草伽藍では、金堂と塔が、南北に" captions={c} from={0} startMs={50323} endMs={62409}>
 				<Shots>
 					<GaranLayouts />
 					<Photo id="wakakusa-shinso" move="in" />
 				</Shots>
-				<Emphasis text={"並び方が[まったく違う]"} variant="band" />
+				<Emphasis text={"並び方が[まったく違う]"} variant="type" />
 			</Beat>
 			<Beat name="2004年には、若草伽藍の跡から" captions={c} from={0} startMs={62409} endMs={70046}>
 				<Photo id="wakakusa-burnt" move="in" />
-				<Emphasis text={"[1000度]を超える熱"} variant="stamp" />
+				<Emphasis text={"[1000度]を超える熱"} variant="slide" />
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={70046} endMs={75437}>
 				<GavelVerdict verdict="refuted" strikeAt={62} />
@@ -62,7 +62,7 @@ export const Clue16 = () => (
 			</Beat>
 			<Beat name="では、建て直された法隆寺には、何" captions={c} from={0} startMs={81225} endMs={87100}>
 				<Photo id="pagoda-wide" move="up" />
-				<Emphasis text={"[何]が使われていたのか"} variant="type" />
+				<Emphasis text={"[何]が使われていたのか"} variant="band" />
 			</Beat>
 	</SceneFrame>
 );

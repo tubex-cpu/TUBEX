@@ -25,21 +25,21 @@ export const Clue13 = () => (
 					<Photo id="iruka-tonomine" move="in" />
 					<Photo id="ishibutai" move="in" />
 				</Shots>
-				<Emphasis text={"[歴史書]を自ら焼いた"} variant="band" />
+				<Emphasis text={"[歴史書]を自ら焼いた"} variant="type" />
 			</Beat>
 			<Beat name="だが、船史恵尺という人物が、焼か" captions={c} from={0} startMs={34238} endMs={43155}>
 				<Shots>
 					<IsshiIncident />
 					<Quote src={"日本書紀"} text={"船史恵尺／焼かるる国記を取りて"} tone="gold" />
 				</Shots>
-				<Emphasis text={"焼かれる[国記]を取り出す"} variant="stamp" />
+				<Emphasis text={"焼かれる[国記]を取り出す"} variant="slide" />
 			</Beat>
 			<Beat name="太子と馬子がまとめた歴史書に、何" captions={c} from={0} startMs={43155} endMs={51774}>
 				<Shots>
 					<Photo id="asukadera" move="in" />
 					<InkWord word={"名前のほかに、何も残っていない"} />
 				</Shots>
-				<Emphasis text={"[何]が書かれていたのか"} variant="type" />
+				<Emphasis text={"[何]が書かれていたのか"} variant="band" />
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={51774} endMs={57432}>
 				<GavelVerdict verdict="insufficient" strikeAt={62} />

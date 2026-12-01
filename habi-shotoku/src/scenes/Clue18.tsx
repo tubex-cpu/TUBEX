@@ -39,18 +39,18 @@ export const Clue18 = () => (
 			</Beat>
 			<Beat name="母、妃、そして太子。わずか2か月" captions={c} from={0} startMs={40766} endMs={48329}>
 				<ThreeDeaths />
-				<Emphasis text={"[2か月]で、3人が"} variant="type" />
+				<Emphasis text={"[2か月]で、3人が"} variant="band" />
 			</Beat>
 			<Beat name="太子が亡くなった日を2月22日と" captions={c} from={0} startMs={48329} endMs={56211}>
 				<Photo id="tenjukoku" move="in" />
-				<Emphasis text={"[天寿国繍帳]"} variant="slide" />
+				<Emphasis text={"[天寿国繍帳]"} variant="stamp" />
 			</Beat>
 			<Beat name="妃の橘大郎女が、太子が生まれ変わ" captions={c} from={0} startMs={56211} endMs={66921}>
 				<Shots>
 					<Photo id="chuguji" move="in" />
 					<Photo id="tenjukoku-man" move="in" />
 				</Shots>
-				<Emphasis text={"[推古天皇]に願い出た"} variant="band" />
+				<Emphasis text={"[推古天皇]に願い出た"} variant="type" />
 			</Beat>
 			<Beat name="その銘文には、太子が残した言葉も" captions={c} from={0} startMs={66921} endMs={77385}>
 				<Shots>

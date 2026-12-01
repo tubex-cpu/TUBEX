@@ -15,7 +15,7 @@ export const Clue15 = () => (
 					<BanknoteCount />
 					<YearMark year={1930} text={"初めて、お札の顔に"} from={1900} />
 				</Shots>
-				<Emphasis text={"お札に[7回]"} variant="slide" />
+				<Emphasis text={"お札に[7回]"} variant="stamp" />
 			</Beat>
 			<Beat name="そのもとになったのは、唐本御影と" captions={c} from={0} startMs={12361} endMs={21246}>
 				<Shots>
@@ -40,7 +40,7 @@ export const Clue15 = () => (
 			</Beat>
 			<Beat name="だがその後、この文字は、布に織り" captions={c} from={0} startMs={56467} endMs={63646}>
 				<Photo id="toubon-miei" move="in" crop={[60, 85, 3.0]} />
-				<Emphasis text={"[康]の字の、銀の糸"} variant="band" />
+				<Emphasis text={"[康]の字の、銀の糸"} variant="type" />
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={63646} endMs={69304}>
 				<GavelVerdict verdict="insufficient" strikeAt={62} />

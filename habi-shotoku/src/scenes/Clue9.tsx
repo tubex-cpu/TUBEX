@@ -27,7 +27,7 @@ export const Clue9 = () => (
 			</Beat>
 			<Beat name="翌日、使いを見に行かせると、男は" captions={c} from={0} startMs={22441} endMs={30195}>
 				<EmptyTomb phase="tomb" />
-				<Emphasis text={"翌日、男は[死んでいた]"} variant="stamp" />
+				<Emphasis text={"翌日、男は[死んでいた]"} variant="slide" />
 			</Beat>
 			<Beat name="数日後、太子は、こう言った。あれ" captions={c} from={0} startMs={30195} endMs={38867}>
 				<Shots>
@@ -67,7 +67,7 @@ export const Clue9 = () => (
 			</Beat>
 			<Deliberation captions={c} speakers={captionSpeakers.Clue9} from={14} to={17} card={verdictCards.Clue9[0]} seats={{A: 4, B: 1}} />
 			<Beat name="仙人か。達磨か。それとも、海の向" captions={c} from={0} startMs={134450} endMs={140445}>
-				<Photo id="daruma-togan" move="out" crop={[50, 25, 2.0]} />
+				<Photo id="daruma-togan" move="out" crop={[50, 70, 1.1]} />
 			</Beat>
 			<Beat name="評決は、あなたにゆだねる。" captions={c} from={0} startMs={140445} endMs={148466}>
 				<Shots>

@@ -24,7 +24,7 @@ export const Clue12 = () => (
 			</Beat>
 			<Beat name="日出づる処の天子、書を日没する処" captions={c} from={0} startMs={14974} endMs={20777}>
 				<SuiLetter />
-				<Emphasis text={"[日出づる処]の天子"} variant="stamp" />
+				<Emphasis text={"[日出づる処]の天子"} variant="slide" />
 			</Beat>
 			<Beat name="日の昇る国の天子が、日の沈む国の" captions={c} from={0} startMs={20777} endMs={27081}>
 				<Quote src={"隋書（いまの言葉で）"} text={"日の昇る国の天子が／日の沈む国の天子に／手紙を送ります"} />
@@ -34,7 +34,7 @@ export const Clue12 = () => (
 					<Photo id="yangdi" move="in" />
 					<EnvoyShip phase="court" />
 				</Shots>
-				<Emphasis text={"[無礼な手紙]は\n二度と取り次ぐな"} variant="type" />
+				<Emphasis text={"[無礼な手紙]は\n二度と取り次ぐな"} variant="band" />
 			</Beat>
 			<Beat name="日の沈む国と書かれたからではない" captions={c} from={0} startMs={37363} endMs={46163}>
 				<Shots>
@@ -65,7 +65,7 @@ export const Clue12 = () => (
 			</Beat>
 			<Beat name="だが、このとき日本の天皇は、女性" captions={c} from={0} startMs={82963} endMs={87955}>
 				<TwoRulers />
-				<Emphasis text={"そのとき天皇は[女性]"} variant="slide" />
+				<Emphasis text={"そのとき天皇は[女性]"} variant="stamp" />
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={87955} endMs={93560}>
 				<GavelVerdict verdict="pending" strikeAt={62} />

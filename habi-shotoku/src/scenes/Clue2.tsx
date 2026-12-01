@@ -21,7 +21,7 @@ export const Clue2 = () => (
 					<YearsHidden />
 					<YearMark year={1227} text={"救世観音は、すでに秘仏"} sub={"鎌倉時代"} from={1180} />
 				</Shots>
-				<Emphasis text={"[1227年]には、すでに秘仏"} variant="band" />
+				<Emphasis text={"[1227年]には、すでに秘仏"} variant="slide" />
 			</Beat>
 			<Beat name="平安時代の終わりには、僧侶でさえ" captions={c} from={0} startMs={24371} endMs={30462}>
 				<Quote src={"平安時代の終わり"} text={"僧侶でさえ／扉を開けることを／禁じられた"} tone="stone" />

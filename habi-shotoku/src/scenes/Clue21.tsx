@@ -21,21 +21,21 @@ export const Clue21 = () => (
 			</Beat>
 			<Beat name="軍記物語の太平記は、そのときの出" captions={c} from={0} startMs={10046} endMs={15219}>
 				<Photo id="taiheiki-scroll" move="scroll" />
-				<Emphasis text={"[太平記]は書く"} variant="stamp" />
+				<Emphasis text={"[太平記]は書く"} variant="slide" />
 			</Beat>
 			<Beat name="正成は、寺の老僧に頼んだ。太子が" captions={c} from={0} startMs={15219} endMs={25086}>
 				<Shots>
 					<Photo id="kusunoki-shitennoji" move="in" />
 					<MasashigeReads />
 				</Shots>
-				<Emphasis text={"太子の[未来記]"} variant="type" />
+				<Emphasis text={"太子の[未来記]"} variant="band" />
 			</Beat>
 			<Beat name="老僧は、たやすく人に見せるもので" captions={c} from={0} startMs={25086} endMs={34259}>
 				<Shots>
 					<ProphecyScroll />
 					<Photo id="shitennoji-ukiyoe" move="in" />
 				</Shots>
-				<Emphasis text={"[金の軸]の巻物"} variant="slide" />
+				<Emphasis text={"[金の軸]の巻物"} variant="stamp" />
 			</Beat>
 			<Beat name="そこには、こう書かれていた。" captions={c} from={0} startMs={34259} endMs={52531}>
 				<Shots>
@@ -56,7 +56,7 @@ export const Clue21 = () => (
 					<Photo id="oki-matengai" move="in" />
 					<YearMark year={1333} text={"鎌倉幕府、滅ぶ"} from={1332} />
 				</Shots>
-				<Emphasis text={"予言どおり[幕府]が滅ぶ"} variant="band" />
+				<Emphasis text={"予言どおり[幕府]が滅ぶ"} variant="type" />
 			</Beat>
 			<Beat name="だが、研究者は、太子の未来記が書" captions={c} from={0} startMs={76414} endMs={91230}>
 				<Shots>
