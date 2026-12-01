@@ -191,6 +191,23 @@ export const P = {
 	sanuki: [133.9, 34.25],
 	seta: [135.91, 34.97],
 	tomioka: [141.006, 37.344],
+	// 聖徳太子判決
+	ikaruga: [135.7384, 34.6148],
+	horyuji: [135.7344, 34.6145],
+	yumedono: [135.7384, 34.6148],
+	kataoka: [135.7057, 34.5935],
+	ikoma: [135.6788, 34.6781],
+	uzumasa: [135.7069, 35.0153],
+	konoshima: [135.7056, 35.0129],
+	rokkakudo: [135.7598, 35.0086],
+	shitennoji: [135.5164, 34.6536],
+	eifukuji: [135.6264, 34.5195],
+	asuka: [135.8197, 34.4789],
+	kai: [138.6, 35.65],
+	fuji: [138.7274, 35.3606],
+	oki: [133.32, 36.25],
+	aso: [131.104, 32.884],
+	choan: [108.94, 34.26],
 } as const satisfies Record<string, LL>;
 
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
