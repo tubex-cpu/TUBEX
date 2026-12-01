@@ -91,3 +91,8 @@
 | 先の展開 | 女性は約18%で、男性より約10ポイント低い（ニッセイ基礎研の解説）。この差がどこから来るか（年の差の結婚など）は出典で確かめた範囲で |
 | ねらい | 独身の40〜50代男性の「自分だけではない」と、恋愛を再開する話への入口 |
 | 出典（⚠） | [人口統計資料集 表6-23](https://www.ipss.go.jp/syoushika/tohkei/Data/Popular2024/T06-23.files/sheet001.htm)、[ニッセイ基礎研究所](https://www.nli-research.co.jp/files/topics/76218_ext_18_0.pdf?site=nli) |
+
+## 社長の決定（2026-12-01、追加案）
+- 社長「案4、6採用 他は保留」
+- 採用：案4（`episodes/hakusho-002-nine-enders/`）、案6（`episodes/hakusho-003-jealousy-body-heart/`）。企画2は `episodes/hakusho-001-happy-marriage-affair/`
+- 保留：企画1・企画3・案5・案7
