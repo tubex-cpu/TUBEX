@@ -25,5 +25,12 @@
 | R18 | 指の長さの比（人差し指と薬指）も測ったが、どちらの浮気を選ぶかとの関係は見つからなかった | 同上（Results） | ✅ |
 | R19 | 浮気の相手が同性か異性かで変わる：異性愛の男女で差が出るのは、浮気の相手が異性のときだけ。相手が同性のときは差が出なかった | Sagarin ほか (2012) の要旨（https://pmc.ncbi.nlm.nih.gov/articles/PMC10481096/ ） | ✅（要旨。割合の数字は未照合なので使わない） |
 | R20 | 実際に浮気をされた経験を集めた7つの標本でも、男女差は小さいながら出た（g*=0.234） | Sagarin ほか (2012) の本文 | ✅ |
+| R21 | 大学のキャンパスで、初対面の異性から「今夜、私と寝ませんか」と声をかけられると、男子学生の75%が応じ、女子学生は0%だった（2つの実験を合わせた数字）。「今夜デートしませんか」には男女とも約半数が応じた | Clark, R. D., & Hatfield, E. (1989). Gender differences in receptivity to sexual offers. *Journal of Psychology & Human Sexuality*, 2(1), 39–55。数字は後の論文の引用（https://interpersona.psychopen.eu/index.php/interpersona/article/download/3397/3397.html?inline=1 ほか） | ⚠ 原文は未読。デンマークの追試では独身男性59%、独身女性0%（同じ引用） |
+| R22 | 親の投資理論：子に多く投資する性は相手を選び、投資の少ない性は相手をめぐって競う（Trivers 1972） | Trivers, R. (1972). Parental investment and sexual selection.（https://www2.nau.edu/~shuster/shustercourses/BIO%20698/Literature/Trivers%201972.pdf ） | ⚠ 理論として紹介する |
+| R23 | 性戦略の理論：人には短期と長期の配偶の戦略があり、男性は女性より多くの相手を望む（Buss & Schmitt 1993, Psychological Review 100:204–232） | https://pubmed.ncbi.nlm.nih.gov/8483982/ | ⚠ 理論として紹介する。人数の具体値は使わない |
+| R24 | 脳の3つの仕組み：性欲（人では主に男性ホルモン）、恋の惹かれ（中脳辺縁系のドーパミンの報酬系。恋人の写真で腹側被蓋野と尾状核が活動）、愛着（オキシトシンとバソプレシン）。人間ではこの2つ（性欲と恋）は「いつも一緒には動かない」。多くの大人は、恋の気持ちがない相手とも性交をしたことがある | Fisher, Aron & Brown (2006) Phil Trans R Soc B 361:2173–2186 の本文（https://pmc.ncbi.nlm.nih.gov/articles/PMC1764845/ 、Abstract・Section 4・5・7） | ✅（fMRI は恋をしている17人。批判もある説として紹介） |
+| R24b | 「一人に深い愛着を感じながら、別の相手に強い恋心を、さらに別の相手に性欲を感じることがある」（3つの仕組みは別々に働きうる） | Fisher の解説記事（Psychology Today、https://psychologytoday.com/au/blog/of-human-bonding/200908/what-tis-to-love ほか） | ⚠ 2006年の論文の本文には不倫の記述はない。フィッシャーの考えとして紹介 |
+| R25 | スウェーデンの双子552組とその配偶者（TOSS）。バソプレシン受容体遺伝子（AVPR1A）の型「334」を2つ持つ男性は、持たない男性より、過去1年に結婚の危機（離婚の危機）を経験した割合が高い（34%と15%、1つ持つ男性は16%）。結婚している割合は68%と83%。妻が答えた結婚の質も一部低い。著者は「個人の予測には使えない」と明記。プレーリーハタネズミではバソプレシンがつがいの絆を促す | Walum ほか (2008) PNAS 105(37):14153–14156 の本文（https://pmc.ncbi.nlm.nih.gov/articles/PMC2533683/ 、Table 3・4、Discussion、Introduction） | ✅ |
+| R26 | フィンランドの双子とその兄弟7,378人で、最近の浮気（婚外の性関係）のばらつきのうち遺伝で説明できる割合は、男性約62%、女性約40%。男女で同じ遺伝子が働いているわけではない | Zietsch, Westberg, Santtila & Jern (2015). *Evolution and Human Behavior* 36(2):130–136（https://research.abo.fi/sv/publications/genetic-analysis-of-human-extrapair-mating-heritability-between-s/ ） | ⚠ 要旨・著者原稿の要約で確認 |
 - 想定視聴者は40〜50代。研究の対象は大学生中心なので、「40代・50代の男の結果」とは言わない
 - 言わないこと：お金の話、だます・隠す手口、露骨な描写（R03 の「体位」は台本では使わない）
