@@ -10,6 +10,8 @@ import {Illus, IllusProps} from './v6/Illus';
 import {Telop, TelopProps} from './v6/telop';
 import {CalcIntro, CalcProps} from './v6/calcIntro';
 import calcTimeline from '../../pilots/moshimo-bisekibun/video/intro_timeline.json';
+import {RikutsuIntro, IntroProps} from './rikutsu/Intro';
+import rikutsuIntro from '../../episodes/rikutsu-003-jealousy-body-heart/video/intro_timeline.json';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -59,6 +61,17 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       durationInFrames={Math.ceil((calcTimeline as CalcProps).duration * 30)}
       defaultProps={calcTimeline as CalcProps}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(props.duration * 30)})}
+    />
+    {/* 恋と欲の化学 rikutsu-003 冒頭の試作（社長指示 2026-12-02） */}
+    <Composition
+      id="RikutsuIntro"
+      component={RikutsuIntro}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsuIntro as IntroProps).duration * 30)}
+      defaultProps={rikutsuIntro as IntroProps}
       calculateMetadata={({props}) => ({durationInFrames: Math.ceil(props.duration * 30)})}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
