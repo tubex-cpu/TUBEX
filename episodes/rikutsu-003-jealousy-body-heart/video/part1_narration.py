@@ -1,5 +1,5 @@
 """rikutsu-003 全編の制作・前半5分（社長 2026-12-02「動画冒頭部分OK、全編制作に進んでください ただし冒頭から５分を制作した段階で一度確認させてください」）。
-承認済みの冒頭（intro_narration.py、約38秒）に続く「冒頭」の残りと「第1章 家庭で起きていること」を読む。
+承認済みの冒頭（intro_narration.py、約38秒）に続く「冒頭」の残りと「第1章 家庭で起きていること」「第2章 1つ目の欲求「体」：性風俗」を読む（冒頭から約5分半）。
 声は冒頭と同じ VOICEVOX:雀松朱司（ローカルの公式エンジン・無料）。台本 v9（03_script_narration.txt）の文をそのまま読む。
 BGM は場面ごとに作曲（kit/audio/bgm.py の仕組み・FluidR3_GM〈MIT〉）。書き出し：video/public/episodes/rikutsu-003-intro/part1_body.m4a と part1_timeline.json。
 使い方: python3 part1_narration.py"""
@@ -51,9 +51,43 @@ LINES = [
     ('k3', '妻を大切に思っていないわけではない。', 0.3),
     ('k4', 'むしろ、家族として大切になったからこそ、何かが消えた。', 0.7),
     ('n1', '夜の街は、その消えたものを、5つの欲求に分けて満たしてくれます。', 0.5),
-    ('n2', '一つずつ、見ていきます。', 2.2),
+    ('n2', '一つずつ、見ていきます。', 1.2),
+    ('#c2', '', 3.2),  # 第2章の扉
+    ('b0', '1つ目の欲求は、体です。', 0.6),
+    ('b1', '1989年、アメリカの大学のキャンパスで、ある実験が行われました。', 0.4),
+    ('b2', '見知らぬ学生に、異性の学生が近づき、こう声をかけます。', 0.4),
+    ('b3', '「今夜、私と寝ませんか」。', 0.4),
+    ('b4', 'なんと声をかけられた男子学生の75パーセントが、応じました。', 0.4),
+    ('b5', '一方で女子学生で応じたのは、ゼロでした。', 0.4),
+    ('b6', '一人もいなかったのです。', 0.5),
+    ('b7', 'のちにデンマークで行われた実験でも、独身の男性の59パーセントが応じ、独身の女性は、やはりゼロでした。', 0.4),
+    ('b8', '同じ誘いに、なぜここまで差が出るのか。', 0.7),
+    ('t1', '生物学者のロバート・トリヴァースは、出産にかかる負担の差で説明しました。', 0.4),
+    ('t2', '女性は、1人の子どもを産むまでに、妊娠だけで10か月近くをかけます。', 0.4),
+    ('t3', 'そのあとも、授乳が続きます。', 0.4),
+    ('t4', '男性が子どもを持つために体でかける負担は、ほんのわずかです。', 0.4),
+    ('t5', '負担の大きい女性は、相手を慎重に選ぶ。', 0.4),
+    ('t6', '負担の小さい男性は、相手の数を求めて競う。', 0.4),
+    ('t7', '動物の世界で広く見られるこの差が、人間の男女にも残っている。', 0.4),
+    ('t8', 'これが、トリヴァースの理論です。', 0.7),
+    ('u1', '心理学者のデヴィッド・バスは、この理論を人間の恋愛に当てはめました。', 0.4),
+    ('u2', '人には、1人の相手と長く続ける戦略と、短い関係を求める戦略の、2つがある。', 0.4),
+    ('u3', '男性は女性よりも、短い関係と、多くの相手を求める傾向が強い。', 0.4),
+    ('u4', '結婚して長い関係を選んだ男性の中にも、もう1つの戦略は、消えずに残っています。', 0.8),
+    ('w0', 'では、実際に性風俗にお金を払う男性は、何を求めているのか。', 0.4),
+    ('w1', 'オーストラリアで男性612人に聞いた調査では、お金を払った経験がある男性の理由は、いちばん多いのが「性的な欲求を満たすため」で44パーセント。', 0.4),
+    ('w2', '次が「そのほうが面倒がないから」で36パーセント。', 0.4),
+    ('w3', 'そして「楽しいから」が36パーセントでした。', 0.6),
+    ('w4', '研究者は、その理由を3つにまとめています。', 0.4),
+    ('w5', '手軽さ、誰かとの関わり、そして欲求の解消です。', 0.6),
+    ('w6', '面倒がない。', 0.4),
+    ('w7', 'この答えが、2番目に多い。', 0.6),
+    ('w8', '恋愛には、誘って、断られて、機嫌をとって、関係を続ける手間がかかります。', 0.4),
+    ('w9', 'お金を払えば、その手間を飛ばして、体の欲求だけを手に入れられる。', 0.4),
+    ('wa', '性風俗は、トリヴァースの言う「相手の数を求める」戦略を、手間なしで満たす場所です。', 0.6),
+    ('wb', 'けれど、これは1つ目にすぎません。', 2.5),
 ]
-READ = [('5,700人', '5700人'), ('「', ''), ('」', ''), ('7万', 'ななまん'), ('3600万人', 'さんぜんろっぴゃくまんにん'), ('一つずつ', 'ひとつずつ')]
+READ = [('5,700人', '5700人'), ('「', ''), ('」', ''), ('7万', 'ななまん'), ('3600万人', 'さんぜんろっぴゃくまんにん'), ('一つずつ', 'ひとつずつ'), ('一人も', 'ひとりも')]
 
 
 def vv(text):
@@ -71,23 +105,41 @@ def vv(text):
 
 
 def subs(text, start, end, maxlen=22):
-    """字幕：句読点で切り、22字以内で1行ずつ。長すぎる句は助詞の後ろで切る。時間は文字数で割る"""
-    parts = [p for p in re.findall(r'[^、。]*[、。]?', text) if p]
-    out_parts = []
-    for p in parts:
-        while len(p) > maxlen:
-            cut = max([m.end() for m in re.finditer(r'(の|を|に|が|は|で|と|も|へ|から|まで|ながら)', p[:maxlen])] or [maxlen])
-            out_parts.append(p[:cut]); p = p[cut:]
-        out_parts.append(p)
-    chunks, cur = [], ''
-    for p in out_parts:
-        if cur and len(cur + p) > maxlen:
-            chunks.append(cur); cur = p
+    """字幕：下に1行（22字目安）。句読点で区切り、長い句は真ん中に近い切れ目（助詞の後ろ・かぎ括弧の前後）で割る。
+    3字以下の切れ端は前の行に寄せる。時間は文字数で割り振る"""
+    def split(p):
+        if len(p) <= maxlen:
+            return [p]
+        cands = []
+        for i in range(4, len(p) - 3):
+            prev, nxt = p[i - 1], p[i]
+            ok = nxt == '「' or prev == '」' or (prev in 'のをにがはでともへ' and nxt not in '、。」をにがはでともの')
+            inside = p[:i].count('「') > p[:i].count('」')  # かぎ括弧の中では切らない
+            if ok and not inside:
+                cands.append(i)
+        if not cands:
+            cut = len(p) // 2
         else:
-            cur += p
+            cut = min(cands, key=lambda i: abs(i - len(p) / 2))
+        return split(p[:cut]) + split(p[cut:])
+    parts = []
+    for c in [c for c in __import__('re').findall(r'[^、。]*[、。]?', text) if c]:
+        parts += split(c)
+    chunks, cur = [], ''
+    for c in parts:
+        if cur and len(cur + c) > maxlen:
+            chunks.append(cur); cur = c
+        else:
+            cur += c
     if cur: chunks.append(cur)
-    tot = sum(len(c) for c in chunks); t = start; res = []
+    merged = []
     for c in chunks:
+        if merged and len(c.rstrip('。')) <= 3 and len(merged[-1] + c) <= maxlen + 4:
+            merged[-1] += c
+        else:
+            merged.append(c)
+    tot = sum(len(c) for c in merged); t = start; res = []
+    for c in merged:
         d = (end - start) * len(c) / tot
         res.append({'text': c.rstrip('。'), 'start': round(t, 3), 'end': round(t + d, 3)}); t += d
     return res
@@ -147,6 +199,19 @@ def home(sec):
     return s
 
 
+def lab2(sec):
+    """第2章：抑えた分析の曲（Am 系のアルペジオと低い弦、ゆっくり）"""
+    s = B.Song(84); s.prog(0, B.HARP); s.prog(1, B.SLOWSTR); s.prog(2, B.FINGBASS)
+    beats = sec * 84 / 60; prog = [('A', 'm7'), ('F', 'M7'), ('D', 'm7'), ('E', 'sus')]; bar = 0
+    while bar * 4 < beats:
+        at = bar * 4; r, k = prog[bar % 4]; c = B.chord(r, k, 4)
+        for p in c[:3]: s.note(1, p - 12, at, 4, 40)
+        for i in range(8): s.note(0, c[i % len(c)] + (12 if i >= 4 else 0), at + i * 0.5, 0.5, 34 + (6 if i % 4 == 0 else 0))
+        s.note(2, 12 * 2 + B.N[r], at, 1.5, 56); s.note(2, 12 * 2 + B.N[r], at + 2, 1.5, 48)
+        bar += 1
+    return s
+
+
 def play_section(fn, a, b, tail=2.0):
     x = B.play(fn(b - a + tail), b - a + tail, SR)
     tt = np.arange(len(x)) / SR
@@ -154,7 +219,7 @@ def play_section(fn, a, b, tail=2.0):
     return x * env[:, None]
 
 
-secs = [(0, L['a0']['start'] - 0.3, night), (L['a0']['start'] - 0.3, L['p1']['start'] - 0.2, tense), (L['p1']['start'] - 0.2, L['c1']['start'], night), (L['c1']['start'], dur, home)]
+secs = [(0, L['a0']['start'] - 0.3, night), (L['a0']['start'] - 0.3, L['p1']['start'] - 0.2, tense), (L['p1']['start'] - 0.2, L['c1']['start'], night), (L['c1']['start'], L['c2']['start'], home), (L['c2']['start'], dur, lab2)]
 music = np.zeros((int(dur * SR) + SR * 4, 2))
 for a, b, fn in secs:
     x = play_section(fn, a, b); i0 = int(a * SR); m = min(len(x), len(music) - i0)

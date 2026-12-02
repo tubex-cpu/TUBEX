@@ -5,27 +5,27 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 
 // ---------- 型・時間 ----------
-type Line = {id: string; text: string; start: number; end: number};
-type Sub = {text: string; start: number; end: number};
+export type Line = {id: string; text: string; start: number; end: number};
+export type Sub = {text: string; start: number; end: number};
 export type IntroProps = {duration: number; title_at: number; lines: Line[]; subs: Sub[]; audio?: string};
 
-const W = 1920, H = 1080;
-const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const ease = (x: number) => Easing.bezier(0.33, 0, 0.2, 1)(cl(x));
-const ramp = (t: number, a: number, b: number) => ease((t - a) / Math.max(0.001, b - a));
-const fadeWin = (t: number, a: number, b: number, f = 0.45) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
+export const W = 1920, H = 1080;
+export const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const ease = (x: number) => Easing.bezier(0.33, 0, 0.2, 1)(cl(x));
+export const ramp = (t: number, a: number, b: number) => ease((t - a) / Math.max(0.001, b - a));
+export const fadeWin = (t: number, a: number, b: number, f = 0.45) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
 
 // ---------- 色 ----------
-const C = {
+export const C = {
   bg0: '#0b1122', bg1: '#03050b', gold: '#d9b36a', goldHi: '#ffd98a', crimson: '#c4162e', crimsonHi: '#ff3b55',
   ink: '#f3ece0', dim: 'rgba(243,236,224,0.55)', key: '#ff7a2e',
 };
-const SERIF = 'RSerif, serif';
-const SANS = 'RSans, sans-serif';
+export const SERIF = 'RSerif, serif';
+export const SANS = 'RSans, sans-serif';
 
 // ---------- 書体 ----------
 let fontsStarted = false;
-const useFonts = () => {
+export const useFonts = () => {
   if (fontsStarted || typeof document === 'undefined') return;
   fontsStarted = true;
   const h = delayRender('rikutsu fonts');
@@ -41,19 +41,19 @@ const useFonts = () => {
 };
 
 // ---------- 乱数（決まった種） ----------
-const rng = (seed: number) => () => {
+export const rng = (seed: number) => () => {
   seed = (seed * 16807) % 2147483647;
   return (seed - 1) / 2147483646;
 };
 
 // ---------- 背景：暗い実験室（分子の線・光の粒・ビネット） ----------
-const hexPath = (cx: number, cy: number, r: number) =>
+export const hexPath = (cx: number, cy: number, r: number) =>
   Array.from({length: 6}, (_, i) => {
     const a = (Math.PI / 3) * i + Math.PI / 6;
     return `${i ? 'L' : 'M'}${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
   }).join(' ') + 'Z';
 
-const LabBackground: React.FC<{t: number; warm: number}> = ({t, warm}) => {
+export const LabBackground: React.FC<{t: number; warm: number}> = ({t, warm}) => {
   const nets = useMemo(() => {
     const r = rng(7);
     return Array.from({length: 9}, () => {
@@ -91,7 +91,7 @@ const LabBackground: React.FC<{t: number; warm: number}> = ({t, warm}) => {
 };
 
 // ---------- 光るフラスコ（深紅と金の液体が渦を巻く） ----------
-const Flask: React.FC<{t: number; fill: number; swirl: number; scale?: number}> = ({t, fill, swirl, scale = 1}) => {
+export const Flask: React.FC<{t: number; fill: number; swirl: number; scale?: number; ribbons?: number}> = ({t, fill, swirl, scale = 1, ribbons = 1}) => {
   const R = 210, cx = 0, cy = 120;
   const body = `M-58,-300 L-58,${cy - R * 0.93} A${R},${R} 0 1 0 58,${cy - R * 0.93} L58,-300 Z`;
   const level = cy + R - fill * 2 * R * 0.86;
@@ -146,7 +146,7 @@ const Flask: React.FC<{t: number; fill: number; swirl: number; scale?: number}> 
       <g clipPath="url(#fl)">
         <rect x={-R} y={-300} width={2 * R} height={700} fill="rgba(10,14,28,0.35)" />
         <path d={wave(0, 6)} fill="url(#liqBase)" />
-        <g style={{mixBlendMode: 'screen'}}>
+        <g style={{mixBlendMode: 'screen'}} opacity={ribbons < 1 ? ribbons : undefined}>
           {[0, 1, 2, 3, 4].map((k) => {
             const ph = t * (0.55 + k * 0.12) + k * 1.7;
             const y0 = level + 40 + k * 46;
@@ -175,7 +175,7 @@ const Flask: React.FC<{t: number; fill: number; swirl: number; scale?: number}> 
 };
 
 // ---------- 分子：ドーパミン（構造式を線で描く） ----------
-const Dopamine: React.FC<{p: number; x: number; y: number; s?: number}> = ({p, x, y, s = 1}) => {
+export const Dopamine: React.FC<{p: number; x: number; y: number; s?: number}> = ({p, x, y, s = 1}) => {
   const r = 70;
   const v = Array.from({length: 6}, (_, i) => {
     const a = (Math.PI / 3) * i - Math.PI / 2;
@@ -211,10 +211,10 @@ const Dopamine: React.FC<{p: number; x: number; y: number; s?: number}> = ({p, x
 };
 
 // ---------- 調査記録カード ----------
-const RecordCard: React.FC<{t: number; t0: number; no: string; rows: [string, string][]; x: number; y: number; out?: number}> = ({t, t0, no, rows, x, y, out = 1e9}) => {
+export const RecordCard: React.FC<{t: number; t0: number; no: string; rows: [string, string][]; x: number; y: number; out?: number; title?: string; width?: number}> = ({t, t0, no, rows, x, y, out = 1e9, title = '調査記録', width = 600}) => {
   const a = ramp(t, t0, t0 + 0.6) * (1 - ramp(t, out, out + 0.5));
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: 600, opacity: a, transform: `translateX(${(1 - ramp(t, t0, t0 + 0.6)) * -60}px)`,
+    <div style={{position: 'absolute', left: x, top: y, width, opacity: a, transform: `translateX(${(1 - ramp(t, t0, t0 + 0.6)) * -60}px)`,
       background: 'linear-gradient(160deg, rgba(20,26,48,0.88), rgba(8,10,20,0.88))', border: `1.5px solid ${C.gold}`, borderRadius: 6, padding: '34px 40px',
       boxShadow: `0 0 40px rgba(217,179,106,0.18), inset 0 0 30px rgba(217,179,106,0.06)`}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 14, fontFamily: SANS, color: C.gold, fontSize: 26, letterSpacing: 6}}>
@@ -222,7 +222,7 @@ const RecordCard: React.FC<{t: number; t0: number; no: string; rows: [string, st
           <path d="M-5,-15 L5,-15 M-3,-15 L-3,-5 L-12,12 Q-13,15 -9,15 L9,15 Q13,15 12,12 L3,-5 L3,-15" stroke={C.gold} strokeWidth={2.2} fill="none" />
           <path d="M-9,7 L9,7 L11,12 L-11,12 Z" fill={C.crimson} />
         </svg>
-        調査記録 {no}
+        {title} {no}
       </div>
       <div style={{height: 1, background: `linear-gradient(90deg, ${C.gold}, transparent)`, margin: '18px 0 10px'}} />
       {rows.map(([k, v], i) => {
@@ -239,7 +239,7 @@ const RecordCard: React.FC<{t: number; t0: number; no: string; rows: [string, st
 };
 
 // ---------- 目盛りの筒（割合を液体で見せる） ----------
-const Cylinder: React.FC<{t: number; t0: number; pct: number; color: 'r' | 'g'; label: string; x: number; y: number; dimmed?: number}> = ({t, t0, pct, color, label, x, y, dimmed = 0}) => {
+export const Cylinder: React.FC<{t: number; t0: number; pct: number; color: 'r' | 'g'; label: string; x: number; y: number; dimmed?: number}> = ({t, t0, pct, color, label, x, y, dimmed = 0}) => {
   const Hh = 560, Ww = 150;
   const appear = ramp(t, t0 - 0.6, t0);
   const f = ramp(t, t0, t0 + 1.8) * pct / 100;
@@ -248,7 +248,7 @@ const Cylinder: React.FC<{t: number; t0: number; pct: number; color: 'r' | 'g'; 
   const c1 = color === 'r' ? C.crimson : C.gold, c2 = color === 'r' ? C.crimsonHi : C.goldHi;
   return (
     <div style={{position: 'absolute', left: x, top: y, width: Ww + 220, opacity: appear * (1 - 0.75 * dimmed), filter: `blur(${dimmed * 6}px)`}}>
-      <div style={{position: 'absolute', top: -130, left: -40, width: Ww + 80, textAlign: 'center', fontFamily: SERIF, fontSize: 104, color: c2, textShadow: `0 0 24px ${c1}`, opacity: cl(f * 8)}}>
+      <div style={{position: 'absolute', top: -130, left: -40, width: Ww + 80, textAlign: 'center', fontFamily: SERIF, fontSize: 104, color: c2, textShadow: `0 0 24px ${c1}`, opacity: pct === 0 ? ramp(t, t0, t0 + 0.4) : cl(f * 8)}}>
         {shown}
         <span style={{fontSize: 44}}>%</span>
       </div>
@@ -277,7 +277,7 @@ const Cylinder: React.FC<{t: number; t0: number; pct: number; color: 'r' | 'g'; 
 };
 
 // ---------- 小さな試験管（人数・割合のグリッド） ----------
-const Tube: React.FC<{x: number; y: number; fill: number; color: string; glow: number; ring: number}> = ({x, y, fill, color, glow, ring}) => (
+export const Tube: React.FC<{x: number; y: number; fill: number; color: string; glow: number; ring: number}> = ({x, y, fill, color, glow, ring}) => (
   <g transform={`translate(${x},${y}) scale(0.85)`}>
     <path d="M-11,0 L-11,52 A11,11 0 0 0 11,52 L11,0" fill="rgba(255,255,255,0.03)" stroke="rgba(255,245,230,0.45)" strokeWidth={1.6} />
     <path d={`M-9,${62 - 58 * fill} L-9,52 A9,9 0 0 0 9,52 L9,${62 - 58 * fill} Z`} fill={color} opacity={fill > 0 ? 1 : 0} style={{filter: glow ? `drop-shadow(0 0 ${6 * glow}px ${color})` : undefined}} />
@@ -286,7 +286,7 @@ const Tube: React.FC<{x: number; y: number; fill: number; color: string; glow: n
 );
 
 // ---------- 強調テロップ（暗い帯なし・要の語は赤〜オレンジ） ----------
-const Telop: React.FC<{t: number; a: number; b: number; parts: [string, boolean][]; size?: number; y?: number; type?: 'serif' | 'num'}> = ({t, a, b, parts, size = 104, y = 440, type = 'serif'}) => {
+export const Telop: React.FC<{t: number; a: number; b: number; parts: [string, boolean][]; size?: number; y?: number; type?: 'serif' | 'num'}> = ({t, a, b, parts, size = 104, y = 440, type = 'serif'}) => {
   const o = fadeWin(t, a, b, 0.3);
   if (o <= 0) return null;
   const pop = type === 'num' ? interpolate(ramp(t, a, a + 0.35), [0, 0.7, 1], [0.6, 1.08, 1]) : 0.94 + 0.06 * ramp(t, a, a + 0.5);
@@ -303,7 +303,7 @@ const Telop: React.FC<{t: number; a: number; b: number; parts: [string, boolean]
 };
 
 // ---------- 字幕（下に1行・白文字のみ） ----------
-const Subs: React.FC<{t: number; subs: Sub[]}> = ({t, subs}) => {
+export const Subs: React.FC<{t: number; subs: Sub[]}> = ({t, subs}) => {
   const s = subs.find((x) => t >= x.start && t < x.end + 0.12);
   if (!s) return null;
   return (
