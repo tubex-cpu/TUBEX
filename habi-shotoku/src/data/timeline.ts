@@ -6,7 +6,7 @@ export const sceneDurations = {
 	JudgeEntrance: 1315,
 	Clue1: 2823,
 	Clue2: 2286,
-	Clue3: 2417,
+	Clue3: 2663,
 	Clue4: 4826,
 	Clue5: 2778,
 	Clue6: 4097,
@@ -34,4 +34,4 @@ export const sceneDurations = {
 	Closing: 526,
 } as const;
 
-export const TOTAL_FRAMES = 90452;
+export const TOTAL_FRAMES = 90698;

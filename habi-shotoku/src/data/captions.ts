@@ -360,7 +360,7 @@ export const clue2Captions: Caption[] = [
   }
 ];
 
-// 0:00 第3の手がかり 救世観音は、聖徳太子の等身の像？（2417フレーム）
+// 0:00 第3の手がかり 救世観音は、聖徳太子の等身の像？（2663フレーム）
 export const clue3Captions: Caption[] = [
   {
     "text": "法隆寺は、救世観音を、聖徳太子と同じ背の高さでつくられた、太子の等身の像として伝えてきた。",
@@ -370,79 +370,79 @@ export const clue3Captions: Caption[] = [
     "confidence": null
   },
   {
-    "text": "高さ、およそ179センチ。飛鳥時代の人としては、かなりの長身だ。",
+    "text": "高さ、およそ179センチ。古い人骨から割り出した、古墳時代から奈良時代の男性の平均身長は、およそ163センチ。それより15センチ以上も高い、かなりの長身だ。",
     "startMs": 8649,
-    "endMs": 14868,
+    "endMs": 23060,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "太子の背丈を写したという仏は、もうひとつある。",
-    "startMs": 15348,
-    "endMs": 18964,
+    "startMs": 23540,
+    "endMs": 27156,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "法隆寺の金堂の本尊、釈迦三尊像の背中の光背には、196の文字が刻まれている。",
-    "startMs": 19444,
-    "endMs": 26655,
+    "startMs": 27636,
+    "endMs": 34847,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "そこには、太子が病に倒れたとき、妃や王子たちが、太子の背の高さと同じ釈迦の像をつくると誓った、と書かれている。",
-    "startMs": 27135,
-    "endMs": 36191,
+    "startMs": 35327,
+    "endMs": 44383,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "太子の背丈を写した仏が、法隆寺には二つあることになる。",
-    "startMs": 36671,
-    "endMs": 41076,
+    "startMs": 44863,
+    "endMs": 49268,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "だが、救世観音が太子の背丈を写したものだと記した、飛鳥時代の記録は残っていない。",
-    "startMs": 41556,
-    "endMs": 48148,
+    "startMs": 49748,
+    "endMs": 56340,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "太子を救世観音の生まれ変わりとする話が、書物に初めて現れるのは、10世紀のはじめの、聖徳太子伝暦という伝記だ。太子が亡くなってから、およそ300年後のことだ。",
-    "startMs": 48628,
-    "endMs": 61417,
+    "startMs": 56820,
+    "endMs": 69609,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 61897,
-    "endMs": 63327,
+    "startMs": 70089,
+    "endMs": 71519,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "証拠不十分。",
-    "startMs": 63807,
-    "endMs": 64905,
+    "startMs": 71999,
+    "endMs": 73097,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "救世観音を太子の等身の像とするのは、寺に伝わる話だ。それを裏づける、つくられた当時の記録はない。",
-    "startMs": 65385,
-    "endMs": 73023,
+    "startMs": 73577,
+    "endMs": 81215,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、太子の姿として伝わる仏を、人々はなぜ、布で封じたのか。",
-    "startMs": 73503,
-    "endMs": 79348,
+    "startMs": 81695,
+    "endMs": 87540,
     "timestampMs": null,
     "confidence": null
   }
