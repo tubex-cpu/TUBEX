@@ -25,7 +25,8 @@ const NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨'];
 export const SEAT_X = [300, 520, 740, 960, 1180, 1400, 1620];
 export const EMPTY_SEAT = 6;
 // 裁判員Aと裁判員Bが座る席（0始まり）
-export const JUROR_SEAT: Record<JurorId, number> = {A: 1, B: 4};
+// 発言する裁判員は動画を通して同じ二人（A＝3番席の男性・青山龍星、B＝4番席の女性・冥鳴ひまり）
+export const JUROR_SEAT: Record<JurorId, number> = {A: 2, B: 3};
 const JUROR_COLOR: Record<JurorId, string> = {A: colors.jurorA, B: colors.jurorB};
 
 // 2色を混ぜる（#rrggbb）
@@ -388,7 +389,9 @@ type CardProps = {
 export const VerdictCard: React.FC<CardProps> = ({items, ask = 'あなたの評決は？'}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const [head, ...options] = items;
+	const [head, ...rawOptions] = items;
+	// 台本の選択肢に「① 」が付いていても、番号は二重に出さない
+	const options = rawOptions.map((o) => o.replace(/^[①-⑨]\s*/, ''));
 	const pop = (at: number) => spring({frame: frame - at, fps, config: {damping: 13, stiffness: 200, mass: 0.6}});
 	const band = interpolate(frame, [0, 10], [0, 1], easeOut);
 	const optSize = options.length >= 4 ? 58 : 64;

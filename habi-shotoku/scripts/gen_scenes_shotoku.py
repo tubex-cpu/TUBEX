@@ -139,7 +139,7 @@ def build(scene, spec):
             card_i = sum(1 for bb in beats[:k] if bb[0] == 'D')
             seat_s = '{' + ', '.join(f'{a}: {v}' for a, v in seats.items()) + '}'
             out.append(
-                f'\t\t\t<Deliberation captions={{c}} speakers={{captionSpeakers.{scene}}} from={{{ln}}} to={{{last}}} card={{verdictCards.{scene}[{card_i}]}} seats={{{seat_s}}} />'
+                f'\t\t\t<Deliberation captions={{c}} speakers={{captionSpeakers.{scene}}} from={{{ln}}} to={{{last}}} card={{verdictCards.{scene}[{card_i}]}} />'
             )
             d_end = max(cl[last]['endMs'], card['endMs'] if card else 0) + 350
             if en < d_end - 20:
