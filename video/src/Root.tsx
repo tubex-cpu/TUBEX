@@ -12,6 +12,8 @@ import {CalcIntro, CalcProps} from './v6/calcIntro';
 import calcTimeline from '../../pilots/moshimo-bisekibun/video/intro_timeline.json';
 import {RikutsuIntro, IntroProps} from './rikutsu/Intro';
 import rikutsuIntro from '../../episodes/rikutsu-003-jealousy-body-heart/video/intro_timeline.json';
+import rikutsuPart1 from '../../episodes/rikutsu-003-jealousy-body-heart/video/part1_timeline.json';
+import {RikutsuPart1, Part1Props, BodyProps} from './rikutsu/Part1';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -73,6 +75,16 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={Math.ceil((rikutsuIntro as IntroProps).duration * 30)}
       defaultProps={rikutsuIntro as IntroProps}
       calculateMetadata={({props}) => ({durationInFrames: Math.ceil(props.duration * 30)})}
+    />
+    {/* 恋と欲の化学 rikutsu-003 全編・前半約5分（冒頭〜第2章。社長指示 2026-12-02） */}
+    <Composition
+      id="RikutsuPart1"
+      component={RikutsuPart1}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.round((rikutsuIntro as IntroProps).duration * 30) + Math.ceil((rikutsuPart1 as BodyProps).duration * 30)}
+      defaultProps={{intro: rikutsuIntro as IntroProps, body: rikutsuPart1 as BodyProps} as Part1Props}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>
