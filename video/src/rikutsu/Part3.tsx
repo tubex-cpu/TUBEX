@@ -188,7 +188,7 @@ const Caption: React.FC<{text: string; o: number; y?: number; color?: string}> =
 /** 枠つきの言葉のカード */
 const WordCard: React.FC<{x: number; y: number; w: number; text: string; o: number; color?: string; size?: number; h?: number}> = ({x, y, w, text, o, color = C.ink, size = 44, h = 120}) => (
   <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 16, border: `2px solid ${C.gold}`, background: 'rgba(20,26,48,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-    fontFamily: SERIF, fontSize: size, color, opacity: o, transform: `translateY(${(1 - o) * 24}px)`, textAlign: 'center', lineHeight: 1.3, whiteSpace: 'pre-line', boxShadow: '0 0 30px rgba(217,179,106,0.12)'}}>
+    fontFamily: SERIF, fontSize: size, color, opacity: o, textAlign: 'center', lineHeight: 1.3, whiteSpace: 'pre-line', boxShadow: '0 0 30px rgba(217,179,106,0.12)'}}>
     {text}
   </div>
 );
@@ -199,7 +199,7 @@ const NEEDS: {short: string; label: string; color: string; root: string}[] = [
   {short: '新', label: '新しさ', color: PINK, root: 'ドーパミンの回路'},
   {short: '男', label: '「男」として\n見られること', color: C.key, root: 'ほめられる報酬'},
   {short: '恋', label: '恋人の時間', color: '#ff4d7a', root: '恋の回路'},
-  {short: '選', label: '選ばれること', color: C.goldHi, root: '結婚相手の好み'},
+  {short: '選', label: '選ばれること', color: C.goldHi, root: '男女の好みの違い'},
 ];
 
 // ---------- 本編・後半 ----------
@@ -217,7 +217,7 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
   // 場面の時間
   const gG1 = win('g1', 'g4'), gG2 = win('g5', 'g5'), gG3 = win('g6', 'g11'), gG4 = win('g12', 'g15'), gG5 = win('g16', 'g16', 0.45, 0.3);
   const gO1 = win('o1', 'o5'), gO2 = win('o6', 'o11'), gO3 = win('o12', 'o15'), gO4 = win('o16', 'o21'), gO5 = win('o22', 'o25'), gO6 = win('o26', 'o30'), gO7 = win('o31', 'o34', 0.45, 0.3);
-  const gY1 = win('y1', 'y5'), gY2 = win('y6', 'y10'), gY3 = win('y11', 'y18'), gY4 = win('y19', 'y21'), gY5 = win('y22', 'y29'), gY6 = win('y30', 'y33', 0.45, 0.3);
+  const gY1 = win('y1', 'y5'), gY2 = win('y6', 'y10'), gY3 = win('y11', 'y18'), gY4 = win('y19', 'y21'), gY5 = win('y23', 'y30'), gY6 = win('y31', 'y34', 0.45, 0.3);
   const gZ1 = win('z1', 'z9'), gZ2 = win('z10', 'z16'), gZ3 = win('z17', 'z20'), gZ4 = win('z21', 'z22'), gZ5 = win('z23', 'z27'), gZ6 = win('z28', 'z30', 0.45, 0.8);
   const gEnd = [S('z31') - 0.4, duration] as const;
 
@@ -233,16 +233,28 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
     {id: 'y2', a: S('y2') - 0.1, b: E('y2') + 0.4, parts: [['「体を買う店に行かなければ、', false], ['浮気ではない', true], ['」', false]], size: 76},
     {id: 'y10', a: S('y10') + 2.0, b: E('y10') + 0.7, parts: [['気持ちが動いたら浮気　女性 ', false], ['71%', true]], size: 88, type: 'num'},
     {id: 'y21', a: S('y21') + 0.2, b: E('y21') + 0.6, parts: [['会っていなくても、', false], ['すでに不倫', true]], size: 100},
-    {id: 'y33', a: S('y33') - 0.1, b: E('y33') + 0.8, parts: [['妻の側では、', false], ['切り分けられていない', true]], size: 92},
+    {id: 'y34', a: S('y34') - 0.1, b: E('y34') + 0.8, parts: [['女性の側では、', false], ['切り分けられていない', true]], size: 92},
     {id: 'z16', a: S('z16') - 0.1, b: E('z16') + 0.4, parts: [['気持ちの', false], ['正体', true], ['が分かる', false]], size: 104},
     {id: 'z17', a: S('z17') + 0.6, b: E('z17') + 0.4, parts: [['新しさは、', false], ['夫婦の間でも', true], ['作れる', false]], size: 96},
     {id: 'z22', a: S('z22') - 0.1, b: E('z22') + 0.5, parts: [['「恋の回路」は', false], ['消えるとは限らない', true]], size: 88},
-    {id: 'z27', a: S('z27') - 0.1, b: E('z27') + 0.5, parts: [['妻の側から見れば', false], ['浮気', true]], size: 104},
+    {id: 'z27', a: S('z27') - 0.1, b: E('z27') + 0.5, parts: [['女性の側から見れば', false], ['浮気', true]], size: 104},
     {id: 'z29', a: S('z29') - 0.1, b: E('z29') + 0.7, parts: [['反応すること', false], ['と、', false], ['行動に移すこと', true], ['は別', false]], size: 88},
   ];
   const T = (id: string) => TT.find((x) => x.id === id)!;
   const telOf = (...ids: string[]) => Math.max(0, ...ids.map((id) => tel(T(id).a, T(id).b)));
-  const telops: TelopWin[] = TT.map((x) => ({a: x.a, b: x.b, text: x.parts.map((p) => p[0]).join('')}));
+  // 強調テロップに加え、場面の中の大きな言葉（字幕と同じ内容）も、表示中は字幕を出さない（社長 2026-12-02「テロップ優先」）
+  const BIG: TelopWin[] = [
+    {a: S('g4') - 0.1, b: E('g4') + 0.5, text: 'パパ活'},
+    {a: S('y4'), b: E('y4') + 0.3, text: '「ただ飲んだだけ」「体は何もない」'},
+    {a: S('o32') - 0.2, b: E('o32') + 0.3, text: 'この遺伝子の型で、一人一人の行動は予測できない'},
+    {a: S('o34') + 2, b: E('o34') + 0.3, text: 'どちらに歩くかを決めるのは、遺伝子ではない'},
+    {a: S('y17') - 0.2, b: E('y18') + 0.3, text: 'どれも恋の回路＝気持ちを動かす行動／女性の7割は「気持ちが動いたら浮気」'},
+    {a: S('y22') - 0.3, b: E('y22') + 0.8, text: '7割。多い？少ない？'},
+    {a: S('y26') - 0.2, b: E('y26') + 0.3, text: '「女は心、男は体」'},
+    {a: S('z10') + 1, b: E('z10') + 0.3, text: 'あなたが本当に欲しいのは、どれか'},
+    {a: S('z30') - 0.3, b: E('z30') + 0.6, text: '恋にも欲にも、化学がある'},
+  ];
+  const telops: TelopWin[] = [...TT.map((x) => ({a: x.a, b: x.b, text: x.parts.map((p) => p[0]).join('')})), ...BIG];
   const Tel = ({id}: {id: string}) => {
     const x = T(id);
     return <Telop t={t} a={x.a} b={x.b} parts={x.parts} size={x.size ?? 100} y={x.y ?? 420} type={x.type} />;
@@ -743,7 +755,7 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
         </AbsoluteFill>
       )}
 
-      <ChapterCard t={t} a={S('c8') - 0.3} b={E('c8') + 0.2} no="第8章" title="妻は、どこからを浮気と呼ぶか" />
+      <ChapterCard t={t} a={S('c8') - 0.3} b={E('c8') + 0.2} no="第8章" title="女性は、どこからを浮気と呼ぶか" />
 
       {/* y1〜y5：リビングのテーブルで光るスマホ */}
       {show(gY1) > 0 && (
@@ -862,30 +874,58 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
         </AbsoluteFill>
       )}
 
-      {/* y22〜y29：体の浮気か、心の浮気か（1992→2002→2023） */}
+      {/* y22：7割。多いと感じますか、少ないと感じますか（台本 v10 で追加） */}
+      {(() => {
+        const o = fadeWin(t, S('y22') - 0.4, E('y22') + 0.8, 0.5);
+        if (o <= 0) return null;
+        return (
+          <AbsoluteFill style={{opacity: o}}>
+            <Drift t={t} a={S('y22') - 0.4} b={E('y22') + 0.8}>
+              <svg width={W} height={H} style={{position: 'absolute'}}>
+                {Array.from({length: 10}, (_, i) => {
+                  const lit = i < 7 ? ramp(t, S('y22') + i * 0.12, S('y22') + 0.5 + i * 0.12) : 0;
+                  const x = 420 + i * 120, y0 = 330, hh = 300;
+                  return (
+                    <g key={i}>
+                      <rect x={x} y={y0 + hh * (1 - 0.85 * lit)} width={70} height={hh * 0.85 * lit} rx={10} fill={C.crimsonHi} opacity={0.9} style={{filter: lit ? `drop-shadow(0 0 12px ${C.crimson})` : undefined}} />
+                      <rect x={x} y={y0} width={70} height={hh} rx={12} fill="rgba(255,255,255,0.04)" stroke="rgba(255,245,230,0.6)" strokeWidth={3} />
+                    </g>
+                  );
+                })}
+              </svg>
+              <div style={{position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', fontFamily: SERIF, fontSize: 120, color: C.crimsonHi, textShadow: `0 0 30px ${C.crimson}`}}>7割</div>
+              <div style={{position: 'absolute', left: 0, right: 0, top: 700, textAlign: 'center', fontFamily: SERIF, fontSize: 72, color: C.ink, opacity: ramp(t, S('y22') + 1.0, S('y22') + 1.6)}}>
+                <span style={{color: C.goldHi}}>多い</span>と感じますか。<span style={{color: C.goldHi}}>少ない</span>と感じますか。
+              </div>
+            </Drift>
+          </AbsoluteFill>
+        );
+      })()}
+
+      {/* y23〜y30：体の浮気か、心の浮気か（1992→2002→2023） */}
       {show(gY5) > 0 && (
         <AbsoluteFill style={{opacity: show(gY5)}}>
           <Drift t={t} a={gY5[0]} b={gY5[1]}>
             {(() => {
-              const s1 = fadeWin(t, S('y23') - 0.3, E('y26') + 0.3, 0.4);
-              const s2 = fadeWin(t, S('y27') - 0.3, E('y27') + 0.3, 0.4);
-              const s3 = ramp(t, S('y28') - 0.3, S('y28') + 0.3);
+              const s1 = fadeWin(t, S('y24') - 0.3, E('y27') + 0.3, 0.4);
+              const s2 = fadeWin(t, S('y28') - 0.3, E('y28') + 0.3, 0.4);
+              const s3 = ramp(t, S('y29') - 0.3, S('y29') + 0.3);
               return (
                 <>
                   {s1 > 0 && (
                     <div style={{position: 'absolute', inset: 0, opacity: s1}}>
-                      <RecordCard t={t} t0={S('y23')} no="17" x={110} y={220} width={560} rows={[['年', '1992'], ['種類', '二択の質問'], ['対象', 'アメリカの大学生'], ['問い', 'どちらがつらいか']]} />
+                      <RecordCard t={t} t0={S('y24')} no="17" x={110} y={220} width={560} rows={[['年', '1992'], ['種類', '二択の質問'], ['対象', 'アメリカの大学生'], ['問い', 'どちらがつらいか']]} />
                       <div style={{position: 'absolute', left: 840, top: 76, width: 900, textAlign: 'center', fontFamily: SANS, fontSize: 30, letterSpacing: 4, color: C.gold}}>体の浮気のほうがつらい</div>
-                      <Cylinder t={t} t0={S('y24') + 0.4} pct={60} color="g" label="男子学生" x={980} y={270} />
-                      <Cylinder t={t} t0={S('y24') + 1.8} pct={17} color="r" label="女子学生" x={1440} y={270} />
-                      <div style={{position: 'absolute', left: 130, top: 720, width: 560, textAlign: 'center', fontFamily: SERIF, fontSize: 60, color: C.ink, opacity: ramp(t, S('y25') - 0.2, S('y25') + 0.4)}}>「女は心、男は体」</div>
+                      <Cylinder t={t} t0={S('y25') + 0.4} pct={60} color="g" label="男子学生" x={980} y={270} />
+                      <Cylinder t={t} t0={S('y25') + 1.8} pct={17} color="r" label="女子学生" x={1440} y={270} />
+                      <div style={{position: 'absolute', left: 130, top: 720, width: 560, textAlign: 'center', fontFamily: SERIF, fontSize: 60, color: C.ink, opacity: ramp(t, S('y26') - 0.2, S('y26') + 0.4)}}>「女は心、男は体」</div>
                     </div>
                   )}
                   {s2 > 0 && (
                     <div style={{position: 'absolute', inset: 0, opacity: s2}}>
-                      <RecordCard t={t} t0={S('y27')} no="18" x={110} y={220} width={560} rows={[['年', '2002'], ['種類', '点数で答える'], ['結果', '男女の差が消えた']]} />
+                      <RecordCard t={t} t0={S('y28')} no="18" x={110} y={220} width={560} rows={[['年', '2002'], ['種類', '点数で答える'], ['結果', '男女の差が消えた']]} />
                       {(() => {
-                        const p = ramp(t, S('y27') + 3, S('y27') + 4.6);
+                        const p = ramp(t, S('y28') + 3, S('y28') + 4.6);
                         return (
                           <svg width={W} height={H} style={{position: 'absolute'}}>
                             <text x={1290} y={200} textAnchor="middle" fontFamily={SANS} fontSize={30} letterSpacing={4} fill={C.gold}>体の浮気への嫉妬（点数）</text>
@@ -896,7 +936,7 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
                               </g>
                             ))}
                             <line x1={1000} x2={1580} y1={760} y2={760} stroke="rgba(255,245,230,0.5)" strokeWidth={3} />
-                            <text x={1290} y={360 - 0} textAnchor="middle" fontFamily={SERIF} fontSize={44} fill={C.key} opacity={ramp(t, S('y27') + 4.6, S('y27') + 5.2)}>どちらも、体の浮気に強く嫉妬</text>
+                            <text x={1290} y={360 - 0} textAnchor="middle" fontFamily={SERIF} fontSize={44} fill={C.key} opacity={ramp(t, S('y28') + 4.6, S('y28') + 5.2)}>どちらも、体の浮気に強く嫉妬</text>
                           </svg>
                         );
                       })()}
@@ -904,9 +944,9 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
                   )}
                   {s3 > 0 && (
                     <div style={{position: 'absolute', inset: 0, opacity: s3}}>
-                      <RecordCard t={t} t0={S('y28')} no="19" x={110} y={220} width={560} rows={[['年', '2023'], ['国', '日本'], ['対象', '恋人がいる大学生'], ['問い', 'どちらがつらいか']]} />
-                      <Cylinder t={t} t0={S('y28') + 2.4} pct={47} color="r" label="女性" x={980} y={270} />
-                      <Cylinder t={t} t0={S('y29') + 0.2} pct={48} color="g" label="男性" x={1440} y={270} />
+                      <RecordCard t={t} t0={S('y29')} no="19" x={110} y={220} width={560} rows={[['年', '2023'], ['国', '日本'], ['対象', '恋人がいる大学生'], ['問い', 'どちらがつらいか']]} />
+                      <Cylinder t={t} t0={S('y29') + 2.4} pct={47} color="r" label="女性" x={980} y={270} />
+                      <Cylinder t={t} t0={S('y30') + 0.2} pct={48} color="g" label="男性" x={1440} y={270} />
                     </div>
                   )}
                 </>
@@ -916,17 +956,17 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
         </AbsoluteFill>
       )}
 
-      {/* y30〜y33：男性の脳は切り分ける、妻の側は切り分けない */}
+      {/* y31〜y34：男性の脳は切り分ける、女性の側は切り分けない */}
       {show(gY6) > 0 && (
         <AbsoluteFill style={{opacity: show(gY6)}}>
-          <Drift t={t} a={gY6[0]} b={gY6[1]} dim={telOf('y33')}>
+          <Drift t={t} a={gY6[0]} b={gY6[1]} dim={telOf('y34')}>
             {(() => {
-              const a1 = ramp(t, S('y31') - 0.2, S('y31') + 0.5), a2 = ramp(t, S('y32') - 0.2, S('y32') + 0.5), a3 = ramp(t, S('y33') - 0.2, S('y33') + 0.6);
+              const a1 = ramp(t, S('y32') - 0.2, S('y32') + 0.5), a2 = ramp(t, S('y33') - 0.2, S('y33') + 0.5), a3 = ramp(t, S('y34') - 0.2, S('y34') + 0.6);
               const gap = 60 * (1 - a3 * 0) ;
               return (
                 <svg width={W} height={H} style={{position: 'absolute'}}>
                   <text x={520} y={230} textAnchor="middle" fontFamily={SANS} fontSize={34} letterSpacing={8} fill={C.gold}>男性の脳</text>
-                  <text x={1400} y={230} textAnchor="middle" fontFamily={SANS} fontSize={34} letterSpacing={8} fill={C.gold} opacity={a3}>妻の側</text>
+                  <text x={1400} y={230} textAnchor="middle" fontFamily={SANS} fontSize={34} letterSpacing={8} fill={C.gold} opacity={a3}>女性の側</text>
                   <g transform={`translate(520,560)`}>
                     <g transform={`translate(${-gap},0)`} opacity={a1}>
                       <path d="M-10,-200 A200,200 0 0 0 -10,200 Z" fill="rgba(255,59,85,0.3)" stroke={C.crimsonHi} strokeWidth={4} />
@@ -946,7 +986,7 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
               );
             })()}
           </Drift>
-          <Tel id="y33" />
+          <Tel id="y34" />
         </AbsoluteFill>
       )}
 
@@ -964,7 +1004,7 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
               return (
                 <React.Fragment key={i}>
                   <Bottle t={t} x={360 + i * 300} y={270} s={0.9} fill={0.82} color={n.color} label={n.label} num={n.short} glow={0.5 + 1.2 * lit} o={0.45 + 0.55 * lit} />
-                  <div style={{position: 'absolute', left: 360 + i * 300 - 140, top: 820, width: 280, textAlign: 'center', fontFamily: SERIFB, fontSize: 32, color: n.color, opacity: root, transform: `translateY(${(1 - root) * 16}px)`}}>{n.root}</div>
+                  <div style={{position: 'absolute', left: 360 + i * 300 - 140, top: 820, width: 280, textAlign: 'center', fontFamily: SERIFB, fontSize: 32, color: n.color, opacity: root}}>{n.root}</div>
                 </React.Fragment>
               );
             })}
@@ -1108,7 +1148,7 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
               const fm = ramp(t, S('z30') - 0.3, S('z30') + 0.4);
               const p1 = ramp(t, S('z30') - 0.2, S('z30') + 0.4), p2 = ramp(t, S('z30') + 0.2, S('z30') + 0.8), p3 = ramp(t, S('z30') + 0.6, S('z30') + 1.3);
               const glyph = (s: string, p: number, col: string, size = 150) => (
-                <span style={{display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 30}px)`, color: col, fontFamily: SERIF, fontSize: size, margin: '0 26px', textShadow: `0 0 40px ${col}`}}>{s}</span>
+                <span style={{display: 'inline-block', opacity: p, color: col, fontFamily: SERIF, fontSize: size, margin: '0 26px', textShadow: `0 0 40px ${col}`}}>{s}</span>
               );
               return (
                 <>
@@ -1147,9 +1187,8 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
           {(() => {
             const pBtn = ramp(t, S('z32') + 0.8, S('z32') + 1.6);
             const press = fadeWin(t, S('z32') + 2.6, S('z32') + 3.4, 0.2);
-            const pCredit = ramp(t, S('end'), S('end') + 0.8);
             return (
-              <div style={{textAlign: 'center', marginTop: -40, transform: `scale(${1 + 0.02 * ramp(t, gEnd[0], duration)})`}}>
+              <div style={{textAlign: 'center', marginTop: -40}}>
                 <div style={{fontFamily: SANS, fontSize: 34, letterSpacing: 18, color: C.gold}}>チャンネル</div>
                 <div style={{fontFamily: SERIF, fontSize: 140, color: '#fff', letterSpacing: 14, marginTop: 20, textShadow: '0 0 40px rgba(255,190,120,0.45)'}}>
                   恋と欲の<span style={{color: C.key}}>化学</span>
@@ -1162,13 +1201,12 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
                   <span style={{color: C.ink}}>？</span>
                 </div>
                 <div style={{marginTop: 50, display: 'inline-flex', alignItems: 'center', gap: 22, padding: '22px 56px', borderRadius: 60, background: `linear-gradient(90deg, ${C.crimson}, ${C.crimsonHi})`,
-                  boxShadow: `0 0 ${30 + 30 * press}px ${C.crimsonHi}`, opacity: pBtn, transform: `scale(${(0.9 + 0.1 * pBtn) * (1 - 0.06 * press)})`}}>
+                  boxShadow: `0 0 ${30 + 30 * press}px ${C.crimsonHi}`, opacity: pBtn}}>
                   <svg width={44} height={44} viewBox="-22 -22 44 44">
                     <path d="M-10,-14 L14,0 L-10,14 Z" fill="#fff" />
                   </svg>
                   <span style={{fontFamily: SANS, fontSize: 52, color: '#fff', letterSpacing: 8}}>チャンネル登録</span>
                 </div>
-                <div style={{marginTop: 70, fontFamily: SANS, fontSize: 28, color: C.dim, letterSpacing: 4, opacity: pCredit}}>VOICEVOX:雀松朱司</div>
               </div>
             );
           })()}
