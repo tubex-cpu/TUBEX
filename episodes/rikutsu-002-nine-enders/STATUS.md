@@ -1,6 +1,6 @@
 # STATUS：rikutsu-002-nine-enders
 
-- チャンネル：理屈でする恋（`channels/new-romance/`）。仮題：39歳・49歳の男は、なぜ不倫サイトに多いのか
+- チャンネル：恋と欲の化学（`channels/new-romance/`）。仮題：39歳・49歳の男は、なぜ不倫サイトに多いのか
 - 経緯：`channels/new-romance/03_name_and_first_plans.md` の案4。社長「案4、6採用 他は保留」＝ゲートA 承認（企画の方向）
 - 扱う範囲：`channels/new-romance/CHANNEL.md`「扱う・扱わない」（お金の話・だます手口・操作の手口・露骨な描写は扱わない）
 

@@ -1,6 +1,6 @@
 # STATUS：rikutsu-003-jealousy-body-heart
 
-- チャンネル：理屈でする恋（`channels/new-romance/`）。仮題：なぜ男は、浮気をしたくなるのか（2026-12-02 に主題を変更。以前：妻の浮気、男が許せないのは「体」か「心」か）
+- チャンネル：恋と欲の化学（`channels/new-romance/`）。仮題：なぜ男は、浮気をしたくなるのか（2026-12-02 に主題を変更。以前：妻の浮気、男が許せないのは「体」か「心」か）
 - 経緯：`channels/new-romance/03_name_and_first_plans.md` の案6。社長「案4、6採用 他は保留」＝ゲートA 承認（企画の方向）
 - 扱う範囲：`channels/new-romance/CHANNEL.md`「扱う・扱わない」（お金の話・だます手口・操作の手口・露骨な描写は扱わない）
 

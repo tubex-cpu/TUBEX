@@ -1,6 +1,6 @@
 # STATUS：rikutsu-001-happy-marriage-affair
 
-- チャンネル：理屈でする恋（`channels/new-romance/`）。仮題：幸せな結婚をしている男が、なぜ不倫に惹かれるのか
+- チャンネル：恋と欲の化学（`channels/new-romance/`）。仮題：幸せな結婚をしている男が、なぜ不倫に惹かれるのか
 - 経緯：`channels/new-romance/03_name_and_first_plans.md` の企画2。社長「企画2採用」2026-12-01＝ゲートA 承認（企画の方向）
 - 扱う範囲：`channels/new-romance/CHANNEL.md`「扱う・扱わない」（お金の話・だます手口・操作の手口・露骨な描写は扱わない）
 
