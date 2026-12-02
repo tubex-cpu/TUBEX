@@ -1,7 +1,7 @@
 """rikutsu-003 冒頭の試作（社長 2026-12-02「今あなたが持っている最高の力で冒頭30秒の試作を進めて」）。
-台本 v9（Google ドキュメント、算用数字版）の冒頭7文を VOICEVOX（青山龍星・しっとり、ローカルの公式エンジン・無料）で読み、
+台本 v9（Google ドキュメント、算用数字版）の冒頭7文を VOICEVOX（雀松朱司、社長 2026-12-02 に候補9つから選択。以前は青山龍星・しっとり。ローカルの公式エンジン・無料）で読み、
 仕上げ（voice_polish）・BGM（kit/audio/bgm.py の仕組みで作曲）・音量 −16 LUFS をまとめて、時間割 intro_timeline.json を書く。
-クレジット：「VOICEVOX:青山龍星」。使い方: python3 intro_narration.py"""
+クレジット：「VOICEVOX:雀松朱司」（商用・非商用ともクレジット記載で利用可）。使い方: python3 intro_narration.py"""
 import json, re, sys, urllib.request, urllib.parse, wave, subprocess
 from pathlib import Path
 import numpy as np
@@ -12,7 +12,8 @@ import bgm as B
 
 OUT = ROOT / 'video/public/episodes/rikutsu-003-intro'
 OUT.mkdir(parents=True, exist_ok=True)
-SPEAKER, SPEED, SR = 84, 1.32, 48000
+SPEAKER, SPEED, SR = 52, 1.34, 48000
+ASK = {'q1', 'q2'}  # 問いかけの文は語尾を上げる（社長 2026-12-02「？のイントネーションを調整できる？」）
 LINES = [
     ('q1', 'あなたは今、浮気をしていますか。', 0.6),
     ('q2', '今はしていなくても、過去にしたこと、あるいは「したい」と思ったことはありますか。', 0.8),
@@ -26,9 +27,11 @@ READ = [('4,000人', '4000人'), ('5,700人', '5700人'), ('「', ''), ('」', '
 LEAD, TITLE = 1.2, 4.0  # 冒頭の映像だけの間・最後のタイトルカード
 
 
-def vv(text):
+def vv(text, ask=False):
     for a, b in READ:
         text = text.replace(a, b)
+    if ask:
+        text = text.rstrip('。') + '？'  # 「？」で終えると VOICEVOX が文末を疑問の上がり調子で読む
     q = urllib.parse.urlencode({'text': text, 'speaker': SPEAKER})
     aq = json.load(urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:50021/audio_query?{q}', method='POST')))
     aq.update(speedScale=SPEED, outputSamplingRate=SR, prePhonemeLength=0.05, postPhonemeLength=0.08, intonationScale=1.05)
@@ -60,7 +63,7 @@ def subs(text, start, end, maxlen=22):
 
 t, tl, sb, pcm = LEAD, [], [], [np.zeros(int(LEAD * SR))]
 for sid, text, gap in LINES:
-    x = vv(text); d = len(x) / SR
+    x = vv(text, sid in ASK); d = len(x) / SR
     tl.append({'id': sid, 'text': text, 'start': round(t, 3), 'end': round(t + d, 3)})
     sb += subs(text, t, t + d)
     pcm += [x, np.zeros(int(gap * SR))]; t += d + gap
