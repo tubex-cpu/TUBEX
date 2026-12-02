@@ -77,6 +77,8 @@
 | R69 | レゾンデートル株式会社（既婚者コミュニティ運営）の民間調査（2026年4月、既婚男女400人）：理想の相手が現れたら不倫関係になる可能性がある 男性36.5%・女性13.5% | まいどなニュース（Yahoo 転載、2026-07-05）⚠二次（調査主体が既婚者の出会いの場を運営＝利害関係あり） |
 | R70 | ピ・アイ・オ（PIO探偵事務所）の民間調査（2026年4月、30〜60代の既婚男女1,004人、PRIZMA）：既婚者のマッチングアプリ登録は不倫にあたる73.6%、配偶者がアプリ・SNSで異性とやり取りするのは不倫にあたる72.2% | PR TIMES（https://prtimes.jp/main/html/rd/p/000000001.000183146.html ）✅（民間） |
 | R71 | デンマークでの追試（Hald & Høgh-Olesen 2010, Evolution and Human Behavior 31(6):453-458）：初対面の異性からの性的な誘いに応じたのは、独身の男性59%、独身の女性0%。交際中の人は独身より応じにくい | 割合は Psychology Today の解説（https://www.psychologytoday.com/us/blog/sexual-personalities/201706/who-would-agree-to-have-sex-with-a-stranger ）。論文の書誌・「男性が女性より有意に多く応じた」は コペンハーゲン大学の業績ページ（https://test01.ku.dk/:obvius/pureproxy/3974268/en/publications/receptivity-to-sexual-invitations-from-strangers-of-the-opposite--2 ） | ⚠ 59%・0% は二次資料（論文本文は未照合）。2026-12-02 動画制作中に資料表の漏れとして追加 |
+| R72 | 日本家族計画協会の調査：過去1か月性交のない既婚者は2016年47.2%（過去最高）。2014年から2.6ポイント、2004年の初回調査から15.3ポイント増（＝2004年は31.9%。12年で約1.48倍＝約48%増は計算） | nippon.com（https://www.nippon.com/ja/features/h00161/ 、英語版 https://nippon.com/en/features/h00161 ） | ✅二次（2026-12-02 サムネのコピー用に追加。2004年の31.9%と「48%増」は計算） |
+| R73 | 米国の総合社会調査（GSS）：配偶者以外との性関係を報告する人の割合は、過去30年ほぼ16%で横ばい。55歳以上では2000年ごろから上がり、2016年は55歳以上20%・55歳未満14% | Institute for Family Studies（Wolfinger 2017、https://ifstudies.org/blog/americas-generation-gap-in-extramarital-sex ）の要約 | ⚠（検索の要約。浮気そのものが「増加・加速」している根拠にはならない） |
 | — | 2025年以降、日本人を対象に浮気・不倫の経験率を示した査読論文は見つからなかった（PubMed・J-STAGE、2026-12-02） | — |
 | — | 使わない（未確認）：警察庁の風俗営業の許可数・届出数（npa.go.jp を読めない）、内閣府の孤独の年代・男女別の数字（cao.go.jp を読めない）、ジャパン・セックスサーベイ2024の64.2%、Monto の動機の割合、Roney (2003) の上昇率 | — |
 | — | 使わない：Buss (1992) の心拍などの体の反応の数字（原文未読）、Schmitt (2003) の「来月何人と」の数字、Gray (2002) の n=58 | — |
