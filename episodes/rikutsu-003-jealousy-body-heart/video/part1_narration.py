@@ -34,7 +34,7 @@ LINES = [
     ('a7', 'なぜ男性は、浮気をしたくなるのか。', 0.8),
     ('p1', '今日は、この夜の街のサービスを一つずつ見ながら、心理学、脳科学、生物学の研究で、その仕組みを解き明かします。', 0.4),
     ('p2', '夜の街のサービスは、そのまま男性の脳の設計図になっています。', 0.5),
-    ('p3', 'そして最後に、男性が「浮気じゃない」と思っている行動を、妻がどう見ているかもお話しします。', 0.6),
+    ('p3', 'そして最後に、男性が「浮気じゃない」と思っている行動を、女性がどう見ているかもお話しします。', 0.6),
     ('#c1', '', 3.2),  # 第1章の扉
     ('h0', 'まず、家庭の現実から見ていきます。', 0.4),
     ('h1', 'さきほどの日本の調査だけでなく、アメリカの大きな社会調査でも、結婚している間に配偶者以外と体の関係を持ったことがある男性は20パーセント、女性は13パーセントでした。', 0.5),
@@ -87,7 +87,8 @@ LINES = [
     ('wa', '性風俗は、トリヴァースの言う「相手の数を求める」戦略を、手間なしで満たす場所です。', 0.6),
     ('wb', 'けれど、これは1つ目にすぎません。', 2.5),
 ]
-READ = [('5,700人', '5700人'), ('「', ''), ('」', ''), ('7万', 'ななまん'), ('3600万人', 'さんぜんろっぴゃくまんにん'), ('一つずつ', 'ひとつずつ'), ('一人も', 'ひとりも')]
+READ = [('小さい', 'ちいさい'), ('雄', 'オス'), ('雌', 'メス'),  # 読み（社長 2026-12-02「小（ちい）さい」「雄（おす）」）
+        ('5,700人', '5700人'), ('「', ''), ('」', ''), ('7万', 'ななまん'), ('3600万人', 'さんぜんろっぴゃくまんにん'), ('一つずつ', 'ひとつずつ'), ('一人も', 'ひとりも')]
 
 
 def vv(text):
@@ -228,13 +229,19 @@ music = music[:len(voice)]
 board = B.Pedalboard([B.HighpassFilter(40), B.Reverb(room_size=0.6, wet_level=0.18, dry_level=0.9), B.Compressor(threshold_db=-18, ratio=2.0)])
 music = board(music.T.astype(np.float32), SR).T.astype(np.float64)
 music = music / max(np.abs(music).max(), 1e-9)
-env = np.full(len(voice), 0.30)
+env = np.full(len(voice), 0.21)  # BGM を少し下げる（社長 2026-12-02、以前 0.30／0.12）
 for l in tl:
     if not l['text']: continue
     a, b = int((l['start'] - 0.15) * SR), int((l['end'] + 0.2) * SR)
-    env[max(0, a):b] = 0.12
-k = int(0.25 * SR); env = np.convolve(env, np.ones(k) / k, mode='same')
+    env[max(0, a):b] = 0.08
+k = int(0.25 * SR); cs = np.cumsum(np.concatenate([np.zeros(k // 2 + 1), env, np.full(k // 2, env[-1])])); env = ((cs[k:] - cs[:-k]) / k)[:len(env)]  # 移動平均（速い版）
 mix = np.stack([voice, voice], 1) * 0.9 + music * env[:, None]
+# 章の導入の効果音（社長 2026-12-02「各章の導入時にわかりやすく効果音をつけてほしい」）
+sys.path.insert(0, str(HERE)); from sfx import chapter_sfx
+fx = chapter_sfx(SR) * 0.8
+for l in tl:
+    if l['id'].startswith('c') and not l['text']:
+        i0 = int(l['start'] * SR); m = min(len(fx), len(mix) - i0); mix[i0:i0 + m] += fx[:m]
 mix = mix / max(np.abs(mix).max(), 1e-9) * 0.95
 raw = OUT / '_mix.wav'
 with wave.open(str(raw), 'wb') as w:

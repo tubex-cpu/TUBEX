@@ -878,7 +878,7 @@ export const Body: React.FC<BodyProps> = ({lines, subs, duration, endFade = true
                         return (
                           <div key={s} style={{position: 'absolute', left: 260 + i * 500, top: 300, width: 400, textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 30}px)`}}>
                             <svg width={300} height={300} viewBox="-150 -150 300 300">
-                              <path d="M0,-120 L104,-60 L104,60 L0,120 L-104,60 L-104,-60 Z" fill="rgba(20,26,48,0.85)" stroke={i === 0 ? C.key : C.gold} strokeWidth={i === 0 ? 5 : 3} transform={`rotate(${Math.sin(t + i) * 4})`} style={{filter: i === 0 ? 'drop-shadow(0 0 16px rgba(255,122,46,0.7))' : undefined}} />
+                              <path d="M0,-120 L104,-60 L104,60 L0,120 L-104,60 L-104,-60 Z" fill="rgba(20,26,48,0.85)" stroke={i === 0 ? C.key : C.gold} strokeWidth={i === 0 ? 5 : 3} style={{filter: i === 0 ? 'drop-shadow(0 0 16px rgba(255,122,46,0.7))' : undefined}} />
                             </svg>
                             <div style={{position: 'absolute', left: 0, right: 0, top: 122, fontFamily: SERIF, fontSize: i === 1 ? 40 : 50, color: C.ink}}>{s}</div>
                           </div>

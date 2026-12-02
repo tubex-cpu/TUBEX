@@ -98,10 +98,10 @@ board = B.Pedalboard([B.HighpassFilter(40), B.Reverb(room_size=0.6, wet_level=0.
 music = board(music.T.astype(np.float32), SR).T.astype(np.float64)
 music = music / max(np.abs(music).max(), 1e-9)
 # 語りの下では BGM を下げる（ダッキング）
-env = np.full(len(voice), 0.32)
+env = np.full(len(voice), 0.22)  # BGM を少し下げる（社長 2026-12-02、以前 0.32／0.13）
 for l in tl:
     a, b = int((l['start'] - 0.15) * SR), int((l['end'] + 0.2) * SR)
-    env[max(0, a):b] = 0.13
+    env[max(0, a):b] = 0.09
 k = int(0.25 * SR); env = np.convolve(env, np.ones(k) / k, mode='same')
 n = len(voice); ext = len(music)
 env = np.concatenate([env, np.full(ext - n, env[-1])])
