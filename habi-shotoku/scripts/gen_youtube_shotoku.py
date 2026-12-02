@@ -92,7 +92,7 @@ md = f'''# YouTube 投稿用テキスト：聖徳太子判決
 
 1884年の夏、奈良・法隆寺の夢殿。扉を開ければ災いが起こると信じられてきたその奥から、白い布にぐるぐると巻かれた仏像が現れました。布の長さは、およそ450メートル。聖徳太子の等身の姿と伝えられてきた秘仏、救世観音です。
 1万円札の顔として誰もが知る聖徳太子。けれど、生きていたころにその名で呼ばれた記録は一つもありません。隋の歴史書に残る「男の王」、焼けたあとに建て直された五重塔に立つ594年の木、そして2026年、90年前のガラスの写真からよみがえった金堂壁画の色。
-古い歴史書と、仏像に刻まれた文字と、木の年輪をもとに、24の手がかりを閉園後の法廷でハビ判事がひとつずつ裁きます。答えの出ない謎は、7人目の裁判員、あなたの評決を待っています。
+古い歴史書、仏像に刻まれた文字、木の年輪をもとに、24の手がかりをハビ判事が裁きます。答えの出ない謎は、7人目の裁判員、あなたの評決を待っています。
 
 ▼チャプター
 {chap}
@@ -109,19 +109,16 @@ md = f'''# YouTube 投稿用テキスト：聖徳太子判決
 
 ▼参考資料
 ・光谷拓実 奈良文化財研究所紀要 2001（五重塔心柱の年輪年代）https://sitereports.nabunken.go.jp/article/10011
-・小原二郎の論文（京都大学学術情報リポジトリ）https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/51382/1/KJ00000153083.pdf
-・懐風藻（国立国会図書館・ジャパンサーチ）https://jpsearch.go.jp/gallery/ndl-19olgvG91dN
+・小原二郎の論文（京都大学）https://repository.kulib.kyoto-u.ac.jp/dspace/bitstream/2433/51382/1/KJ00000153083.pdf
+・懐風藻（ジャパンサーチ）https://jpsearch.go.jp/gallery/ndl-19olgvG91dN
 ・文化庁（法隆寺金堂壁画のガラス原板）https://www.bunka.go.jp/kindai/showa100th/03/
-・文化庁「文化財防火デー」https://www.bunka.go.jp/seisaku/bunkazai/hogofukyu/boka_day.html
-・共同通信 2026年7月17日（金堂壁画 第6号壁の色の復元）https://373news.com/news/national/photo/2026071701001681/
+・共同通信 2026年7月17日（金堂壁画の色の復元）https://373news.com/news/national/photo/2026071701001681/
 ・NHK 2026年10月3日（焼けた壁画の原本の公開）https://news.web.nhk/newsweb/na/nd-20261003de54056
 ・國學院大學シンポジウム「聖徳太子像を問い直す」（2026年3月7日）https://www2.kokugakuin.ac.jp/oardijcc/img/Taishi_Kokugakuin-Symposium_20260307.pdf
 ・中宮寺「中宮寺の歴史」https://www.chuguji.jp/history/
 ・四天王寺「四天王寺の歴史」https://www.shitennoji.or.jp/history.html
-・ユネスコ世界遺産「法隆寺地域の仏教建造物」https://whc.unesco.org/ja/list/?cid=31&iso=jp&lother=ja&mode=table&search=
 
 ▼ハビ判事とは
-信じるのは、話の面白さではなく証拠だけ。
 閉園後の動物園の法廷で、ネットや歴史の“あの説”に判決を下すハシビロコウの裁判官です。
 
 ▼クレジット
@@ -132,7 +129,7 @@ BGM・効果音：オリジナル
 地図：Mapzen Terrain Tiles（SRTM ほか）の標高データをもとに作成
 図解・イラスト・アニメーション：独自に制作
 ハビ判事の登場シーンの映像：画像生成AI（Google Gemini）で制作
-写真・資料（Wikimedia Commons ほか）
+写真・資料（Wikimedia Commons）
 {credits}
 写真ごとの出典の一覧：https://github.com/tubex-cpu/TUBEX/blob/claude/nice-wright-du0dch/habi-shotoku/写真クレジット一覧.md
 
