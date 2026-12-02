@@ -943,7 +943,13 @@ const Body: React.FC<BodyProps> = ({lines, subs, duration}) => {
         </AbsoluteFill>
       )}
 
-      <Subs t={t} subs={subs} />
+      <Subs t={t} subs={subs} telops={[
+        {a: T1[0], b: T1[1], text: '性欲は高いのに、性交がない'}, {a: T2[0], b: T2[1], text: '存在すらしない女性'},
+        {a: T3[0], b: T3[1], text: '本当に体だけなのか'}, {a: T4[0], b: T4[1], text: 'なぜ男性は、浮気をしたくなるのか'},
+        {a: T5[0], b: T5[1], text: '浮気をする男性は、女性より多い'}, {a: T6[0], b: T6[1], text: '家族のように思える'},
+        {a: T7[0], b: T7[1], text: '男75%女0%'}, {a: T8[0], b: T8[1], text: '面倒がない'},
+        {a: T9[0], b: T9[1], text: '女性は、相手を慎重に選ぶ男性は、数を求めて競う'},
+      ]} />
       {/* 最後は暗転 */}
       <AbsoluteFill style={{background: '#000', opacity: ramp(t, duration - 1.0, duration)}} />
     </AbsoluteFill>

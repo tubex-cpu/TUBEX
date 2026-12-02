@@ -92,7 +92,8 @@ def lab(sec, title_s):
     s.ramp(4, 11, 30, 110, tb, 1.5)
     s.note(3, 86, tb, 2, 75); s.note(3, 93, tb + 0.04, 2, 65)
     return s
-music = B.play(lab(dur + 1.5, title_at - 0.15), dur, SR)
+RING = 4.0  # 社長 2026-12-02「ここのBGMが不自然に打ち切りになっている」→ タイトルの和音を本編の頭へ4秒かけて消す（part1 で重ねる）
+music = B.play(lab(dur + RING + 1.5, title_at - 0.15), dur + RING, SR)
 board = B.Pedalboard([B.HighpassFilter(40), B.Reverb(room_size=0.6, wet_level=0.18, dry_level=0.9), B.Compressor(threshold_db=-18, ratio=2.0)])
 music = board(music.T.astype(np.float32), SR).T.astype(np.float64)
 music = music / max(np.abs(music).max(), 1e-9)
@@ -102,7 +103,17 @@ for l in tl:
     a, b = int((l['start'] - 0.15) * SR), int((l['end'] + 0.2) * SR)
     env[max(0, a):b] = 0.13
 k = int(0.25 * SR); env = np.convolve(env, np.ones(k) / k, mode='same')
-mix = np.stack([voice, voice], 1) * 0.9 + music[:len(voice)] * env[:, None]
+n = len(voice); ext = len(music)
+env = np.concatenate([env, np.full(ext - n, env[-1])])
+fade = np.ones(ext); f0 = n - int(0.5 * SR)
+fade[f0:] = np.linspace(1, 0, ext - f0) ** 1.6  # 冒頭の終わり0.5秒前から、なめらかに消す
+mus = music * (env * fade)[:, None]
+mix = np.stack([voice, voice], 1) * 0.9 + mus[:n]
+# 本編につなぐ版：和音の残り（RING 秒）を含めた音声を、音量をそろえずにそのまま書く（part1 で本編と重ねてから整える）
+full = np.concatenate([np.stack([voice, voice], 1) * 0.9, np.zeros((ext - n, 2))]) + mus
+peak = max(np.abs(mix).max(), 1e-9)
+with wave.open(str(OUT / 'intro_ring.wav'), 'wb') as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(full / peak * 0.95, -1, 1) * 32767).astype('<i2').tobytes())
 mix = mix / max(np.abs(mix).max(), 1e-9) * 0.95
 raw = OUT / '_mix.wav'
 with wave.open(str(raw), 'wb') as w:

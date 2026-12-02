@@ -303,9 +303,19 @@ export const Telop: React.FC<{t: number; a: number; b: number; parts: [string, b
 };
 
 // ---------- 字幕（下に1行・白文字のみ） ----------
-export const Subs: React.FC<{t: number; subs: Sub[]}> = ({t, subs}) => {
+// 社長 2026-12-02「強調テロップとナレーションの内容が重なる場合は、字幕を消して強調テロップを際立たせて」：
+// 強調テロップの表示時間と重なり、かつ文言が重なる（同じ3文字以上を含む）字幕は出さない
+export type TelopWin = {a: number; b: number; text: string};
+const norm = (x: string) => x.replace(/パーセント/g, '%').replace(/[\s、。，．「」『』！？　]/g, '');
+const sharesText = (sub: string, tel: string, n = 3) => {
+  const a = norm(sub), b = norm(tel);
+  for (let i = 0; i + n <= b.length; i++) if (a.includes(b.slice(i, i + n))) return true;
+  return false;
+};
+export const Subs: React.FC<{t: number; subs: Sub[]; telops?: TelopWin[]}> = ({t, subs, telops = []}) => {
   const s = subs.find((x) => t >= x.start && t < x.end + 0.12);
   if (!s) return null;
+  if (telops.some((w) => w.a < s.end && w.b > s.start && sharesText(s.text, w.text))) return null;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 74, textAlign: 'center', fontFamily: SANS, fontSize: 54, color: '#fff', letterSpacing: 3}}>{s.text}</div>
   );
@@ -436,15 +446,15 @@ export const RikutsuIntro: React.FC<IntroProps> = ({lines, subs, title_at, durat
         <AbsoluteFill style={{opacity: oD, alignItems: 'center', justifyContent: 'center'}}>
           {(() => {
             const p1 = ramp(t, sD[0] + 0.1, sD[0] + 0.7), p2 = ramp(t, sD[0] + 0.5, sD[0] + 1.1), p3 = ramp(t, sD[0] + 0.9, sD[0] + 1.6), p4 = ramp(t, sD[0] + 1.6, sD[0] + 2.4);
-            const glyph = (s: string, p: number, col: string, size = 150) => (
+            const glyph = (s: string, p: number, col: string, size = 124) => (
               <span style={{display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 30}px)`, color: col, fontFamily: SERIF, fontSize: size, margin: '0 26px', textShadow: `0 0 40px ${col}`}}>{s}</span>
             );
             return (
-              <div style={{textAlign: 'center', marginTop: -60}}>
+              <div style={{textAlign: 'center', marginTop: -40}}>
                 <div style={{fontFamily: SANS, fontSize: 30, letterSpacing: 14, color: C.gold, opacity: p1, marginBottom: 30}}>恋と欲の化学</div>
                 <div>
                   {glyph('恋', p1, C.crimsonHi)}
-                  {glyph('＋', p2, C.ink, 100)}
+                  {glyph('＋', p2, C.ink, 84)}
                   {glyph('欲', p2, C.goldHi)}
                   <svg width={240} height={60} viewBox="0 0 240 60" style={{display: 'inline-block', verticalAlign: 'middle', margin: '0 20px', position: 'relative', top: -28, overflow: 'visible'}}>
                     <defs>
@@ -460,8 +470,14 @@ export const RikutsuIntro: React.FC<IntroProps> = ({lines, subs, title_at, durat
                   </svg>
                   {glyph('？', p3, C.ink)}
                 </div>
-                <div style={{fontFamily: SERIF, fontSize: 70, color: C.ink, letterSpacing: 8, marginTop: 40, opacity: p4, transform: `translateY(${(1 - p4) * 20}px)`}}>
-                  なぜ男は、<span style={{color: C.key}}>浮気</span>をしたくなるのか
+                {/* 動画タイトル（社長 2026-12-02「動画タイトルなのでもう少し目立たせたい」）：大きく・光らせ・金の線で囲む */}
+                <div style={{marginTop: 46, opacity: p4, transform: `translateY(${(1 - p4) * 24}px) scale(${0.96 + 0.04 * p4})`}}>
+                  <div style={{height: 2, width: 1100 * p4, margin: '0 auto 30px', background: `linear-gradient(90deg, transparent, ${C.gold}, transparent)`}} />
+                  <div style={{fontFamily: SERIF, fontSize: 100, color: '#fff', letterSpacing: 8, lineHeight: 1.2,
+                    textShadow: '0 0 28px rgba(255,214,150,0.55), 0 0 70px rgba(255,120,60,0.35)'}}>
+                    なぜ男は、<span style={{color: C.key, textShadow: '0 0 36px rgba(255,90,30,0.85), 0 0 80px rgba(255,90,30,0.45)'}}>浮気</span>をしたくなるのか
+                  </div>
+                  <div style={{height: 2, width: 1100 * p4, margin: '30px auto 0', background: `linear-gradient(90deg, transparent, ${C.gold}, transparent)`}} />
                 </div>
               </div>
             );
@@ -469,7 +485,7 @@ export const RikutsuIntro: React.FC<IntroProps> = ({lines, subs, title_at, durat
         </AbsoluteFill>
       )}
 
-      <Subs t={t} subs={subs} />
+      <Subs t={t} subs={subs} telops={[{a: q1.start - 0.1, b: q1.end + 0.5, text: 'あなたは今、浮気をしていますか'}, {a: d3.end - 0.5, b: d3.end + 1.3, text: '既婚男性は、2倍以上'}]} />
     </AbsoluteFill>
   );
 };

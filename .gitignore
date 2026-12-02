@@ -36,3 +36,4 @@ episodes/chizu-*/render/logs/
 episodes/chizu-*/assets/
 episodes/chizu-*/audio_v*/*.wav
 episodes/chizu-*/audio_v*/scenes/
+video/public/episodes/rikutsu-003-intro/*.wav
