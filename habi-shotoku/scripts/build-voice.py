@@ -47,6 +47,8 @@ def synth(text: str, sp: int = 52) -> np.ndarray:
     spoken = text
     for a, b in READING:
         spoken = spoken.replace(a, b)
+    # 単独の「仏」は「ほとけ」と読ませる（仏像・仏教・秘仏はそのまま）
+    spoken = re.sub(r'(?<!秘)仏(?![像教])', 'ホトケ', spoken)
     key = hashlib.sha1(f'{SPEAKER}:{SPEED}:{spoken}'.encode()).hexdigest()
     path = CACHE / f'{key}.wav'
     if not path.exists():

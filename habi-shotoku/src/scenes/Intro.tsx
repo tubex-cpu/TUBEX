@@ -83,7 +83,7 @@ export const Intro = () => (
 					<Tableau set="museum" props={[{k: "plates", x: 960, y: 640, s: 1.3, v: 7, at: 0.05}]} />
 				</Shots>
 			</Beat>
-			<Beat name="封印された仏と、1万円札の偉人。" captions={c} from={0} startMs={123390} endMs={132166}>
+			<Beat name="封印された仏と、1万円札の偉人。" captions={c} from={0} startMs={123390} endMs={132266}>
 				<Shots>
 					<Photo id="guze-1910-2" move="out" crop={[50, 57, 1.1]} />
 					<Photo id="toubon-kano" move="in" crop={[55, 0, 1.2]} />

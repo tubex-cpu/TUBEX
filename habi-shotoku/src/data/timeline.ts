@@ -2,19 +2,19 @@
 export const TRANSITION_FRAMES = 20;
 
 export const sceneDurations = {
-	Intro: 3965,
-	JudgeEntrance: 1315,
+	Intro: 3968,
+	JudgeEntrance: 1319,
 	Clue1: 2823,
 	Clue2: 2286,
-	Clue3: 2663,
-	Clue4: 4826,
+	Clue3: 2666,
+	Clue4: 4834,
 	Clue5: 2778,
 	Clue6: 4097,
 	Clue7: 1961,
 	Clue8: 2126,
 	Clue9: 4454,
 	Clue10: 3395,
-	Clue11: 4530,
+	Clue11: 4537,
 	Clue12: 5058,
 	Clue13: 2135,
 	Clue14: 3258,
@@ -26,12 +26,12 @@ export const sceneDurations = {
 	Clue20: 2056,
 	Clue21: 4596,
 	Clue22: 2325,
-	Clue23: 3442,
-	Clue24: 1504,
-	RootsStory: 3984,
+	Clue23: 3445,
+	Clue24: 1507,
+	RootsStory: 3987,
 	Summary: 3503,
 	FinalDeliberation: 1757,
 	Closing: 526,
 } as const;
 
-export const TOTAL_FRAMES = 90698;
+export const TOTAL_FRAMES = 90732;

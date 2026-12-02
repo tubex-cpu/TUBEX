@@ -1,7 +1,7 @@
 // scripts/build-voice.py で自動生成。手で編集しないこと。
 import type {Caption} from '@remotion/captions';
 
-// 0:00 謎の先出し（3965フレーム）
+// 0:00 謎の先出し（3968フレーム）
 export const introCaptions: Caption[] = [
   {
     "text": "明治17年、1884年の夏。奈良、斑鳩の法隆寺。",
@@ -125,13 +125,13 @@ export const introCaptions: Caption[] = [
   {
     "text": "封印された仏と、1万円札の偉人。その正体に、最新の技術が残した手がかりから迫る。",
     "startMs": 123540,
-    "endMs": 130953,
+    "endMs": 131060,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 ハビ判事登場（1315フレーム）
+// 0:00 ハビ判事登場（1319フレーム）
 export const judgeEntranceCaptions: Caption[] = [
   {
     "text": "こんばんは。閉園後の法廷にようこそ。ハビ判事です。",
@@ -157,35 +157,35 @@ export const judgeEntranceCaptions: Caption[] = [
   {
     "text": "布で封じられた仏のモデル、聖徳太子とは、何者だったのか。",
     "startMs": 11263,
-    "endMs": 15935,
+    "endMs": 16073,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "古い歴史書と、仏像に刻まれた文字と、木の年輪をもとに、手がかりを、ひとつずつ裁いていく。",
-    "startMs": 16415,
-    "endMs": 23764,
+    "startMs": 16553,
+    "endMs": 23903,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "判決は、4つ。立証、証拠不十分、反証あり、そして、審理継続。",
-    "startMs": 24244,
-    "endMs": 31423,
+    "startMs": 24383,
+    "endMs": 31561,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "答えの出ない謎は、裁判員たちと、あなたに、評議してもらう。",
-    "startMs": 31903,
-    "endMs": 36724,
+    "startMs": 32041,
+    "endMs": 36863,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "最初の手がかりは、すべての始まり、夢殿の扉が開かれた、あの日だ。",
-    "startMs": 37204,
-    "endMs": 42612,
+    "startMs": 37343,
+    "endMs": 42751,
     "timestampMs": null,
     "confidence": null
   }
@@ -360,7 +360,7 @@ export const clue2Captions: Caption[] = [
   }
 ];
 
-// 0:00 第3の手がかり 救世観音は、聖徳太子の等身の像？（2663フレーム）
+// 0:00 第3の手がかり 救世観音は、聖徳太子の等身の像？（2666フレーム）
 export const clue3Captions: Caption[] = [
   {
     "text": "法隆寺は、救世観音を、聖徳太子と同じ背の高さでつくられた、太子の等身の像として伝えてきた。",
@@ -400,55 +400,55 @@ export const clue3Captions: Caption[] = [
   {
     "text": "太子の背丈を写した仏が、法隆寺には二つあることになる。",
     "startMs": 44863,
-    "endMs": 49268,
+    "endMs": 49364,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "だが、救世観音が太子の背丈を写したものだと記した、飛鳥時代の記録は残っていない。",
-    "startMs": 49748,
-    "endMs": 56340,
+    "startMs": 49844,
+    "endMs": 56436,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "太子を救世観音の生まれ変わりとする話が、書物に初めて現れるのは、10世紀のはじめの、聖徳太子伝暦という伝記だ。太子が亡くなってから、およそ300年後のことだ。",
-    "startMs": 56820,
-    "endMs": 69609,
+    "startMs": 56916,
+    "endMs": 69705,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 70089,
-    "endMs": 71519,
+    "startMs": 70185,
+    "endMs": 71615,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "証拠不十分。",
-    "startMs": 71999,
-    "endMs": 73097,
+    "startMs": 72095,
+    "endMs": 73193,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "救世観音を太子の等身の像とするのは、寺に伝わる話だ。それを裏づける、つくられた当時の記録はない。",
-    "startMs": 73577,
-    "endMs": 81215,
+    "startMs": 73673,
+    "endMs": 81311,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、太子の姿として伝わる仏を、人々はなぜ、布で封じたのか。",
-    "startMs": 81695,
-    "endMs": 87540,
+    "startMs": 81791,
+    "endMs": 87636,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 第4の手がかり 法隆寺は、聖徳太子の怨霊を封じる寺？（4826フレーム）
+// 0:00 第4の手がかり 法隆寺は、聖徳太子の怨霊を封じる寺？（4834フレーム）
 export const clue4Captions: Caption[] = [
   {
     "text": "1972年、ひとりの哲学者が、法隆寺について、衝撃的な説を発表した。",
@@ -565,56 +565,56 @@ export const clue4Captions: Caption[] = [
   {
     "text": "なぜ、太子の姿として伝わる仏が、450メートルもの布で巻かれていたのか。その理由は、いまも誰にも分からない。",
     "startMs": 103465,
-    "endMs": 111988,
+    "endMs": 112116,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "恐れ多いから隠したんだ。秘仏というのは、そういうものだろう。",
-    "startMs": 112468,
-    "endMs": 117087,
+    "startMs": 112596,
+    "endMs": 117215,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "でも、隠すだけなら、扉を閉めれば済むでしょう。どうして、体ごと布で巻く必要があったの？",
-    "startMs": 117567,
-    "endMs": 125300,
+    "startMs": 117695,
+    "endMs": 125428,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "布のおかげで、金箔がきれいに残った。仏を守るためだったんじゃないか。",
-    "startMs": 125780,
-    "endMs": 131124,
+    "startMs": 125908,
+    "endMs": 131252,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "守るためなら、なぜ僧侶たちは、開ければ災いが起こると恐れていたの？",
-    "startMs": 131604,
-    "endMs": 137268,
+    "startMs": 131732,
+    "endMs": 137396,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "敬いか。守りか。それとも、封印か。",
-    "startMs": 142728,
-    "endMs": 146472,
+    "startMs": 142856,
+    "endMs": 146600,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "7人目の裁判員として、あなたの評決を、コメント欄に番号で残してほしい。",
-    "startMs": 146952,
-    "endMs": 152840,
+    "startMs": 147080,
+    "endMs": 152968,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、封じられた仏のモデルになった人物は、生きていたころ、何と呼ばれていたのか。",
-    "startMs": 153320,
-    "endMs": 159667,
+    "startMs": 153448,
+    "endMs": 159901,
     "timestampMs": null,
     "confidence": null
   }
@@ -1274,7 +1274,7 @@ export const clue10Captions: Caption[] = [
   }
 ];
 
-// 0:00 第11の手がかり 十七条憲法は、聖徳太子がつくった？（4530フレーム）
+// 0:00 第11の手がかり 十七条憲法は、聖徳太子がつくった？（4537フレーム）
 export const clue11Captions: Caption[] = [
   {
     "text": "604年。日本書紀は、皇太子が、自ら初めて憲法十七条をつくった、と書いている。",
@@ -1300,126 +1300,126 @@ export const clue11Captions: Caption[] = [
   {
     "text": "第二条は、あつく三宝を敬え。三宝とは、仏と、仏の教えと、僧のことだ。",
     "startMs": 20276,
-    "endMs": 27359,
+    "endMs": 27572,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "第三条は、天皇の命令を受けたら、必ずつつしんで従え、と説く。",
-    "startMs": 27839,
-    "endMs": 33567,
+    "startMs": 28052,
+    "endMs": 33780,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "これは、いまの憲法のような国の決まりではなく、朝廷に仕える役人たちの心がまえを説いたものだった。",
-    "startMs": 34047,
-    "endMs": 41428,
+    "startMs": 34260,
+    "endMs": 41641,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "その前年、603年には、冠位十二階が定められた。家柄ではなく、働きによって位を与える仕組みだ。",
-    "startMs": 41908,
-    "endMs": 50580,
+    "startMs": 42121,
+    "endMs": 50793,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "だが、十七条憲法が、本当に太子の時代につくられたのかについては、昔から疑問が出されてきた。",
-    "startMs": 51060,
-    "endMs": 58772,
+    "startMs": 51273,
+    "endMs": 58985,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "歴史学者の津田左右吉は、憲法の中に、国司という、のちの時代の役職の名前が出てくることを理由に、後の時代につくられたと唱えた。",
-    "startMs": 59252,
-    "endMs": 69503,
+    "startMs": 59465,
+    "endMs": 69716,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "これに対して、歴史学者の坂本太郎は、推古天皇の時代にも、そうした役職はあったと反論した。",
-    "startMs": 69983,
-    "endMs": 77567,
+    "startMs": 70196,
+    "endMs": 77780,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "言語学者の森博達は、憲法の漢文の書き方の癖から、日本書紀をまとめたときに書かれたものだと唱えた。",
-    "startMs": 78047,
-    "endMs": 85940,
+    "startMs": 78260,
+    "endMs": 86153,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "一方で、仏教学者の石井公成は、新しい資料と、コンピュータによる文章の分析から、憲法は太子がつくったと見てよい、と唱えている。",
-    "startMs": 86420,
-    "endMs": 97172,
+    "startMs": 86633,
+    "endMs": 97385,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 97652,
-    "endMs": 99081,
+    "startMs": 97865,
+    "endMs": 99295,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "審理継続。",
-    "startMs": 99561,
-    "endMs": 100607,
+    "startMs": 99775,
+    "endMs": 100820,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "日本書紀は、太子が十七条憲法をつくったと書いている。だが、それが本当に太子の時代のものか、研究者の答えは、いまも分かれている。",
-    "startMs": 101087,
-    "endMs": 111401,
+    "startMs": 101300,
+    "endMs": 111615,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "コンピュータで文章の癖を調べて、太子の作だと出たんだ。それが答えだろう。",
-    "startMs": 111881,
-    "endMs": 117577,
+    "startMs": 112095,
+    "endMs": 117791,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "でも、漢文の癖から、のちの時代の作だと言う人もいる。同じ文章を調べて、答えが逆なのよ。",
-    "startMs": 118057,
-    "endMs": 126143,
+    "startMs": 118271,
+    "endMs": 126356,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "もし後の時代の作なら、誰が、何のために、太子の名前を使ったんだ。",
-    "startMs": 126623,
-    "endMs": 132543,
+    "startMs": 126836,
+    "endMs": 132756,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "それこそが、いちばんの謎ね。",
-    "startMs": 133023,
-    "endMs": 135391,
+    "startMs": 133236,
+    "endMs": 135604,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "あなたの評決は、何番か。",
-    "startMs": 140851,
-    "endMs": 143272,
+    "startMs": 141064,
+    "endMs": 143485,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、太子が中国の皇帝に送ったと教科書に書かれてきた、あの手紙はどうか。",
-    "startMs": 143752,
-    "endMs": 149789,
+    "startMs": 143965,
+    "endMs": 150003,
     "timestampMs": null,
     "confidence": null
   }
@@ -2582,102 +2582,102 @@ export const clue22Captions: Caption[] = [
   }
 ];
 
-// 0:00 第23の手がかり 法隆寺の金堂の壁画は、火事で失われた？（3442フレーム）
+// 0:00 第23の手がかり 法隆寺の金堂の壁画は、火事で失われた？（3445フレーム）
 export const clue23Captions: Caption[] = [
   {
     "text": "法隆寺の金堂の内側には、飛鳥時代の終わりから奈良時代のはじめに描かれた、仏の世界の壁画があった。",
     "startMs": 500,
-    "endMs": 8340,
+    "endMs": 8457,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "だが、1949年1月26日の朝、解体修理中の金堂から火が出た。壁画の模写の作業が進められていた時期だった。この火事で、壁画の大半が焼けてしまった。",
-    "startMs": 8820,
-    "endMs": 22495,
+    "startMs": 8937,
+    "endMs": 22612,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "翌1950年、文化財保護法がつくられた。そして1955年、1月26日が、文化財防火デーと定められた。",
-    "startMs": 22975,
-    "endMs": 33471,
+    "startMs": 23092,
+    "endMs": 33588,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "焼けた壁画は、捨てられなかった。1952年に建てられた収蔵庫の中で、焼けた柱などとともに、元の形に組み上げられて、いまも眠っている。",
-    "startMs": 33951,
-    "endMs": 45300,
+    "startMs": 34068,
+    "endMs": 45417,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "そして2026年7月。焼ける前の壁画の色が、よみがえった。",
-    "startMs": 45780,
-    "endMs": 51241,
+    "startMs": 45897,
+    "endMs": 51359,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "手がかりは、火事の14年前、1935年に、京都の便利堂が撮った、ガラスの写真だった。",
-    "startMs": 51721,
-    "endMs": 59807,
+    "startMs": 51839,
+    "endMs": 59924,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "壁画を実物と同じ大きさで写した白黒のガラス原板と、色の情報を写した別のガラス原板。富士フイルムが、これをデジタルの技術で合わせ、焼ける前の色を復元した。",
-    "startMs": 60287,
-    "endMs": 72788,
+    "startMs": 60404,
+    "endMs": 72905,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "画像は、およそ8億画素。もとになった白黒の写真は、合わせて約300億画素にのぼる。",
-    "startMs": 73268,
-    "endMs": 80297,
+    "startMs": 73385,
+    "endMs": 80415,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この画像は、奈良国立博物館の特別展で、初めて一般に公開された。さらに10月には、収蔵庫に眠る焼けた壁画そのものが、寄付をした人たちに限って公開された。",
-    "startMs": 80777,
-    "endMs": 93844,
+    "startMs": 80895,
+    "endMs": 93961,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 94324,
-    "endMs": 95753,
+    "startMs": 94441,
+    "endMs": 95871,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "立証。",
-    "startMs": 96233,
-    "endMs": 96863,
+    "startMs": 96351,
+    "endMs": 96980,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "金堂の壁画は1949年の火事で焼けた。だが、焼けた壁画はいまも保管され、2026年には、残されていた写真から、その色がよみがえった。",
-    "startMs": 97343,
-    "endMs": 108777,
+    "startMs": 97460,
+    "endMs": 108895,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "では、聖徳太子への信仰は、いまも生きているのか。",
-    "startMs": 109257,
-    "endMs": 113513,
+    "startMs": 109375,
+    "endMs": 113631,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 第24の手がかり 聖徳太子は、いまも祈られている？（1504フレーム）
+// 0:00 第24の手がかり 聖徳太子は、いまも祈られている？（1507フレーム）
 export const clue24Captions: Caption[] = [
   {
     "text": "大阪の四天王寺。日本書紀が、聖徳太子が建て始めたと記す寺だ。",
@@ -2710,41 +2710,41 @@ export const clue24Captions: Caption[] = [
   {
     "text": "かつて布で封じられていた仏は、いま、人々が会いに行ける仏になっているのだ。",
     "startMs": 29193,
-    "endMs": 34932,
+    "endMs": 35028,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "この手がかりの判決。",
-    "startMs": 35412,
-    "endMs": 36841,
+    "startMs": 35508,
+    "endMs": 36937,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "立証。",
-    "startMs": 37321,
-    "endMs": 37951,
+    "startMs": 37417,
+    "endMs": 38047,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "聖徳太子への信仰は、職人たちの太子講や、四天王寺と法隆寺の行事として、いまも続いている。",
-    "startMs": 38431,
-    "endMs": 45929,
+    "startMs": 38527,
+    "endMs": 46025,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "これで、すべての手がかりがそろった。",
-    "startMs": 46409,
-    "endMs": 48927,
+    "startMs": 46505,
+    "endMs": 49023,
     "timestampMs": null,
     "confidence": null
   }
 ];
 
-// 0:00 本当の物語（3984フレーム）
+// 0:00 本当の物語（3987フレーム）
 export const rootsStoryCaptions: Caption[] = [
   {
     "text": "では、手がかりをつないで、聖徳太子の物語をたどってみよう。",
@@ -2819,56 +2819,56 @@ export const rootsStoryCaptions: Caption[] = [
   {
     "text": "皇子の宮の跡には夢殿が建ち、その奥で、ひとつの仏が、布に巻かれて、何百年も眠り続けた。",
     "startMs": 82345,
-    "endMs": 90271,
+    "endMs": 90356,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "聖徳太子とは、何者だったのか。",
-    "startMs": 90751,
-    "endMs": 93577,
+    "startMs": 90836,
+    "endMs": 93663,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "手がかりから言えるのは、斑鳩に宮を構え、蘇我氏とともに仏教の国づくりに関わった、厩戸という皇子が確かにいた、ということだ。",
-    "startMs": 94057,
-    "endMs": 103753,
+    "startMs": 94143,
+    "endMs": 103839,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "ここまでが、手がかりから言えることだ。",
-    "startMs": 104233,
-    "endMs": 106900,
+    "startMs": 104319,
+    "endMs": 106985,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "その先は、読み方によって、まったく違う物語になる。",
-    "startMs": 107380,
-    "endMs": 111807,
+    "startMs": 107465,
+    "endMs": 111892,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "一人の皇子の上に、1400年の祈りが重なって生まれた、聖人の物語と読む人がいる。",
-    "startMs": 112287,
-    "endMs": 119081,
+    "startMs": 112372,
+    "endMs": 119167,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "権力者たちが、国の歴史書の中で、理想の皇子をつくり上げた物語と読む人もいる。",
-    "startMs": 119561,
-    "endMs": 125801,
+    "startMs": 119647,
+    "endMs": 125887,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "そして、日本書紀が書かなかった、もうひとりの王の物語を読む人もいる。",
-    "startMs": 126281,
-    "endMs": 131583,
+    "startMs": 126367,
+    "endMs": 131668,
     "timestampMs": null,
     "confidence": null
   }

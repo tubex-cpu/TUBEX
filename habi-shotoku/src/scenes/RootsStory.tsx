@@ -54,28 +54,28 @@ export const RootsStory = () => (
 					<Tableau set="fuji" cast={[{k: "horse", x: 1300, s: 0.6, y: 520, pose: 1, walk: -500}]} cam="panL" />
 				</Shots>
 			</Beat>
-			<Beat name="皇子の宮の跡には夢殿が建ち、その" captions={c} from={0} startMs={82195} endMs={90601}>
+			<Beat name="皇子の宮の跡には夢殿が建ち、その" captions={c} from={0} startMs={82195} endMs={90686}>
 				<Shots>
 					<Photo id="yumedono-pano" move="in" />
 					<Tableau set="templein" props={[{k: "cocoon", x: 960, y: 880, s: 0.7}, {k: "smoke", x: 520, y: 900, s: 1}]} cam="pull" />
 				</Shots>
 			</Beat>
-			<Beat name="聖徳太子とは、何者だったのか。" captions={c} from={0} startMs={90601} endMs={93907}>
+			<Beat name="聖徳太子とは、何者だったのか。" captions={c} from={0} startMs={90686} endMs={93993}>
 				<Tableau set="night" cast={[{k: "prince", x: 960, s: 0.66, enter: "fade"}]} cam="pull" />
 			</Beat>
-			<Beat name="手がかりから言えるのは、斑鳩に宮" captions={c} from={0} startMs={93907} endMs={104083}>
+			<Beat name="手がかりから言えるのは、斑鳩に宮" captions={c} from={0} startMs={93993} endMs={104169}>
 				<Shots>
 					<ReliefMap view="yamato" pins={[{at: P.ikaruga, name: "斑鳩宮", big: true, t: 12}, {at: P.asuka, name: "飛鳥", t: 26}]} focus={P.ikaruga} zoom={1.25} />
 					<Tableau set="palace" cast={[{k: "prince", x: 960, s: 0.62}, {k: "king", x: 560, s: 0.6}]} props={[{k: "kannon", x: 1400, y: 860, s: 0.4}]} />
 				</Shots>
 			</Beat>
-			<Beat name="ここまでが、手がかりから言えるこ" captions={c} from={0} startMs={104083} endMs={112137}>
+			<Beat name="ここまでが、手がかりから言えるこ" captions={c} from={0} startMs={104169} endMs={112222}>
 				<Shots>
 					<Tableau set="road" cast={[{k: "prince", x: 960, s: 0.6, walk: 200}]} cam="panL" />
 					<Tableau set="mist" cast={[{k: "prince", x: 960, s: 0.66, gone: 0.6}]} cam="pull" />
 				</Shots>
 			</Beat>
-			<Beat name="15" captions={c} from={0} startMs={112137} endMs={132800}>
+			<Beat name="15" captions={c} from={0} startMs={112222} endMs={132900}>
 				<EmptySeatQuestion />
 			</Beat>
 	</SceneFrame>

@@ -37,25 +37,25 @@ export const Clue3 = () => (
 					<Photo id="shaka-ogawa" move="in" />
 				</Shots>
 			</Beat>
-			<Beat name="太子の背丈を写した仏が、法隆寺に" captions={c} from={0} startMs={44713} endMs={49598}>
+			<Beat name="太子の背丈を写した仏が、法隆寺に" captions={c} from={0} startMs={44713} endMs={49694}>
 				<Photo id="shaka-ogawa" move="in" crop={[50, 30, 1.6]} />
 			</Beat>
-			<Beat name="だが、救世観音が太子の背丈を写し" captions={c} from={0} startMs={49598} endMs={56670}>
+			<Beat name="だが、救世観音が太子の背丈を写し" captions={c} from={0} startMs={49694} endMs={56766}>
 				<Photo id="guze-1900" move="out" crop={[45, 50, 1.15]} />
 			</Beat>
-			<Beat name="太子を救世観音の生まれ変わりとす" captions={c} from={0} startMs={56670} endMs={69939}>
+			<Beat name="太子を救世観音の生まれ変わりとす" captions={c} from={0} startMs={56766} endMs={70035}>
 				<Shots>
 					<Tableau set="archive" cast={[{k: "monkpray", x: 560, s: 0.58}]} props={[{k: "scroll", x: 1180, y: 540, s: 0.85, v: 10, at: 0.1}]} />
 					<Tableau set="mist" cast={[{k: "prince", x: 960, s: 0.66, gone: 0.45}]} props={[{k: "kannon", x: 960, y: 900, s: 0.6, at: 0.5}, {k: "glow", x: 960, y: 500, s: 1.0}]} />
 				</Shots>
 			</Beat>
-			<Beat name="判決" captions={c} from={0} startMs={69939} endMs={75597}>
+			<Beat name="判決" captions={c} from={0} startMs={70035} endMs={75693}>
 				<GavelVerdict verdict="insufficient" strikeAt={62} />
 			</Beat>
-			<Beat name="判決の説明" captions={c} from={0} startMs={75597} endMs={81545}>
+			<Beat name="判決の説明" captions={c} from={0} startMs={75693} endMs={81641}>
 				<JudgeTalk shot="court-verdict" framing="right" verdict="insufficient" />
 			</Beat>
-			<Beat name="では、太子の姿として伝わる仏を、" captions={c} from={0} startMs={81545} endMs={88766}>
+			<Beat name="では、太子の姿として伝わる仏を、" captions={c} from={0} startMs={81641} endMs={88866}>
 				<Photo id="guze-1900" move="in" crop={[40, 30, 1.15]} />
 			</Beat>
 	</SceneFrame>

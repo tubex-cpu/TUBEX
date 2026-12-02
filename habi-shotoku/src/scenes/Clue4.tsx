@@ -66,7 +66,7 @@ export const Clue4 = () => (
 			<Beat name="判決" captions={c} from={0} startMs={90601} endMs={95992}>
 				<GavelVerdict verdict="refuted" strikeAt={62} />
 			</Beat>
-			<Beat name="判決の説明" captions={c} from={0} startMs={95992} endMs={112198}>
+			<Beat name="判決の説明" captions={c} from={0} startMs={95992} endMs={112326}>
 				<Shots>
 					<JudgeTalk shot="court-think" framing="face" verdict="refuted" />
 					<JudgeTalk shot="court-listen" framing="left" verdict="refuted" />
@@ -74,13 +74,13 @@ export const Clue4 = () => (
 				</Shots>
 			</Beat>
 			<Deliberation captions={c} speakers={captionSpeakers.Clue4} from={17} to={20} card={verdictCards.Clue4[0]} />
-			<Beat name="敬いか。守りか。それとも、封印か" captions={c} from={0} startMs={142578} endMs={146802}>
+			<Beat name="敬いか。守りか。それとも、封印か" captions={c} from={0} startMs={142706} endMs={146930}>
 				<Photo id="guze-halo-1910" move="out" crop={[50, 40, 1.5]} />
 			</Beat>
-			<Beat name="7人目の裁判員として、あなたの評" captions={c} from={0} startMs={146802} endMs={153170}>
+			<Beat name="7人目の裁判員として、あなたの評" captions={c} from={0} startMs={146930} endMs={153298}>
 				<JuryBench highlightEmpty dim={0.3} />
 			</Beat>
-			<Beat name="では、封じられた仏のモデルになっ" captions={c} from={0} startMs={153170} endMs={160866}>
+			<Beat name="では、封じられた仏のモデルになっ" captions={c} from={0} startMs={153298} endMs={161133}>
 				<Tableau set="mist" cast={[{k: "prince", x: 960, s: 0.66, lit: true}, {k: "envoybow", x: 520, s: 0.52, pose: 1}, {k: "envoybow", x: 1400, s: 0.52, flip: true, pose: 1}]} focus={[960, 520]} />
 			</Beat>
 	</SceneFrame>
