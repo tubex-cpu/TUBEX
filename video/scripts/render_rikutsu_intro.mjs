@@ -24,6 +24,7 @@ if (mode === 'still') {
 } else {
   let last = 0;
   await renderMedia({serveUrl, composition: comp, codec: 'h264', crf: 16, outputLocation: out, browserExecutable: be, concurrency: Number(process.env.CONC ?? 4), muted: true,
+    ...(process.env.FRAMES ? {frameRange: process.env.FRAMES.split('-').map(Number)} : {}),
     onProgress: ({renderedFrames}) => { if (renderedFrames - last >= 90) { last = renderedFrames; console.log('frames', renderedFrames); } }});
   console.log('done', out);
 }
