@@ -330,7 +330,7 @@ export const RikutsuIntro: React.FC<IntroProps> = ({lines, subs, title_at, durat
   const L = (id: string) => lines.find((l) => l.id === id)!;
   const q1 = L('q1'), q2 = L('q2'), d1 = L('d1'), d2 = L('d2'), d3 = L('d3'), e1 = L('e1'), e2 = L('e2');
   const sA = [0, d1.start - 0.2], sB = [d1.start - 0.5, e1.start - 0.1], sC = [e1.start - 0.4, title_at + 0.2], sD = [title_at - 0.2, duration];
-  const oA = fadeWin(t, sA[0] - 1, sA[1], 0.6), oB = fadeWin(t, sB[0], sB[1], 0.6), oC = fadeWin(t, sC[0], sC[1], 0.6), oD = ramp(t, sD[0], sD[0] + 0.8);
+  const oA = fadeWin(t, sA[0] - 1, sA[1], 0.6), oB = fadeWin(t, sB[0], sB[1], 0.6), oC = fadeWin(t, sC[0], sC[1], 0.6), oD = ramp(t, sD[0], sD[0] + 0.8) * (1 - ramp(t, duration - 1.2, duration - 0.3));  // タイトルは BGM と一緒に消えてから本編へ
 
   // A：問いかけ → フラスコとドーパミン
   const flaskIn = ramp(t, q1.end - 0.4, q2.start + 1.2);

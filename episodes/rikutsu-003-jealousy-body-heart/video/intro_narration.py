@@ -24,7 +24,7 @@ LINES = [
     ('e2', 'そして、その64パーセントは、結婚している男性でした。', 1.0),
 ]
 READ = [('4,000人', '4000人'), ('5,700人', '5700人'), ('「', ''), ('」', '')]
-LEAD, TITLE = 1.2, 4.0  # 冒頭の映像だけの間・最後のタイトルカード
+LEAD, TITLE = 1.2, 7.0  # 冒頭の映像だけの間・最後のタイトルカード（社長 2026-12-02「BGMが流れてタイトル紹介が終わったら本編に入って」→ 4秒から7秒に延ばし、BGM をタイトルの中で終える）
 
 
 def vv(text, ask=False):
@@ -92,7 +92,7 @@ def lab(sec, title_s):
     s.ramp(4, 11, 30, 110, tb, 1.5)
     s.note(3, 86, tb, 2, 75); s.note(3, 93, tb + 0.04, 2, 65)
     return s
-RING = 4.0  # 社長 2026-12-02「ここのBGMが不自然に打ち切りになっている」→ タイトルの和音を本編の頭へ4秒かけて消す（part1 で重ねる）
+RING = 0.0  # 本編には重ねない（社長 2026-12-02「本編と被っています」）。BGM はタイトルカードの中で消し切る
 music = B.play(lab(dur + RING + 1.5, title_at - 0.15), dur + RING, SR)
 board = B.Pedalboard([B.HighpassFilter(40), B.Reverb(room_size=0.6, wet_level=0.18, dry_level=0.9), B.Compressor(threshold_db=-18, ratio=2.0)])
 music = board(music.T.astype(np.float32), SR).T.astype(np.float64)
@@ -105,8 +105,8 @@ for l in tl:
 k = int(0.25 * SR); env = np.convolve(env, np.ones(k) / k, mode='same')
 n = len(voice); ext = len(music)
 env = np.concatenate([env, np.full(ext - n, env[-1])])
-fade = np.ones(ext); f0 = n - int(0.5 * SR)
-fade[f0:] = np.linspace(1, 0, ext - f0) ** 1.6  # 冒頭の終わり0.5秒前から、なめらかに消す
+fade = np.ones(ext); f0 = n - int(3.0 * SR); f1 = n - int(0.3 * SR)
+fade[f0:f1] = np.linspace(1, 0, f1 - f0) ** 1.6; fade[f1:] = 0  # タイトルの和音を3秒かけて消し、最後の0.3秒は無音にしてから本編へ
 mus = music * (env * fade)[:, None]
 mix = np.stack([voice, voice], 1) * 0.9 + mus[:n]
 # 本編につなぐ版：和音の残り（RING 秒）を含めた音声を、音量をそろえずにそのまま書く（part1 で本編と重ねてから整える）
