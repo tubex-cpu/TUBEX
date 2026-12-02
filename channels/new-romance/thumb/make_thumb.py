@@ -1,12 +1,12 @@
-"""恋と欲の化学 サムネの形式（社長 2026-12-02）：上の行は白、下の行は紫のグラデーション。極太の丸ゴシック（M PLUS Rounded 1c Black、OFL）。黒の太いフチ＋紫の淡い光。字間を詰める。
-使い方: THUMB_FONT=<MPLUSRounded1c-Black.ttf のパス> python3 make_thumb.py <背景画像> <上の行> <下の行> <出力.png>"""
+"""恋と欲の化学 サムネの形式（社長 2026-12-02）：上の行は白、下の行は紫のグラデーション。極太の明朝体（Noto Serif CJK JP Black、OFL。社長 2026-12-02「フォントは明朝体にして」）。黒の太いフチ＋紫の淡い光。字間を詰める。
+使い方: THUMB_FONT=<NotoSerifCJKjp-Black.otf のパス> python3 make_thumb.py <背景画像> <上の行> <下の行> <出力.png>"""
 import os
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 W, H = 1280, 720
-F = os.environ.get('THUMB_FONT', 'MPLUSRounded1c-Black.ttf')  # OFL。Google Fonts の ofl/mplusrounded1c から取得（リポジトリには入れない）
-TRACK = -0.10  # 字間（文字の大きさに対する割合）
+F = os.environ.get('THUMB_FONT', 'NotoSerifCJKjp-Black.otf')  # OFL。apt fonts-noto-cjk-extra の NotoSerifCJK-Black.ttc から取り出す（リポジトリには入れない）
+TRACK = -0.04  # 字間（文字の大きさに対する割合）
 SMALL = set('ぁぃぅぇぉっゃゅょァィゥェォッャュョ')
 
 def layout(text, size):
