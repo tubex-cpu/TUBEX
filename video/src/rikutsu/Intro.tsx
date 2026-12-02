@@ -289,7 +289,7 @@ export const Tube: React.FC<{x: number; y: number; fill: number; color: string; 
 export const Telop: React.FC<{t: number; a: number; b: number; parts: [string, boolean][]; size?: number; y?: number; type?: 'serif' | 'num'}> = ({t, a, b, parts, size = 104, y = 440, type = 'serif'}) => {
   const o = fadeWin(t, a, b, 0.3);
   if (o <= 0) return null;
-  const pop = type === 'num' ? interpolate(ramp(t, a, a + 0.35), [0, 0.7, 1], [0.6, 1.08, 1]) : 0.94 + 0.06 * ramp(t, a, a + 0.5);
+  const pop = 1;  // 社長 2026-12-02「テロップの文字が揺れる動きは不要」→ 拡大・縮小の動きをやめ、表示は濃淡だけにする
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', opacity: o, transform: `scale(${pop})`, fontFamily: SERIF, fontSize: size, letterSpacing: 6, color: C.ink,
       textShadow: '0 0 30px rgba(255,190,120,0.35)'}}>
@@ -315,7 +315,8 @@ const sharesText = (sub: string, tel: string, n = 3) => {
 export const Subs: React.FC<{t: number; subs: Sub[]; telops?: TelopWin[]}> = ({t, subs, telops = []}) => {
   const s = subs.find((x) => t >= x.start && t < x.end + 0.12);
   if (!s) return null;
-  if (telops.some((w) => w.a < s.end && w.b > s.start && sharesText(s.text, w.text))) return null;
+  // 社長 2026-12-02「テロップと字幕の内容が重複する箇所は他にもあるのでテロップ優先にして」→ 強調テロップの表示と重なる字幕は、文言に関係なく出さない
+  if (telops.some((w) => w.a < s.end && w.b > s.start)) return null;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 74, textAlign: 'center', fontFamily: SANS, fontSize: 54, color: '#fff', letterSpacing: 3}}>{s.text}</div>
   );
