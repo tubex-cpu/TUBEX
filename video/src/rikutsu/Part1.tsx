@@ -8,7 +8,7 @@ import {
   C, SERIF, SANS, W, H, cl, ramp, fadeWin, rng, useFonts, LabBackground, Flask, RecordCard, Cylinder, Telop, Subs, RikutsuIntro, IntroProps, Line, Sub,
 } from './Intro';
 
-export type BodyProps = {intro_duration: number; duration: number; lines: Line[]; subs: Sub[]};
+export type BodyProps = {intro_duration: number; duration: number; lines: Line[]; subs: Sub[]; endFade?: boolean};
 export type Part1Props = {intro: IntroProps; body: BodyProps};
 
 const SERIFB = 'RSerifB, serif';
@@ -226,7 +226,7 @@ const Avatar: React.FC<{x: number; y: number; r: number; bot: number; t: number;
 );
 
 // ---------- 本編 ----------
-const Body: React.FC<BodyProps> = ({lines, subs, duration}) => {
+export const Body: React.FC<BodyProps> = ({lines, subs, duration, endFade = true}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
@@ -951,7 +951,7 @@ const Body: React.FC<BodyProps> = ({lines, subs, duration}) => {
         {a: T9[0], b: T9[1], text: '女性は、相手を慎重に選ぶ男性は、数を求めて競う'},
       ]} />
       {/* 最後は暗転 */}
-      <AbsoluteFill style={{background: '#000', opacity: ramp(t, duration - 1.0, duration)}} />
+      {endFade && <AbsoluteFill style={{background: '#000', opacity: ramp(t, duration - 1.0, duration)}} />}
     </AbsoluteFill>
   );
 };
