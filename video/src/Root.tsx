@@ -14,6 +14,8 @@ import {RikutsuIntro, IntroProps} from './rikutsu/Intro';
 import rikutsuIntro from '../../episodes/rikutsu-003-jealousy-body-heart/video/intro_timeline.json';
 import rikutsuPart1 from '../../episodes/rikutsu-003-jealousy-body-heart/video/part1_timeline.json';
 import {RikutsuPart1, Part1Props, BodyProps} from './rikutsu/Part1';
+import {RikutsuPart3, Body3Props} from './rikutsu/Part3';
+import rikutsuPart3 from '../../episodes/rikutsu-003-jealousy-body-heart/video/part3_timeline.json';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -85,6 +87,15 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       durationInFrames={Math.round((rikutsuIntro as IntroProps).duration * 30) + Math.ceil((rikutsuPart1 as BodyProps).duration * 30)}
       defaultProps={{intro: rikutsuIntro as IntroProps, body: rikutsuPart1 as BodyProps} as Part1Props}
+    />
+    <Composition
+      id="RikutsuPart3"
+      component={RikutsuPart3}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsuPart3 as Body3Props).duration * 30)}
+      defaultProps={rikutsuPart3 as Body3Props}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>
