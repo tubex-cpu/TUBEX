@@ -1225,16 +1225,16 @@ export const SunriseSunset: React.FC = () => {
 				<circle cx={1500} cy={rise} r={90} fill="#ffe0a0" />
 				<circle cx={1500} cy={rise} r={260} fill="#ffd080" opacity={0.22} />
 				<rect x={958} y={0} width={4} height={1080} fill="#e2bb63" opacity={0.35} />
-				<Txt x={420} y={180} size={84} color="#ffc08a" glow>
+				<Txt x={420} y={300} size={84} color="#ffc08a" glow>
 					日没する処
 				</Txt>
-				<Txt x={1500} y={180} size={84} color={GOLD_SOFT} glow>
+				<Txt x={1500} y={300} size={84} color={GOLD_SOFT} glow>
 					日出づる処
 				</Txt>
-				<Txt x={420} y={270} size={44} color="#d9c4a4">
+				<Txt x={420} y={380} size={44} color="#d9c4a4">
 					西・隋
 				</Txt>
-				<Txt x={1500} y={270} size={44} color="#d9c4a4">
+				<Txt x={1500} y={380} size={44} color="#d9c4a4">
 					東・倭
 				</Txt>
 			</Frame>
@@ -1313,6 +1313,7 @@ export const SogaTree: React.FC = () => {
 	);
 	return (
 		<Frame bg="hall" push={0.04} origin={[960, 480]}>
+			<g transform="translate(0 70)">
 			<Node x={960} y={160} name="蘇我馬子" sub="大臣" o={s1} />
 			<path d="M960,230 L960,290 L520,290 L520,370 M960,290 L1400,290 L1400,370" stroke="#8e7a58" strokeWidth={5} fill="none" opacity={s2} />
 			<Node x={520} y={440} name="刀自古郎女" sub="馬子の娘・太子の妃" o={s2} />
@@ -1324,6 +1325,7 @@ export const SogaTree: React.FC = () => {
 			<path d={`M1200,680 L${1200 - 480 * strike},680`} stroke={SHU} strokeWidth={14} opacity={strike > 0 ? 1 : 0} />
 			<path d={`M${710 + (1 - strike) * 480},650 L${690 + (1 - strike) * 480},680 L${710 + (1 - strike) * 480},710`} stroke={SHU} strokeWidth={14} fill="none" opacity={strike > 0.05 ? 1 : 0} />
 			<Embers t={t} n={30} x0={300} x1={740} y0={800} amount={fall} color="#ff8a4a" />
+			</g>
 		</Frame>
 	);
 };
@@ -1362,17 +1364,17 @@ export const ProphecyVerse: React.FC = () => {
 					<path d="M0,0 L40,20 L0,30 Z" fill="#e2bb63" />
 				</g>
 				<g opacity={fish * (1 - sun)}>
-					<Txt x={1460} y={200} size={72} color="#bcd0ff" glow>
+					<Txt x={1460} y={250} size={72} color="#bcd0ff" glow>
 						東魚来たりて、四海を呑む
 					</Txt>
 				</g>
 				<g opacity={sun * (1 - bird)}>
-					<Txt x={960} y={200} size={72} color="#ffc08a" glow>
+					<Txt x={960} y={250} size={72} color="#ffc08a" glow>
 						日、西天に没すること三百七十余箇日
 					</Txt>
 				</g>
 				<g opacity={bird}>
-					<Txt x={1260} y={200} size={72} color={GOLD_SOFT} glow>
+					<Txt x={1260} y={250} size={72} color={GOLD_SOFT} glow>
 						西鳥来たりて、東魚を食らふ
 					</Txt>
 				</g>

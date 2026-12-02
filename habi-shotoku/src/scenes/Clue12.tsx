@@ -1,5 +1,5 @@
 import {Beat, Shots} from '../components/Beat';
-import {EnvoyShip, SuiLetter, TwoRulers} from '../components/ShotokuArt';
+import {EnvoyShip, HiddenRecordsGap, SuiLetter, TwoRulers} from '../components/ShotokuArt';
 import {SunriseSunset, Tableau} from '../components/ShotokuScenes';
 import {JudgeTalk} from '../components/ShotokuKit';
 import {P, ReliefMap} from '../components/IzumoMap';
@@ -50,7 +50,7 @@ export const Clue12 = () => (
 			<Beat name="隋書は、それより7年前、600年" captions={c} from={0} startMs={58473} endMs={71134}>
 				<Shots>
 					<Tableau set="sea" props={[{k: "ship", x: 1400, y: 720, s: 0.8, drift: -400}]} cam="panR" />
-					<Tableau set="archive" props={[{k: "scroll", x: 640, y: 520, s: 0.8, v: 10}, {k: "scroll", x: 1280, y: 520, s: 0.8, v: 3, at: 0.3}]} />
+					<HiddenRecordsGap />
 				</Shots>
 			</Beat>
 			<Beat name="隋書は、倭の王の名を、多利思北孤" captions={c} from={0} startMs={71134} endMs={74846}>

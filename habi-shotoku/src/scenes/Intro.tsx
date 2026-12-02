@@ -1,5 +1,5 @@
 import {Beat, Shots} from '../components/Beat';
-import {HiddenRecordsGap, MonksFear} from '../components/ShotokuArt';
+import {MonksFear} from '../components/ShotokuArt';
 import {ClothLength, CursedRelic, Tableau, YenNote} from '../components/ShotokuScenes';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
@@ -42,7 +42,7 @@ export const Intro = () => (
 			</Beat>
 			<Beat name="なぜ人々は、この仏を布で巻き、封" captions={c} from={0} startMs={55838} endMs={63881}>
 				<Shots>
-					<HiddenRecordsGap />
+					<Tableau set="mist" props={[{k: "scroll", x: 960, y: 520, s: 1.0, v: 1, at: 0.05}]} cam="pull" />
 					<Tableau set="archive" cast={[{k: "monkpray", x: 960, s: 0.55}]} props={[{k: "smoke", x: 1300, y: 900, s: 1}]} cam="pull" />
 				</Shots>
 			</Beat>

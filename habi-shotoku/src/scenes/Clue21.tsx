@@ -35,11 +35,10 @@ export const Clue21 = () => (
 					<Photo id="shitennoji-ukiyoe" move="in" />
 				</Shots>
 			</Beat>
-			<Beat name="そこには、こう書かれていた。" captions={c} from={0} startMs={34259} endMs={52531}>
+			<Beat name="4" captions={c} from={0} startMs={34259} endMs={52531}>
 				<Shots>
 					<Photo id="taiheiki-scroll" move="in" crop={[40, 50, 1.8]} />
 					<ProphecyVerse />
-					<Tableau set="sea" props={[{k: "moon", x: 1600, y: 170, s: 1}]} cam="panR" />
 				</Shots>
 			</Beat>
 			<Beat name="正成は、こう読んだ。95代の王は" captions={c} from={0} startMs={52531} endMs={68553}>
