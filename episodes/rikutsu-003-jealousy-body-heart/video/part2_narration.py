@@ -279,9 +279,9 @@ def tender(sec):
     beats = sec * 70 / 60; prog = [('Eb', 'M7'), ('C', 'm7'), ('Ab', 'M7'), ('Bb', 'sus')]; bar = 0
     while bar * 4 < beats:
         at = bar * 4; r, k = prog[bar % 4]; c = B.chord(r, k, 4)
-        for p in c: s.note(1, p - 12, at, 4, 38)
+        for p in c: s.note(1, p, at, 4, 32)  # 弦は声より高い音域へ（社長 2026-12-02「5章から声が変わっていませんか？」→ 声と同じ音域の伴奏を外す）
         for i, off in enumerate((0, 1, 2, 3)): s.note(0, c[(i * 2) % len(c)] + 12, at + off, 1.4, 30 + (8 if i == 0 else 0))
-        s.note(2, 12 * 3 + B.N[r], at, 3.5, 40)
+        s.note(2, 12 * 2 + B.N[r], at, 3.5, 30)  # 低音は声の下へ
         bar += 1
     return s
 
