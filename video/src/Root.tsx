@@ -14,6 +14,8 @@ import {RikutsuIntro, IntroProps} from './rikutsu/Intro';
 import rikutsuIntro from '../../episodes/rikutsu-003-jealousy-body-heart/video/intro_timeline.json';
 import rikutsuPart1 from '../../episodes/rikutsu-003-jealousy-body-heart/video/part1_timeline.json';
 import {RikutsuPart1, Part1Props, BodyProps} from './rikutsu/Part1';
+import rikutsuPart2 from '../../episodes/rikutsu-003-jealousy-body-heart/video/part2_timeline.json';
+import {RikutsuPart2, Body2Props} from './rikutsu/Part2';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -85,6 +87,16 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       durationInFrames={Math.round((rikutsuIntro as IntroProps).duration * 30) + Math.ceil((rikutsuPart1 as BodyProps).duration * 30)}
       defaultProps={{intro: rikutsuIntro as IntroProps, body: rikutsuPart1 as BodyProps} as Part1Props}
+    />
+    {/* 恋と欲の化学 rikutsu-003 全編・中盤（第3章〜第5章。社長指示 2026-12-02「動画を全て完成させてください」） */}
+    <Composition
+      id="RikutsuPart2"
+      component={RikutsuPart2}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsuPart2 as Body2Props).duration * 30)}
+      defaultProps={rikutsuPart2 as Body2Props}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>
