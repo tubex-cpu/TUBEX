@@ -120,11 +120,11 @@ const ChapterCard: React.FC<{t: number; a: number; b: number; no: string; title:
   if (o <= 0) return null;
   const p1 = ramp(t, a, a + 0.7), p2 = ramp(t, a + 0.4, a + 1.2), ln = ramp(t, a + 0.2, a + 1.4);
   return (
-    <AbsoluteFill style={{opacity: o, alignItems: 'center', justifyContent: 'center', transform: `scale(${1 + 0.03 * ramp(t, a, b)})`}}>
+    <AbsoluteFill style={{opacity: o, alignItems: 'center', justifyContent: 'center'}}>
       <div style={{textAlign: 'center', marginTop: -40}}>
         <div style={{fontFamily: SANS, fontSize: 34, letterSpacing: 16, color: C.gold, opacity: p1}}>{no}</div>
         <div style={{width: 520 * ln, height: 2, margin: '28px auto', background: `linear-gradient(90deg, transparent, ${C.gold}, transparent)`}} />
-        <div style={{fontFamily: SERIF, fontSize: size, color: C.ink, letterSpacing: 8, opacity: p2, transform: `translateY(${(1 - p2) * 20}px)`, textShadow: '0 0 30px rgba(255,190,120,0.3)'}}>{title}</div>
+        <div style={{fontFamily: SERIF, fontSize: size, color: C.ink, letterSpacing: 8, opacity: p2, textShadow: '0 0 30px rgba(255,190,120,0.3)'}}>{title}</div>
         {sub && <div style={{fontFamily: SERIFB, fontSize: 44, color: C.goldHi, marginTop: 24, letterSpacing: 4, opacity: p2}}>{sub}</div>}
         <div style={{width: 520 * ln, height: 2, margin: '28px auto', background: `linear-gradient(90deg, transparent, ${C.gold}, transparent)`}} />
       </div>
@@ -333,7 +333,7 @@ const Sitter: React.FC<{t: number; x: number; y: number; s?: number; color: stri
 const Rule: React.FC<{t: number; t0: number; ok: boolean; text: string; y: number; x: number}> = ({t, t0, ok, text, y, x}) => {
   const a = ramp(t, t0, t0 + 0.4);
   return (
-    <div style={{position: 'absolute', left: x, top: y, opacity: a, transform: `translateX(${(1 - a) * 40}px)`, display: 'flex', alignItems: 'center', gap: 26}}>
+    <div style={{position: 'absolute', left: x, top: y, opacity: a, display: 'flex', alignItems: 'center', gap: 26}}>
       <div style={{width: 64, height: 64, borderRadius: 32, border: `4px solid ${ok ? C.goldHi : C.crimsonHi}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontSize: 40, color: ok ? C.goldHi : C.crimsonHi, boxShadow: `0 0 18px ${ok ? C.gold : C.crimson}`}}>
         {ok ? '○' : '✕'}
       </div>
@@ -398,13 +398,13 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
   const T1: [number, number] = [S('n06') - 0.1, E('n06') + 0.6];
   const T2: [number, number] = [S('v6') - 0.1, E('v7') + 0.5];
   const T3: [number, number] = [S('f5') - 0.1, E('f6') + 0.6];
-  const T4: [number, number] = [S('p4') + 0.2, E('p4') + 0.5];
+  const T4: [number, number] = [S('p4') + 0.2, E('p4') + 0.3];
   const T5: [number, number] = [S('o3') - 0.1, E('o3') + 0.6];
   const T6: [number, number] = [S('y6') - 0.1, E('y6') + 0.5];
   const T7: [number, number] = [S('z5') - 0.1, E('z5') + 0.6];
-  const T8: [number, number] = [S('ze') - 0.1, E('ze') + 0.4];
+  const T8: [number, number] = [S('ze') - 0.1, E('ze') + 0.3];
   const T9: [number, number] = [S('q5') - 0.1, E('q5') + 0.6];
-  const T10: [number, number] = [S('h8') - 0.1, E('h8') + 0.5];
+  const T10: [number, number] = [S('h8') - 0.1, E('h8') + 0.3];
   const T11: [number, number] = [S('b6') - 0.1, E('b6') + 1.8];
 
   const LABELS2 = ['体', '新しさ'];
@@ -458,7 +458,7 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
               );
             })()}
           </Drift>
-          <Telop t={t} a={T1[0]} b={T1[1]} size={92} y={420} parts={[['相手がいる男性ほど、', false], ['新しさ', true], ['を求める', false]]} />
+          <Telop t={t} a={T1[0]} b={T1[1]} size={92} y={420} parts={[['女性がいる男性ほど、', false], ['新しさ', true], ['を求める', false]]} />
         </AbsoluteFill>
       )}
 
@@ -467,7 +467,7 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
         <AbsoluteFill style={{opacity: show(gR)}}>
           <Drift t={t} a={gR[0]} b={gR[1]}>
             {(() => {
-              const title = ramp(t, S('r1') + 0.3, S('r1') + 1.0);
+              const title = ramp(t, S('r1') + 0.3, S('r1') + 1.0) * (1 - ramp(t, E('r1') + 0.05, E('r1') + 0.4));
               const card = ramp(t, S('r3') - 0.3, S('r3') + 0.3);
               // グラフ：基準 → 雌がいる +44% → 戻る → 新しい雌 +34%
               const pts: [number, number][] = [[0, 0.3], [0.12, 0.3], [0.24, 0.3 + 0.44 * 0.9], [0.38, 0.3 + 0.44 * 0.9], [0.52, 0.3], [0.64, 0.3], [0.76, 0.3 + 0.34 * 0.9], [1, 0.3 + 0.34 * 0.9]];
@@ -490,6 +490,9 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
                     <div style={{position: 'absolute', inset: 0, opacity: card}}>
                       <RecordCard t={t} t0={S('r3') - 0.2} title="実験記録" no="" x={110} y={110} width={560} rows={[['年', '1997'], ['国', 'カナダ'], ['対象', '雄のラット 5匹'], ['測定', 'ドーパミン']]} />
                       <LineGraph x={820} y={200} w={940} h={480} pts={pts} p={gp} color={C.crimsonHi} base={0.3} yLabel="ドーパミン" />
+                      {/* ドーパミンの構造式（平面の図。社長 2026-12-02） */}
+                      <Dopamine p={ramp(t, S('r3') + 0.8, S('r3') + 2.6)} x={390} y={680} s={0.72} />
+                      <div style={{position: 'absolute', left: 120, top: 860, width: 540, textAlign: 'center', fontFamily: SANS, fontSize: 28, color: C.goldHi, letterSpacing: 4, opacity: ramp(t, S('r3') + 2.2, S('r3') + 2.8)}}>ドーパミン（快感と意欲を生む物質）</div>
                       <div style={{position: 'absolute', left: 990, top: 120, opacity: ramp(t, S('r4') + 0.6, S('r4') + 1.0)}}><Num v={`+${n44}`} unit="%" size={84} color="#ff7aa8" /></div>
                       <div style={{position: 'absolute', left: 1500, top: 175, opacity: ramp(t, S('r5') + 1.8, S('r5') + 2.2)}}><Num v={`+${n34}`} unit="%" size={84} color={C.goldHi} /></div>
                       <div style={{position: 'absolute', left: 820, top: 720, width: 960, display: 'flex', justifyContent: 'space-between', fontFamily: SANS, fontSize: 28, color: C.ink, letterSpacing: 2}}>
@@ -695,7 +698,7 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
               const ph = ramp(t, S('p4') - 0.4, S('p4') + 0.3);
               return ph > 0 ? (
                 <div style={{position: 'absolute', inset: 0, background: `rgba(3,5,11,${0.75 * ph})`}}>
-                  <Phone t={t} x={1500} y={170} s={0.95} speed={1.4} o={ph} />
+                  <Phone t={t} x={1565} y={150} s={0.95} speed={1.4} o={ph} />
                 </div>
               ) : null;
             })()}
@@ -757,7 +760,7 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
                         <path d="M700,700 L740,700 L728,758 L712,758 Z" fill="rgba(255,217,138,0.5)" stroke={C.goldHi} strokeWidth={2} />
                       </svg>
                       {([['隣に座る', S('o6') + 0.6], ['お酒を作る', S('o6') + 1.4], ['話を聞く', S('o6') + 2.2]] as const).map(([s, a0], i) => (
-                        <div key={s} style={{position: 'absolute', left: 1300, top: 250 + i * 120, fontFamily: SERIF, fontSize: 52, color: C.ink, letterSpacing: 4, opacity: ramp(t, a0, a0 + 0.4), transform: `translateX(${(1 - ramp(t, a0, a0 + 0.4)) * 30}px)`}}>
+                        <div key={s} style={{position: 'absolute', left: 1300, top: 250 + i * 120, fontFamily: SERIF, fontSize: 52, color: C.ink, letterSpacing: 4, opacity: ramp(t, a0, a0 + 0.4)}}>
                           <span style={{color: C.goldHi, marginRight: 18}}>◆</span>{s}
                         </div>
                       ))}
@@ -807,7 +810,7 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
                   )}
                   {corp > 0 && (
                     <div style={{position: 'absolute', inset: 0, opacity: corp}}>
-                      <div style={{position: 'absolute', left: 860, top: 200, width: 440, padding: '30px 36px', background: 'rgba(243,236,224,0.92)', borderRadius: 8, transform: `rotate(${-3 + Math.sin(t) * 0.6}deg)`, opacity: 1 - cal * 0.7}}>
+                      <div style={{position: 'absolute', left: 860, top: 200, width: 440, padding: '30px 36px', background: 'rgba(243,236,224,0.92)', borderRadius: 8, transform: 'rotate(-3deg)', opacity: 1 - cal * 0.7}}>
                         <div style={{fontFamily: SANS, fontSize: 30, color: '#2a0a10', letterSpacing: 8}}>領収書</div>
                         <div style={{height: 2, background: '#2a0a10', margin: '14px 0'}} />
                         <div style={{fontFamily: SERIF, fontSize: 40, color: '#2a0a10'}}>接待費</div>
@@ -964,8 +967,8 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
             return (
               <AbsoluteFill style={{opacity: o}}>
                 <div style={{position: 'absolute', left: 0, right: 0, top: 340, textAlign: 'center', fontFamily: SERIF, fontSize: 84, color: C.ink, letterSpacing: 4, textShadow: '0 0 30px rgba(255,190,120,0.35)'}}>
-                  <div>売っているのは、体ではなく</div>
-                  <div style={{marginTop: 26}}><span style={{color: C.key}}>「男」として見られる</span>時間</div>
+                  <div>買っているのは</div>
+                  <div style={{marginTop: 26}}><span style={{color: C.key}}>「男」として見られ、ほめられる</span>時間</div>
                 </div>
               </AbsoluteFill>
             );
@@ -988,7 +991,7 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
               const ox = Math.min(220, (t - S('l3')) * 26);
               return (
                 <>
-                  <div style={{position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center', fontFamily: SERIF, fontSize: 110, color: '#ff7aa8', letterSpacing: 14, opacity: ramp(t, S('l2') - 0.2, S('l2') + 0.3) * (1 - walk), textShadow: '0 0 40px rgba(255,122,168,0.6)'}}>レンタル彼女</div>
+                  <div style={{position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center', fontFamily: SERIF, fontSize: 110, color: '#ff7aa8', letterSpacing: 14, opacity: ramp(t, S('l2') - 0.2, S('l2') + 0.3) * (1 - ramp(t, E('l2'), E('l2') + 0.3)), textShadow: '0 0 40px rgba(255,122,168,0.6)'}}>レンタル彼女</div>
                   {walk > 0 && (
                     <svg width={W} height={H} style={{position: 'absolute', opacity: walk * (1 - 0.35 * rules)}}>
                       <rect x={0} y={860} width={W} height={220} fill="#05070e" />
@@ -1158,7 +1161,7 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
                         const a = ramp(t, c.at - 0.2, c.at + 0.4);
                         const cx = 420 + i * 540;
                         return (
-                          <div key={i} style={{position: 'absolute', left: cx - 240, top: 330, width: 480, textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * 30}px)`}}>
+                          <div key={i} style={{position: 'absolute', left: cx - 240, top: 330, width: 480, textAlign: 'center', opacity: a}}>
                             <svg width={220} height={220} style={{overflow: 'visible'}}>
                               <circle cx={110} cy={110} r={90 + 6 * Math.sin(t * 2 + i)} fill="none" stroke={c.c} strokeWidth={4} style={{filter: `drop-shadow(0 0 16px ${c.c})`}} />
                               {Array.from({length: 6}, (_, k) => {
@@ -1258,10 +1261,13 @@ export const Body2: React.FC<Body2Props> = ({lines, subs, duration}) => {
       )}
 
       <Subs t={t} subs={subs} telops={[
-        {a: T1[0], b: T1[1], text: '相手がいる男性ほど、新しさを求める'}, {a: T2[0], b: T2[1], text: '同じものには、慣れる新しいものが来ると、戻る'},
+        {a: S('r1') + 0.3, b: E('r1') + 0.4, text: 'クーリッジ効果'}, {a: S('g4') - 0.2, b: E('g4') + 0.5, text: '既婚でも、独身でも'},
+        {a: S('oa') - 0.2, b: E('oa') + 0.5, text: 'では、何を買っているのか'}, {a: S('l2') - 0.2, b: E('l2') + 0.3, text: 'レンタル彼女'},
+        {a: S('s5') + 0.6, b: E('s5') + 0.5, text: 'お金のやり取りを超えた、心のつながり'},
+        {a: T1[0], b: T1[1], text: '女性がいる男性ほど、新しさを求める'}, {a: T2[0], b: T2[1], text: '同じものには、慣れる新しいものが来ると、戻る'},
         {a: T3[0], b: T3[1], text: '嫌いになったのではない。慣れたのです'}, {a: T4[0], b: T4[1], text: '指一つで、次々に現れる'},
         {a: T5[0], b: T5[1], text: 'ここからは、体に触れすらしない世界'}, {a: T6[0], b: T6[1], text: '「男」として自分に満足させること'},
-        {a: T7[0], b: T7[1], text: 'ほめられることは、お金と同じ通貨'}, {a: T8[0], b: T8[1], text: '売っているのは、体ではなく「男」として見られる時間'},
+        {a: T7[0], b: T7[1], text: 'ほめられることは、お金と同じ通貨'}, {a: T8[0], b: T8[1], text: '買っているのは「男」として見られ、ほめられる時間'},
         {a: T9[0], b: T9[1], text: '体を買う店でも、半分以上が恋人のような時間を求めた'}, {a: T10[0], b: T10[1], text: '3つの回路は、いつも一緒には動かない'},
         {a: T11[0], b: T11[1], text: '恋の回路は、単独で売れる'}, {a: S('f2') - 0.2, b: S('f3') - 0.1, text: '家族のように思える'},
       ]} />
