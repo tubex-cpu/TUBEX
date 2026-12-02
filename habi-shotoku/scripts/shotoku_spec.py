@@ -322,7 +322,7 @@ clue(18, [
 
 clue(19, [
     (0, [T('palace', cast=[C('prince', 960, 0.62), C('woman', 1360, 0.56, flip=True), C('child', 1560, 0.55, flip=True)], props=[R('lantern', 360, 900)])]),
-    (1, [P('yamashiro-attack', 'in'), A('<ClanFall />')]),
+    (1, [P('yamashiro-attack', 'in', (50, 42, 1.7)), A('<ClanFall />')]),
     (2, [M('yamato', pins=[('ikaruga', '斑鳩宮'), ('ikoma', '生駒山', True)], lines=[(['ikaruga', 'ikoma'], '#ff7a2e')], focus='ikoma', zoom=1.4)]),
     (3, [T('mountain', cast=[C('prince', 1100, 0.6), C('envoybow', 700, 0.55, pose=0.6)], props=[R('moon', 1600, 160)])]),
     (4, [T('templein', cast=[C('prince', 760, 0.62, lit=True), C('person', 1200, 0.52, flip=True)], props=[R('glow', 760, 600, 0.7)], cam='pull'), T('village', cast=[C('person', x, 0.5, flip=x > 960) for x in (300, 520, 740, 1180, 1400, 1620)])]),
@@ -388,7 +388,7 @@ clue(23, [
 
 clue(24, [
     (0, [P('shitennoji', 'in')]),
-    (1, [A('<CraftsmenPrayer />'), P('carpenter-square', 'in')]),
+    (1, [A('<CraftsmenPrayer />'), P('carpenter-square', 'in', (48, 55, 3.5))]),
     (2, [P('tamamushi-detail', 'in')]),
     (3, [A('<PilgrimsOpenDoor />'), T('village', cast=[C('person', 500, 0.56, walk=300), C('woman', 700, 0.54, walk=300), C('child', 880, 0.58, walk=300)], props=[R('gate', 1500, 900, 0.9)], cam='panL')]),
     (4, [P('yumedono-3', 'in')]),

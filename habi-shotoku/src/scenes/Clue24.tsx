@@ -16,7 +16,7 @@ export const Clue24 = () => (
 			<Beat name="ここでは毎年11月22日、番匠堂" captions={c} from={0} startMs={6366} endMs={14163}>
 				<Shots>
 					<CraftsmenPrayer />
-					<Photo id="carpenter-square" move="in" />
+					<Photo id="carpenter-square" move="in" crop={[48, 55, 3.5]} />
 				</Shots>
 			</Beat>
 			<Beat name="太子は、寺を建てる大工や職人たち" captions={c} from={0} startMs={14163} endMs={20627}>

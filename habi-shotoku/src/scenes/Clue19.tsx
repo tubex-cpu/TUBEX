@@ -17,7 +17,7 @@ export const Clue19 = () => (
 			</Beat>
 			<Beat name="日本書紀によれば、643年の11" captions={c} from={0} startMs={7155} endMs={16083}>
 				<Shots>
-					<Photo id="yamashiro-attack" move="in" />
+					<Photo id="yamashiro-attack" move="in" crop={[50, 42, 1.7]} />
 					<ClanFall />
 				</Shots>
 			</Beat>
