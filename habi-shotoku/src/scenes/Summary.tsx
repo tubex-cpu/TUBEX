@@ -1,5 +1,6 @@
 import {Beat} from '../components/Beat';
-import {InkWord, RecapCard} from '../components/ShotokuKit';
+import {RecapCard} from '../components/ShotokuKit';
+import {CourtWithJury} from '../components/Jury';
 import {SceneFrame} from '../components/SceneFrame';
 import {summaryCaptions as c} from '../data/captions';
 
@@ -7,7 +8,7 @@ import {summaryCaptions as c} from '../data/captions';
 export const Summary = () => (
 	<SceneFrame captions={c} voice="Summary">
 			<Beat name="では、今夜の判決を振り返ろう。" captions={c} from={0} startMs={0} endMs={3422}>
-				<InkWord word={"今夜の判決"} hue="#f3d58a" />
+				<CourtWithJury pullBack={[0, 90]} />
 			</Beat>
 			<Beat name="救世観音は、布で巻かれて封印され" captions={c} from={0} startMs={3422} endMs={7838}>
 				<RecapCard n={1} q="救世観音は、布で巻かれて封印されていた" v="proven" />

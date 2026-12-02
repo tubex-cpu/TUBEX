@@ -1,8 +1,8 @@
 import {Beat, Shots} from '../components/Beat';
-import {GlassPlateCamera, MuralColor} from '../components/ShotokuArt';
-import {InkWord, JudgeTalk, NumberShot, YearMark} from '../components/ShotokuKit';
+import {GlassPlateCamera, KondoFire, MuralColor} from '../components/ShotokuArt';
+import {PixelZoom, Tableau} from '../components/ShotokuScenes';
+import {JudgeTalk} from '../components/ShotokuKit';
 import {GavelVerdict} from '../components/GavelVerdict';
-import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {clue23Captions as c} from '../data/captions';
@@ -19,14 +19,13 @@ export const Clue23 = () => (
 			<Beat name="だが、1949年1月26日の朝、" captions={c} from={0} startMs={8670} endMs={22825}>
 				<Shots>
 					<Photo id="kondo-1949" move="in" />
-					<YearMark year={1949} text={"1月26日の朝、金堂から火"} from={1940} />
+					<KondoFire />
 				</Shots>
-				<Emphasis text={"壁画の[大半]が焼けた"} variant="slide" />
 			</Beat>
 			<Beat name="翌1950年、文化財保護法がつく" captions={c} from={0} startMs={22825} endMs={33801}>
 				<Shots>
-					<YearMark year={1950} text={"文化財保護法"} from={1949} />
-					<YearMark year={1955} text={"1月26日、文化財防火デー"} from={1950} />
+					<Tableau set="meiji" cast={[{k: "scholar", x: 500, s: 0.56, flip: false}, {k: "scholar", x: 760, s: 0.56, flip: false}, {k: "scholar", x: 1160, s: 0.56, flip: true}, {k: "scholar", x: 1420, s: 0.56, flip: true}]} props={[{k: "books", x: 960, y: 900, s: 0.8}]} />
+					<Tableau set="night" cast={[{k: "person", x: 600, s: 0.56, walk: 200}, {k: "person", x: 860, s: 0.56, walk: 200}]} props={[{k: "hall", x: 1400, y: 900, s: 0.9}, {k: "lantern", x: 760, y: 900, s: 1}]} cam="panL" />
 				</Shots>
 			</Beat>
 			<Beat name="焼けた壁画は、捨てられなかった。" captions={c} from={0} startMs={33801} endMs={45630}>
@@ -34,33 +33,29 @@ export const Clue23 = () => (
 					<Photo id="mural6-after" move="in" />
 					<Photo id="mural-wada" move="in" />
 				</Shots>
-				<Emphasis text={"焼けた壁画は[捨てられなかった]"} variant="band" />
 			</Beat>
 			<Beat name="そして2026年7月。焼ける前の" captions={c} from={0} startMs={45630} endMs={51571}>
 				<MuralColor />
-				<Emphasis text={"[2026年]、色がよみがえる"} variant="stamp" />
 			</Beat>
 			<Beat name="手がかりは、火事の14年前、19" captions={c} from={0} startMs={51571} endMs={60137}>
 				<Shots>
 					<GlassPlateCamera />
-					<YearMark year={1935} text={"便利堂が、ガラス原板に撮影"} from={1930} />
+					<Photo id="mural6-top" move="in" crop={[50, 30, 1.6]} />
 				</Shots>
-				<Emphasis text={"[1935年]のガラス写真"} variant="type" />
 			</Beat>
 			<Beat name="壁画を実物と同じ大きさで写した白" captions={c} from={0} startMs={60137} endMs={73118}>
 				<Shots>
 					<Photo id="mural6-top" move="in" />
 					<Photo id="mural-apsara" move="in" />
 				</Shots>
-				<Emphasis text={"[白黒]と[色]のガラス原板"} variant="slide" />
 			</Beat>
 			<Beat name="画像は、およそ8億画素。もとにな" captions={c} from={0} startMs={73118} endMs={80627}>
-				<NumberShot to={8} unit={"億画素"} caption={"よみがえった画像"} />
+				<PixelZoom />
 			</Beat>
 			<Beat name="この画像は、奈良国立博物館の特別" captions={c} from={0} startMs={80627} endMs={94174}>
 				<Shots>
-					<NumberShot to={300} unit={"億画素"} caption={"もとになった白黒写真"} />
-					<InkWord word={"焼けた壁画そのものも、公開"} />
+					<Tableau set="museum" cast={[{k: "person", x: 360, s: 0.52, flip: false, walk: 60}, {k: "person", x: 600, s: 0.52, flip: false, walk: 60}, {k: "person", x: 1320, s: 0.52, flip: true, walk: 60}, {k: "person", x: 1560, s: 0.52, flip: true, walk: 60}]} props={[{k: "glow", x: 960, y: 500, s: 1.0}]} />
+					<Tableau set="templein" cast={[{k: "person", x: 700, s: 0.56}, {k: "person", x: 1200, s: 0.56, flip: true}]} props={[{k: "fire", x: 960, y: 860, s: 0.2}, {k: "smoke", x: 960, y: 860, s: 1}]} />
 				</Shots>
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={94174} endMs={99363}>
@@ -73,7 +68,7 @@ export const Clue23 = () => (
 				</Shots>
 			</Beat>
 			<Beat name="では、聖徳太子への信仰は、いまも" captions={c} from={0} startMs={109107} endMs={114733}>
-				<InkWord word={"信仰は、いまも生きているか"} />
+				<Photo id="tamamushi-tigress" move="in" />
 			</Beat>
 	</SceneFrame>
 );

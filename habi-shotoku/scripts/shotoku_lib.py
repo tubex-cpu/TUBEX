@@ -80,3 +80,41 @@ def M(view, pins=(), lines=(), areas=(), focus=None, zoom=1.12):
     if zoom != 1.12:
         out += f' zoom={{{zoom}}}'
     return A(out + ' />')
+
+
+def _obj(d):
+    parts = []
+    for k, v in d.items():
+        if isinstance(v, bool):
+            parts.append(f'{k}: {"true" if v else "false"}')
+        elif isinstance(v, (int, float)):
+            parts.append(f'{k}: {v}')
+        else:
+            parts.append(f'{k}: {js(v)}')
+    return '{' + ', '.join(parts) + '}'
+
+
+def C(k, x, s=0.6, **kw):
+    """場面のイラストの人物。kw: y, flip, pose, enter('left'|'right'|'fade'|'up'), at, gone, walk, rim, lit"""
+    return {'k': k, 'x': x, 's': s, **kw}
+
+
+def R(k, x, y, s=1, **kw):
+    """場面のイラストの小道具。kw: at, v, flip, drift, front"""
+    return {'k': k, 'x': x, 'y': y, 's': s, **kw}
+
+
+def T(set_, cast=(), props=(), cam='push', focus=None, tint=None):
+    """ナレーションの情景を描く場面のイラスト（ShotokuScenes の Tableau）"""
+    out = f'<Tableau set="{set_}"'
+    if cast:
+        out += ' cast={[' + ', '.join(_obj(c) for c in cast) + ']}'
+    if props:
+        out += ' props={[' + ', '.join(_obj(p) for p in props) + ']}'
+    if cam != 'push':
+        out += f' cam="{cam}"'
+    if focus:
+        out += f' focus={{[{focus[0]}, {focus[1]}]}}'
+    if tint:
+        out += f' tint="{tint}"'
+    return A(out + ' />')

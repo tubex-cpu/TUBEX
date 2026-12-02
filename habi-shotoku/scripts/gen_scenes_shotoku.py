@@ -20,7 +20,7 @@ from shotoku_spec import S, EXT, EMPH  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 FPS = 30
 MAX_CUT = 8000
-MODS = ['ShotokuArt', 'ShotokuKit', 'IzumoMap', 'Jury', 'CourtImage']
+MODS = ['ShotokuArt', 'ShotokuScenes', 'ShotokuKit', 'IzumoMap', 'Jury', 'CourtImage']
 EXPORTS = {m: set(re.findall(r'^export const (\w+)', (ROOT / f'src/components/{m}.tsx').read_text(), re.M)) for m in MODS}
 caps_src = (ROOT / 'src/data/captions.ts').read_text()
 spk_src = (ROOT / 'src/data/speakers.ts').read_text()
@@ -40,6 +40,9 @@ def captions(scene):
 EMPH_STYLES = ['stamp', 'type', 'slide', 'band']
 counter = {'emph': 0, 'cuts': 0, 'ext': 0}
 used_photo_scene, used_jsx, errors, warns = {}, set(), [], []
+# ナレーションを文字で繰り返す画・同じ型の画（年号の帯・数字の文字盤・縦書きの一文・研究者の影絵・説の対比）は1本に1回まで（2026-12-02）
+ONCE = {'InkWord', 'YearMark', 'NumberShot', 'Quote', 'Scholar', 'ScholarDebate', 'BigText'}
+type_count = {}
 seq_kinds = []  # 動画全体のカットの並び（外観かどうか）
 
 
@@ -62,10 +65,18 @@ def shot_jsx(sh, scene, verdict):
         v = f' verdict="{verdict}"' if verdict else ''
         return f'<JudgeTalk shot="{shot}" framing="{framing}"{v} />'
     jsx = sh[1]
+    tag = re.match(r'<(\w+)', jsx).group(1)
+    type_count[tag] = type_count.get(tag, 0) + 1
+    if tag in ONCE and type_count[tag] > 1:
+        errors.append(f'{scene}: 同じ型の画を2回以上使っている {tag}（ナレーションを文字で繰り返す画・同じ型の画は1本に1回まで）')
+    if tag == 'Tableau':
+        m = re.search(r'set="(\w+)"', jsx)
+        if m and seq_kinds and seq_kinds[-1][1].startswith('<Tableau') and f'set="{m.group(1)}"' in seq_kinds[-1][1]:
+            errors.append(f'{scene}: 同じ舞台（{m.group(1)}）の場面のイラストが続く')
     if jsx in used_jsx:
         errors.append(f'{scene}: 図解の重複 {jsx[:70]}')
     used_jsx.add(jsx)
-    seq_kinds.append((scene, jsx[:30], False))
+    seq_kinds.append((scene, jsx[:30] if tag != 'Tableau' else jsx[:24], False))
     return jsx
 
 

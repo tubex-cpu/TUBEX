@@ -1,5 +1,4 @@
 import {Beat, Shots} from '../components/Beat';
-import {InkWord} from '../components/ShotokuKit';
 import {CourtCrowd, JuryBench, VerdictCard} from '../components/Jury';
 import {SceneFrame} from '../components/SceneFrame';
 import {finalDeliberationCaptions as c} from '../data/captions';
@@ -21,10 +20,10 @@ export const FinalDeliberation = () => (
 				<VerdictCard items={verdictCards.FinalDeliberation[0].items} />
 			</Beat>
 			<Beat name="この法廷の判決は、ここまでだ。最" captions={c} from={0} startMs={45010} endMs={52765}>
-				<InkWord word={"最後の評決は、あなたが"} hue="#f3d58a" />
+				<JuryBench highlightEmpty dim={0.5} />
 			</Beat>
 			<Beat name="コメント欄に、問いの番号と、あな" captions={c} from={0} startMs={52765} endMs={58566}>
-				<InkWord word={"コメント欄に、問いの番号を"} />
+				<JuryBench dim={0.65} />
 			</Beat>
 	</SceneFrame>
 );

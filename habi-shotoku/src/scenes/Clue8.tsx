@@ -1,9 +1,9 @@
 import {Beat, Shots} from '../components/Beat';
 import {BlackHorseFuji} from '../components/ShotokuArt';
-import {InkWord, JudgeTalk, YearMark} from '../components/ShotokuKit';
+import {Tableau} from '../components/ShotokuScenes';
+import {JudgeTalk} from '../components/ShotokuKit';
 import {P, ReliefMap} from '../components/IzumoMap';
 import {GavelVerdict} from '../components/GavelVerdict';
-import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {clue8Captions as c} from '../data/captions';
@@ -16,21 +16,18 @@ export const Clue8 = () => (
 					<Photo id="eden-1" move="in" />
 					<Photo id="eden-1" move="in" crop={[30, 40, 1.8]} />
 				</Shots>
-				<Emphasis text={"[300年後]の伝記"} variant="slide" />
 			</Beat>
 			<Beat name="598年、諸国から、よい馬が献上" captions={c} from={0} startMs={9523} endMs={19465}>
 				<Shots>
-					<YearMark year={598} text={"甲斐の国から、黒い馬"} sub={"4本の脚だけが白い"} from={590} />
+					<Tableau set="palace" cast={[{k: "prince", x: 600, s: 0.6}, {k: "horse", x: 1240, s: 0.8}]} props={[{k: "lantern", x: 300, y: 900, s: 1}]} />
 					<ReliefMap view="japan" pins={[{at: P.kai, name: "甲斐", big: true, t: 12}, {at: P.asuka, name: "飛鳥", t: 26}]} />
 				</Shots>
 			</Beat>
 			<Beat name="太子は、この馬を、神の馬だと見抜" captions={c} from={0} startMs={19465} endMs={23315}>
 				<Photo id="kurokoma-fuji" move="in" crop={[80, 8, 1.6]} />
-				<Emphasis text={"[神の馬]"} variant="band" />
 			</Beat>
 			<Beat name="秋、太子がこの黒駒に乗ると、馬は" captions={c} from={0} startMs={23315} endMs={29545}>
 				<BlackHorseFuji />
-				<Emphasis text={"馬は[天]に駆け上がった"} variant="stamp" />
 			</Beat>
 			<Beat name="富士山を越え、信濃の国まで行き、" captions={c} from={0} startMs={29545} endMs={35977}>
 				<ReliefMap view="chubu" pins={[{at: P.fuji, name: "富士山", big: true, t: 12}, {at: P.suwa, name: "信濃", t: 26}]} lines={[{pts: [P.kai, P.fuji, P.suwa], t: 20, arrow: true}]} />
@@ -38,9 +35,8 @@ export const Clue8 = () => (
 			<Beat name="空を飛ぶ馬の話は、伝暦より前の、" captions={c} from={0} startMs={35977} endMs={47102}>
 				<Shots>
 					<Photo id="kurokoma-fuji" move="in" crop={[40, 40, 1.4]} />
-					<InkWord word={"日本書紀には、一行もない"} />
+					<Tableau set="archive" props={[{k: "scroll", x: 700, y: 520, s: 0.8, v: 8}, {k: "scroll", x: 1260, y: 520, s: 0.8, v: 5, at: 0.3}]} />
 				</Shots>
-				<Emphasis text={"[空を飛ぶ馬]"} variant="type" />
 			</Beat>
 			<Beat name="いまも、斑鳩の町は、この黒駒を、" captions={c} from={0} startMs={47102} endMs={53267}>
 				<Photo id="kurokoma-fuji" move="out" crop={[20, 70, 1.5]} />
@@ -52,7 +48,7 @@ export const Clue8 = () => (
 				<JudgeTalk shot="court-think" framing="wide" verdict="insufficient" />
 			</Beat>
 			<Beat name="では、日本書紀そのものに書かれた" captions={c} from={0} startMs={64051} endMs={70866}>
-				<InkWord word={"日本書紀の、いちばん不思議な話"} />
+				<Tableau set="tombnight" props={[{k: "mound", x: 1100, y: 860, s: 1.0}]} cam="pull" />
 			</Beat>
 	</SceneFrame>
 );

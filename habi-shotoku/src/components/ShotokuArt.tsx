@@ -8,38 +8,39 @@ import {useBeatLength} from './Cinema';
 // ・どれも止まらずに動く。動きはビートの長さ（useBeatLength）に合わせて配分する
 // ・文字は最小限で大きく。画面下の字幕（y>880）には文字を置かない
 
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const ease = (q: number) => 1 - (1 - q) ** 3;
-const easeIO = (q: number) => (q < 0.5 ? 4 * q * q * q : 1 - (-2 * q + 2) ** 3 / 2);
-const INK = '#05070c';
-const GOLD = '#e2bb63';
-const GOLD_SOFT = '#f6dea0';
-const SHU = '#d9442e'; // 朱
-const SHU_SOFT = '#ff8f74';
-const SUMI = '#1d1812';
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const ease = (q: number) => 1 - (1 - q) ** 3;
+export const easeIO = (q: number) => (q < 0.5 ? 4 * q * q * q : 1 - (-2 * q + 2) ** 3 / 2);
+export const INK = '#05070c';
+export const GOLD = '#e2bb63';
+export const GOLD_SOFT = '#f6dea0';
+export const SHU = '#d9442e'; // 朱
+export const SHU_SOFT = '#ff8f74';
+export const SUMI = '#1d1812';
 
 // ---------- 共通 ----------
 
 // ビートの長さに合わせた進み具合。ph(0.2, 0.6) は、ビートの20%〜60%の間に0→1
-const useBeat = () => {
+export const useBeat = () => {
 	const t = useCurrentFrame();
 	const len = Math.max(90, useBeatLength());
 	const ph = (a: number, b: number, fn: (q: number) => number = ease) => interpolate(t, [a * len, b * len], [0, 1], {...clamp, easing: fn});
 	return {t, len, ph};
 };
 
-const BGS = {
+export const BGS = {
 	night: 'radial-gradient(ellipse at 50% 42%, #18243c 0%, #070b16 60%, #020308 100%)',
 	hall: 'radial-gradient(ellipse at 50% 46%, #2b2014 0%, #0d0905 62%, #030202 100%)',
 	ember: 'radial-gradient(ellipse at 50% 60%, #3a1a0c 0%, #120805 60%, #040201 100%)',
 	ink: 'radial-gradient(ellipse at 50% 45%, #22201c 0%, #0b0a08 64%, #030302 100%)',
 	moon: 'linear-gradient(180deg, #050a18 0%, #0f1c36 55%, #24365a 100%)',
 	shu: 'radial-gradient(ellipse at 50% 45%, #2e1412 0%, #0d0605 62%, #030101 100%)',
+	none: 'transparent',
 } as const;
-type Bg = keyof typeof BGS;
+export type Bg = keyof typeof BGS;
 
 // 全画面のSVG。カメラがビートの長さをかけて、ゆっくり寄る（push）か横へ流れる（pan）
-const Frame: React.FC<{readonly bg?: Bg; readonly push?: number; readonly pan?: number; readonly origin?: readonly [number, number]; readonly children: React.ReactNode; readonly over?: React.ReactNode}> = ({
+export const Frame: React.FC<{readonly bg?: Bg; readonly push?: number; readonly pan?: number; readonly origin?: readonly [number, number]; readonly children: React.ReactNode; readonly over?: React.ReactNode}> = ({
 	bg = 'night',
 	push = 0.06,
 	pan = 0,
@@ -64,7 +65,7 @@ const Frame: React.FC<{readonly bg?: Bg; readonly push?: number; readonly pan?: 
 	);
 };
 
-const Defs: React.FC = () => (
+export const Defs: React.FC = () => (
 	<defs>
 		<filter id="sa-glow" x="-50%" y="-50%" width="200%" height="200%">
 			<feGaussianBlur stdDeviation="8" />
@@ -104,7 +105,7 @@ const Defs: React.FC = () => (
 );
 
 // 逆光のシルエット（後ろに光のにじみ）
-const Sil: React.FC<{readonly x: number; readonly y: number; readonly s: number; readonly rim?: string; readonly flip?: boolean; readonly rotate?: number; readonly opacity?: number; readonly fill?: string; readonly children: React.ReactNode}> = ({
+export const Sil: React.FC<{readonly x: number; readonly y: number; readonly s: number; readonly rim?: string; readonly flip?: boolean; readonly rotate?: number; readonly opacity?: number; readonly fill?: string; readonly children: React.ReactNode}> = ({
 	x,
 	y,
 	s,
@@ -124,7 +125,7 @@ const Sil: React.FC<{readonly x: number; readonly y: number; readonly s: number;
 );
 
 // 文字（黒いフチで、どの背景でも読める）
-const Txt: React.FC<{
+export const Txt: React.FC<{
 	readonly x: number;
 	readonly y: number;
 	readonly size: number;
@@ -162,7 +163,7 @@ const Txt: React.FC<{
 );
 
 // 縦書き（1字ずつ積む）
-const VText: React.FC<{readonly x: number; readonly y: number; readonly text: string; readonly size: number; readonly gap?: number; readonly color?: string; readonly shown?: number; readonly stroke?: boolean}> = ({
+export const VText: React.FC<{readonly x: number; readonly y: number; readonly text: string; readonly size: number; readonly gap?: number; readonly color?: string; readonly shown?: number; readonly stroke?: boolean}> = ({
 	x,
 	y,
 	text,
@@ -202,7 +203,7 @@ const VText: React.FC<{readonly x: number; readonly y: number; readonly text: st
 	);
 };
 
-const Stars: React.FC<{readonly t: number; readonly n?: number; readonly h?: number}> = ({t, n = 110, h = 600}) => (
+export const Stars: React.FC<{readonly t: number; readonly n?: number; readonly h?: number}> = ({t, n = 110, h = 600}) => (
 	<g fill="#eaf1ff">
 		{new Array(n).fill(0).map((_, i) => (
 			<circle key={i} cx={random(`s-x${i}`) * 1920} cy={random(`s-y${i}`) * h} r={0.8 + random(`s-r${i}`) * 1.8} opacity={0.25 + 0.5 * Math.abs(Math.sin(t / (14 + random(`s-t${i}`) * 30) + i))} />
@@ -210,7 +211,7 @@ const Stars: React.FC<{readonly t: number; readonly n?: number; readonly h?: num
 	</g>
 );
 
-const Embers: React.FC<{readonly t: number; readonly n?: number; readonly x0?: number; readonly x1?: number; readonly y0?: number; readonly color?: string; readonly amount?: number}> = ({
+export const Embers: React.FC<{readonly t: number; readonly n?: number; readonly x0?: number; readonly x1?: number; readonly y0?: number; readonly color?: string; readonly amount?: number}> = ({
 	t,
 	n = 50,
 	x0 = 0,
@@ -229,7 +230,7 @@ const Embers: React.FC<{readonly t: number; readonly n?: number; readonly x0?: n
 	</g>
 );
 
-const Dust: React.FC<{readonly t: number; readonly n?: number; readonly color?: string}> = ({t, n = 40, color = '#ffe8b8'}) => (
+export const Dust: React.FC<{readonly t: number; readonly n?: number; readonly color?: string}> = ({t, n = 40, color = '#ffe8b8'}) => (
 	<g>
 		{new Array(n).fill(0).map((_, i) => {
 			const x = (random(`d-x${i}`) * 1920 + t * (0.2 + random(`d-v${i}`) * 0.5)) % 1920;
@@ -240,7 +241,7 @@ const Dust: React.FC<{readonly t: number; readonly n?: number; readonly color?: 
 );
 
 // 炎（ゆらぐ）
-const Flame: React.FC<{readonly x: number; readonly y: number; readonly s: number; readonly t: number; readonly seed?: number; readonly opacity?: number}> = ({x, y, s, t, seed = 0, opacity = 1}) => {
+export const Flame: React.FC<{readonly x: number; readonly y: number; readonly s: number; readonly t: number; readonly seed?: number; readonly opacity?: number}> = ({x, y, s, t, seed = 0, opacity = 1}) => {
 	const w = Math.sin(t / 3 + seed) * 6;
 	const h = 1 + Math.sin(t / 4.3 + seed * 2) * 0.08;
 	return (
@@ -254,7 +255,7 @@ const Flame: React.FC<{readonly x: number; readonly y: number; readonly s: numbe
 // ---------- 人物（足もとが原点、上がマイナス。高さ約600） ----------
 
 // 僧侶：剃った頭、衣と袈裟。fear で体をのけぞらせ、両手を上げる
-const Monk: React.FC<{readonly t: number; readonly fear?: number; readonly pray?: boolean}> = ({t, fear = 0, pray = false}) => {
+export const Monk: React.FC<{readonly t: number; readonly fear?: number; readonly pray?: boolean}> = ({t, fear = 0, pray = false}) => {
 	const shake = fear * Math.sin(t / 1.6) * 3;
 	const lean = -fear * 10;
 	return (
@@ -274,7 +275,7 @@ const Monk: React.FC<{readonly t: number; readonly fear?: number; readonly pray?
 };
 
 // 洋装の男（フロックコート・長身）。point で前へ腕を伸ばす
-const Westerner: React.FC<{readonly t: number; readonly point?: number}> = ({t, point = 0}) => {
+export const Westerner: React.FC<{readonly t: number; readonly point?: number}> = ({t, point = 0}) => {
 	const b = Math.sin(t / 26) * 2;
 	return (
 		<g>
@@ -290,7 +291,7 @@ const Westerner: React.FC<{readonly t: number; readonly point?: number}> = ({t, 
 };
 
 // 若い日本人（短い髪、着物と袴）
-const Youth: React.FC<{readonly t: number}> = ({t}) => {
+export const Youth: React.FC<{readonly t: number}> = ({t}) => {
 	const b = Math.sin(t / 22 + 1) * 2;
 	return (
 		<g>
@@ -304,7 +305,7 @@ const Youth: React.FC<{readonly t: number}> = ({t}) => {
 };
 
 // 皇子（冠と袍、笏を持つ）
-const Prince: React.FC<{readonly t: number; readonly arm?: number}> = ({t, arm = 0}) => {
+export const Prince: React.FC<{readonly t: number; readonly arm?: number}> = ({t, arm = 0}) => {
 	const b = Math.sin(t / 24) * 2;
 	return (
 		<g>
@@ -320,7 +321,7 @@ const Prince: React.FC<{readonly t: number; readonly arm?: number}> = ({t, arm =
 };
 
 // 女帝（宝冠と長い衣。座る）
-const Empress: React.FC<{readonly t: number}> = ({t}) => {
+export const Empress: React.FC<{readonly t: number}> = ({t}) => {
 	const b = Math.sin(t / 28) * 2;
 	return (
 		<g>
@@ -335,7 +336,7 @@ const Empress: React.FC<{readonly t: number}> = ({t}) => {
 };
 
 // 王（男）：頭巾風の冠、長い衣、立つ
-const King: React.FC<{readonly t: number}> = ({t}) => {
+export const King: React.FC<{readonly t: number}> = ({t}) => {
 	const b = Math.sin(t / 25 + 2) * 2;
 	return (
 		<g>
@@ -352,7 +353,7 @@ const King: React.FC<{readonly t: number}> = ({t}) => {
 };
 
 // 兵（兜と槍）
-const Soldier: React.FC<{readonly t: number; readonly step?: number}> = ({t, step = 0}) => {
+export const Soldier: React.FC<{readonly t: number; readonly step?: number}> = ({t, step = 0}) => {
 	const g = Math.sin(t / 5 + step) * 14;
 	return (
 		<g>
@@ -365,7 +366,7 @@ const Soldier: React.FC<{readonly t: number; readonly step?: number}> = ({t, ste
 };
 
 // 人（素朴な人影）
-const Person: React.FC<{readonly t: number; readonly k?: number}> = ({t, k = 0}) => (
+export const Person: React.FC<{readonly t: number; readonly k?: number}> = ({t, k = 0}) => (
 	<g>
 		<circle cx={0} cy={-512 + Math.sin(t / 20 + k) * 2} r={36} />
 		<path d="M-14,-480 L14,-480 L16,-462 C58,-456 84,-440 92,-406 L110,-240 L94,-236 L82,-340 L78,-180 L98,0 L-98,0 L-78,-180 L-82,-340 L-94,-236 L-110,-240 L-92,-406 C-84,-440 -58,-456 -16,-462 Z" />
@@ -373,7 +374,7 @@ const Person: React.FC<{readonly t: number; readonly k?: number}> = ({t, k = 0})
 );
 
 // 手を合わせる人（ひざまずく、横向き）
-const Prayer: React.FC<{readonly t: number; readonly k?: number}> = ({t, k = 0}) => {
+export const Prayer: React.FC<{readonly t: number; readonly k?: number}> = ({t, k = 0}) => {
 	const bow = Math.sin(t / 30 + k) * 3;
 	return (
 		<g transform={`rotate(${bow} 0 -100)`}>
@@ -385,7 +386,7 @@ const Prayer: React.FC<{readonly t: number; readonly k?: number}> = ({t, k = 0})
 };
 
 // 赤子（くるまれた姿）
-const Baby: React.FC = () => (
+export const Baby: React.FC = () => (
 	<g>
 		<circle cx={-34} cy={-12} r={18} />
 		<path d="M-20,-28 C20,-36 56,-26 60,-8 C62,10 30,18 -14,8 Z" />
@@ -393,7 +394,7 @@ const Baby: React.FC = () => (
 );
 
 // 馬（右向き）。gallop で四肢を前後に伸ばす（空を駆ける）。white で脚の先を白くする
-const HorseShape: React.FC<{readonly t: number; readonly gallop?: boolean}> = ({t, gallop = false}) => {
+export const HorseShape: React.FC<{readonly t: number; readonly gallop?: boolean}> = ({t, gallop = false}) => {
 	const g = Math.sin(t / 4) * (gallop ? 10 : 6);
 	return (
 		<g>
@@ -414,7 +415,7 @@ const HorseShape: React.FC<{readonly t: number; readonly gallop?: boolean}> = ({
 		</g>
 	);
 };
-const HorseSocks: React.FC<{readonly t: number}> = ({t}) => {
+export const HorseSocks: React.FC<{readonly t: number}> = ({t}) => {
 	const g = Math.sin(t / 4) * 10;
 	return (
 		<g fill="#f4f1ea">
@@ -427,7 +428,7 @@ const HorseSocks: React.FC<{readonly t: number}> = ({t}) => {
 };
 
 // 救世観音のような立像（写実ではなく、穏やかな仏像のシルエット）。足もとが原点、高さ約800
-const KannonFigure: React.FC<{readonly glow: number}> = ({glow}) => (
+export const KannonFigure: React.FC<{readonly glow: number}> = ({glow}) => (
 	<g>
 		{/* 光背（炎の形） */}
 		<path d="M0,-810 C70,-760 170,-700 168,-600 C166,-520 100,-470 0,-462 C-100,-470 -166,-520 -168,-600 C-170,-700 -70,-760 0,-810 Z" fill="url(#sa-gold)" opacity={0.92} />
@@ -466,7 +467,7 @@ const KannonFigure: React.FC<{readonly glow: number}> = ({glow}) => (
 );
 
 // 布にくるまれた像（繭の形）
-const COCOON = 'M-180,-10 C-210,-300 -200,-600 -160,-740 Q0,-860 160,-740 C200,-600 210,-300 180,-10 Z';
+export const COCOON = 'M-180,-10 C-210,-300 -200,-600 -160,-740 Q0,-860 160,-740 C200,-600 210,-300 180,-10 Z';
 
 // ============================================================
 // 1. ClothUnwrap：布でぐるぐる巻かれた像。布がほどけ、金色の顔が現れる
@@ -554,7 +555,7 @@ export const ClothUnwrap: React.FC<{readonly reveal?: boolean}> = ({reveal = tru
 // ============================================================
 // 2. MonksFear：夢殿の扉の前。顔色を変える僧侶たちと、扉を開けさせる洋装の男と若い日本人
 // ============================================================
-const Doors: React.FC<{readonly open: number; readonly x: number; readonly y: number; readonly w: number; readonly h: number}> = ({open, x, y, w, h}) => {
+export const Doors: React.FC<{readonly open: number; readonly x: number; readonly y: number; readonly w: number; readonly h: number}> = ({open, x, y, w, h}) => {
 	const half = w / 2;
 	const leaf = (side: -1 | 1) => {
 		const k = 1 - open * 0.85;
@@ -670,11 +671,18 @@ export const HeightCompare: React.FC = () => {
 			<g transform={`translate(900 ${ground}) scale(${(179 * k) / 810})`} opacity={interpolate(grow, [0, 0.15], [0.3, 1], clamp)}>
 				<KannonFigure glow={grow} />
 			</g>
-			{/* 比べる人影（数字は出さない） */}
+			{/* 比べる人影：古墳〜奈良時代の男性の平均（人骨からの推定、およそ163cm） */}
 			<g opacity={person}>
-				<Sil x={1340} y={ground} s={(160 * k) / 560} rim="#ffd9a0">
+				<Sil x={1340} y={ground} s={(163 * k) / 548} rim="#ffd9a0">
 					<Person t={t} />
 				</Sil>
+				<line x1={1200} y1={ground - 163 * k} x2={1480} y2={ground - 163 * k} stroke="#efe2c4" strokeWidth={3} strokeDasharray="10 8" />
+				<Txt x={1200} y={ground - 163 * k + 56} size={56} color="#efe2c4" anchor="end">
+					163
+				</Txt>
+				<Txt x={1340} y={ground - 163 * k - 24} size={38} color="#cbb98f">
+					当時の男性の平均
+				</Txt>
 			</g>
 			<Txt x={1580} y={ground - 179 * k + 20} size={120} color={GOLD_SOFT} anchor="start" glow>
 				{cm}

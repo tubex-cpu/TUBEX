@@ -1,7 +1,6 @@
 import {Beat, Shots} from '../components/Beat';
 import {HiddenRecordsGap, MonksFear} from '../components/ShotokuArt';
-import {InkWord, NumberShot, Quote, YearMark} from '../components/ShotokuKit';
-import {P, ReliefMap} from '../components/IzumoMap';
+import {ClothLength, CursedRelic, Tableau, YenNote} from '../components/ShotokuScenes';
 import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
@@ -11,7 +10,7 @@ import {introCaptions as c} from '../data/captions';
 export const Intro = () => (
 	<SceneFrame captions={c} voice="Intro">
 			<Beat name="明治17年、1884年の夏。奈良" captions={c} from={0} startMs={0} endMs={6889}>
-				<YearMark year={1884} text={"奈良・斑鳩の法隆寺"} sub={"明治17年の夏"} />
+				<Tableau set="night" cast={[{k: "westerner", x: 520, s: 0.62, enter: "left", walk: 260}, {k: "youth", x: 340, s: 0.55, enter: "left", at: 0.1, walk: 260}]} props={[{k: "hall", x: 1400, y: 900, s: 1.15}, {k: "moon", x: 1650, y: 160, s: 1}]} cam="panL" />
 			</Beat>
 			<Beat name="八角形のお堂、夢殿の扉の前で、僧" captions={c} from={0} startMs={6889} endMs={12809}>
 				<Photo id="yumedono-1" move="in" />
@@ -19,7 +18,6 @@ export const Intro = () => (
 			</Beat>
 			<Beat name="この扉を開ければ、災いが起こる。" captions={c} from={0} startMs={12809} endMs={18505}>
 				<MonksFear />
-				<Emphasis text={"開ければ[災い]が起こる"} variant="type" />
 			</Beat>
 			<Beat name="それでも、国から調査を頼まれてい" captions={c} from={0} startMs={18505} endMs={26931}>
 				<Shots>
@@ -28,10 +26,10 @@ export const Intro = () => (
 				</Shots>
 			</Beat>
 			<Beat name="中にあったのは、白い木綿の布で、" captions={c} from={0} startMs={26931} endMs={33438}>
-				<Quote src={"フェノロサの記録"} text={"白い木綿の布で／ぐるぐると巻かれた／人の背丈ほどの何か"} />
+				<Tableau set="templein" cast={[{k: "monk", x: 380, s: 0.6, pose: 0.8}, {k: "westerner", x: 1560, s: 0.62, flip: true, pose: 0.6}]} props={[{k: "cocoon", x: 960, y: 880, s: 0.72}, {k: "glow", x: 960, y: 520, s: 1.2}]} focus={[960, 500]} />
 			</Beat>
 			<Beat name="布の長さは、およそ450メートル" captions={c} from={0} startMs={33438} endMs={40617}>
-				<NumberShot to={450} unit={"メートル"} caption={"仏を巻いていた布の長さ"} />
+				<ClothLength />
 			</Beat>
 			<Beat name="飛鳥時代の仏像、救世観音。法隆寺" captions={c} from={0} startMs={40617} endMs={49150}>
 				<Shots>
@@ -40,50 +38,49 @@ export const Intro = () => (
 				</Shots>
 			</Beat>
 			<Beat name="いま、この仏像は、日本に実在する" captions={c} from={0} startMs={49150} endMs={55838}>
-				<InkWord word={"特級呪物"} sub={"日本に実在する？"} hue="#ff9b5e" />
+				<CursedRelic />
 			</Beat>
 			<Beat name="なぜ人々は、この仏を布で巻き、封" captions={c} from={0} startMs={55838} endMs={63881}>
 				<Shots>
 					<HiddenRecordsGap />
-					<InkWord word={"理由を書いた記録は、ない"} />
+					<Tableau set="archive" cast={[{k: "monkpray", x: 960, s: 0.55}]} props={[{k: "smoke", x: 1300, y: 900, s: 1}]} cam="pull" />
 				</Shots>
-				<Emphasis text={"なぜ[封じた]のか"} variant="slide" />
 			</Beat>
 			<Beat name="そして、この仏の姿のもとになった" captions={c} from={0} startMs={63881} endMs={69737}>
 				<Photo id="toubon-kano" move="in" />
 			</Beat>
 			<Beat name="1万円札の顔として、誰もが知って" captions={c} from={0} startMs={69737} endMs={74355}>
-				<InkWord word={"一万円札の顔"} />
+				<YenNote />
 			</Beat>
 			<Beat name="ところが、生きていたころ、聖徳太" captions={c} from={0} startMs={74355} endMs={80051}>
-				<InkWord word={"聖徳太子"} sub={"生きていたころの記録に、この名はない"} vertical />
+				<Tableau set="village" cast={[{k: "prince", x: 980, s: 0.62, walk: -200}, {k: "prayer", x: 520, s: 0.6}, {k: "prayer", x: 1500, s: 0.6, flip: true, pose: 1}]} cam="panR" />
+				<Emphasis text={"生前の名は[厩戸]"} variant="type" />
 			</Beat>
 			<Beat name="中国の歴史書は、このころの倭の王" captions={c} from={0} startMs={80051} endMs={89801}>
 				<Shots>
-					<Quote src={"隋書"} text={"倭の王には／妻がいる"} tone="stone" />
-					<ReliefMap view="eastasia" pins={[{at: P.choan, name: "隋", big: true, t: 12}, {at: P.asuka, name: "倭", t: 26}]} />
+					<Tableau set="sui" cast={[{k: "king", x: 960, s: 0.72}, {k: "envoybow", x: 520, s: 0.55, pose: 1}, {k: "soldier", x: 1560, s: 0.6, flip: true}]} props={[{k: "letter", x: 740, y: 560, s: 0.4, front: true, at: 0.2}]} />
+					<Photo id="suiko-2" move="in" />
 				</Shots>
 			</Beat>
 			<Beat name="日本書紀は、太子が出会った不思議" captions={c} from={0} startMs={89801} endMs={98334}>
 				<Shots>
-					<Quote src={"日本書紀"} text={"墓を開くと／遺体は消えていた"} />
-					<InkWord word={"衣だけが、残っていた"} />
+					<Tableau set="tombnight" cast={[{k: "person", x: 640, s: 0.6, enter: "left"}]} props={[{k: "mound", x: 1220, y: 820, s: 1}]} />
+					<Tableau set="mist" props={[{k: "coffin", x: 960, y: 760, s: 1.2, at: 0.1}, {k: "robe", x: 960, y: 640, s: 1.2, front: true}]} focus={[960, 680]} />
 				</Shots>
 			</Beat>
 			<Beat name="そして、建て直されたはずの法隆寺" captions={c} from={0} startMs={98334} endMs={107507}>
 				<Shots>
 					<Photo id="chumon-pagoda" move="in" />
-					<NumberShot to={76} unit={"年前"} caption={"寺が焼ける前に切られた木"} />
+					<Tableau set="night" props={[{k: "pagoda", x: 960, y: 900, s: 1.15}, {k: "glow", x: 960, y: 560, s: 0.7}]} cam="rise" focus={[960, 400]} />
 				</Shots>
-				<Emphasis text={"焼ける[76年]も前の木"} variant="band" />
 			</Beat>
 			<Beat name="それを明らかにしたのは、木の年輪" captions={c} from={0} startMs={107507} endMs={114046}>
-				<InkWord word={"年輪"} sub={"切られた年を、1年単位で割り出す"} />
+				<Tableau set="lab" cast={[{k: "scholar", x: 520, s: 0.7, pose: 1}]} props={[{k: "disc", x: 1080, y: 560, s: 0.95, at: 0.1}]} />
 			</Beat>
 			<Beat name="さらに2026年。焼けた法隆寺の" captions={c} from={0} startMs={114046} endMs={123390}>
 				<Shots>
-					<YearMark year={2026} text={"焼けた壁画の色が、よみがえる"} from={1935} />
-					<InkWord word={"90年前の、ガラスの写真"} />
+					<Tableau set="meiji" cast={[{k: "scholar", x: 1300, s: 0.66, flip: true}]} props={[{k: "camera", x: 760, y: 560, s: 0.9, at: 0.05}]} />
+					<Tableau set="museum" props={[{k: "plates", x: 960, y: 640, s: 1.3, v: 7, at: 0.05}]} />
 				</Shots>
 			</Beat>
 			<Beat name="封印された仏と、1万円札の偉人。" captions={c} from={0} startMs={123390} endMs={132166}>
@@ -91,7 +88,7 @@ export const Intro = () => (
 					<Photo id="guze-1910-2" move="out" crop={[50, 57, 1.1]} />
 					<Photo id="toubon-kano" move="in" crop={[55, 0, 1.2]} />
 				</Shots>
-				<Emphasis text={"[最新の技術]が残した手がかり"} variant="stamp" />
+				<Emphasis text={"仏と太子は、[同じ人]なのか"} variant="slide" />
 			</Beat>
 	</SceneFrame>
 );

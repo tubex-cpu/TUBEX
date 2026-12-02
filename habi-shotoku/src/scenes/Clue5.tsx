@@ -1,8 +1,8 @@
 import {Beat, Shots} from '../components/Beat';
 import {NameTimeline, TextbookChange} from '../components/ShotokuArt';
-import {InkWord, JudgeTalk, NumberShot, Quote, YearMark} from '../components/ShotokuKit';
+import {Tableau} from '../components/ShotokuScenes';
+import {JudgeTalk} from '../components/ShotokuKit';
 import {GavelVerdict} from '../components/GavelVerdict';
-import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {clue5Captions as c} from '../data/captions';
@@ -12,49 +12,47 @@ export const Clue5 = () => (
 	<SceneFrame captions={c} voice="Clue5" label="第5の手がかり" title="聖徳太子は、生きていたころから聖徳太子と呼ばれていた？">
 			<Beat name="聖徳太子は、574年に生まれた。" captions={c} from={0} startMs={0} endMs={8478}>
 				<Shots>
-					<YearMark year={574} text={"厩戸皇子、誕生"} from={550} />
-					<InkWord word={"父・用明天皇　母・穴穂部間人皇女"} />
+					<Tableau set="palace" cast={[{k: "king", x: 600, s: 0.64}, {k: "womankneel", x: 1180, s: 0.68}, {k: "baby", x: 1360, s: 0.9, y: 860}]} props={[{k: "lantern", x: 1700, y: 900, s: 1}, {k: "glow", x: 1280, y: 700, s: 0.6}]} />
+					<Tableau set="night" cast={[{k: "baby", x: 960, s: 1.6, y: 760}]} props={[{k: "glow", x: 960, y: 700, s: 0.8}, {k: "moon", x: 1600, y: 170, s: 1}]} />
 				</Shots>
 			</Beat>
 			<Beat name="だが、生きていたころに、聖徳太子" captions={c} from={0} startMs={8478} endMs={14707}>
 				<NameTimeline />
-				<Emphasis text={"[聖徳太子]の名は、いつから？"} variant="slide" />
 			</Beat>
 			<Beat name="720年にまとめられた国の歴史書" captions={c} from={0} startMs={14707} endMs={25833}>
 				<Shots>
 					<Photo id="nihonshoki" move="in" />
-					<Quote src={"日本書紀"} text={"厩戸豊聡耳皇子／上宮厩戸豊聡耳太子"} />
+					<Photo id="nihonshoki" move="in" crop={[50, 40, 1.7]} />
 				</Shots>
 			</Beat>
 			<Beat name="聖徳太子という呼び名が、書物に初" captions={c} from={0} startMs={25833} endMs={37406}>
 				<Shots>
-					<YearMark year={751} text={"懐風藻"} sub={"「聖徳太子」の名が初めて現れる"} from={720} />
-					<NumberShot to={130} unit={"年後"} caption={"太子が亡くなってから"} />
+					<Tableau set="palace" cast={[{k: "envoy", x: 600, s: 0.6}, {k: "envoy", x: 1320, s: 0.6, flip: true}]} props={[{k: "brush", x: 960, y: 860, s: 1.0}, {k: "scroll", x: 960, y: 520, s: 0.8, at: 0.1}]} />
+					<Tableau set="archive" props={[{k: "books", x: 700, y: 900, s: 1.0, v: 7}, {k: "paper", x: 1200, y: 520, s: 0.8, at: 0.1}]} />
 				</Shots>
 			</Beat>
 			<Beat name="それより前、706年に完成した法" captions={c} from={0} startMs={37406} endMs={46835}>
 				<Shots>
 					<Photo id="hokkiji-to" move="up" />
-					<Quote src={"法起寺の塔の銘"} text={"上宮太子聖徳皇"} tone="gold" />
+					<Tableau set="road" cast={[{k: "craftsman", x: 600, s: 0.58}]} props={[{k: "pagoda", x: 1300, y: 900, s: 0.7, at: 0.1}]} />
 				</Shots>
-				<Emphasis text={"[706年]の銘文"} variant="band" />
 			</Beat>
 			<Beat name="この銘文は、実物は残っていないが" captions={c} from={0} startMs={46835} endMs={56798}>
 				<Shots>
-					<Quote src={"鎌倉時代の本"} text={"銘文の写しが／伝わる"} />
-					<InkWord word={"信頼できる史料"} />
+					<Tableau set="archive" cast={[{k: "monk", x: 1360, s: 0.58, flip: true}]} props={[{k: "books", x: 620, y: 900, s: 0.9, v: 8}, {k: "paper", x: 900, y: 520, s: 0.6, at: 0.1}]} />
+					<Tableau set="study" cast={[{k: "scholar", x: 600, s: 0.66}]} props={[{k: "paper", x: 1150, y: 520, s: 0.7, at: 0.1, v: 2}]} />
 				</Shots>
 			</Beat>
 			<Beat name="いまの教科書で使われる厩戸王とい" captions={c} from={0} startMs={56798} endMs={64809}>
 				<Shots>
-					<InkWord word={"厩戸王"} vertical />
-					<InkWord word={"研究者がつけた、仮の呼び名"} />
+					<Tableau set="lab" cast={[{k: "scholarwrite", x: 760, s: 0.7}]} props={[{k: "paper", x: 1280, y: 540, s: 0.7, at: 0.05}]} />
+					<Tableau set="meiji" props={[{k: "books", x: 700, y: 900, s: 1.0, v: 8}, {k: "paper", x: 1200, y: 520, s: 0.7, v: 1, at: 0.1}]} />
 				</Shots>
 			</Beat>
 			<Beat name="2017年には、文部科学省が、教" captions={c} from={0} startMs={64809} endMs={76841}>
 				<Shots>
-					<YearMark year={2017} text={"教科書の書き方を変える案"} from={2000} />
 					<TextbookChange />
+					<Tableau set="village" cast={[{k: "person", x: 300, s: 0.5, flip: false, pose: 1}, {k: "person", x: 520, s: 0.5, flip: false, pose: 1}, {k: "person", x: 740, s: 0.5, flip: false, pose: 1}, {k: "person", x: 1180, s: 0.5, flip: true, pose: 1}, {k: "person", x: 1400, s: 0.5, flip: true, pose: 1}, {k: "person", x: 1620, s: 0.5, flip: true, pose: 1}]} props={[{k: "paper", x: 960, y: 420, s: 0.6, at: 0.2}]} />
 				</Shots>
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={76841} endMs={82232}>
@@ -64,7 +62,7 @@ export const Clue5 = () => (
 				<JudgeTalk shot="court-listen" framing="face" verdict="refuted" />
 			</Beat>
 			<Beat name="では、厩戸という、もうひとつの名" captions={c} from={0} startMs={85886} endMs={92600}>
-				<InkWord word={"もうひとつの名、厩戸"} />
+				<Tableau set="village" cast={[{k: "horse", x: 1080, s: 0.85}]} props={[{k: "gate", x: 640, y: 900, s: 1.0}]} cam="panL" />
 			</Beat>
 	</SceneFrame>
 );

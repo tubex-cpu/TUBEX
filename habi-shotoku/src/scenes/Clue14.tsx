@@ -1,6 +1,6 @@
 import {Beat, Shots} from '../components/Beat';
-import {ScholarDebate} from '../components/ShotokuArt';
-import {InkWord, JudgeTalk, NumberShot, Quote, Scholar, YearMark} from '../components/ShotokuKit';
+import {Tableau} from '../components/ShotokuScenes';
+import {JudgeTalk} from '../components/ShotokuKit';
 import {GavelVerdict} from '../components/GavelVerdict';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
@@ -10,46 +10,46 @@ import {clue14Captions as c} from '../data/captions';
 export const Clue14 = () => (
 	<SceneFrame captions={c} voice="Clue14" label="第14の手がかり" title="聖徳太子は、実在しなかった？">
 			<Beat name="1999年、歴史学者の大山誠一が" captions={c} from={0} startMs={0} endMs={7806}>
-				<YearMark year={1999} text={"『聖徳太子の誕生』"} from={1970} />
+				<Tableau set="study" cast={[{k: "scholarwrite", x: 1200, s: 0.7, flip: true}]} props={[{k: "books", x: 500, y: 900, s: 1.0, v: 8}, {k: "paper", x: 1200, y: 520, s: 0.55, front: true, at: 0.1}]} />
 			</Beat>
 			<Beat name="この本は、聖徳太子は実在しなかっ" captions={c} from={0} startMs={7806} endMs={14430}>
-				<Scholar name={"大山誠一"} role={"歴史学者"} claim={"聖人としての太子は、のちにつくられた"} year={"1999年"} />
+				<Tableau set="meiji" cast={[{k: "scholar", x: 520, s: 0.62}, {k: "scholar", x: 860, s: 0.62, flip: true}, {k: "scholar", x: 1280, s: 0.62}, {k: "scholar", x: 1560, s: 0.62, flip: true}]} props={[{k: "books", x: 1060, y: 900, s: 0.7}]} />
 			</Beat>
 			<Beat name="だが、大山の主張は、正確には、こ" captions={c} from={0} startMs={14430} endMs={18985}>
-				<InkWord word={"大山説の、本当の中身"} />
+				<Tableau set="lab" cast={[{k: "scholar", x: 960, s: 0.7, lit: true}]} cam="pull" />
 			</Beat>
 			<Beat name="厩戸王という皇族がいたことは、否" captions={c} from={0} startMs={18985} endMs={29353}>
 				<Shots>
-					<Quote src={"大山誠一の主張"} text={"厩戸王はいた／業績の多くは／のちにつくられた"} tone="stone" />
-					<InkWord word={"冠位十二階と、遣隋使のほかは"} />
+					<Tableau set="village" cast={[{k: "prince", x: 960, s: 0.66, lit: true}]} />
+					<Tableau set="sui" cast={[{k: "envoybow", x: 760, s: 0.58, pose: 1}, {k: "king", x: 1300, s: 0.66, flip: true}]} />
 				</Shots>
 			</Beat>
 			<Beat name="そして、聖人としての聖徳太子の姿" captions={c} from={0} startMs={29353} endMs={39945}>
 				<Shots>
-					<YearMark year={720} text={"日本書紀がまとめられる"} sub={"聖人・聖徳太子の姿がつくられた？"} from={700} />
-					<InkWord word={"つくられた聖人？"} hue="#ff9b5e" />
+					<Tableau set="palace" cast={[{k: "envoy", x: 560, s: 0.6}, {k: "envoy", x: 1360, s: 0.6, flip: true}]} props={[{k: "brush", x: 960, y: 860, s: 1.0}, {k: "scroll", x: 960, y: 520, s: 0.9, at: 0.05, v: 14}]} />
+					<Tableau set="mist" cast={[{k: "prince", x: 960, s: 0.7, enter: "up"}]} props={[{k: "glow", x: 960, y: 500, s: 1.2}]} />
 				</Shots>
 			</Beat>
 			<Beat name="この説には、多くの反論が出た。" captions={c} from={0} startMs={39945} endMs={57214}>
 				<Shots>
-					<ScholarDebate left="大山誠一" right="反論" />
+					<Tableau set="archive" props={[{k: "books", x: 600, y: 900, s: 1.0, v: 8}, {k: "scroll", x: 1250, y: 520, s: 0.8}]} />
 					<Photo id="chuguji-2" move="in" />
-					<Quote src={"反論"} text={"斑鳩に宮を構え／多くの人を従えた人物が／政治に関わらないはずがない"} tone="stone" />
+					<Tableau set="village" cast={[{k: "prince", x: 960, s: 0.64, lit: true}, {k: "person", x: 300, s: 0.46, flip: false}, {k: "person", x: 480, s: 0.46, flip: false}, {k: "person", x: 1440, s: 0.46, flip: true}, {k: "person", x: 1620, s: 0.46, flip: true}]} />
 				</Shots>
 			</Beat>
 			<Beat name="歴史学者の倉本一宏は、厩戸王とい" captions={c} from={0} startMs={57214} endMs={63486}>
-				<Scholar name={"倉本一宏"} role={"歴史学者"} claim={"厩戸王という人はいたわけです"} side="right" hue="#8fb8ff" />
+				<Tableau set="study" cast={[{k: "scholar", x: 760, s: 0.68}]} props={[{k: "books", x: 1360, y: 900, s: 0.9}]} />
 			</Beat>
 			<Beat name="2021年には、仏教学者の石井公" captions={c} from={0} startMs={63486} endMs={74483}>
 				<Shots>
-					<YearMark year={2021} text={"石井公成の指摘"} from={1999} />
-					<Quote src={"石井公成"} text={"大山説を積極的に認める論文は／この10年以上出ていない"} tone="stone" />
+					<Tableau set="meiji" cast={[{k: "scholarwrite", x: 760, s: 0.7}]} props={[{k: "paper", x: 760, y: 560, s: 0.5, front: true, at: 0.1}]} />
+					<Tableau set="archive" props={[{k: "books", x: 600, y: 900, s: 1.0, v: 8}, {k: "books", x: 1300, y: 900, s: 1.0, v: 5}]} />
 				</Shots>
 			</Beat>
 			<Beat name="2026年3月には、國學院大學で" captions={c} from={0} startMs={74483} endMs={86985}>
 				<Shots>
-					<YearMark year={2026} text={"國學院大學で"} sub={"聖徳太子像を問い直すシンポジウム"} from={2021} />
-					<InkWord word={"研究は、いまも動いている"} />
+					<Tableau set="museum" cast={[{k: "scholar", x: 500, s: 0.5}, {k: "scholar", x: 760, s: 0.5}, {k: "scholar", x: 1160, s: 0.5}, {k: "scholar", x: 1420, s: 0.5}]} props={[{k: "screen", x: 960, y: 420, s: 0.8}]} />
+					<Tableau set="lab" cast={[{k: "scholar", x: 600, s: 0.64}]} props={[{k: "scroll", x: 1200, y: 520, s: 0.8}]} />
 				</Shots>
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={86985} endMs={92376}>
@@ -62,7 +62,7 @@ export const Clue14 = () => (
 				</Shots>
 			</Beat>
 			<Beat name="では、1万円札に描かれていたあの" captions={c} from={0} startMs={101726} endMs={108600}>
-				<NumberShot to={10000} unit={"円"} caption={"あの顔は、本当に聖徳太子？"} />
+				<Tableau set="mist" cast={[{k: "prince", x: 960, s: 0.7, lit: true}]} props={[{k: "glow", x: 960, y: 420, s: 0.8}]} />
 			</Beat>
 	</SceneFrame>
 );

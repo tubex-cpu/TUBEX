@@ -1,7 +1,7 @@
 import {Beat, Shots} from '../components/Beat';
-import {FourVerdicts, InkWord, JudgeTalk} from '../components/ShotokuKit';
+import {Tableau} from '../components/ShotokuScenes';
+import {FourVerdicts, JudgeTalk} from '../components/ShotokuKit';
 import {CourtWithJury, JuryBench} from '../components/Jury';
-import {Emphasis} from '../components/Emphasis';
 import {SceneFrame} from '../components/SceneFrame';
 import {judgeEntranceCaptions as c} from '../data/captions';
 
@@ -16,13 +16,11 @@ export const JudgeEntrance = () => (
 			</Beat>
 			<Beat name="今夜の問いは、これだ。" captions={c} from={0} startMs={8873} endMs={16265}>
 				<JudgeTalk shot="court-think" framing="face" />
-				<Emphasis text={"聖徳太子とは\n[何者]だったのか"} variant="type" />
 			</Beat>
 			<Beat name="古い歴史書と、仏像に刻まれた文字" captions={c} from={0} startMs={16265} endMs={24094}>
 				<Shots>
-					<InkWord word={"古い歴史書"} />
-					<InkWord word={"仏像に刻まれた文字"} />
-					<InkWord word={"木の年輪"} />
+					<Tableau set="archive" props={[{k: "scroll", x: 960, y: 520, s: 1.25, v: 12, at: 0.05}]} />
+					<Tableau set="lab" cast={[{k: "scholar", x: 1380, s: 0.66, flip: true}]} props={[{k: "disc", x: 760, y: 560, s: 0.8, at: 0.05}]} />
 				</Shots>
 			</Beat>
 			<Beat name="判決は、4つ。立証、証拠不十分、" captions={c} from={0} startMs={24094} endMs={31753}>

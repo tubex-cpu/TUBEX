@@ -1,8 +1,8 @@
 import {Beat, Shots} from '../components/Beat';
 import {BanknoteCount} from '../components/ShotokuArt';
-import {InkWord, JudgeTalk, NumberShot, YearMark} from '../components/ShotokuKit';
+import {Tableau} from '../components/ShotokuScenes';
+import {JudgeTalk} from '../components/ShotokuKit';
 import {GavelVerdict} from '../components/GavelVerdict';
-import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {clue15Captions as c} from '../data/captions';
@@ -13,9 +13,8 @@ export const Clue15 = () => (
 			<Beat name="聖徳太子は、1930年から198" captions={c} from={0} startMs={0} endMs={12361}>
 				<Shots>
 					<BanknoteCount />
-					<YearMark year={1930} text={"初めて、お札の顔に"} from={1900} />
+					<Photo id="toubon-miei" move="in" crop={[50, 25, 1.5]} />
 				</Shots>
-				<Emphasis text={"お札に[7回]"} variant="stamp" />
 			</Beat>
 			<Beat name="そのもとになったのは、唐本御影と" captions={c} from={0} startMs={12361} endMs={21246}>
 				<Shots>
@@ -24,23 +23,22 @@ export const Clue15 = () => (
 				</Shots>
 			</Beat>
 			<Beat name="この絵は、1878年に、法隆寺か" captions={c} from={0} startMs={21246} endMs={29129}>
-				<YearMark year={1878} text={"法隆寺から、皇室へ献納"} from={1868} />
+				<Tableau set="meiji" cast={[{k: "monk", x: 600, s: 0.6}, {k: "envoy", x: 1300, s: 0.6, flip: true}]} props={[{k: "chest", x: 960, y: 900, s: 0.9, at: 0.1}]} />
 			</Beat>
 			<Beat name="だが、この絵が描かれた時期には、" captions={c} from={0} startMs={29129} endMs={36787}>
 				<Photo id="toubon-miei" move="out" crop={[22, 45, 1.9]} />
 			</Beat>
 			<Beat name="いちばん早い説でも、太子が亡くな" captions={c} from={0} startMs={36787} endMs={44478}>
-				<NumberShot to={60} unit={"年以上"} caption={"太子が亡くなってから"} />
+				<Tableau set="palace" cast={[{k: "prince", x: 600, s: 0.62, gone: 0.35}, {k: "person", x: 1300, s: 0.6, flip: true}]} props={[{k: "brush", x: 1100, y: 860, s: 1.0}, {k: "paper", x: 1100, y: 560, s: 0.7, at: 0.4}]} />
 			</Beat>
 			<Beat name="1983年には、ある歴史学者が、" captions={c} from={0} startMs={44478} endMs={56467}>
 				<Shots>
-					<YearMark year={1983} text={"「川原寺」と読める文字？"} from={1960} />
-					<InkWord word={"別の人物の絵？"} hue="#ff9b5e" />
+					<Tableau set="study" cast={[{k: "scholar", x: 600, s: 0.66, pose: 1}]} props={[{k: "paper", x: 1200, y: 520, s: 0.8, v: 3, at: 0.1}]} />
+					<Photo id="toubon-miei" move="in" crop={[60, 80, 2.2]} />
 				</Shots>
 			</Beat>
 			<Beat name="だがその後、この文字は、布に織り" captions={c} from={0} startMs={56467} endMs={63646}>
 				<Photo id="toubon-miei" move="in" crop={[60, 85, 3.0]} />
-				<Emphasis text={"[康]の字の、銀の糸"} variant="type" />
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={63646} endMs={69304}>
 				<GavelVerdict verdict="insufficient" strikeAt={62} />
@@ -49,7 +47,7 @@ export const Clue15 = () => (
 				<JudgeTalk shot="court-listen" framing="face" verdict="insufficient" />
 			</Beat>
 			<Beat name="では、太子が建てた法隆寺は、太子" captions={c} from={0} startMs={75678} endMs={81466}>
-				<InkWord word={"太子の時代のまま？"} />
+				<Tableau set="road" cast={[{k: "craftsman", x: 600, s: 0.58}]} props={[{k: "hall", x: 1300, y: 900, s: 0.8}]} />
 			</Beat>
 	</SceneFrame>
 );

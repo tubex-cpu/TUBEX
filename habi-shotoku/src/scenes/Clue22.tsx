@@ -1,8 +1,8 @@
 import {Beat, Shots} from '../components/Beat';
 import {FaithSpread, ShinranDream} from '../components/ShotokuArt';
-import {InkWord, JudgeTalk, NumberShot, Quote, YearMark} from '../components/ShotokuKit';
+import {PoemSlips, Tableau} from '../components/ShotokuScenes';
+import {JudgeTalk} from '../components/ShotokuKit';
 import {GavelVerdict} from '../components/GavelVerdict';
-import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {clue22Captions as c} from '../data/captions';
@@ -15,39 +15,38 @@ export const Clue22 = () => (
 			</Beat>
 			<Beat name="だが、そうした信仰は、少しずつ形" captions={c} from={0} startMs={5001} endMs={9747}>
 				<FaithSpread />
-				<Emphasis text={"信仰は[少しずつ]"} variant="slide" />
 			</Beat>
 			<Beat name="奈良時代のなかごろには、太子は、" captions={c} from={0} startMs={9747} endMs={17107}>
-				<InkWord word={"慧思"} sub={"中国の高僧の生まれ変わり？"} vertical />
+				<Shots>
+					<Tableau set="sea" props={[{k: "ship", x: 1400, y: 720, s: 0.8, drift: -600}]} cam="panR" />
+					<Photo id="eden-nara" move="in" crop={[30, 60, 1.8]} />
+				</Shots>
 			</Beat>
 			<Beat name="そして、太子を救世観音の化身とす" captions={c} from={0} startMs={17107} endMs={25779}>
 				<Shots>
-					<Quote src={"聖徳太子伝暦"} text={"救世観音の化身"} tone="gold" />
+					<Tableau set="archive" cast={[{k: "monkpray", x: 600, s: 0.58}]} props={[{k: "scroll", x: 1200, y: 520, s: 0.9, at: 0.1}]} />
 					<Photo id="eden-nara" move="in" crop={[70, 30, 1.8]} />
 				</Shots>
 			</Beat>
 			<Beat name="鎌倉時代になると、太子への信仰は" captions={c} from={0} startMs={25779} endMs={31006}>
 				<Photo id="rokkakudo-ukiyoe" move="in" />
-				<Emphasis text={"京都の[六角堂]"} variant="band" />
 			</Beat>
 			<Beat name="浄土真宗を開いた親鸞は、1201" captions={c} from={0} startMs={31006} endMs={40937}>
 				<Shots>
 					<ShinranDream />
 					<Photo id="honen-kagami" move="in" />
 				</Shots>
-				<Emphasis text={"[夢のお告げ]"} variant="stamp" />
 			</Beat>
 			<Beat name="親鸞は、太子をたたえる歌を191" captions={c} from={0} startMs={40937} endMs={49854}>
 				<Shots>
 					<Photo id="shinran-eden" move="in" />
-					<NumberShot to={191} unit={"首"} caption={"親鸞が太子をたたえた歌"} />
+					<PoemSlips />
 				</Shots>
-				<Emphasis text={"太子は[和国の教主]"} variant="type" />
 			</Beat>
 			<Beat name="研究者は、1322年の太子の70" captions={c} from={0} startMs={49854} endMs={57993}>
 				<Shots>
-					<YearMark year={1322} text={"太子の700回忌"} sub={"太子信仰が、いちばん盛んな時代"} from={1300} />
-					<InkWord word={"太子信仰の頂点"} />
+					<Tableau set="templein" cast={[{k: "prayer", x: 260, s: 0.5, flip: false, pose: 0}, {k: "prayer", x: 440, s: 0.5, flip: false, pose: 1}, {k: "prayer", x: 620, s: 0.5, flip: false, pose: 0}, {k: "prayer", x: 1300, s: 0.5, flip: true, pose: 1}, {k: "prayer", x: 1480, s: 0.5, flip: true, pose: 0}, {k: "prayer", x: 1660, s: 0.5, flip: true, pose: 1}]} props={[{k: "kannon", x: 960, y: 860, s: 0.55}]} cam="pull" />
+					<Photo id="shinran-eden" move="in" crop={[50, 40, 1.6]} />
 				</Shots>
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={57993} endMs={63384}>
@@ -60,7 +59,7 @@ export const Clue22 = () => (
 				</Shots>
 			</Beat>
 			<Beat name="では、太子が建てた寺の宝は、どの" captions={c} from={0} startMs={71475} endMs={77500}>
-				<InkWord word={"寺の宝は、どう守られたか"} />
+				<Photo id="tamamushi" move="in" />
 			</Beat>
 	</SceneFrame>
 );

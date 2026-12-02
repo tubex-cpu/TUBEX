@@ -1,8 +1,8 @@
 import {Beat, Shots} from '../components/Beat';
 import {YearsHidden} from '../components/ShotokuArt';
-import {InkWord, JudgeTalk, NumberShot, Quote, Scholar, YearMark} from '../components/ShotokuKit';
+import {Tableau} from '../components/ShotokuScenes';
+import {JudgeTalk} from '../components/ShotokuKit';
 import {GavelVerdict} from '../components/GavelVerdict';
-import {Emphasis} from '../components/Emphasis';
 import {Photo} from '../components/Photo';
 import {SceneFrame} from '../components/SceneFrame';
 import {clue2Captions as c} from '../data/captions';
@@ -11,34 +11,33 @@ import {clue2Captions as c} from '../data/captions';
 export const Clue2 = () => (
 	<SceneFrame captions={c} voice="Clue2" label="第2の手がかり" title="救世観音は、200年以上、誰も見ていなかった？">
 			<Beat name="フェノロサの記録には、この像は、" captions={c} from={0} startMs={0} endMs={7518}>
-				<NumberShot to={200} unit={"年以上"} caption={"誰の目にも触れていない"} />
+				<Tableau set="study" cast={[{k: "westerner", x: 600, s: 0.66}]} props={[{k: "paper", x: 600, y: 560, s: 0.55, front: true, at: 0.05}, {k: "books", x: 1500, y: 880, s: 0.7}]} />
 			</Beat>
 			<Beat name="だが、この200年という数字は、" captions={c} from={0} startMs={7518} endMs={14633}>
-				<Scholar name={"フェノロサ"} role={"アメリカの美術研究家"} claim={"200年という数字は、僧侶から聞いた話"} year={"1884年"} />
+				<Tableau set="templein" cast={[{k: "elder", x: 620, s: 0.62, lit: true}, {k: "westerner", x: 1360, s: 0.64, flip: true}]} props={[{k: "altar", x: 960, y: 900, s: 0.9}]} />
 			</Beat>
 			<Beat name="記録をたどると、救世観音は、鎌倉" captions={c} from={0} startMs={14633} endMs={24371}>
 				<Shots>
 					<YearsHidden />
-					<YearMark year={1227} text={"救世観音は、すでに秘仏"} sub={"鎌倉時代"} from={1180} />
+					<Tableau set="archive" cast={[{k: "monkpray", x: 760, s: 0.55}]} props={[{k: "scroll", x: 1260, y: 560, s: 0.8, at: 0.1}]} />
 				</Shots>
-				<Emphasis text={"[1227年]には、すでに秘仏"} variant="slide" />
 			</Beat>
 			<Beat name="平安時代の終わりには、僧侶でさえ" captions={c} from={0} startMs={24371} endMs={30462}>
-				<Quote src={"平安時代の終わり"} text={"僧侶でさえ／扉を開けることを／禁じられた"} tone="stone" />
+				<Tableau set="mist" cast={[{k: "monk", x: 640, s: 0.6, pose: 0.5}, {k: "monk", x: 1280, s: 0.58, flip: true, pose: 0.3}]} props={[{k: "gate", x: 960, y: 900, s: 1.2}]} focus={[960, 560]} />
 			</Beat>
 			<Beat name="では、この仏は、本当は何百年、闇" captions={c} from={0} startMs={30462} endMs={35998}>
-				<InkWord word={"何百年、闇の中に？"} />
+				<Tableau set="night" props={[{k: "hall", x: 960, y: 900, s: 1.1}, {k: "moon", x: 1600, y: 170, s: 1}]} cam="pull" />
 			</Beat>
 			<Beat name="扉が開かれた年にも、1884年の" captions={c} from={0} startMs={35998} endMs={44382}>
 				<Shots>
-					<YearMark year={1886} text={"扉が開かれた年？"} sub={"奈良県の資料"} from={1884} />
-					<InkWord word={"1884年か、1886年か"} />
+					<Tableau set="study" cast={[{k: "scholarwrite", x: 1300, s: 0.7, flip: true}]} props={[{k: "paper", x: 700, y: 520, s: 0.9, v: 4, at: 0.05}]} />
+					<Tableau set="meiji" cast={[{k: "westerner", x: 700, s: 0.62}, {k: "youth", x: 1200, s: 0.56, flip: true}]} props={[{k: "lantern", x: 1600, y: 900, s: 1}]} />
 				</Shots>
 			</Beat>
 			<Beat name="開ければ雷が落ちる、という話もよ" captions={c} from={0} startMs={44382} endMs={52446}>
 				<Shots>
-					<InkWord word={"開ければ雷が落ちる"} hue="#cfd8ff" />
-					<InkWord word={"古い出どころは、確かめられない"} />
+					<Tableau set="tombnight" props={[{k: "rain", x: 960, y: 900, s: 1}, {k: "hall", x: 960, y: 900, s: 1.0}]} tint="#a8c0ff" />
+					<Tableau set="archive" cast={[{k: "scholar", x: 960, s: 0.62}]} props={[{k: "books", x: 500, y: 900, s: 0.8}, {k: "books", x: 1420, y: 900, s: 0.8, v: 4}]} />
 				</Shots>
 			</Beat>
 			<Beat name="判決" captions={c} from={0} startMs={52446} endMs={58104}>
