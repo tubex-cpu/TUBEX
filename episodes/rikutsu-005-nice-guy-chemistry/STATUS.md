@@ -1,0 +1,12 @@
+# STATUS：rikutsu-005-nice-guy-chemistry
+
+- チャンネル：恋と欲の化学（`channels/new-romance/`）。仮題：なぜ「いい人」は恋愛対象にならないのか
+- 経緯：2026-12-03 社長「この内容は芸能人を例に語っていますが芸能人を例に出さずに一般化した内容かつ参考動画を質で圧倒する内容で昇華させて次の企画にしたい」（参考動画の要約：https://docs.google.com/document/d/1ACNYFs2K3Hl6kEaWMNneAQVHq9CzRflHJcQoTsRhPf4/edit ）
+
+| 工程 | 状態 | 成果物 |
+|---|---|---|
+| 競合調査 | 作成（2026-12-03、YouTube API・サムネ8本を実見）。X・TikTok は未確認 | `02_competitors.md` |
+| リサーチ | 作成（2026-12-03、N01〜N12） | `01_research.md` |
+| 企画書 | 作成（2026-12-03）。ゲートA：社長の確認待ち | `03_plan.md`、`04_titles.md` |
+| 台本 | 未着手 | — |
+| 動画・サムネ | 未着手 | — |
