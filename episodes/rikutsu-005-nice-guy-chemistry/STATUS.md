@@ -7,6 +7,6 @@
 |---|---|---|
 | 競合調査 | 作成（2026-12-03、YouTube API・サムネ8本を実見）。X・TikTok は未確認 | `02_competitors.md` |
 | リサーチ | 作成（2026-12-03、N01〜N12） | `01_research.md` |
-| 企画書 | 作成（2026-12-03）。ゲートA：社長の確認待ち | `03_plan.md`、`04_titles.md` |
+| 企画書 | 作成（2026-12-03）。Google ドキュメント（全文）：https://docs.google.com/document/d/1qHOKCUDVb0uYvtAh_YDXUSfvFjT97NjRqo0jhW8hEX0/edit 。企画リストの「05 いい人で終わる男」タブ：https://docs.google.com/document/d/1MH6YpYNAk4cFn5K3Cx68sEVho5XK35ACIbBzxKR6pgE/edit?tab=t.muk41h9e6clc 。ゲートA：社長の確認待ち | `03_plan.md`、`04_titles.md` |
 | 台本 | 未着手 | — |
 | 動画・サムネ | 未着手 | — |
