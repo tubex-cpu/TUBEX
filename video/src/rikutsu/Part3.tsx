@@ -253,6 +253,7 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
     {a: S('y26') - 0.2, b: E('y26') + 0.3, text: '「女は心、男は体」'},
     {a: S('z10') + 1, b: E('z10') + 0.3, text: 'あなたが本当に欲しいのは、どれか'},
     {a: S('z30') - 0.3, b: E('z30') + 0.6, text: '恋にも欲にも、化学がある'},
+    {a: S('z20') - 0.2, b: gZ3[1], text: '満足度を下げる理由の1つは「退屈」'},  // 社長 2026-12-03「テロップと字幕の被り→字幕消して」
   ];
   const telops: TelopWin[] = [...TT.map((x) => ({a: x.a, b: x.b, text: x.parts.map((p) => p[0]).join('')})), ...BIG];
   const Tel = ({id}: {id: string}) => {
@@ -490,21 +491,39 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
                     <div style={{position: 'absolute', inset: 0, opacity: mol}}>
                       <svg width={W} height={H} style={{position: 'absolute'}}>
                         {(() => {
-                          // オキシトシン：9つのアミノ酸の鎖（6つが輪、3つが尾）。正確な構造式ではなく、つながり方の図
-                          const pts = Array.from({length: 6}, (_, i) => [960 + 170 * Math.cos((i / 6) * Math.PI * 2 - Math.PI / 2), 470 + 170 * Math.sin((i / 6) * Math.PI * 2 - Math.PI / 2)]).concat([[1180, 640], [1330, 600], [1480, 650]]);
-                          return pts.map((p, i) => {
-                            const a = cl(mp * 10 - i);
-                            const nx = i < 5 ? pts[i + 1] : i === 5 ? pts[0] : i < 8 ? pts[i + 1] : null;
-                            return (
-                              <g key={i} opacity={a}>
-                                {nx && i !== 5 && <line x1={p[0]} y1={p[1]} x2={nx[0]} y2={nx[1]} stroke={C.gold} strokeWidth={4} />}
-                                {i === 5 && <line x1={p[0]} y1={p[1]} x2={pts[0][0]} y2={pts[0][1]} stroke={C.goldHi} strokeWidth={4} strokeDasharray="10 7" />}
-                                <circle cx={p[0]} cy={p[1] + Math.sin(t * 1.6 + i) * 4} r={34} fill="rgba(217,179,106,0.18)" stroke={C.goldHi} strokeWidth={3} />
+                          // オキシトシン（社長 2026-12-03「オキシトシンは平面の化学式で表示して」）：9つのアミノ酸の平面の配列図。
+                          // Cys-Tyr-Ile-Gln-Asn-Cys が S–S 結合（ジスルフィド結合）で輪になり、Pro-Leu-Gly-NH₂ が尾。分子式 C₄₃H₆₆N₁₂O₁₂S₂
+                          const P = (i: number) => [960 + 175 * Math.cos((i / 6) * Math.PI * 2 - Math.PI / 2), 455 + 175 * Math.sin((i / 6) * Math.PI * 2 - Math.PI / 2)];
+                          const nodes: [number[], string][] = [[P(1), 'Cys'], [P(0), 'Tyr'], [P(5), 'Ile'], [P(4), 'Gln'], [P(3), 'Asn'], [P(2), 'Cys'], [[1250, 650], 'Pro'], [[1410, 600], 'Leu'], [[1570, 650], 'Gly']];
+                          const bonds: [number, number][] = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8]];
+                          const a = (i: number) => cl(mp * 11 - i);
+                          return (
+                            <g>
+                              {bonds.map(([x, y], k) => (
+                                <line key={k} x1={nodes[x][0][0]} y1={nodes[x][0][1]} x2={nodes[y][0][0]} y2={nodes[y][0][1]} stroke={C.gold} strokeWidth={4} opacity={a(y)} />
+                              ))}
+                              {/* S–S 結合（1番目と6番目のシステインをつなぐ） */}
+                              <g opacity={a(9)}>
+                                <line x1={nodes[0][0][0] + 6} y1={nodes[0][0][1]} x2={nodes[5][0][0] + 6} y2={nodes[5][0][1]} stroke={C.goldHi} strokeWidth={3} />
+                                <line x1={nodes[0][0][0] - 6} y1={nodes[0][0][1]} x2={nodes[5][0][0] - 6} y2={nodes[5][0][1]} stroke={C.goldHi} strokeWidth={3} />
+                                <rect x={nodes[0][0][0] - 38} y={(nodes[0][0][1] + nodes[5][0][1]) / 2 - 24} width={76} height={48} rx={8} fill="rgba(10,14,28,0.95)" stroke={C.goldHi} strokeWidth={2} />
+                                <text x={nodes[0][0][0]} y={(nodes[0][0][1] + nodes[5][0][1]) / 2 + 10} textAnchor="middle" fontFamily={SANS} fontSize={28} fill={C.goldHi}>S–S</text>
                               </g>
-                            );
-                          });
+                              {nodes.map(([p, nm], i) => (
+                                <g key={i} opacity={a(i)}>
+                                  <circle cx={p[0]} cy={p[1]} r={46} fill="rgba(20,24,40,0.95)" stroke={C.goldHi} strokeWidth={3} />
+                                  <text x={p[0]} y={p[1] + 10} textAnchor="middle" fontFamily={SANS} fontSize={28} fill={C.ink}>{nm}</text>
+                                </g>
+                              ))}
+                              <text x={nodes[8][0][0]} y={nodes[8][0][1] + 82} textAnchor="middle" fontFamily={SANS} fontSize={26} fill={C.dim} opacity={a(9)}>–NH₂</text>
+                              <text x={960} y={175} textAnchor="middle" fontFamily={SERIF} fontSize={44} fill={C.goldHi} opacity={a(10)}>
+                                {[['C', '43'], ['H', '66'], ['N', '12'], ['O', '12'], ['S', '2']].map(([e, n], k) => (
+                                  <React.Fragment key={k}><tspan>{e}</tspan><tspan fontSize={28} dy={10}>{n}</tspan><tspan dy={-10}>{'\u200a'}</tspan></React.Fragment>
+                                ))}
+                              </text>
+                            </g>
+                          );
                         })()}
-                        <line x1={1131} y1={555} x2={1180} y2={640} stroke={C.gold} strokeWidth={4} opacity={mp} />
                       </svg>
                       <div style={{position: 'absolute', left: 0, right: 0, top: 760, textAlign: 'center', fontFamily: SERIF, fontSize: 64, color: C.goldHi, textShadow: `0 0 20px ${C.gold}`, opacity: mp}}>オキシトシン</div>
                       <div style={{position: 'absolute', left: 0, right: 0, top: 850, textAlign: 'center', fontFamily: SANS, fontSize: 32, color: C.dim, letterSpacing: 6, opacity: mp}}>絆の物質</div>
@@ -1189,7 +1208,6 @@ export const Body3: React.FC<Body3Props> = ({lines, subs, duration}) => {
             const press = fadeWin(t, S('z32') + 2.6, S('z32') + 3.4, 0.2);
             return (
               <div style={{textAlign: 'center', marginTop: -40}}>
-                <div style={{fontFamily: SANS, fontSize: 34, letterSpacing: 18, color: C.gold}}>チャンネル</div>
                 <div style={{fontFamily: SERIF, fontSize: 140, color: '#fff', letterSpacing: 14, marginTop: 20, textShadow: '0 0 40px rgba(255,190,120,0.45)'}}>
                   恋と欲の<span style={{color: C.key}}>化学</span>
                 </div>
