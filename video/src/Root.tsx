@@ -6,6 +6,23 @@ import {Composition, Still} from 'remotion';
 import {Episode} from './Episode';
 import {Thumbnail} from './Thumbnail';
 import {EpisodeScript} from './types';
+import {Illus, IllusProps} from './v6/Illus';
+import {Telop, TelopProps} from './v6/telop';
+import {CalcIntro, CalcProps} from './v6/calcIntro';
+import calcTimeline from '../../pilots/moshimo-bisekibun/video/intro_timeline.json';
+import {RikutsuIntro, IntroProps} from './rikutsu/Intro';
+import rikutsuIntro from '../../episodes/rikutsu-003-jealousy-body-heart/video/intro_timeline.json';
+import rikutsuPart1 from '../../episodes/rikutsu-003-jealousy-body-heart/video/part1_timeline.json';
+import {RikutsuPart1, Part1Props, BodyProps} from './rikutsu/Part1';
+import rikutsuPart2 from '../../episodes/rikutsu-003-jealousy-body-heart/video/part2_timeline.json';
+import {RikutsuPart2, Body2Props} from './rikutsu/Part2';
+import {RikutsuPart3, Body3Props} from './rikutsu/Part3';
+import rikutsuPart3 from '../../episodes/rikutsu-003-jealousy-body-heart/video/part3_timeline.json';
+import {RikutsuFull, FullProps, fullFrames} from './rikutsu/Full';
+import {Rikutsu5A, BodyAProps} from './rikutsu5/PartA';
+import rikutsu5A from '../../episodes/rikutsu-005-nice-guy-chemistry/video/partA_timeline.json';
+import {Rikutsu5B, BodyBProps} from './rikutsu5/PartB';
+import rikutsu5B from '../../episodes/rikutsu-005-nice-guy-chemistry/video/partB_timeline.json';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -24,6 +41,108 @@ export const RemotionRoot: React.FC = () => (
         fps: props.fps,
         durationInFrames: props.scenes.reduce((s, sc) => s + Math.round(sc.seconds * props.fps), 0),
       })}
+    />
+    {/* v6（動画の演出ルール、社長指示 2026-11-30）：自作イラストと強調テロップ。scripts/render_v6_assets.mjs が書き出す */}
+    <Composition
+      id="V6Illus"
+      component={Illus}
+      width={1920}
+      height={1080}
+      fps={24}
+      durationInFrames={132}
+      defaultProps={{id: 'n01', frames: 132} as IllusProps}
+      calculateMetadata={({props}) => ({durationInFrames: props.frames})}
+    />
+    <Composition
+      id="V6Telop"
+      component={Telop}
+      width={1920}
+      height={700}
+      fps={24}
+      durationInFrames={72}
+      defaultProps={{tpl: 'title', text: '巨大地震\n警戒', keyw: '警戒', num: null, icon: null, frames: 72} as TelopProps}
+      calculateMetadata={({props}) => ({durationInFrames: props.frames})}
+    />
+    {/* 微分積分回の冒頭60秒（社長指示 2026-12-01） */}
+    <Composition
+      id="CalcIntro"
+      component={CalcIntro}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((calcTimeline as CalcProps).duration * 30)}
+      defaultProps={calcTimeline as CalcProps}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(props.duration * 30)})}
+    />
+    {/* 恋と欲の化学 rikutsu-003 冒頭の試作（社長指示 2026-12-02） */}
+    <Composition
+      id="RikutsuIntro"
+      component={RikutsuIntro}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsuIntro as IntroProps).duration * 30)}
+      defaultProps={rikutsuIntro as IntroProps}
+      calculateMetadata={({props}) => ({durationInFrames: Math.ceil(props.duration * 30)})}
+    />
+    {/* 恋と欲の化学 rikutsu-003 全編・前半約5分（冒頭〜第2章。社長指示 2026-12-02） */}
+    <Composition
+      id="RikutsuPart1"
+      component={RikutsuPart1}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.round((rikutsuIntro as IntroProps).duration * 30) + Math.ceil((rikutsuPart1 as BodyProps).duration * 30)}
+      defaultProps={{intro: rikutsuIntro as IntroProps, body: rikutsuPart1 as BodyProps} as Part1Props}
+    />
+    {/* 恋と欲の化学 rikutsu-003 全編・中盤（第3章〜第5章。社長指示 2026-12-02「動画を全て完成させてください」） */}
+    <Composition
+      id="RikutsuPart2"
+      component={RikutsuPart2}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsuPart2 as Body2Props).duration * 30)}
+      defaultProps={rikutsuPart2 as Body2Props}
+    />
+    <Composition
+      id="RikutsuPart3"
+      component={RikutsuPart3}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsuPart3 as Body3Props).duration * 30)}
+      defaultProps={rikutsuPart3 as Body3Props}
+    />
+    {/* 恋と欲の化学 rikutsu-003 全編（冒頭〜第9章）。社長 2026-12-02「動画を全て完成させてください」 */}
+    <Composition
+      id="RikutsuFull"
+      component={RikutsuFull}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={fullFrames({intro: rikutsuIntro, p1: rikutsuPart1, p2: rikutsuPart2, p3: rikutsuPart3} as unknown as FullProps).total}
+      defaultProps={{intro: rikutsuIntro, p1: rikutsuPart1, p2: rikutsuPart2, p3: rikutsuPart3} as unknown as FullProps}
+    />
+    {/* 恋と欲の化学 rikutsu-005 前半（冒頭・タイトル・第1章〜第3章。社長 2026-12-04「これで動画制作に進んで」） */}
+    <Composition
+      id="Rikutsu5A"
+      component={Rikutsu5A}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu5A as BodyAProps).duration * 30)}
+      defaultProps={rikutsu5A as BodyAProps}
+    />
+    {/* 恋と欲の化学 rikutsu-005 後半（第4章〜結び・エンドカード）。社長 2026-12-04「これで動画制作に進んで」（台本 v3） */}
+    <Composition
+      id="Rikutsu5B"
+      component={Rikutsu5B}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu5B as BodyBProps).duration * 30)}
+      defaultProps={rikutsu5B as BodyBProps}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>
