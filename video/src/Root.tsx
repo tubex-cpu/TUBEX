@@ -21,6 +21,8 @@ import rikutsuPart3 from '../../episodes/rikutsu-003-jealousy-body-heart/video/p
 import {RikutsuFull, FullProps, fullFrames} from './rikutsu/Full';
 import {Rikutsu5A, BodyAProps} from './rikutsu5/PartA';
 import rikutsu5A from '../../episodes/rikutsu-005-nice-guy-chemistry/video/partA_timeline.json';
+import {Rikutsu5B, BodyBProps} from './rikutsu5/PartB';
+import rikutsu5B from '../../episodes/rikutsu-005-nice-guy-chemistry/video/partB_timeline.json';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -131,6 +133,16 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       durationInFrames={Math.ceil((rikutsu5A as BodyAProps).duration * 30)}
       defaultProps={rikutsu5A as BodyAProps}
+    />
+    {/* 恋と欲の化学 rikutsu-005 後半（第4章〜結び・エンドカード）。社長 2026-12-04「これで動画制作に進んで」（台本 v3） */}
+    <Composition
+      id="Rikutsu5B"
+      component={Rikutsu5B}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu5B as BodyBProps).duration * 30)}
+      defaultProps={rikutsu5B as BodyBProps}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>
