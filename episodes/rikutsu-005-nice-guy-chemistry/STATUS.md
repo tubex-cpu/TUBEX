@@ -11,4 +11,4 @@
 | 台本 | v1 作成（2026-12-03、社長「サムネ、タイトルは決定済み」＝企画の承認として台本へ）。語り約5,400字・全8章＋結論。Google ドキュメント（読み上げのみ）：https://docs.google.com/document/d/1L6OmSM-1gcN26R9C_seMKO8v3abIMhHxuaT7_nw36Wc/edit 。社長の確認待ち | `05_script.md`、`03_script_narration.txt` |
 | 動画・サムネ | 未着手 | — |
 | 台本 v2（確定） | 2026-12-04、社長が Google ドキュメントで書き直した版を確定。社長「最新版の台本です。これで動画制作に進んで」 | `05_script.md`、`03_script_narration.txt` |
-| 動画 | 制作中（2026-12-04〜） | — |
+| 動画 | 全編 v1 完成（2026-12-04、16分29秒）。前半（冒頭〜第3章）と後半（第4章〜結び）を Remotion で作り結合。フル画質はリポジトリ外。社長の確認待ち（ゲートB） | `preview.mp4`、`07_description.md`、`video/`、`video/src/rikutsu5/PartA.tsx`・`PartB.tsx` |

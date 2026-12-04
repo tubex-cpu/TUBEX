@@ -1211,10 +1211,10 @@ export const BodyB: React.FC<BodyBProps> = ({lines, subs, duration}) => {
             const rows = ['if (出会いの初期) 慎重になる', 'if (深掘りの質問) また会いたい', 'if (笑わせてくれる) 惹かれる', 'if (自分の話をする) 報酬系が働く', 'if (共感だけ) 魅力は上がらない'];
             return (
               <div style={{position: 'absolute', left: 460, top: 200, width: 1000, height: 460, overflow: 'hidden', borderRadius: 16, border: `2px solid ${C.gold}`, background: 'rgba(8,10,20,0.85)'}}>
-                <div style={{fontFamily: SANS, fontSize: 30, color: C.gold, padding: '16px 26px', borderBottom: `1px solid ${C.gold}66`}}>本能のプログラム　🔒 書き換え不可</div>
-                <div style={{transform: `translateY(${-((t * 30) % 90)}px)`}}>
+                <div style={{position: 'relative', zIndex: 2, background: 'rgb(8,10,20)', fontFamily: SANS, fontSize: 30, color: C.gold, padding: '16px 26px', borderBottom: `1px solid ${C.gold}66`}}>本能のプログラム　🔒 書き換え不可</div>
+                <div style={{position: 'relative', zIndex: 1, transform: `translateY(${-((t * 30) % 360)}px)`}}>
                   {[...rows, ...rows].map((s, i) => (
-                    <div key={i} style={{fontFamily: 'monospace, ' + SANS, fontSize: 34, color: i % 5 === 4 ? C.crimsonHi : C.dim, padding: '12px 30px'}}>{s}</div>
+                    <div key={i} style={{fontFamily: 'monospace, ' + SANS, fontSize: 34, color: i % 5 === 4 ? C.crimsonHi : C.dim, height: 72, lineHeight: '72px', padding: '0 30px'}}>{s}</div>
                   ))}
                 </div>
               </div>
