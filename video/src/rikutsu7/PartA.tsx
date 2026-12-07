@@ -14,6 +14,7 @@ const MAN = '#cfd8ea', WOMAN = '#f3c9c2', COLD = '#7fd8ff', WARM = '#ff9a4a', GR
 // ---------- 場面の入り方・出方とカメラ ----------
 type Enter = 'fade' | 'whipL' | 'whipR' | 'zoom' | 'punch' | 'drop' | 'rise' | 'iris' | 'flip' | 'blur';
 type Exit = 'fade' | 'whipL' | 'whipR' | 'zoomOut' | 'drop' | 'blur' | 'shrink' | 'iris' | 'punch' | 'flip' | 'zoom';
+const SAFE = 0.88;
 const Shot: React.FC<{t: number; w: readonly [number, number]; enter?: Enter; exit?: Exit; cam?: [number, number, number?, number?, number?, number?]; children: React.ReactNode}> = ({t, w, enter = 'fade', exit = 'fade', cam = [1, 1.04], children}) => {
   const [a, b] = w;
   if (t < a || t > b) return null;
@@ -52,7 +53,10 @@ const Shot: React.FC<{t: number; w: readonly [number, number]; enter?: Enter; ex
   const z = z0 + (z1 - z0) * q, x = x0 + (x1 - x0) * q, y = y0 + (y1 - y0) * q;
   return (
     <AbsoluteFill style={{opacity: op, transform: tr.join(' ') || undefined, filter: fl.join(' ') || undefined, clipPath: clip}}>
-      <AbsoluteFill style={{transform: `translate(${x}px,${y}px) scale(${z})`}}>{children}</AbsoluteFill>
+      {/* 字幕の安全域：絵と図の文字を全体に少し縮めて上へ寄せ、下の字幕と重ならないようにする（社長 2026-12-07「字幕とテロップ被りがあったためそこだけ修正して」） */}
+      <AbsoluteFill style={{transform: `scale(${SAFE})`, transformOrigin: '50% 0%'}}>
+        <AbsoluteFill style={{transform: `translate(${x}px,${y}px) scale(${z})`}}>{children}</AbsoluteFill>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
