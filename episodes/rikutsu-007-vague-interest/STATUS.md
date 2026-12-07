@@ -10,5 +10,5 @@
 | 競合調査 | 作成（2026-12-06、YouTube API・サムネ18本を実見）。台本・字幕・X・TikTok は未確認 | `02_competitors.md` |
 | 企画書 | 作成（2026-12-06、5段階の骨子・①〜⑥、005・006 との違い）。ゲートA：テーマは決定済み。企画書の内容とタイトル・サムネの組は社長の確認待ち | `03_plan.md`、`04_titles.md`（3組、推奨②） |
 | 台本 | v3.1（2026-12-07、曖昧な文をエッジの強い言い切りに修正。v3＝社長「動画尺は最低１５分を目標にしてください」で約2万3,000字・約15分40秒に。v2＝冒頭を案Bの警告型、v1＝社長「2で」で作成）。社長の確認待ち | `05_script.md`（根拠表）、`03_script_narration.txt`、Google ドキュメント https://docs.google.com/document/d/1rcSFnFpFeAxmDM41uGMfkzzMldu113OTLfMNBi-DOpo/edit |
-| 動画 | 作成（2026-12-07、社長「動画制作して」→ 台本 v3.1 で全編 15分44秒。VOICEVOX:雀松朱司、3パート構成 Rikutsu7A/B/C、006 と違う絵で制作）。ゲートB：社長の確認待ち | `preview.mp4`（軽量版）、`07_description.md`、`video/narration.py`、`video/src/rikutsu7/PartA〜C.tsx` |
+| 動画 | 作成（2026-12-07、社長「動画制作して」→ 台本 v3.1 で全編 15分44秒。VOICEVOX:雀松朱司、3パート構成 Rikutsu7A/B/C、006 と違う絵で制作。同日、社長の指摘で字幕と図の文字の重なりを修正）。ゲートB：社長の確認待ち | `preview.mp4`（軽量版）、`07_description.md`、`video/narration.py`、`video/src/rikutsu7/PartA〜C.tsx` |
 | サムネ | 未着手（04_titles.md の推奨②で Codex に依頼予定） | — |
