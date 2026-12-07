@@ -9,5 +9,5 @@
 | リサーチ | 作成（2026-12-06、V01〜V05。✅＝PubMed 要旨、⚠＝二次）。本題の V02 は参加者が男性であることを明記 | `01_research.md` |
 | 競合調査 | 作成（2026-12-06、YouTube API・サムネ18本を実見）。台本・字幕・X・TikTok は未確認 | `02_competitors.md` |
 | 企画書 | 作成（2026-12-06、5段階の骨子・①〜⑥、005・006 との違い）。ゲートA：テーマは決定済み。企画書の内容とタイトル・サムネの組は社長の確認待ち | `03_plan.md`、`04_titles.md`（3組、推奨②） |
-| 台本 | 未着手（企画書の確認後） | — |
+| 台本 | v1 作成（2026-12-07、社長「2で」＝タイトル・サムネ②で着手）。社長の確認待ち | `05_script.md`（根拠表）、`03_script_narration.txt`、Google ドキュメント https://docs.google.com/document/d/1rcSFnFpFeAxmDM41uGMfkzzMldu113OTLfMNBi-DOpo/edit |
 | 動画・サムネ | 未着手 | — |
