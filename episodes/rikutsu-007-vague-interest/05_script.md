@@ -1,7 +1,9 @@
-# 05 台本：rikutsu-007-vague-interest（v1、2026-12-07）
+# 05 台本：rikutsu-007-vague-interest（v2、2026-12-07）
+
+- v2（2026-12-07）：社長が冒頭のリライト案A〜Cを示し「案Bで全体リライトして」。冒頭を「ネットの常識破壊・警告型」に差し替え、54歳の男性・46歳の女性・友人の成功例の物語を削除。本編の回収箇所（通説の否定の末尾・第1章の当てはめ・第3章のLINE・結び）を「1回目の食事のあとのLINE」という誰にでも当てはまる例に変更。案Bの「ほとんどの男性は女性から忘れられます」は出典のない割合になるため「使う相手を間違えた瞬間、あなたを女性の記憶から消します」に変更
 
 - 社長「2で」（2026-12-07）＝ `04_titles.md` ②「追われる男／忘れられる男」で台本に着手
-- 読み上げ部分：`03_script_narration.txt`（約1万3,000字、目安9分）。Google ドキュメント（読み上げのみ）：https://docs.google.com/document/d/1rcSFnFpFeAxmDM41uGMfkzzMldu113OTLfMNBi-DOpo/edit
+- 読み上げ部分：`03_script_narration.txt`（v2 約1万2,700字、目安9分）。Google ドキュメント（読み上げのみ）：https://docs.google.com/document/d/1rcSFnFpFeAxmDM41uGMfkzzMldu113OTLfMNBi-DOpo/edit
 - 構成は `03_plan.md` ②の5段階。映像・テロップの指示は動画制作のときに追記する
 
 ## 根拠表（台本の主張 → 出典）
