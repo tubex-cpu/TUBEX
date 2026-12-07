@@ -29,6 +29,8 @@ import {Rikutsu6B, Body6BProps} from './rikutsu6/PartB';
 import rikutsu6B from '../../episodes/rikutsu-006-misread-signals/video/partB_timeline.json';
 import {Rikutsu7A, Body7AProps} from './rikutsu7/PartA';
 import rikutsu7A from '../../episodes/rikutsu-007-vague-interest/video/partA_timeline.json';
+import {Rikutsu7B, Body7BProps} from './rikutsu7/PartB';
+import rikutsu7B from '../../episodes/rikutsu-007-vague-interest/video/partB_timeline.json';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -179,6 +181,16 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       durationInFrames={Math.ceil((rikutsu7A as Body7AProps).duration * 30)}
       defaultProps={rikutsu7A as Body7AProps}
+    />
+    {/* 恋と欲の化学 rikutsu-007 中盤（第2章・第3章）。社長「動画制作して」（台本 v3.1） */}
+    <Composition
+      id="Rikutsu7B"
+      component={Rikutsu7B}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu7B as Body7BProps).duration * 30)}
+      defaultProps={rikutsu7B as Body7BProps}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>
