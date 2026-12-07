@@ -22,9 +22,14 @@ SCRIPT = (HERE.parent / '03_script_narration.txt').read_text(encoding='utf-8').s
 CACHE = Path('/tmp/claude-0/rikutsu007_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
 # 台本の行範囲（1始まり、両端を含む）と章の扉 id
-RANGES = {'A': (4, 78), 'B': (79, 139), 'C': (140, 231)}
+RANGES = {'A': (4, 90), 'B': (91, 151), 'C': (152, 253)}  # v3.2（2026-12-07 社長の経験則を追加）
 CARD = {'通説の否定': 'c0', '第1章': 'c1', '第2章': 'c2', '第3章': 'c3', '第4章': 'c4', '第5章': 'c5', '第6章': 'c6', '結び': 'c9'}
 a0, b0 = RANGES[PART]
+# v3.2 の追加行（社長 2026-12-07 の経験則 E01〜E03 と、3組のサムネ・タイトルの約束を入れた冒頭のフック）
+_ALL = [x.strip() for x in SCRIPT]
+_h0 = _ALL.index('丁寧な返信に、絵文字がたくさん。脈ありだと思って、デートに誘う。')
+_x0 = _ALL.index('丁寧で絵文字の多いLINEの正体は、たいてい3つのどれかです。')
+EXTRA = {**{_ALL[_h0 + i]: f'h{i + 1:02d}' for i in range(6)}, **{_ALL[_x0 + i]: f'x{i + 1:02d}' for i in range(10)}}
 LINES, cur, n = [], 'o', 0
 for raw in SCRIPT[a0 - 1:b0]:
     s = raw.strip()
@@ -40,8 +45,10 @@ for raw in SCRIPT[a0 - 1:b0]:
             LINES.append(('#title', '', 7.0))
         LINES.append(('#' + cid, '', 3.2)); cur = cid[1]; n = 0
         continue
-    n += 1
     gap = 0.6 if len(s) <= 14 else 0.42
+    if s in EXTRA:  # v3.2 で足した行は、既存の行の id（＝映像の場面）をずらさないよう別の id にする
+        LINES.append((EXTRA[s], s, gap)); continue
+    n += 1
     LINES.append((f'{cur}{n:02d}', s, gap))
 if PART == 'C':
     LINES.append(('#end', '', 6.5))

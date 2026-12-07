@@ -163,6 +163,25 @@ const Msg: React.FC<{o: number; side: 'l' | 'r'; text: React.ReactNode; size?: n
     </div>
   );
 
+/** 1日に送る数を決めている人：時計と「1日3通」 */
+const IconBox: React.FC<{t: number}> = ({t}) => (
+  <svg width={520} height={260} style={{overflow: 'visible'}}>
+    <g transform="translate(110,120)">
+      <circle r={90} fill="none" stroke={BLUE} strokeWidth={7} />
+      <line x1={0} y1={0} x2={0} y2={-62} stroke={BLUE} strokeWidth={7} strokeLinecap="round" transform={`rotate(${t * 40})`} />
+      <line x1={0} y1={0} x2={40} y2={0} stroke={BLUE} strokeWidth={7} strokeLinecap="round" transform={`rotate(${t * 4})`} />
+    </g>
+    {[0, 1, 2].map((i) => <rect key={i} x={260} y={40 + i * 66} width={220} height={46} rx={23} fill="rgba(243,236,224,0.85)" />)}
+  </svg>
+);
+/** 内側の話が始まった瞬間に、胸元にともる光 */
+const Heart2: React.FC<{t: number; o: number}> = ({t, o}) =>
+  o <= 0 ? null : (
+    <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+      <path transform={`translate(960,${790 - 6 * Math.sin(t * 3)}) scale(${1.3 + 0.12 * Math.sin(t * 5)})`} d={heartD(60)} fill={PINK} opacity={o} style={{filter: `drop-shadow(0 0 ${20 + 10 * Math.sin(t * 4)}px ${PINK})`}} />
+    </svg>
+  );
+
 // ---------- 自作アイコン ----------
 const IconEar: React.FC<{c: string}> = ({c}) => (
   <g fill="none" stroke={c} strokeWidth={9} strokeLinecap="round">
@@ -299,6 +318,8 @@ export const Body7C: React.FC<Body7CProps> = ({lines, subs, duration}) => {
     {id: '518', a: S('518') - 0.1, b: E('518') + 0.6, parts: [['「', false], ['覚えている', true], ['」という証拠', false]], type: 'title', size: 96},
     {id: '611', a: at('611', 0.45), b: E('611') + 0.5, parts: [['自分から', false], ['近づき、話しかける', true]], type: 'stamp', size: 92},
     {id: '616', a: S('616') + 0.4, b: E('617') - 1.2, parts: [['丁寧さ・絵文字は', false], ['当てにならない', true]], type: 'warn', size: 90},
+    {id: 'x04', a: at('x04', 0.62), b: E('x04') + 0.6, parts: [['ほぼ', false], ['脈なし', true]], type: 'stamp', size: 140},
+    {id: 'x10', a: S('x10') - 0.1, b: E('x10') + 0.7, parts: [['自分のことを話し始めたら、', false], ['もう落ちている', true]], type: 'serif', size: 78},
     {id: '619', a: S('619') + 0.2, b: S('619') + 3.4, parts: [['断られる', true], ['不安', true]], type: 'question', size: 110},
     {id: '909', a: at('909', 0.45), b: E('909') + 0.4, parts: [['選ばれる前の余白は、', false], ['あなたを消す', true]], type: 'warn', size: 88},
     {id: '917', a: at('917', 0.45), b: E('917') + 0.4, parts: [['ほかの誰でもなく、', false], ['彼女を選んだ', true]], type: 'serif', size: 96},
@@ -316,7 +337,7 @@ export const Body7C: React.FC<Body7CProps> = ({lines, subs, duration}) => {
   const telops: TelopWin[] = [...TT.map((x) => ({a: x.a, b: x.b, text: x.parts.map((p) => p[0]).join('')})), ...BIG];
 
   // ---- 山場の衝撃（白い光と揺れ） ----
-  const BEATS = [at('407', 0.2), S('505'), at('510', 0.5), at('514', 0.45), at('606', 0.55), at('909', 0.45), S('920')];
+  const BEATS = [at('407', 0.2), S('505'), at('510', 0.5), at('514', 0.45), at('606', 0.55), at('x04', 0.62), S('x10'), at('909', 0.45), S('920')];
   const flash = Math.max(0, ...BEATS.map((b) => (t >= b ? Math.exp(-(t - b) * 8) : 0)));
   const shake = BEATS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 6) : 0), 0);
   const shx = Math.sin(t * 90) * 12 * shake, shy = Math.cos(t * 77) * 9 * shake;
@@ -342,7 +363,7 @@ export const Body7C: React.FC<Body7CProps> = ({lines, subs, duration}) => {
     A1: win('401', '403'), A2: win('404', '405'), A3: win('406', '408', 0.45, 0.2), A4: win('409', '409', 0.3, 0.4), A5: win('410', '410', 0.3, 0.4), A6: win('411', '412'),
     A7: win('413', '416'), A8: win('417', '418', 0.45, 0.4), A9: win('419', '421'), A10: win('422', '422', 0.4, 0.6),
     B1: win('501', '503'), B2: win('504', '507'), B3: win('508', '511'), B4: win('512', '516'), B5: win('517', '518', 0.45, 0.6),
-    D1: win('601', '603'), D2: win('604', '606'), D3: win('607', '611'), D4: win('612', '617'), D5: win('618', '622', 0.45, 0.6),
+    D1: win('601', '603'), D2: win('604', '606'), D3: win('607', '611'), D4: win('612', '617'), X1: win('x01', 'x03'), X2: win('x04', 'x05', 0.35, 0.5), X3: win('x06', 'x10', 0.35, 0.6), D5: win('618', '622', 0.45, 0.6),
     Z1: win('901', '909'), Z2: win('910', '912'), Z3: win('913', '915'), Z4: win('916', '919'), Z5: win('920', '922'), Z6: win('923', '923', 0.3, 0.3),
   };
   const gEnd = [S('end') - 0.3, duration] as const;
@@ -1049,6 +1070,110 @@ export const Body7C: React.FC<Body7CProps> = ({lines, subs, duration}) => {
                   <Tag x={500} y={0} o={1} text="絵文字の多さ" color={GRAY} size={36} strike={r(S('616') + 1.6, 0.4)} />
                 </div>
                 <Label o={r(S('617') + 0.6, 0.4)} x={1200} y={760} text="＝ 笑顔や目線と同じ、礼儀でも出る行動" size={38} color={C.dim} font={SERIFB} />
+              </>
+            );
+          })()}
+        </Shot>
+
+        {/* x01〜x03（v3.2・社長の経験則 E03）：丁寧で絵文字の多い LINE の正体＝社交辞令・義務感・キープ。彼女の肩に「返さなきゃ」の荷物 */}
+        <Shot t={t} w={g.X1} enter="whipL" exit="blur" cam={[1.02, 1.08, 20, -20]}>
+          {(() => {
+            const a = S('x01'), b = S('x02'), c = S('x03');
+            const kinds = ['社交辞令', '「とりあえず返さなきゃ」', 'キープ'];
+            const load = r(at('x03', 0.3), 0.8);
+            return (
+              <>
+                <Phone x={430} y={110} w={500} h={780} title="彼女">
+                  <Msg o={r(a + 0.1, 0.3)} side="l" text="今日はありがとうございました😊✨" size={27} />
+                  <Msg o={r(a + 0.7, 0.3)} side="l" text="とっても楽しかったです🍷💕" size={27} />
+                  <Msg o={r(a + 1.3, 0.3)} side="r" text="こちらこそ！また行きましょう" size={27} read={1} />
+                  <Msg o={r(a + 1.9, 0.3)} side="l" text="ぜひぜひ〜🙌🌸" size={27} />
+                </Phone>
+                {kinds.map((k, i) => {
+                  const p = r(at('x02', 0.05 + i * 0.3), 0.35);
+                  return <Tag key={i} x={1250} y={200 + i * 130} o={p} text={k} color={i === 2 ? C.crimsonHi : PINK} size={50} />;
+                })}
+                <Svg>
+                  <Fig t={t} x={1250} y={980} s={1.25} color={WOMAN} female droop={0.5 * load} lean={0.25 * load} ph={1} />
+                  <g transform={`translate(1250,${700 + (1 - load) * -260})`} opacity={load}>
+                    <rect x={-150} y={-70} width={300} height={90} rx={10} fill="rgba(60,40,50,0.92)" stroke={C.crimsonHi} strokeWidth={3} />
+                    <text x={0} y={-12} textAnchor="middle" fontFamily={SERIFB} fontSize={40} fill={C.ink}>返さなきゃ</text>
+                  </g>
+                </Svg>
+                <Label o={r(c + 0.2, 0.4) * (b > 0 ? 1 : 1)} x={1250} y={548} text="あなたのLINE ＝ 返す負担" size={40} color={C.dim} font={SERIFB} />
+              </>
+            );
+          })()}
+        </Shot>
+
+        {/* x04〜x05（E03）：デートの打診 → 「予定が合わない」「また今度」で先延ばし。砂時計が落ち切る */}
+        <Shot t={t} w={g.X2} enter="drop" exit="whipR" cam={[1.0, 1.06]}>
+          {(() => {
+            const a = S('x04'), b = S('x05');
+            const asks = [['土曜、ご飯どうですか？', 'ごめんなさい、その日は予定が合わなくて🙏'], ['来週はどうでしょう？', 'また今度ぜひ😊'], ['再来週の金曜は？', 'ちょっとバタバタしてて…また連絡しますね']];
+            const sand = r(b, Math.max(0.5, E('x05') - b));
+            return (
+              <>
+                <div style={{position: 'absolute', left: 120, top: 120, width: 1000}}>
+                  {asks.map(([q, ans], i) => {
+                    const p = r(a + 0.4 + i * 1.6, 0.3), p2 = r(a + 1.1 + i * 1.6, 0.3);
+                    return (
+                      <div key={i} style={{marginBottom: 34}}>
+                        <div style={{display: 'flex', justifyContent: 'flex-end'}}><div style={{opacity: p, fontFamily: SANS, fontSize: 30, padding: '12px 22px', borderRadius: 22, background: 'rgba(125,255,176,0.9)', color: '#10131c'}}>{q}</div></div>
+                        <div style={{opacity: p2, marginTop: 12, fontFamily: SANS, fontSize: 30, padding: '12px 22px', borderRadius: 22, background: 'rgba(243,236,224,0.93)', color: '#10131c', display: 'inline-block', filter: `grayscale(${p2})`}}>{ans}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <Svg>
+                  <g transform="translate(1520,520)">
+                    <path d="M-120,-260 L120,-260 L10,-10 L120,240 L-120,240 L-10,-10 Z" fill="none" stroke={C.gold} strokeWidth={6} />
+                    <path d={`M${-100 + 90 * sand},${-240 + 220 * sand} L${100 - 90 * sand},${-240 + 220 * sand} L0,-14 Z`} fill={C.goldHi} opacity={0.85} />
+                    <path d={`M-100,220 L100,220 L${60 - 60 * sand},${220 - 200 * sand} L${-60 + 60 * sand},${220 - 200 * sand} Z`} fill={C.goldHi} opacity={0.85} />
+                    <rect x={-3} y={-14} width={6} height={230} fill={C.goldHi} opacity={sand < 1 ? 0.7 : 0} />
+                  </g>
+                </Svg>
+                <Label o={r(b + 0.3, 0.4)} x={1520} y={800} text="お互いの時間の無駄" size={44} color={C.crimsonHi} font={SERIFB} />
+              </>
+            );
+          })()}
+        </Shot>
+
+        {/* x06〜x10（E01）：本気になった女性に起きる変化。返信の速さ・回数は人それぞれ → 会話が「表面」から「内側」へ変わる */}
+        <Shot t={t} w={g.X3} enter="iris" exit="fade" cam={[1.0, 1.06, 0, 0, 10, -10]}>
+          {(() => {
+            const a = S('x06'), b = S('x07'), c = S('x08'), d = S('x09'), e = S('x10');
+            const fast = r(b + 0.3, 0.4), slow = r(at('x07', 0.5), 0.4), gone = r(c - 0.3, 0.5);
+            const surface = ['今日は寒いですね', 'お疲れさまです😊', 'いいですね！'];
+            const inner = ['実は、仕事でずっと悩んでて…', '家族のことなんですけど…', '昔付き合ってた人がね…', '誰にも言ったことないんだけど…'];
+            const dive = r(d, Math.max(0.6, E('x09') - d));
+            return (
+              <>
+                <Label o={r(a, 0.4) * (1 - gone)} x={960} y={110} text="本気になった女性に、必ず起きる変化" size={56} font={SERIF} />
+                <div style={{position: 'absolute', left: 260, top: 250, width: 600, opacity: fast * (1 - gone)}}>
+                  <div style={{fontFamily: SERIFB, fontSize: 40, color: C.ink, marginBottom: 20}}>すぐ返す人</div>
+                  {[0, 1, 2, 3].map((i) => <div key={i} style={{width: 360 - i * 40, height: 44, borderRadius: 22, marginBottom: 14, background: 'rgba(243,236,224,0.85)', opacity: r(b + 0.4 + i * 0.25, 0.2)}} />)}
+                </div>
+                <div style={{position: 'absolute', left: 1080, top: 250, width: 600, opacity: slow * (1 - gone)}}>
+                  <div style={{fontFamily: SERIFB, fontSize: 40, color: C.ink, marginBottom: 20}}>1日に送る数を決めている人</div>
+                  <IconBox t={t} />
+                </div>
+                <Tag x={960} y={680} o={r(at('x07', 0.85), 0.3) * (1 - gone)} text="速さ・回数は、人それぞれ" color={GRAY} size={44} />
+                <Svg>
+                  <g opacity={r(c, 0.4)}>
+                    <line x1={960} y1={160} x2={960} y2={900} stroke={C.gold} strokeWidth={2} strokeDasharray="10 10" opacity={0.5} />
+                    <text x={560} y={190} textAnchor="middle" fontFamily={SERIFB} fontSize={40} fill={C.dim}>表面の会話</text>
+                    <text x={1360} y={190} textAnchor="middle" fontFamily={SERIFB} fontSize={40} fill={PINK}>自分の内側の話</text>
+                    <Fig t={t} x={960} y={1000} s={1.1} color={WOMAN} female talk={dive} ph={2} />
+                  </g>
+                </Svg>
+                {surface.map((m, i) => (
+                  <div key={'s' + i} style={{position: 'absolute', left: 340, top: 260 + i * 110, opacity: r(c + 0.2 + i * 0.2, 0.3) * (1 - 0.6 * dive), fontFamily: SANS, fontSize: 30, padding: '12px 22px', borderRadius: 22, background: 'rgba(243,236,224,0.6)', color: '#10131c', filter: `grayscale(${dive})`}}>{m}</div>
+                ))}
+                {inner.map((m, i) => (
+                  <div key={'i' + i} style={{position: 'absolute', left: 1080, top: 250 + i * 120, opacity: r(d + i * 0.45, 0.35), transform: `translateX(${(1 - r(d + i * 0.45, 0.35)) * 60}px)`, fontFamily: SANS, fontSize: 30, padding: '12px 22px', borderRadius: 22, background: 'rgba(255,122,168,0.92)', color: '#10131c', boxShadow: `0 0 ${18 + 14 * Math.sin(t * 3 + i)}px ${PINK}`}}>{m}</div>
+                ))}
+                <Heart2 t={t} o={r(e, 0.5)} />
               </>
             );
           })()}

@@ -225,6 +225,9 @@ export const Body7A: React.FC<Body7AProps> = ({lines, subs, duration}) => {
   // ---- 強調テロップ（表示中は背景を暗くぼかす。字幕はテロップ優先で消える） ----
   type TT = {a: number; b: number; parts: [string, boolean][]; size?: number; y?: number; text: string};
   const TEL: TT[] = [
+    {a: S('h04') + 0.3, b: E('h04') + 0.4, size: 84, parts: [['LINEの駆け引きでは、', false], ['ひっくり返らない', true]], text: 'LINEの駆け引きでは、ひっくり返らない'},
+    {a: S('143') + 0.2, b: E('143') + 0.5, size: 104, parts: [['第一印象は、', false], ['ひっくり返せない', true]], text: '第一印象は、ひっくり返せない'},
+    {a: S('146') - 0.1, b: E('146') + 0.8, size: 100, parts: [['勝負は、', false], ['最初の食事で決まる', true]], text: '勝負は、最初の食事で決まる'},
     {a: S('o02') + 3.2, b: E('o02') + 0.3, size: 110, parts: [['女性から', false], ['秒で切られる', true]], text: '女性から秒で切られる'},
     {a: S('o05') + 1.6, b: E('o05') + 0.3, size: 104, parts: [['「', false], ['その他大勢', true], ['」に格下げ', false]], text: 'その他大勢に格下げ'},
     {a: S('008') + 1.2, b: E('008') + 0.4, parts: [['どちらも、', false], ['半分は外れている', true]], text: 'どちらも、半分は外れている'},
@@ -241,12 +244,14 @@ export const Body7A: React.FC<Body7AProps> = ({lines, subs, duration}) => {
   const dim = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
 
   // ---- 見せ場の衝撃（白い光と揺れ） ----
-  const BEATS = [S('o02') + 3.2, S('o05') + 1.6, S('013') + 2.4, S('120') + 0.4, S('125') - 0.1, S('137') + 0.2];
+  const BEATS = [S('h04') + 0.3, S('143') + 0.2, S('o02') + 3.2, S('o05') + 1.6, S('013') + 2.4, S('120') + 0.4, S('125') - 0.1, S('137') + 0.2];
   const flash = Math.max(0, ...BEATS.map((b) => (t >= b ? Math.exp(-(t - b) * 7) : 0)));
   const shake = BEATS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 6) : 0), 0);
   const shx = Math.sin(t * 90) * 14 * shake, shy = Math.cos(t * 77) * 10 * shake;
 
   const tA = S('title') - 0.2, tB = E('title');
+  const at6 = (k: number) => S('h06') + (E('h06') - S('h06')) * k;
+  const T0 = S('o01') - 1.2; // v3.2 で冒頭のフック（h01〜h06）を前に足したため、もとの冒頭の絵の時刻を o01 基準にずらす
   const endFade = 1 - ramp(t, duration - 2.2, duration - 0.3);
 
   const crowd = useMemo(() => {
@@ -276,8 +281,94 @@ export const Body7A: React.FC<Body7AProps> = ({lines, subs, duration}) => {
         <AbsoluteFill style={{opacity: 1 - 0.72 * dim, filter: dim > 0.01 ? `blur(${dim * 7}px)` : undefined, transform: `translate(${shx}px,${shy}px)`}}>
           <LabBackground t={t + 700} warm={0.45 + 0.25 * Math.sin(t * 0.05)} />
 
+          {/* ===== v3.2 冒頭のフック（h01〜h06。社長 2026-12-07 の経験則 E02・E03 と3組のサムネの約束）：絵文字だらけの丁寧な返信 → 誘うたびに「予定が合わない」「また今度」 ===== */}
+          <Shot t={t} w={[0, E('h03') + 0.4]} enter="fade" exit="whipL" cam={[1.0, 1.1, 0, 0, 20, -20]}>
+            {(() => {
+              const a = S('h01'), b = S('h02'), c = S('h03');
+              const glow = 0.5 + 0.5 * Math.sin(t * 3);
+              const cal = ramp(t, c, c + 0.5);
+              return (
+                <>
+                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
+                    <Fig t={t} x={330} y={960} s={1.6} color={MAN} droop={0.6 * ramp(t, b + 0.8, c + 1.2)} lean={0.2 * ramp(t, a + 1.0, a + 1.6) * (1 - ramp(t, b + 0.6, b + 1.2))} />
+                    {Array.from({length: 4}, (_, i) => <Heart key={i} x={250 + i * 55} y={560 - ((t * 50 + i * 60) % 180)} s={0.55} o={ramp(t, a + 0.8, a + 1.3) * (1 - ramp(t, b + 0.4, b + 0.9)) * 0.9} />)}
+                  </svg>
+                  <Phone x={960} y={60} w={540} h={860}>
+                    <div style={{position: 'absolute', left: 30, top: 50, fontFamily: SANS, fontSize: 30, color: C.ink, letterSpacing: 2}}>彼女</div>
+                    <Bubble x={26} y={120} p={ramp(t, a + 0.1, a + 0.5)} text="今日はありがとうございました😊✨" size={27} w={470} />
+                    <Bubble x={26} y={210} p={ramp(t, a + 0.6, a + 1.0)} text="とっても楽しかったです🍷💕" size={27} w={470} />
+                    <Bubble x={514} y={300} p={ramp(t, a + 1.6, a + 2.0)} text="次の土曜、またご飯どうですか？" me read={ramp(t, a + 2.2, a + 2.5)} size={27} w={470} />
+                    <Bubble x={26} y={400} p={ramp(t, b + 0.2, b + 0.6)} text="ごめんなさい、その日は予定が合わなくて🙏" size={26} w={480} gray={ramp(t, c, c + 0.6) * 0.6} />
+                    <Bubble x={514} y={510} p={ramp(t, c + 0.1, c + 0.4)} text="じゃあ、来週は？" me read={1} size={27} w={470} />
+                    <Bubble x={26} y={600} p={ramp(t, c + 0.7, c + 1.0)} text="また今度ぜひ😊" size={27} w={470} gray={0.6} />
+                    <Bubble x={514} y={690} p={ramp(t, c + 1.4, c + 1.7)} text="再来週の金曜は？" me read={1} size={27} w={470} />
+                    <Bubble x={26} y={780} p={ramp(t, c + 2.0, c + 2.3)} text="また連絡しますね〜🙌" size={27} w={470} gray={0.6} />
+                  </Phone>
+                  <div style={{position: 'absolute', left: 1330, top: 220, width: 480, opacity: cal}}>
+                    <div style={{fontFamily: SERIFB, fontSize: 40, color: C.ink, marginBottom: 16, textAlign: 'center'}}>誘った日</div>
+                    {['土曜', '来週', '再来週'].map((d, i) => {
+                      const x = ramp(t, c + 0.3 + i * 0.7, c + 0.7 + i * 0.7);
+                      return (
+                        <div key={d} style={{position: 'relative', margin: '0 auto 18px', width: 300, height: 90, borderRadius: 10, border: `2px solid ${C.gold}`, background: 'rgba(8,10,20,0.75)', fontFamily: SERIFB, fontSize: 40, color: C.ink, lineHeight: '90px', textAlign: 'center'}}>
+                          {d}
+                          <svg width={300} height={90} style={{position: 'absolute', left: 0, top: 0}}><path d="M40,15 L260,75 M260,15 L40,75" stroke={C.crimsonHi} strokeWidth={7} strokeDasharray="240" strokeDashoffset={240 * (1 - x)} opacity={0.6 + 0.4 * glow} /></svg>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </>
+              );
+            })()}
+          </Shot>
+
+          {/* h04：スマホにひびが入り、「駆け引き」の文字が砕ける */}
+          <Shot t={t} w={win('h04', 'h04', 0.3, 0.4)} enter="punch" exit="zoomOut" cam={[1.0, 1.08]}>
+            {(() => {
+              const cr = ramp(t, S('h04') + 0.2, S('h04') + 0.7);
+              return (
+                <>
+                  <Phone x={960} y={120} w={480} h={800}>
+                    {['返信をわざと遅らせる', '既読のまま放置', '好意を隠す'].map((m, i) => (
+                      <div key={i} style={{position: 'absolute', left: 40, top: 140 + i * 160, width: 400, padding: '20px 0', borderRadius: 18, border: `2px solid ${WARM}`, textAlign: 'center', fontFamily: SERIFB, fontSize: 36, color: C.ink,
+                        transform: `translate(${cr * (i - 1) * 60}px, ${cr * (40 + i * 30)}px) rotate(${cr * (i - 1) * 14}deg)`, opacity: 1 - 0.6 * cr}}>{m}</div>
+                    ))}
+                  </Phone>
+                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
+                    <path d="M960,240 L900,380 L990,470 L910,620 L1000,760 L940,900" fill="none" stroke="#fff" strokeWidth={5} strokeDasharray="900" strokeDashoffset={900 * (1 - cr)} style={{filter: 'drop-shadow(0 0 12px #fff)'}} />
+                    <path d="M990,470 L1120,520 M910,620 L800,660" fill="none" stroke="#fff" strokeWidth={4} strokeDasharray="300" strokeDashoffset={300 * (1 - cr)} />
+                  </svg>
+                </>
+              );
+            })()}
+          </Shot>
+
+          {/* h05〜h06：分かれ道。追いかけられる男（条件＝？）と、本気になった女性が始める「ある行動」（＝？）。答えは伏せる */}
+          <Shot t={t} w={win('h05', 'h06', 0.3, 0.4)} enter="iris" exit="whipL" cam={[1.02, 1.08, -20, 20]}>
+            {(() => {
+              const a = S('h05'), b = S('h06');
+              const q1 = ramp(t, a + 0.6, a + 1.1), q2 = ramp(t, b + 0.2, b + 0.7), no = ramp(t, at6(0.55), at6(0.75));
+              return (
+                <>
+                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
+                    <Fig t={t} x={560} y={900} s={1.3} color={WOMAN} female walk={1} ph={1} />
+                    <path d="M640,760 L960,760" stroke={C.key} strokeWidth={6} strokeDasharray="16 12" strokeDashoffset={-t * 90} opacity={q1} />
+                    <Fig t={t} x={1060} y={900} s={1.3} color={MAN} dir={-1} ph={2} o={q1} />
+                    <Fig t={t} x={1500} y={900} s={1.3} color={WOMAN} female lean={0.3 * q2} ph={3} o={q2} />
+                  </svg>
+                  <div style={{position: 'absolute', left: 860, top: 240, width: 400, textAlign: 'center', opacity: q1, fontFamily: SERIF, fontSize: 52, color: C.key}}>ある条件</div>
+                  <div style={{position: 'absolute', left: 1300, top: 240, width: 400, textAlign: 'center', opacity: q2, fontFamily: SERIF, fontSize: 52, color: '#ff7aa8'}}>ある行動</div>
+                  <div style={{position: 'absolute', left: 1300, top: 330, width: 400, textAlign: 'center', opacity: q2, fontFamily: SERIF, fontSize: 120, color: '#fff', textShadow: '0 0 30px rgba(255,122,168,0.8)'}}>？</div>
+                  <div style={{position: 'absolute', left: 1220, top: 500, width: 560, height: 120, opacity: no}}>
+                    <Tag x={140} y={0} o={1} text="返信の速さ" color={GRAY} size={32} w={260} strike={ramp(t, at6(0.62), at6(0.72))} />
+                    <Tag x={420} y={0} o={1} text="絵文字の数" color={GRAY} size={32} w={260} strike={ramp(t, at6(0.72), at6(0.82))} />
+                  </div>
+                </>
+              );
+            })()}
+          </Shot>
+
           {/* ===== 冒頭1：彼女のスマホ。恋愛テクの通知が降り、トーク一覧から「あなた」が消される ===== */}
-          <Shot t={t} w={[0, E('o02') + 0.35]} enter="fade" exit="punch" cam={[0.96, 1.12, 0, 0, 30, -20]}>
+          <Shot t={t} w={[S('o01') - 0.6, E('o02') + 0.35]} enter="whipL" exit="punch" cam={[0.96, 1.12, 0, 0, 30, -20]}>
             {(() => {
               const del = ramp(t, S('o02') + 2.4, S('o02') + 3.0), gone = ramp(t, S('o02') + 3.1, S('o02') + 3.6);
               const rows = ['トモ', 'あなた', 'ケンジ', 'ユウ', 'ダイキ'];
@@ -312,8 +403,8 @@ export const Body7A: React.FC<Body7AProps> = ({lines, subs, duration}) => {
                         </div>
                       );
                     })}
-                    <Banner x={260} y={70} p={ramp(t, 1.2, 1.7) * (1 - ramp(t, 3.9, 4.3))} title="恋愛テクニック" text="返信をわざと遅らせろ" />
-                    <Banner x={260} y={70 + 136 * ramp(t, 2.6, 3.0)} p={ramp(t, 2.6, 3.1) * (1 - ramp(t, 3.9, 4.3))} title="恋愛テクニック" text="好意は隠して、追わせろ" />
+                    <Banner x={260} y={70} p={ramp(t, T0 + 1.2, T0 + 1.7) * (1 - ramp(t, T0 + 3.9, T0 + 4.3))} title="恋愛テクニック" text="返信をわざと遅らせろ" />
+                    <Banner x={260} y={70 + 136 * ramp(t, T0 + 2.6, T0 + 3.0)} p={ramp(t, T0 + 2.6, T0 + 3.1) * (1 - ramp(t, T0 + 3.9, T0 + 4.3))} title="恋愛テクニック" text="好意は隠して、追わせろ" />
                   </Phone>
                 </>
               );
@@ -532,12 +623,12 @@ export const Body7A: React.FC<Body7AProps> = ({lines, subs, duration}) => {
                   <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
                     <div style={{textAlign: 'center'}}>
                       <div style={{fontFamily: SANS, fontSize: 30, letterSpacing: 14, color: C.gold, marginBottom: 30, opacity: p1}}>恋と欲の化学</div>
-                      <div style={{fontFamily: SERIF, fontSize: 62, color: C.ink, letterSpacing: 4, opacity: p2, transform: `translateY(${(1 - p2) * 20}px)`, whiteSpace: 'nowrap'}}>好意を隠して駆け引きする男が、</div>
+                      <div style={{fontFamily: SERIF, fontSize: 62, color: C.ink, letterSpacing: 4, opacity: p2, transform: `translateY(${(1 - p2) * 20}px)`, whiteSpace: 'nowrap'}}>同じ駆け引きで、</div>
                       <div style={{fontFamily: SERIF, fontSize: 74, color: '#fff', letterSpacing: 4, marginTop: 24, opacity: p3, transform: `translateY(${(1 - p3) * 20}px)`, whiteSpace: 'nowrap', textShadow: '0 0 28px rgba(255,214,150,0.4)'}}>
-                        女性に<span style={{color: C.key, textShadow: '0 0 36px rgba(255,90,30,0.85)'}}>追いかけられる</span>時と、
+                        女性に<span style={{color: C.key, textShadow: '0 0 36px rgba(255,90,30,0.85)'}}>追われる男</span>と、
                       </div>
                       <div style={{fontFamily: SERIF, fontSize: 74, color: '#fff', letterSpacing: 4, marginTop: 18, opacity: p3, transform: `translateY(${(1 - p3) * 20}px)`, whiteSpace: 'nowrap', textShadow: '0 0 28px rgba(255,214,150,0.4)'}}>
-                        そのまま<span style={{color: COLD, textShadow: '0 0 36px rgba(127,216,255,0.85)'}}>忘れられる</span>時の決定的な違い
+                        <span style={{color: COLD, textShadow: '0 0 36px rgba(127,216,255,0.85)'}}>忘れられる男</span>
                       </div>
                     </div>
                   </AbsoluteFill>
@@ -1320,7 +1411,7 @@ export const Body7A: React.FC<Body7AProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== 第1章16：仕掛けた側ではなく、受ける側の心で決まる ===== */}
-          <Shot t={t} w={[S('140') - 0.3, duration]} enter="flip" exit="fade" cam={[1.0, 1.08]}>
+          <Shot t={t} w={win('140', '140', 0.3, 0.45)} enter="flip" exit="whipL" cam={[1.0, 1.08]}>
             {(() => {
               const beam = ramp(t, S('140') + 0.3, S('140') + 1.6);
               const pairs = P('141', 0.2, 0.8), lit = P('142', 1.0, 0.8);
@@ -1352,6 +1443,43 @@ export const Body7A: React.FC<Body7AProps> = ({lines, subs, duration}) => {
                     })}
                   </g>
                 </svg>
+              );
+            })()}
+          </Shot>
+
+          {/* ===== v3.2 第1章の終わり（141〜146。社長の経験則 E02）：第一印象の大きな柱に、メッセージは少しだけ上乗せ／むしろ削る → 最初の食事で勝負あり ===== */}
+          <Shot t={t} w={[S('141') - 0.3, duration]} enter="whipL" exit="fade" cam={[1.0, 1.06]}>
+            {(() => {
+              const a = S('141'), b = S('142'), c = S('143'), d = S('144'), e = S('145'), f6 = S('146');
+              const pillar = ramp(t, c, c + 0.8), plus = ramp(t, d + 0.3, d + 1.2), minus = ramp(t, e + 0.3, e + 1.4);
+              const gavel = ramp(t, f6 + 0.6, f6 + 0.9);
+              const msgs = ['おはようございます☀️', '今日もお仕事がんばってください！', '昨日の話の続きなんですが…', 'ちなみに僕は休日は…', '既読スルー（わざと）'];
+              return (
+                <>
+                  <div style={{position: 'absolute', left: 140, top: 160, width: 760, opacity: ramp(t, a, a + 0.4) * (1 - ramp(t, c - 0.2, c + 0.3))}}>
+                    {msgs.map((m, i) => (
+                      <div key={i} style={{marginBottom: 20, opacity: ramp(t, a + 0.3 + i * 0.5, a + 0.6 + i * 0.5), display: 'inline-block', marginRight: 20, padding: '12px 22px', borderRadius: 22, background: i === 4 ? 'rgba(127,216,255,0.25)' : 'rgba(125,255,176,0.9)', color: i === 4 ? C.ink : '#10131c', fontFamily: SANS, fontSize: 30}}>{m}</div>
+                    ))}
+                    <div style={{fontFamily: SERIFB, fontSize: 44, color: C.ink, marginTop: 20, opacity: ramp(t, b, b + 0.4)}}>LINEの文面で、食いつかせる？</div>
+                  </div>
+                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
+                    <g opacity={pillar}>
+                      <rect x={1180} y={900 - 560 * pillar} width={260} height={560 * pillar} rx={10} fill="rgba(255,190,120,0.35)" stroke={C.gold} strokeWidth={4} />
+                      <text x={1310} y={940} textAnchor="middle" fontFamily={SERIFB} fontSize={40} fill={C.ink}>第一印象</text>
+                      <rect x={1180} y={340 - 40 * plus} width={260} height={40 * plus} rx={6} fill={C.key} opacity={plus} />
+                      <text x={1480} y={330 - 30 * plus} fontFamily={SERIFB} fontSize={40} fill={C.key} opacity={plus}>＋ メッセージ</text>
+                      <rect x={1180} y={340} width={260} height={120 * minus} fill="rgba(0,0,0,0.75)" stroke={C.crimsonHi} strokeWidth={3} opacity={minus} />
+                      <text x={1480} y={420} fontFamily={SERIFB} fontSize={40} fill={C.crimsonHi} opacity={minus}>－ 凝った文面・駆け引き</text>
+                    </g>
+                    <g opacity={ramp(t, f6, f6 + 0.5)}>
+                      <rect x={200} y={620} width={720} height={26} rx={10} fill="rgba(255,190,120,0.4)" />
+                      <Fig t={t} x={330} y={760} s={1.0} color={MAN} ph={1} />
+                      <Fig t={t} x={790} y={760} s={1.0} color={WOMAN} female dir={-1} ph={2} />
+                      <text x={560} y={560} textAnchor="middle" fontFamily={SERIF} fontSize={46} fill={C.ink}>最初の食事</text>
+                    </g>
+                  </svg>
+                  <Stamp x={560} y={430} p={gavel} text="勝負あり" size={70} />
+                </>
               );
             })()}
           </Shot>
