@@ -1331,7 +1331,6 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                       <rect x={0} y={0} width={110} height={560} rx={20} fill="rgba(8,10,20,0.85)" stroke="rgba(255,245,230,0.6)" strokeWidth={3} />
                       {Array.from({length: 9}, (_, i) => <line key={i} x1={70} x2={104} y1={56 * (i + 1)} y2={56 * (i + 1)} stroke="rgba(255,245,230,0.4)" strokeWidth={2} />)}
                       <rect x={10} y={500 + Math.sin(t * 6) * 3} width={90} height={50} rx={12} fill={GRAY} />
-                      <path d="M55,-30 L85,-80 L25,-80 Z" transform="rotate(180,55,-55)" fill={GRAY} opacity={0.7} />
                     </g>
                     {/* 右：座って受け取るだけの彼女と、空っぽの「彼女の手間」 */}
                     <rect x={1220} y={720} width={560} height={26} rx={10} fill="rgba(217,179,106,0.35)" />
@@ -1356,14 +1355,14 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Svg>
-                    <IsoBox t={t} x={960} y={600} s={1.15} prog={1} gaps={[1, 3, 5]} fillGap={g} glow={g[2]} />
+                    <IsoBox t={t} x={960} y={700} s={1.0} prog={1} gaps={[1, 3, 5]} fillGap={g} glow={g[2]} />
                     <Person t={t} x={340} y={920} s={1.6} color={MAN} />
                     <Person t={t} x={1600} y={920} s={1.6} color={WOMAN} female dir={-1} reach={0.6 + 0.3 * Math.max(...g.map((x) => (x > 0 && x < 1 ? 1 : 0)))} ph={1} />
                   </Svg>
-                  <Label o={P('314', 0.3)} x={960} y={110} text="女性が夢中になる男" size={44} color={C.goldHi} />
+                  <Label o={P('314', 0.3)} x={960} y={60} text="女性が夢中になる男" size={44} color={C.goldHi} />
                   {lines3.map((s0, i) => {
                     const id = ['315', '316', '317'][i];
-                    return <Thought key={i} x={i === 1 ? 760 : 620} y={220 + i * 110} p={P(id, 0)} text={s0} size={32} tail="l" />;
+                    return <Thought key={i} x={960} y={190 + i * 105} p={P(id, 0)} text={s0} size={36} tail="l" />;
                   })}
                 </>
               );
@@ -1380,12 +1379,12 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <Person t={t} x={960} y={920} s={2.2} color={WOMAN} female ph={1} />
-                    <Heart x={960} y={580} s={1.6 + 0.6 * heart + 0.05 * Math.sin(t * 4)} o={0.5 + 0.5 * heart} />
-                    {heart > 0 && <Bust t={t} x={960} y={600} s={0.22} color="#fff" o={heart} />}
+                    <Heart x={960} y={690} s={1.6 + 0.6 * heart + 0.05 * Math.sin(t * 4)} o={0.5 + 0.5 * heart} />
+                    {heart > 0 && <Bust t={t} x={960} y={710} s={0.22} color="#fff" o={heart} />}
                     {icons.map((ic, i) => {
                       const p = Q('318', 0.1 + i * 0.25, 0.4);
                       const x0 = 420 + i * 540, y0 = 300;
-                      const x = x0 + (960 - x0) * into, y = y0 + (580 - y0) * into;
+                      const x = x0 + (960 - x0) * into, y = y0 + (700 - y0) * into;
                       return (
                         <g key={i} opacity={p * (1 - into * 0.9)} transform={`translate(${x},${y}) scale(${1 - 0.6 * into})`}>
                           <circle r={80} fill="rgba(8,10,20,0.85)" stroke={C.goldHi} strokeWidth={4} style={{filter: `drop-shadow(0 0 16px ${C.gold})`}} />
@@ -1411,11 +1410,11 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <g opacity={1 - 0.55 * right}>
-                      <FlowPair id="f3" t={t} x1={210} x2={730} y={560} s={0.62} fwd={1} back={0} lvM={0.35} lvW={0.9} warn={0.4} labM="男" labW="彼女" />
-                      <path d="M200,230 L740,800 M740,230 L200,800" stroke={C.crimsonHi} strokeWidth={10} opacity={0.7 * P('320', 1.2, 0.4)} strokeLinecap="round" />
+                      <FlowPair id="f3" t={t} x1={190} x2={770} y={600} s={0.74} fwd={1} back={0} lvM={0.35} lvW={0.9} warn={0.4} labM="男" labW="彼女" />
+                      <path d="M180,250 L780,860 M780,250 L180,860" stroke={C.crimsonHi} strokeWidth={10} opacity={0.7 * P('320', 1.2, 0.4)} strokeLinecap="round" />
                     </g>
                     <g opacity={0.2 + 0.8 * right}>
-                      <FlowPair id="f4" t={t} x1={1190} x2={1710} y={560} s={0.62} fwd={0.35} back={right} lvM={0.55 + 0.1 * right} lvW={0.5} labM="男" labW="彼女" />
+                      <FlowPair id="f4" t={t} x1={1150} x2={1730} y={600} s={0.74} fwd={0.35} back={right} lvM={0.55 + 0.1 * right} lvW={0.5} labM="男" labW="彼女" />
                     </g>
                   </Svg>
                   <Label o={P('320', 0.2)} x={470} y={100} text="尽くしてくる男" size={44} color={GRAY} />
