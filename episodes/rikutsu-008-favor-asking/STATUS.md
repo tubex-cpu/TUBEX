@@ -9,5 +9,5 @@
 | リサーチ | 作成（2026-12-06、F01〜F06。✅＝PubMed 要旨、⚠＝二次）。6本とも恋愛の研究ではないことを明記 | `01_research.md` |
 | 競合調査 | 作成（2026-12-06、YouTube API・サムネ12本を実見）。台本・字幕・X・TikTok は未確認 | `02_competitors.md` |
 | 企画書 | 作成（2026-12-06、5段階の骨子・①〜⑥）。ゲートA：テーマは決定済み。企画書の内容とタイトル・サムネの組は社長の確認待ち | `03_plan.md`、`04_titles.md`（社長決定の3組） |
-| 台本 | v1（2026-12-07、社長「008の台本見せて」。約9,100字・目安6分半で、15分の目標に足りない。v2 で研究と社長の経験則を足して15分にする）。社長の確認待ち | `05_script.md`（根拠表・3組の回収）、`03_script_narration.txt`、Google ドキュメント https://docs.google.com/document/d/1_kL3HzZbBjCzI8HTwjO-mgZ9eHebYRj1i4bMX1oe5ec/edit |
+| 台本 | v2.1（2026-12-08、社長の v2 改稿に経験則の言い切り9文を追加。約6,800字・目安5分で15分の目標に足りない）。社長の確認待ち | `05_script.md`（根拠表・3組の回収）、`03_script_narration.txt`、Google ドキュメント https://docs.google.com/document/d/1_kL3HzZbBjCzI8HTwjO-mgZ9eHebYRj1i4bMX1oe5ec/edit |
 | 動画・サムネ | 未着手 | — |
