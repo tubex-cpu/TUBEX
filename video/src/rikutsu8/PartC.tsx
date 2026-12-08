@@ -1432,10 +1432,9 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={380 + Math.sin(t * 0.8) * 120 * search} y={900} s={1.6} color={WOMAN} female walk={search > 0 ? 1 : 0} dir={Math.cos(t * 0.8) > 0 || search === 0 ? 1 : -1} ph={1.2} />
                     <g opacity={search}>
                       <circle cx={wx + 2 * bw - 3} cy={scanY} r={60} fill="none" stroke="#ff7aa8" strokeWidth={4} strokeDasharray="10 8" />
-                      <text x={wx - 40} y={scanY + 16} textAnchor="end" fontFamily={SERIF} fontSize={64} fill="#ff7aa8">？</text>
                     </g>
                   </svg>
-                  <Tag x={380} y={330} o={search} text="私の居場所は？" color="#ff7aa8" size={40} w={440} />
+                  <Tag x={380} y={420} o={search} text="私の居場所は？" color="#ff7aa8" size={40} w={440} />
                 </>
               );
             })()}
@@ -1467,11 +1466,10 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <Fig t={t} x={960} y={950} s={1.5} color={MAN} o={0.9 * (1 - 0.85 * fade)} />
-                    <Armor x={960} y={950 - 1.5 * 175} p={1} s={0.62 * 1.5 / 1.5} t={t} />
+                    <Fig t={t} x={960} y={960} s={1.9} color={MAN} o={0.9 * (1 - 0.85 * fade)} droop={0.5 * fade} />
                     {Array.from({length: 26}, (_, i) => {
                       const a = (i * 2.39) % 6.28, d = 60 + ((i * 37) % 160) * fade;
-                      return <circle key={i} cx={960 + Math.cos(a) * d} cy={800 + Math.sin(a) * d * 0.7 - fade * 120} r={4} fill={MAN} opacity={fade * (1 - fade * 0.6)} />;
+                      return <circle key={i} cx={960 + Math.cos(a) * d} cy={760 + Math.sin(a) * d * 0.7 - fade * 140} r={5} fill={MAN} opacity={fade * (1 - fade * 0.6)} />;
                     })}
                   </svg>
                   <EqCard t={t} a={S('521') - 0.1} terms={[['プライド', C.goldHi], ['頼まない', C.ink]]} result={['忘れられる', C.crimsonHi]} y={110} />
