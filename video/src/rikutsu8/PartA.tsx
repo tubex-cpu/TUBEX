@@ -929,8 +929,8 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                   </div>
                   <div style={{position: 'absolute', inset: 0, opacity: 1 - street}}>
                     <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                      <Fig t={t} x={300} y={880} s={1.6} color={MAN} />
-                      <Fig t={t} x={1620} y={880} s={1.6} color={WOMAN} female dir={-1} ph={2} />
+                      <Fig t={t} x={300} y={900} s={2.1} color={MAN} />
+                      <Fig t={t} x={1620} y={900} s={2.0} color={WOMAN} female dir={-1} ph={2} />
                       <g opacity={arr * (1 - rev)}>
                         <line x1={420} y1={560} x2={1440} y2={560} stroke={C.gold} strokeWidth={10} />
                         <path d="M1440,530 L1500,560 L1440,590 Z" fill={C.gold} />
@@ -1418,7 +1418,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                 <>
                   <div style={{position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, transform: `translate(${-560 * mv}px, ${-120 * mv}px) scale(${1 - 0.45 * mv})`, transformOrigin: '50% 10%'}}>
                     <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', opacity: P('117', 0, 0.4) * (1 - mv), fontFamily: SERIF, fontSize: 64, color: C.ink}}>理由は<span style={{color: C.key}}>2つ</span></div>
-                    <FlipCard t={t} x={700} y={220} p={cp} flip={f1} back="1" front={['行動に', '気持ちを合わせる']} size={50} />
+                    <FlipCard t={t} x={700} y={220} p={cp} flip={f1} back="1" front={['行動に', '気持ちを合わせる']} size={44} />
                     <FlipCard t={t} x={1220} y={220} p={P('117', 0.9, 0.6)} flip={0} back="2" front={[]} ph={1} />
                   </div>
                   <div style={{position: 'absolute', inset: 0, opacity: mv}}>
