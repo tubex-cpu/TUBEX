@@ -9,5 +9,5 @@
 | リサーチ | 作成（2026-12-06、F01〜F06。✅＝PubMed 要旨、⚠＝二次）。6本とも恋愛の研究ではないことを明記 | `01_research.md` |
 | 競合調査 | 作成（2026-12-06、YouTube API・サムネ12本を実見）。台本・字幕・X・TikTok は未確認 | `02_competitors.md` |
 | 企画書 | 作成（2026-12-06、5段階の骨子・①〜⑥）。ゲートA：テーマは決定済み。企画書の内容とタイトル・サムネの組は社長の確認待ち | `03_plan.md`、`04_titles.md`（社長決定の3組） |
-| 台本 | v2.2（2026-12-08、v2.1 の言い切りは社長OK。社長の経験則〈小さな頼み・お伺い／リーダーシップの欠如〉を第2・3・5章と結びに追加。約7,500字・目安5〜6分で15分の目標に足りない）。社長の確認待ち | `05_script.md`（根拠表・3組の回収）、`03_script_narration.txt`、Google ドキュメント https://docs.google.com/document/d/1_kL3HzZbBjCzI8HTwjO-mgZ9eHebYRj1i4bMX1oe5ec/edit |
+| 台本 | v2.3（2026-12-08、社長の経験則〈小さな頼み・お伺い〉に加え、新第4章「女の要求に従い続ける男／クソテスト」を追加し旧4・5章を5・6章に繰り下げ。約8,800字・目安6〜7分で15分の目標に足りない）。社長の確認待ち | `05_script.md`（根拠表・3組の回収）、`03_script_narration.txt`、Google ドキュメント https://docs.google.com/document/d/1_kL3HzZbBjCzI8HTwjO-mgZ9eHebYRj1i4bMX1oe5ec/edit |
 | 動画・サムネ | 未着手 | — |
