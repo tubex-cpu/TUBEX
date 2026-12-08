@@ -33,6 +33,14 @@ import {Rikutsu7B, Body7BProps} from './rikutsu7/PartB';
 import rikutsu7B from '../../episodes/rikutsu-007-vague-interest/video/partB_timeline.json';
 import {Rikutsu7C, Body7CProps} from './rikutsu7/PartC';
 import rikutsu7C from '../../episodes/rikutsu-007-vague-interest/video/partC_timeline.json';
+import {Rikutsu8A, Body8AProps} from './rikutsu8/PartA';
+import rikutsu8A from '../../episodes/rikutsu-008-favor-asking/video/partA_timeline.json';
+import {Rikutsu8B, Body8BProps} from './rikutsu8/PartB';
+import rikutsu8B from '../../episodes/rikutsu-008-favor-asking/video/partB_timeline.json';
+import {Rikutsu8C, Body8CProps} from './rikutsu8/PartC';
+import rikutsu8C from '../../episodes/rikutsu-008-favor-asking/video/partC_timeline.json';
+import {Rikutsu8D, Body8DProps} from './rikutsu8/PartD';
+import rikutsu8D from '../../episodes/rikutsu-008-favor-asking/video/partD_timeline.json';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
@@ -203,6 +211,46 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       durationInFrames={Math.ceil((rikutsu7C as Body7CProps).duration * 30)}
       defaultProps={rikutsu7C as Body7CProps}
+    />
+    {/* 恋と欲の化学 rikutsu-008 パートA（冒頭・タイトル・通説の否定・第1章）。社長 2026-12-08「台本OK、動画制作に進んで」（台本 v2.3） */}
+    <Composition
+      id="Rikutsu8A"
+      component={Rikutsu8A}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu8A as Body8AProps).duration * 30)}
+      defaultProps={rikutsu8A as Body8AProps}
+    />
+    {/* 恋と欲の化学 rikutsu-008 パートB（第2章・第3章）。社長 2026-12-08「台本OK、動画制作に進んで」（台本 v2.3） */}
+    <Composition
+      id="Rikutsu8B"
+      component={Rikutsu8B}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu8B as Body8BProps).duration * 30)}
+      defaultProps={rikutsu8B as Body8BProps}
+    />
+    {/* 恋と欲の化学 rikutsu-008 パートC（第4章・第5章）。社長 2026-12-08「台本OK、動画制作に進んで」（台本 v2.3） */}
+    <Composition
+      id="Rikutsu8C"
+      component={Rikutsu8C}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu8C as Body8CProps).duration * 30)}
+      defaultProps={rikutsu8C as Body8CProps}
+    />
+    {/* 恋と欲の化学 rikutsu-008 パートD（第6章・結び・エンドカード）。社長 2026-12-08「台本OK、動画制作に進んで」（台本 v2.3） */}
+    <Composition
+      id="Rikutsu8D"
+      component={Rikutsu8D}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu8D as Body8DProps).duration * 30)}
+      defaultProps={rikutsu8D as Body8DProps}
     />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>
