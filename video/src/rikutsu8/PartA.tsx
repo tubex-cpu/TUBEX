@@ -1320,7 +1320,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
               const pins = P('109', 2.5, 0.6) * (1 - P('110', -0.2, 0.4));
               const sc = P('110', 0.0, 0.5), ask = P('110', 1.4, 0.4), walk = P('110', 2.8, 1.4);
               const res = P('111', 0.0, 0.5), bar = P('111', 1.0, 2.0), close = P('111', 2.4, 1.4);
-              const px = 1100 + 330 * walk - 0 * close, ox = 1660 - 120 * close;
+              const px = 1080 + 250 * walk, ox = 1640 - 90 * close;
               return (
                 <>
                   <RecordCard t={t} t0={S('109') - 0.1} no="01" title="実験記録" x={80} y={110} width={760}
@@ -1372,12 +1372,12 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
             {(() => {
               const hd = P('112', 0.0, 0.5), lp = P('112', 0.6, 0.6), rp = P('112', 1.6, 0.6);
               const upL = P('112', 0.9, 1.2), self = P('113', 0.0, 1.4);
-              const eq = P('114', 0.0, 0.4), help = P('115', 0.2, 0.4), hst = P('115', 1.2, 0.4), ask = P('116', -0.2, 0.5);
+              const eq = P('114', 0.0, 0.4), help = P('115', 0.2, 0.4), hst = P('115', 1.2, 0.4), ask = P('115', 1.8, 0.5);
               return (
                 <>
                   <div style={{position: 'absolute', left: 0, right: 0, top: 60, textAlign: 'center', opacity: hd, fontFamily: SANS, fontSize: 36, color: C.gold, letterSpacing: 10}}>実験記録 01 ── もう1つの結果</div>
                   {[0, 1].map((k) => (
-                    <div key={k} style={{position: 'absolute', left: k ? 1000 : 120, top: 140, width: 800, height: 740, borderRadius: 18, opacity: k ? rp : lp, border: `2px solid ${k ? 'rgba(127,216,255,0.6)' : C.key}`, background: 'rgba(8,10,20,0.7)'}}>
+                    <div key={k} style={{position: 'absolute', left: k ? 1000 : 120, top: 140, width: 800, height: 660, borderRadius: 18, opacity: k ? rp : lp, border: `2px solid ${k ? 'rgba(127,216,255,0.6)' : C.key}`, background: 'rgba(8,10,20,0.7)'}}>
                       <div style={{textAlign: 'center', marginTop: 24, fontFamily: SERIFB, fontSize: 46, color: k ? COLD : C.key}}>{k ? '自分から進んで助けた' : '頼まれて手を貸した'}</div>
                     </div>
                   ))}
@@ -1400,8 +1400,8 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                     </g>
                     <g opacity={eq}><rect x={920} y={440} width={80} height={14} fill={C.goldHi} /><rect x={920} y={474} width={80} height={14} fill={C.goldHi} /></g>
                   </svg>
-                  <Tag x={960} y={330} o={eq * (1 - help)} text="同じ親切" size={40} w={360} />
-                  <Tag x={960} y={330} o={help} text="助けたこと" color={GRAY} size={44} w={420} strike={hst} />
+                  <Tag x={960} y={830} o={eq * (1 - help)} text="同じ親切" size={46} w={400} />
+                  <Tag x={960} y={830} o={help} text="助けたこと" color={GRAY} size={46} w={420} strike={hst} />
                   <Say x={470} y={210} p={ask} lines={['あなたに頼みたい']} size={44} gold tail="r" />
                 </>
               );
@@ -1412,7 +1412,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={win('117', '120', 0.3, 0.4)} enter="rise" exit="fade" cam={[1.0, 1.04]}>
             {(() => {
               const cp = P('117', 0.6, 0.6), f1 = P('118', 0.2, 0.7), mv = P('119', -0.2, 0.8);
-              const work = P('119', 0.2, 2.4), clock = P('119', 0.4, 0.4);
+              const work = Math.min(0.999, P('119', 0.2, 2.4)), clock = P('119', 0.4, 0.4);
               const th = P('120', 0.6, 0.5), heart = P('120', 3.4, 1.0);
               return (
                 <>
@@ -1465,12 +1465,13 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                       <ellipse cx={wx} cy={700} rx={180} ry={260} fill={C.goldHi} opacity={0.15 * up} style={{filter: 'blur(30px)'}} />
                       <Fig t={t} x={wx} y={900} s={1.9 + 0.1 * up} color={WOMAN} female dir={-1} ph={2} droop={0.4 * (1 - up)} walk={near > 0 && near < 1 ? 0.6 : 0} />
                       <g opacity={ramp(t, S('122') + 1.6, S('122') + 2.0)}>
-                        <line x1={620} y1={980} x2={wx - 90} y2={980} stroke={C.key} strokeWidth={4} />
-                        <text x={(620 + wx - 90) / 2} y={1040} textAnchor="middle" fontFamily={SANS} fontSize={32} fill={C.key}>心の距離</text>
+                        <line x1={620} y1={480} x2={wx - 90} y2={480} stroke={C.key} strokeWidth={5} />
+                        <path d={`M620,462 L600,480 L620,498 M${wx - 90},462 L${wx - 70},480 L${wx - 90},498`} fill="none" stroke={C.key} strokeWidth={5} />
+                        <text x={(620 + wx - 90) / 2} y={450} textAnchor="middle" fontFamily={SANS} fontSize={44} fill={C.key}>心の距離</text>
                       </g>
                     </svg>
                     <Say x={600} y={220} p={sig} lines={['あなたを信頼しています']} size={40} tail="l" />
-                    <Tag x={1440} y={260} o={up} text="認められた" color={C.key} size={42} w={460} />
+                    <Tag x={wx} y={300} o={up * (1 - ramp(t, S('122') + 1.4, S('122') + 1.8))} text="認められた" color={C.key} size={46} w={460} />
                   </div>
                 </>
               );
@@ -1525,7 +1526,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                       <rect x={560} y={780} width={1100} height={30} rx={10} fill="#2a2234" stroke="rgba(217,179,106,0.5)" strokeWidth={2} />
                       {[0, 1].map((i) => <ellipse key={i} cx={1110 + i * 140} cy={770} rx={56} ry={22} fill={WOMAN} />)}
                       <circle cx={1180} cy={770} r={140} fill="none" stroke={COLD} strokeWidth={4} strokeDasharray="12 10" strokeDashoffset={t * 10} opacity={P('127', 0.3, 0.5)} />
-                      <g transform="translate(1180,470)" opacity={P('127', 0.8, 0.5) * (0.6 + 0.4 * Math.sin(t * 3))}>
+                      <g transform="translate(1420,700)" opacity={P('127', 0.8, 0.5) * (0.6 + 0.4 * Math.sin(t * 3))}>
                         <rect x={-40} y={-50} width={24} height={100} rx={6} fill={COLD} /><rect x={16} y={-50} width={24} height={100} rx={6} fill={COLD} />
                       </g>
                       {[0, 1, 2].map((k) => (
@@ -1536,8 +1537,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                       ))}
                       <Bust t={t} x={380} y={900} s={1.1} color={MAN} />
                     </svg>
-                    <Say x={640} y={220} p={ask} lines={['頼む']} size={60} tail="l" />
-                    <Stamp x={680} y={290} p={x} text="×" size={140} rot={0} />
+                    <Tag x={640} y={200} o={ask} text="彼女に頼む" color={GRAY} size={60} w={600} strike={x} />
                   </div>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     <FlowRig t={t} id="r2" x={960} y={800} s={1.22} fwd={rig} back={0} lM={0.35} lW={0.04} o={rig} labelW="彼女の好意" emptyW={empt} />
@@ -1551,18 +1551,18 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
           {/* ===== 130〜131：はっきり言います → 女性は、自分が手間をかけた男を手放さない ===== */}
           <Shot t={t} w={win('130', '131', 0.3, 0.4)} enter="punch" exit="whipL" cam={[1.0, 1.06]}>
             {(() => {
-              const sp = P('130', 0.0, 0.5), pair = P('131', 0.0, 0.6), any = P('131', 0.0, 0.6);
+              const sp = P('130', 0.0, 0.5), pair = P('131', 0.0, 0.6), any = P('130', 0.0, 0.5);
               return (
                 <>
-                  <AbsoluteFill style={{background: `radial-gradient(ellipse 30% 45% at 50% 55%, rgba(255,214,150,${0.16 * sp}), transparent 70%)`}} />
+                  <AbsoluteFill style={{background: `radial-gradient(ellipse 30% 45% at ${50 - 30 * (1 - pair)}% 60%, rgba(255,214,150,${0.18 * sp}), transparent 70%)`}} />
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <Fig t={t} x={360} y={900} s={1.7} color={GRAY} o={any * 0.6} droop={0.5} />
+                    <Fig t={t} x={360} y={900} s={2.0} color={GRAY} o={any * (0.9 - 0.4 * pair)} droop={0.5 * pair} />
                     {[0, 1, 2].map((i) => <GiftBox key={i} x={500 + i * 40} y={900 - i * 70} s={0.6} o={any * 0.5} />)}
                     <Fig t={t} x={900} y={900} s={2.1} color={MAN} o={pair} />
                     <Fig t={t} x={1080} y={900} s={2.0} color={WOMAN} female dir={-1} ph={2} reach={0.9} o={pair} />
                     <path d="M940,640 Q990,600 1040,640" fill="none" stroke={C.goldHi} strokeWidth={8} opacity={pair} style={{filter: `drop-shadow(0 0 10px ${C.gold})`}} />
-                    <text x={960} y={330} textAnchor="middle" fontFamily={SERIF} fontSize={200} fill={C.gold} opacity={sp * (1 - pair) * 0.8}>「　」</text>
                   </svg>
+                  <Tag x={420} y={340} o={P('130', 0.3, 0.4)} text="何でもしてくれる男" color={GRAY} size={44} w={600} />
                 </>
               );
             })()}
@@ -1589,7 +1589,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                     {box('頼まれる', C.ink, r2)}<span style={{fontFamily: SERIF, fontSize: 64, color: C.ink, margin: '0 6px'}}>＋</span>{box('手間', C.ink, r2)}{arrow(r2)}{box('好意', C.key, r2)}
                     <div style={{fontFamily: SANS, fontSize: 32, color: C.dim, marginTop: 18}}>自分が関わった相手に向かう気持ち</div>
                   </div>
-                  <Stamp x={1400} y={420} p={st} text="取り違え" size={70} />
+                  <Stamp x={1450} y={330} p={st} text="取り違え" size={58} />
                 </div>
               );
             })()}

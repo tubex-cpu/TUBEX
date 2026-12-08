@@ -567,6 +567,7 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                     </g>
                   </Svg>
                   <div style={{position: 'absolute', left: 560, top: 230, width: 760, padding: '30px 40px', borderRadius: 50, background: 'rgba(243,236,224,0.94)', opacity: P('201', 0.8, 0.4), color: '#2a2016', fontFamily: SERIFB}}>
+                    <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', fontSize: 90, letterSpacing: 20, opacity: 1 - P('202', 0, 0.3)}}>…</div>
                     <div style={{fontSize: 40, opacity: P('202', 0.1, 0.4)}}>「なるほど、尽くしても</div>
                     <div style={{fontSize: 40, opacity: P('202', 0.1, 0.4)}}>好意は増えないのか」</div>
                     <div style={{fontSize: 46, marginTop: 14, color: '#7a2010', opacity: Q('202', 0.45)}}>「でも、マイナスには</div>
@@ -1512,7 +1513,7 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                   <Label o={P('325', 0.2)} x={960} y={170} text="買い物袋を1つだけ、持ってもらう" size={44} color={C.goldHi} />
                   <Thought x={1920 + 760} y={480} p={P('326', 0.2)} text="ここ座って" size={44} tail="b" />
                   <Label o={P('326', 0.2)} x={1920 + 960} y={150} text="隣の席を示す" size={44} color={C.goldHi} />
-                  <Thought x={3840 + 1020} y={400 + 300} p={P('327', 0.1)} text="ちょっとこっち来て" size={40} tail="b" />
+                  <Thought x={3840 + 1150} y={500} p={P('327', 0.1)} text="ちょっとこっち来て" size={40} tail="b" />
                   <Label o={P('327', 0.2)} x={3840 + 1300} y={60} text="見せたい景色の前に呼ぶ" size={42} color={C.goldHi} />
                 </AbsoluteFill>
               );
@@ -1523,13 +1524,13 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={win('328', '330', 0.3, 0.42)} enter="whipL" exit="fade" cam={[1.0, 1.05]}>
             {(() => {
               const swp = ramp(t, S('328') + 0.3, E('328'));
-              const steps = P('329', 0.2, E('329') - S('329') - 0.4);
+              const steps = P('329', 0.2, E('329') - S('329') - 0.4), mv = P('329', -0.2, 0.8);
               const small = P('330', 0.1, 0.6);
               return (
                 <>
                   <Svg>
                     {/* 小さなストップウォッチ */}
-                    <g transform="translate(400,420)" opacity={1 - 0.5 * steps}>
+                    <g transform={`translate(${960 - 560 * mv},${470 - 50 * mv}) scale(${1.5 - 0.5 * mv})`} opacity={1 - 0.4 * mv}>
                       <circle r={150} fill="rgba(8,10,20,0.85)" stroke={C.goldHi} strokeWidth={6} />
                       <rect x={-20} y={-196} width={40} height={36} rx={6} fill={C.goldHi} />
                       <path d={`M0,0 L0,-130 A130,130 0 0 1 ${130 * Math.sin(swp * 0.5)},${-130 * Math.cos(swp * 0.5)} Z`} fill={C.key} opacity={0.5} />
@@ -1542,15 +1543,15 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                       const x = 820 + i * 120;
                       return (
                         <g key={i} opacity={p}>
-                          <ellipse cx={x} cy={600} rx={22} ry={11} fill={MAN} opacity={0.7} />
-                          <ellipse cx={x + 20} cy={840 - (i / 7) * 200} rx={20} ry={10} fill={WOMAN} opacity={0.8} />
+                          <ellipse cx={x} cy={540} rx={22} ry={11} fill={MAN} opacity={0.7} />
+                          <ellipse cx={x + 20} cy={720 - (i / 7) * 160} rx={20} ry={10} fill={WOMAN} opacity={0.8} />
                         </g>
                       );
                     })}
                     {small > 0 && [0, 1, 2].map((i) => <rect key={i} x={1300 + i * 70} y={860 - i * 0} width={50} height={50} rx={6} fill={C.goldHi} opacity={small} />)}
                   </Svg>
-                  <Label o={P('328', 0.2)} x={400} y={150} text="数秒で終わる、小さな指示" size={40} color={C.goldHi} />
-                  <Label o={steps} x={1240} y={420} text="彼女の体が、あなたに合わせて動く" size={40} color={WOMAN} />
+                  <Label o={P('328', 0.2)} x={960 - 560 * mv} y={100} text="数秒で終わる、小さな指示" size={40} color={C.goldHi} />
+                  <Label o={steps} x={1240} y={400} text="彼女の体が、あなたに合わせて動く" size={40} color={WOMAN} />
                   <Label o={small} x={1380} y={760} text="小さいから、断る理由がない" size={40} color={C.key} />
                 </>
               );
@@ -1615,6 +1616,7 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Thought x={450} y={330} p={P('334', 0.1)} text="どこに座りたい？" size={42} tail="b" />
                   <Thought x={1360} y={330} p={Q('334', 0.55)} text="ここ座って" size={46} tail="b" />
+                  <Label o={P('333', 0.1) * (1 - both)} x={960} y={110} text="第2章のお伺いと比べると" size={42} color={C.goldHi} />
                   <Label o={both} x={960} y={110} text="どちらも、彼女に何かをしてもらっている" size={38} color={C.dim} />
                   <Label o={res} x={480} y={190} text="判断を丸投げ" size={46} color={GRAY} />
                   <Label o={res2} x={1440} y={190} text="自分で決めて、小さな役割を渡す" size={40} color={C.key} />
@@ -1629,6 +1631,10 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
               [{s: '頼む男', k: 'out'}, {s: '≠', k: 'op'}, {s: 'わがままな男'}],
               [{s: '自分で決める'}, {s: '＋', k: 'op'}, {s: '彼女を巻き込む'}, {s: '→', k: 'op'}, {s: '頼む男', k: 'out'}],
             ]} />
+            {/* 親切の流れが往復する（行って、返ってくる） */}
+            <Svg style={{opacity: ramp(t, S('337') + 2.6, S('337') + 3.4)}}>
+              <FlowPair id="f5" t={t} x1={720} x2={1200} y={860} s={0.55} fwd={0.7} back={0.7} lvM={0.6} lvW={0.6} labM="男" labW="彼女" />
+            </Svg>
           </Shot>
         </AbsoluteFill>
 
