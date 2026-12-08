@@ -103,10 +103,10 @@ const Fig18: React.FC<{t: number; x: number; y: number; s?: number; color: strin
   const blink = ((t + ph) % 3.1) < 0.12 ? 0.1 : 1;
   return (
     <g transform={`translate(${x},${y - bob}) scale(${s * dir},${s})`} opacity={o}>
-      <g transform={`rotate(${a * 18},0,-50)`}><rect x={-16} y={-52} width={13} height={54} rx={5} fill={color} /><ellipse cx={-6} cy={2} rx={14} ry={6} fill={color} /></g>
-      <g transform={`rotate(${-a * 18},0,-50)`}><rect x={3} y={-52} width={13} height={54} rx={5} fill={color} opacity={0.8} /><ellipse cx={14} cy={2} rx={14} ry={6} fill={color} opacity={0.8} /></g>
-      {/* 裾の広がった上着 */}
-      <path d="M-24,-162 L24,-162 L34,-90 L50,-34 Q34,-26 16,-44 L0,-60 L-16,-44 Q-34,-26 -50,-34 L-34,-90 Z" fill={color} />
+      <g transform={`rotate(${a * 18},0,-86)`}><rect x={-15} y={-90} width={14} height={92} rx={6} fill={color} /><ellipse cx={-4} cy={2} rx={15} ry={6} fill={color} /></g>
+      <g transform={`rotate(${-a * 18},0,-86)`}><rect x={1} y={-90} width={14} height={92} rx={6} fill={color} opacity={0.8} /><ellipse cx={14} cy={2} rx={15} ry={6} fill={color} opacity={0.8} /></g>
+      {/* 前が斜めに切れ、後ろに燕尾が垂れる18世紀の上着 */}
+      <path d="M-24,-162 L22,-162 L27,-112 L14,-84 L-2,-90 L-12,-44 L-40,-40 L-32,-110 Z" fill={color} />
       {[0, 1, 2, 3].map((i) => <circle key={i} cx={6} cy={-146 + i * 20} r={2.4} fill="#1a1426" opacity={0.5} />)}
       <path d="M-8,-164 L8,-164 L4,-146 L-4,-146 Z" fill="#f3ece0" opacity={0.55} />
       <g transform={`rotate(${nod},0,-170)`}>
@@ -1166,14 +1166,14 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <FlowRig t={t} id="r1" x={960} y={760} s={1.05} fwd={fwd} back={back} lM={lM} lW={lW} o={rig} hearts={back * 0.8} />
-                    <text x={960} y={300} textAnchor="middle" fontFamily={SERIF} fontSize={140} fill="#fff" opacity={q * (0.7 + 0.3 * Math.sin(t * 4))}>？</text>
+                    <FlowRig t={t} id="r1" x={960} y={800} s={1.22} fwd={fwd} back={back} lM={lM} lW={lW} o={rig} hearts={back * 0.8} />
+                    <text x={960} y={640} textAnchor="middle" fontFamily={SERIF} fontSize={150} fill="#fff" opacity={q * (0.7 + 0.3 * Math.sin(t * 4))}>？</text>
                   </svg>
                   <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', fontFamily: SERIF, fontSize: 64, color: C.ink, opacity: q}}>親切は、<span style={{color: C.key}}>どちらの向き</span>に流れているか</div>
-                  <Tag x={960} y={250} o={fwd * (1 - back)} text="一方通行" color={C.gold} size={54} w={600} fg={C.goldHi} />
-                  <Tag x={960} y={250} o={back * (1 - tags)} text="往復" color={C.key} size={54} w={600} fg={C.key} />
-                  <Tag x={700} y={140} o={tags} text="どれだけ店選びを頑張っても" color={GRAY} size={38} w={700} strike={st1} />
-                  <Tag x={1240} y={140} o={tags} text="どれだけ駆け引きをしても" color={GRAY} size={38} w={700} strike={st2} />
+                  <Tag x={960} y={470} o={fwd * (1 - back)} text="一方通行" color={C.gold} size={60} w={600} fg={C.goldHi} />
+                  <Tag x={960} y={470} o={back * (1 - tags)} text="往復" color={C.key} size={60} w={600} fg={C.key} />
+                  <Tag x={960} y={420} o={tags} text="どれだけ店選びを頑張っても" color={GRAY} size={44} w={800} strike={st1} />
+                  <Tag x={960} y={530} o={tags} text="どれだけ駆け引きをしても" color={GRAY} size={44} w={800} strike={st2} />
                 </>
               );
             })()}
@@ -1298,7 +1298,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
               const mv = P('108', 0.3, 1.0);
               return (
                 <>
-                  <div style={{position: 'absolute', left: 560 - 240 * mv, top: 200, width: 560, height: 520, borderRadius: 10, background: 'linear-gradient(170deg, #4a3a24, #2a2016)', border: `2px solid ${C.gold}`, transform: `rotate(${-4 - 4 * mv})`, opacity: 1 - 0.4 * mv}}>
+                  <div style={{position: 'absolute', left: 560 - 240 * mv, top: 200, width: 560, height: 520, borderRadius: 10, background: 'linear-gradient(170deg, #4a3a24, #2a2016)', border: `2px solid ${C.gold}`, transform: `rotate(${-4 - 4 * mv}deg)`, opacity: 1 - 0.4 * mv}}>
                     <svg width={560} height={520}><Fig18 t={t} x={200} y={440} s={1.3} color="#1c140c" /><Fig18 t={t} x={380} y={440} s={1.3} color="#1c140c" wig dir={-1} ph={2} /></svg>
                   </div>
                   <Tag x={560 - 240 * mv + 280} y={760} o={1} text="昔の逸話" size={40} w={400} />
@@ -1540,7 +1540,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                     <Stamp x={680} y={290} p={x} text="×" size={140} rot={0} />
                   </div>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <FlowRig t={t} id="r2" x={960} y={760} s={1.0} fwd={rig} back={0} lM={0.35} lW={0.04} o={rig} labelW="彼女の好意" emptyW={empt} />
+                    <FlowRig t={t} id="r2" x={960} y={800} s={1.22} fwd={rig} back={0} lM={0.35} lW={0.04} o={rig} labelW="彼女の好意" emptyW={empt} />
                   </svg>
                   <Tag x={1390} y={170} o={empt} text="好意が育つきっかけ" color={C.crimsonHi} size={40} w={600} />
                 </>
@@ -1602,7 +1602,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
               const lW = 0.2 + 0.55 * ramp(t, S('134') + 0.2, E('134') + 0.5);
               return (
                 <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                  <FlowRig t={t} id="r3" x={960} y={760} s={1.05} fwd={0.4} back={back} lM={0.5} lW={lW} hearts={back} labelW="彼女" />
+                  <FlowRig t={t} id="r3" x={960} y={800} s={1.22} fwd={0.4} back={back} lM={0.5} lW={lW} hearts={back} labelW="彼女" />
                 </svg>
               );
             })()}
