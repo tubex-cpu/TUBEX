@@ -118,7 +118,7 @@ const Tag: React.FC<{x: number; y: number; o: number; text: string; color?: stri
 const Stamp: React.FC<{x: number; y: number; p: number; text: string; color?: string; size?: number; rot?: number}> = ({x, y, p, text, color = C.crimsonHi, size = 64, rot = -12}) =>
   p <= 0 ? null : (
     <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${1 + 1.6 * (1 - p)})`, opacity: cl(p * 1.6), fontFamily: SERIF, fontSize: size, color, letterSpacing: 6,
-      border: `6px solid ${color}`, borderRadius: 10, padding: '6px 26px', whiteSpace: 'nowrap', textShadow: `0 0 16px ${color}`, boxShadow: `0 0 26px ${color}55`, background: 'rgba(8,10,20,0.35)'}}>{text}</div>
+      border: `6px solid ${color}`, borderRadius: 10, padding: '6px 26px', whiteSpace: 'nowrap', textShadow: `0 0 16px ${color}`, boxShadow: `0 0 26px ${color}55`, background: 'rgba(8,10,20,0.82)'}}>{text}</div>
   );
 /** スマホ */
 const Phone: React.FC<{x: number; y: number; w?: number; h?: number; o?: number; children?: React.ReactNode}> = ({x, y, w = 460, h = 820, o = 1, children}) => (
@@ -486,10 +486,10 @@ const TelopX: React.FC<{t: number; x: TT}> = ({t, x}) => {
             const side = gi % 2 ? 1 : -1;
             gi++;
             const p = ramp(t, land - 0.2, land);
-            const tr = x.kind === 'slamA' ? `translateY(${-(1 - p) * 360}px) scale(${1 + 0.5 * (1 - p)})` : `translateX(${side * (1 - p) * 900}px) rotate(${side * (1 - p) * 12}deg)`;
+            const tr = x.kind === 'slamA' ? `translateY(${-(1 - p) * 110}px) scale(${1 + 1.3 * (1 - p)})` : `translateX(${side * (1 - p) * 900}px) rotate(${side * (1 - p) * 12}deg)`;
             const flash = t > land ? Math.exp(-(t - land) * 6) : 0;
             return (
-              <span key={j} style={{display: 'inline-block', opacity: cl(p * 3), transform: tr, ...(k ? keyStyle : {textShadow: `0 0 ${30 + 40 * flash}px rgba(255,220,180,${0.35 + 0.5 * flash})`})}}>{s}</span>
+              <span key={j} style={{display: 'inline-block', opacity: cl(p * 2.5), transform: tr, filter: p < 1 ? `blur(${(1 - p) * 8}px)` : undefined, ...(k ? keyStyle : {textShadow: `0 0 ${30 + 40 * flash}px rgba(255,220,180,${0.35 + 0.5 * flash})`})}}>{s}</span>
             );
           })}
         </div>
@@ -542,7 +542,7 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
 
   const crowd = useMemo(() => {
     const r = rng(808);
-    return Array.from({length: 18}, (_, i) => ({x: 210 + (i % 9) * 190 + (r() - 0.5) * 30, y: 620 + Math.floor(i / 9) * 230, s: 0.9 + r() * 0.2, ph: r() * 6, lit: i === 4 || i === 13}));
+    return Array.from({length: 18}, (_, i) => ({x: 210 + (i % 9) * 190 + (r() - 0.5) * 30, y: 560 + Math.floor(i / 9) * 330, s: 0.9 + r() * 0.2, ph: r() * 6, lit: i === 4 || i === 13}));
   }, []);
   const reqRain = useMemo(() => {
     const r = rng(404);
@@ -578,7 +578,7 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
                   <Tag x={960} y={380} o={a1 * (1 - flip) * (1 - ramp(t, S('403'), S('403') + 0.4))} text="男が、女性に頼む" color={C.gold} size={42} w={600} />
                   <Tag x={960} y={380} o={flip * (1 - ramp(t, S('403'), S('403') + 0.4))} text="女性の要求に、男が従う" color="#ff7aa8" size={42} w={700} />
                   {reqRain.map((q, i) => (
-                    <div key={i} style={{position: 'absolute', left: q.x - 640 * 0.0 - 420 + i * 18, top: q.y + (1 - rain(i)) * -80, opacity: rain(i)}}>
+                    <div key={i} style={{position: 'absolute', left: 760 + (i % 2) * 220, top: 140 + i * 92 + (1 - rain(i)) * -80, opacity: rain(i)}}>
                       <Say x={0} y={0} p={rain(i)} text={q.m} w={360} size={34} tone="her" tail="l" />
                     </div>
                   ))}
@@ -637,13 +637,14 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
                         const close = P('405', 0.6, 0.6), drive = P('405', 1.4, 1.6);
                         return (
                           <>
-                            <rect x={1000} y={560} width={420} height={18} fill="#4a5070" />
-                            <g transform={`translate(1150,560)`}>
+                            <rect x={980} y={520} width={420} height={18} fill="#4a5070" />
+                            <rect x={1000} y={538} width={14} height={160} fill="#4a5070" /><rect x={1366} y={538} width={14} height={160} fill="#4a5070" />
+                            <g transform={`translate(1130,520)`}>
                               <rect x={-90} y={-8} width={180} height={10} fill="#9aa2c4" />
                               <g transform={`rotate(${-100 + 100 * close},-90,-8)`}><rect x={-90} y={-130} width={180} height={122} rx={6} fill="#1b2240" stroke="#9aa2c4" strokeWidth={4} /></g>
                             </g>
-                            <Fig t={t} x={1340} y={760} s={1.1} color={MAN} lean={0.2 * close} />
-                            <g transform={`translate(${1100 + 620 * drive},820)`}>
+                            <Fig t={t} x={1500 + 200 * drive} y={700} s={1.3} color={MAN} lean={0.2 * close} walk={drive > 0 && drive < 0.5 ? 1 : 0} o={1 - ramp(drive, 0.3, 0.5)} />
+                            <g transform={`translate(${1150 + 560 * drive},860) scale(1.2)`}>
                               <path d="M-170,0 L-170,-60 Q-150,-70 -100,-74 L-60,-120 L80,-120 L130,-72 L170,-64 L170,0 Z" fill={MAN} opacity={0.9} />
                               <circle cx={-100} cy={4} r={30} fill="#222842" stroke={MAN} strokeWidth={6} />
                               <circle cx={110} cy={4} r={30} fill="#222842" stroke={MAN} strokeWidth={6} />
@@ -888,13 +889,10 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
               const evB: Ev[] = [{t0: S('425') - 0.2, amp: 95, f: 30}, {t0: S('425') + 2.0, amp: 95, f: 30}, {t0: S('426') + 0.8, amp: 110, f: 30}, {t0: S('426') + 2.6, amp: 100, f: 30}];
               return (
                 <>
-                  <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translateY(${merge * 0}px)`}}>
-                    <div style={{opacity: 1 - merge * 0.0}}>
-                      <Seismo t={t} x={120 + 380 * merge} y={120} w={760} h={280} evs={evA} label="すぐ従う" />
-                      <Seismo t={t} x={1040 - 380 * merge} y={120 + 30 * merge} w={760} h={280} evs={evB} label="むきになる" o={1 - 0.85 * merge} />
-                    </div>
-                  </div>
-                  <Tag x={960} y={500} o={merge} text="根っこは同じ" color={C.crimsonHi} size={56} w={600} />
+                  <Seismo t={t} x={80} y={150} w={780} h={300} evs={evA} label="すぐ従う" />
+                  <Seismo t={t} x={1060} y={150} w={780} h={300} evs={evB} label="むきになる" />
+                  <div style={{position: 'absolute', left: 860, width: 200, top: 210, textAlign: 'center', fontFamily: SERIF, fontSize: 130, color: C.crimsonHi, opacity: merge, textShadow: `0 0 30px ${C.crimson}`}}>＝</div>
+                  <Tag x={960} y={540} o={merge} text="根っこは同じ" color={C.crimsonHi} size={56} w={600} />
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     <g opacity={eye} transform="translate(960,760)">
                       <path d="M-170,0 Q0,-120 170,0 Q0,120 -170,0 Z" fill="rgba(255,122,168,0.12)" stroke="#ff7aa8" strokeWidth={6} />
@@ -950,22 +948,20 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <g opacity={1 - phase2}>
-                      <Bust t={t} x={260} y={420} s={1.7} color={WOMAN} female ph={1.2} />
-                    </g>
+                    <Bust t={t} x={260} y={420} s={1.7} color={WOMAN} female ph={1.2} />
                     <g opacity={phase2}>
-                      <Clock x={260} y={330} p={sweep} r={130} />
-                      <text x={260} y={530} textAnchor="middle" fontFamily={SERIF} fontSize={52} fill={C.crimsonHi}>{Math.round(sweep * 30)}分</text>
+                      <Clock x={560} y={290} p={sweep} r={110} />
+                      <text x={560} y={460} textAnchor="middle" fontFamily={SERIF} fontSize={48} fill={C.crimsonHi}>{Math.round(sweep * 30)}分の遅れ</text>
                     </g>
                     <Fig t={t} x={1680} y={560} s={1.55} color={MAN} ph={0.4} />
                     <line x1={1680} y1={550} x2={1680} y2={300} stroke={C.goldHi} strokeWidth={6} opacity={0.5 + 0.2 * Math.sin(t * 2)} style={{filter: `drop-shadow(0 0 14px ${C.goldHi})`}} />
                     {/* 線を引く */}
-                    <line x1={1500} y1={575} x2={1500 - 520 * line} y2={575} stroke={C.goldHi} strokeWidth={6} strokeDasharray="22 12" opacity={line > 0 ? 1 : 0} />
+                    <line x1={1450} y1={540} x2={1450} y2={540 - 380 * line} stroke={C.goldHi} strokeWidth={7} strokeDasharray="22 12" opacity={line > 0 ? 1 : 0} style={{filter: `drop-shadow(0 0 10px ${C.goldHi})`}} />
                   </svg>
                   <Say x={420} y={90} p={P('432', 0)} out={phase2} text="前の彼は、もっとマメだったけどな" w={860} size={46} tone="her" tail="l" />
                   <Say x={760} y={270} p={P('433', 0.1)} out={phase2} text={'俺は、会ったときに\n全部出すタイプだから'} w={700} size={46} tone="calm" tail="r" />
-                  <Say x={760} y={200} p={P('434', 2.6)} text={'次は、先に\n1杯始めてるからね'} w={560} size={48} tone="calm" tail="r" />
-                  <Tag x={560} y={130} o={P('434', 0.6) * (1 - P('434', 2.4))} text="責めはしない" color={C.gold} size={38} w={400} />
+                  <Say x={820} y={170} p={P('434', 2.6)} text={'次は、先に\n1杯始めてるからね'} w={560} size={48} tone="calm" tail="r" />
+                  <Tag x={1060} y={200} o={P('434', 0.6) * (1 - P('434', 2.4))} text="責めはしない" color={C.gold} size={40} w={400} />
                   <Seismo t={t} x={360} y={560} w={1200} h={300} evs={evPass} label="揺れ計" />
                   <Stamp x={1250} y={700} p={stamp} text="合格" color={C.goldHi} size={100} rot={-10} />
                 </>
@@ -1144,13 +1140,13 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
               const two = P('502', 0, 0.5);
               return (
                 <>
-                  <div style={{position: 'absolute', left: 560, top: 160, width: 800, opacity: 1 - two, padding: '40px 60px', borderRadius: 14, border: `2px solid ${C.gold}`, background: 'rgba(16,20,36,0.9)'}}>
-                    <div style={{fontFamily: SANS, fontSize: 32, color: C.gold, letterSpacing: 8, marginBottom: 20}}>理屈はわかった</div>
+                  <div style={{position: 'absolute', left: 410, top: 200, width: 1100, opacity: 1 - two, padding: '50px 80px', borderRadius: 14, border: `2px solid ${C.gold}`, background: 'rgba(16,20,36,0.9)'}}>
+                    <div style={{fontFamily: SANS, fontSize: 40, color: C.gold, letterSpacing: 10, marginBottom: 24}}>理屈はわかった</div>
                     {['尽くすのを控える', '小さく頼む'].map((s, i) => {
                       const ck = P('501', 0.8 + i * 1.0, 0.4);
                       return (
-                        <div key={s} style={{display: 'flex', alignItems: 'center', gap: 26, fontFamily: SERIFB, fontSize: 60, color: C.ink, margin: '20px 0'}}>
-                          <svg width={70} height={70}><rect x={4} y={4} width={62} height={62} rx={8} fill="none" stroke={C.gold} strokeWidth={4} /><path d="M16,36 L30,50 L56,18" fill="none" stroke={C.goldHi} strokeWidth={8} strokeDasharray="70" strokeDashoffset={70 * (1 - ck)} /></svg>
+                        <div key={s} style={{display: 'flex', alignItems: 'center', gap: 30, fontFamily: SERIFB, fontSize: 84, color: C.ink, margin: '30px 0'}}>
+                          <svg width={70} height={70} style={{transform: 'scale(1.3)'}}><rect x={4} y={4} width={62} height={62} rx={8} fill="none" stroke={C.gold} strokeWidth={4} /><path d="M16,36 L30,50 L56,18" fill="none" stroke={C.goldHi} strokeWidth={8} strokeDasharray="70" strokeDashoffset={70 * (1 - ck)} /></svg>
                           {s}
                         </div>
                       );
@@ -1159,8 +1155,8 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
                   <svg width={1920} height={1080} style={{position: 'absolute', opacity: two}}>
                     {crowd.map((c, i) => (
                       <g key={i}>
-                        <Fig t={t} x={c.x} y={c.y - 100} s={c.s} color={c.lit ? C.goldHi : GRAY} ph={c.ph} o={c.lit ? 1 : 0.55} />
-                        {!c.lit && <text x={c.x + 20} y={c.y - 330} textAnchor="middle" fontFamily={SANS} fontSize={34} fill={C.dim}>……</text>}
+                        <Fig t={t} x={c.x} y={c.y} s={c.s * 1.1} color={c.lit ? C.goldHi : GRAY} ph={c.ph} o={c.lit ? 1 : 0.55} />
+                        {!c.lit && <text x={c.x + 10} y={c.y - 250} textAnchor="middle" fontFamily={SANS} fontSize={34} fill={C.dim}>……</text>}
                       </g>
                     ))}
                   </svg>
@@ -1267,12 +1263,12 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <Balance x={760} y={240} tilt={tilt} left="相手の負担" right="案外すんなり" lw={1 - 0.7 * real} rw={0.3 + 0.5 * real} />
+                    <Balance x={760} y={330} tilt={tilt} left="相手の負担" right="案外すんなり" lw={1 - 0.7 * real} rw={0.3 + 0.5 * real} />
                     <Fig t={t} x={1560} y={880} s={1.7} color={WOMAN} female dir={-1} ph={1.3} o={real} />
                   </svg>
                   <Say x={1380} y={300} p={P('507', 3.2)} text="いいですよ" w={380} size={46} tone="her" tail="r" />
-                  <Tag x={760} y={130} o={P('507', 0.3) * (1 - real)} text="気にしているのは、こっちばかり" color={C.gold} size={40} w={800} />
-                  <Tag x={760} y={130} o={real} text="現実を見落としている" color={C.crimsonHi} size={44} w={700} />
+                  <Tag x={760} y={110} o={P('507', 0.3) * (1 - P('507', 2.1, 0.3))} text="気にしているのは、こっちばかり" color={C.gold} size={40} w={800} />
+                  <Tag x={760} y={110} o={P('507', 2.5, 0.4)} text="現実を見落としている" color={C.crimsonHi} size={44} w={700} />
                 </>
               );
             })()}
@@ -1338,7 +1334,7 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
                     </g>
                   </svg>
                   <Tag x={640} y={170} o={P('510', 0.6)} text="完璧でいようとする" color={C.goldHi} size={44} w={560} />
-                  <Tag x={1420} y={250} o={step} text="頼る ＝ 立場が下がる？" color={C.crimsonHi} size={40} w={560} />
+                  <Tag x={1420} y={170} o={step} text="頼る ＝ 立場が下がる？" color={C.crimsonHi} size={40} w={560} />
                 </>
               );
             })()}
@@ -1379,10 +1375,18 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Tag x={960} y={80} o={P('514', 0.1)} text="ただし、1つだけ条件" color={C.gold} size={50} w={700} />
+                  {/* 514：条件はまだ伏せる（鍵穴） */}
+                  <svg width={1920} height={1080} style={{position: 'absolute', opacity: P('514', 0.2, 0.5) * (1 - r1)}}>
+                    <g transform={`translate(960,520) scale(${1 + 0.03 * Math.sin(t * 3)})`}>
+                      <circle r={200} fill="rgba(16,20,36,0.9)" stroke={C.goldHi} strokeWidth={6} style={{filter: `drop-shadow(0 0 30px ${C.gold})`}} />
+                      <circle cy={-40} r={50} fill={C.goldHi} />
+                      <path d="M-30,-10 L30,-10 L50,110 L-50,110 Z" fill={C.goldHi} />
+                    </g>
+                  </svg>
                   <div style={{position: 'absolute', left: 260, top: 240, width: 1400}}>
                     {[
                       {k: '詳しくない分野で頼む', v: '評価は下がる', c: C.crimsonHi, p: r1, mark: '×'},
-                      {k: '相手が得意なことで頼る', v: '絶対条件', c: C.goldHi, p: r2, mark: '○'},
+                      {k: '相手が得意なことで頼る', v: '', c: C.goldHi, p: r2, mark: '○'},
                     ].map((row, i) => (
                       <div key={i} style={{display: 'flex', alignItems: 'center', gap: 40, marginBottom: 60, opacity: row.p, transform: `translateX(${(1 - row.p) * -80}px)`, padding: '30px 40px', borderRadius: 14, border: `3px solid ${row.c}`, background: 'rgba(16,20,36,0.9)'}}>
                         <div style={{fontFamily: SERIF, fontSize: 110, color: row.c, width: 120, textAlign: 'center', textShadow: `0 0 24px ${row.c}`}}>{row.mark}</div>
@@ -1396,7 +1400,7 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
                       </div>
                     ))}
                   </div>
-                  <Stamp x={1500} y={760} p={st} text="絶対条件" color={C.goldHi} size={72} rot={-8} />
+                  <Stamp x={1420} y={800} p={st} text="絶対条件" color={C.goldHi} size={72} rot={-8} />
                 </>
               );
             })()}
@@ -1407,8 +1411,8 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
             {(() => {
               const build = ramp(t, S('517'), S('518') + 1.6);
               const search = ramp(t, S('519'), E('519'));
-              const rows = 9, cols = 4, bw = 100, bh = 56;
-              const wx = 880, wy = 900;
+              const rows = 11, cols = 5, bw = 124, bh = 60;
+              const wx = 650, wy = 910;
               const scanY = wy - bh * rows * (0.2 + 0.7 * (0.5 + 0.5 * Math.sin(t * 1.4)));
               return (
                 <>
@@ -1424,14 +1428,14 @@ export const Body8C: React.FC<Body8CProps> = ({lines, subs, duration}) => {
                           fill="rgba(170,178,204,0.35)" stroke={C.gold} strokeWidth={2} />
                       ) : null;
                     })}
-                    <Fig t={t} x={1580} y={900} s={1.7} color={MAN} dir={-1} ph={0.5} />
-                    <Fig t={t} x={520 + Math.sin(t * 0.8) * 150 * search} y={900} s={1.6} color={WOMAN} female walk={search > 0 ? 1 : 0} dir={Math.cos(t * 0.8) > 0 || search === 0 ? 1 : -1} ph={1.2} />
+                    <Fig t={t} x={1580} y={900} s={1.8} color={MAN} dir={-1} ph={0.5} />
+                    <Fig t={t} x={380 + Math.sin(t * 0.8) * 120 * search} y={900} s={1.6} color={WOMAN} female walk={search > 0 ? 1 : 0} dir={Math.cos(t * 0.8) > 0 || search === 0 ? 1 : -1} ph={1.2} />
                     <g opacity={search}>
                       <circle cx={wx + 2 * bw - 3} cy={scanY} r={60} fill="none" stroke="#ff7aa8" strokeWidth={4} strokeDasharray="10 8" />
-                      <text x={wx - 70} y={scanY + 16} textAnchor="end" fontFamily={SERIF} fontSize={64} fill="#ff7aa8">？</text>
+                      <text x={wx - 40} y={scanY + 16} textAnchor="end" fontFamily={SERIF} fontSize={64} fill="#ff7aa8">？</text>
                     </g>
                   </svg>
-                  <Tag x={520} y={300} o={search} text="私の居場所は？" color="#ff7aa8" size={40} w={440} />
+                  <Tag x={380} y={330} o={search} text="私の居場所は？" color="#ff7aa8" size={40} w={440} />
                 </>
               );
             })()}

@@ -366,7 +366,7 @@ const Dial: React.FC<{x: number; y: number; r?: number; val: number; label: stri
       })}
       <line x1={0} y1={0} x2={nx} y2={ny} stroke="#fff" strokeWidth={8} strokeLinecap="round" />
       <circle r={20} fill={color} />
-      <text x={0} y={r + 10} textAnchor="middle" fontFamily={SERIFB} fontSize={46} fill={C.ink} letterSpacing={3}>{label}</text>
+      <text x={0} y={r + 100} textAnchor="middle" fontFamily={SERIFB} fontSize={50} fill={C.ink} letterSpacing={3}>{label}</text>
     </g>
   );
 };
@@ -714,13 +714,12 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                 <>
                   {ages.map((n, i) => {
                     const p = P('o08', 0.05 + i * 0.65, 0.4);
-                    const cnt = Math.round(ramp(t, S('o08') + 0.05 + i * 0.65, S('o08') + 0.45 + i * 0.65) * 10) * (n / 10);
                     const x0 = 560 + i * 400, y0 = 330, x1 = 560 + i * 180 + 50, y1 = 110;
                     const x = x0 + (x1 - x0) * up, y = y0 + (y1 - y0) * up, sc = 1 - 0.55 * up;
                     return p <= 0 ? null : (
                       <div key={i} style={{position: 'absolute', left: x - 170, top: y - (1 - out3(p)) * 300, width: 340, height: 220, opacity: cl(p * 2), transform: `scale(${sc}) rotate(${(i - 1) * 3}deg)`, borderRadius: 16,
                         border: `3px solid ${C.goldHi}`, background: 'linear-gradient(160deg, rgba(40,30,20,0.92), rgba(12,10,8,0.92))', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 0 40px rgba(255,190,90,0.3)`}}>
-                        <span style={{fontFamily: SERIF, fontSize: 130, color: C.goldHi}}>{cnt}</span>
+                        <span style={{fontFamily: SERIF, fontSize: 130, color: C.goldHi}}>{n}</span>
                         <span style={{fontFamily: SERIF, fontSize: 70, color: C.ink, marginTop: 30}}>代</span>
                       </div>
                     );
@@ -758,13 +757,13 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                 <>
                   <Phone x={720} y={50} w={640} h={880}>
                     <div style={{position: 'absolute', left: 34, top: 50, fontFamily: SANS, fontSize: 30, color: C.ink, letterSpacing: 2}}>彼女</div>
-                    <Bubble x={26} y={120} p={ramp(t, a + 0.1, a + 0.4)} text="今日はごちそうさまでした！" size={28} w={580} />
-                    <Bubble x={26} y={210} p={ramp(t, a + 0.5, a + 0.8)} text="本当に楽しかったです" size={28} w={580} />
-                    <Bubble x={26} y={300} p={ramp(t, a + 0.9, a + 1.2)} text="素敵なお店をありがとうございました" size={26} w={580} />
-                    <Bubble x={614} y={420} p={ramp(t, a + 2.0, a + 2.3)} text="来週、また行きませんか？" me read={ramp(t, a + 2.5, a + 2.7)} size={28} w={580} />
-                    <Bubble x={26} y={530} p={ramp(t, a + 3.2, a + 3.5)} text="ありがとうございます、また今度ぜひ" size={26} w={590} gray={0.5} />
+                    <Bubble x={26} y={120} p={ramp(t, a + 0.1, a + 0.4)} text="今日はごちそうさまでした！" size={32} w={580} />
+                    <Bubble x={26} y={210} p={ramp(t, a + 0.5, a + 0.8)} text="本当に楽しかったです" size={32} w={580} />
+                    <Bubble x={26} y={300} p={ramp(t, a + 0.9, a + 1.2)} text="素敵なお店をありがとうございました" size={29} w={580} />
+                    <Bubble x={614} y={420} p={ramp(t, a + 2.0, a + 2.3)} text="来週、また行きませんか？" me read={ramp(t, a + 2.5, a + 2.7)} size={32} w={580} />
+                    <Bubble x={26} y={530} p={ramp(t, a + 3.2, a + 3.5)} text="ありがとうございます、また今度ぜひ" size={29} w={590} gray={0.5} />
                   </Phone>
-                  <Tag x={720} y={-6} o={ramp(t, a + 1.0, a + 1.4)} text="お礼は丁寧" size={34} w={400} />
+                  <Tag x={260} y={250} o={ramp(t, a + 1.0, a + 1.4)} text="お礼は丁寧" size={40} w={400} />
                   <div style={{position: 'absolute', left: 1180, top: 240, width: 560, opacity: ramp(t, a + 2.8, a + 3.3), textAlign: 'center'}}>
                     <div style={{fontFamily: SERIFB, fontSize: 46, color: C.ink, marginBottom: 20}}>次の約束</div>
                     <div style={{margin: '0 auto', width: 380, height: 300, borderRadius: 16, border: `3px dashed ${C.crimsonHi}`, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(8,10,20,0.7)'}}>
@@ -785,8 +784,8 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <AbsoluteFill style={{background: `radial-gradient(ellipse 40% 40% at 50% 50%, rgba(127,216,255,${0.12 * cold}), transparent)`}} />
-                  <div style={{position: 'absolute', left: 140 + 280 * (1 - lab), top: 200, opacity: 1}}>
-                    <Checklist t={t} x={0} y={60} items={CHECK} at={ckAt} w={660} cold={cold} s={0.85} />
+                  <div style={{position: 'absolute', left: 630 - 470 * lab, top: 180 + 40 * lab, opacity: 1}}>
+                    <Checklist t={t} x={0} y={60} items={CHECK} at={ckAt} w={660} cold={cold} s={1 - 0.15 * lab} />
                     <div style={{position: 'absolute', left: 0, top: -40, width: 561, textAlign: 'center', opacity: lab, fontFamily: SERIF, fontSize: 64, color: C.ink, whiteSpace: 'nowrap'}}>
                       「<span style={{color: COLD}}>大人の気遣い</span>」
                     </div>
@@ -797,9 +796,9 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                       {tiles.map((i) => {
                         const me = i === 1;
                         const x = 50 + (i % 2) * 320, y = 20 + Math.floor(i / 2) * 230;
-                        const dx = me ? out * 520 : 0, dy = me ? out * 120 : 0;
+                        const dy = me ? out * 30 : 0;
                         return (
-                          <g key={i} transform={`translate(${x + dx},${y + dy}) rotate(${me ? out * 14 : 0})`} opacity={me ? 1 - 0.4 * out : 1}>
+                          <g key={i} transform={`translate(${x},${y + dy}) rotate(${me ? out * 6 : 0},140,100)`} opacity={me ? 1 - 0.5 * out : 1} style={me ? {filter: `grayscale(${out})`} : undefined}>
                             <rect width={280} height={200} rx={12} fill="rgba(30,36,64,0.9)" stroke={me ? C.key : 'rgba(217,179,106,0.5)'} strokeWidth={me ? 4 : 2} />
                             <Bust t={t} x={140} y={130} s={0.9} color={me ? MAN : GRAY} ph={i} />
                             {me && <text x={140} y={188} textAnchor="middle" fontFamily={SANS} fontSize={26} fill={C.key}>あなた</text>}
@@ -808,7 +807,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                       })}
                     </svg>
                   </div>
-                  <Stamp x={1640} y={720} p={st} text="候補外" size={70} />
+                  <Stamp x={1590} y={420} p={st} text="候補外" size={70} />
                 </>
               );
             })()}
@@ -822,6 +821,7 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
+                    <g transform="translate(960,620) scale(1.3) translate(-960,-620)">
                     <ellipse cx={960} cy={620} rx={700} ry={360} fill={C.goldHi} opacity={0.06} style={{filter: 'blur(40px)'}} />
                     <rect x={700} y={700} width={720} height={26} rx={8} fill="#2a2234" stroke="rgba(217,179,106,0.5)" strokeWidth={2} />
                     <rect x={740} y={726} width={20} height={190} fill="#1c1622" /><rect x={1360} y={726} width={20} height={190} fill="#1c1622" />
@@ -834,8 +834,9 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                     </g>
                     <Glass x={1140} y={698} s={1.2} />
                     <Candle x={1000} y={700} t={t} s={1.1} />
+                    </g>
                   </svg>
-                  <Stamp x={960} y={250} p={st} text="接待" size={110} rot={-8} color={C.goldHi} />
+                  <div style={{opacity: 1 - thx}}><Stamp x={960} y={230} p={st} text="接待" size={110} rot={-8} color={C.goldHi} /></div>
                   <div style={{position: 'absolute', left: 300, top: 120, width: 1320, display: 'flex', justifyContent: 'center', gap: 60, opacity: Math.max(thx, 0)}}>
                     {[['感謝はされる', thx], ['嫌われもしない', noh]].map(([s, p], i) => (
                       <div key={i} style={{opacity: p as number, transform: `translateY(${(1 - (p as number)) * 20}px)`, padding: '18px 34px', borderRadius: 12, border: `2px solid ${C.gold}`, background: 'rgba(8,10,20,0.85)', fontFamily: SERIFB, fontSize: 48, color: C.ink, whiteSpace: 'nowrap'}}>
@@ -859,17 +860,17 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     <rect x={0} y={900} width={1920} height={4} fill="rgba(217,179,106,0.25)" />
-                    <Fig t={t} x={520} y={900} s={2.0} color={MAN} />
-                    {Array.from({length: gifts}, (_, i) => <GiftBox key={i} x={700 + (i % 2) * 20} y={900 - i * 92} s={0.85} />)}
-                    <Fig t={t} x={wx} y={900} s={1.9} color={WOMAN} female dir={away > 0.02 ? 1 : -1} walk={away > 0.02 && away < 0.98 ? 0.6 : 0} ph={1} />
+                    <Fig t={t} x={480} y={900} s={2.7} color={MAN} />
+                    {Array.from({length: gifts}, (_, i) => <GiftBox key={i} x={700 + (i % 2) * 20} y={900 - i * 104} s={1.0} />)}
+                    <Fig t={t} x={wx} y={900} s={2.6} color={WOMAN} female dir={away > 0.02 ? 1 : -1} walk={away > 0.02 && away < 0.98 ? 0.6 : 0} ph={1} />
                     <g opacity={ramp(t, S('o17') + 0.3, S('o17') + 0.8)}>
                       <line x1={640} y1={460} x2={wx - 60} y2={460} stroke={COLD} strokeWidth={4} strokeDasharray="12 10" />
                       <path d={`M${wx - 60},444 L${wx - 36},460 L${wx - 60},476`} fill={COLD} />
-                      <text x={(640 + wx - 60) / 2} y={430} textAnchor="middle" fontFamily={SANS} fontSize={34} fill={COLD}>心の距離</text>
+                      <text x={(640 + wx - 60) / 2} y={420} textAnchor="middle" fontFamily={SANS} fontSize={50} fill={COLD}>心の距離</text>
                     </g>
                   </svg>
                   {/* 彼女の頭の中：「いい人」の箱と、空っぽの「男として」の箱 */}
-                  <div style={{position: 'absolute', left: 1000, top: 90, width: 760, display: 'flex', gap: 40, opacity: Math.max(good, 0) * (1 - ramp(t, S('o17'), S('o17') + 0.5))}}>
+                  <div style={{position: 'absolute', left: 860, top: 70, width: 900, display: 'flex', gap: 50, transform: 'scale(1.25)', transformOrigin: '50% 0%', opacity: Math.max(good, 0) * (1 - ramp(t, S('o17'), S('o17') + 0.5))}}>
                     <div style={{width: 340, height: 260, borderRadius: 18, border: `2px solid ${C.gold}`, background: 'rgba(8,10,20,0.85)', textAlign: 'center', opacity: good}}>
                       <div style={{fontFamily: SERIF, fontSize: 56, color: C.goldHi, marginTop: 24}}>いい人</div>
                       <svg width={340} height={150}><Bust t={t} x={170} y={110} s={0.75} color={MAN} /></svg>
@@ -918,13 +919,13 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                         return <g key={i}><line x1={x} y1={900} x2={x} y2={420} stroke="#3a3f58" strokeWidth={12} /><circle cx={x} cy={410} r={20} fill={C.goldHi} /><ellipse cx={x} cy={900} rx={120} ry={16} fill={C.goldHi} opacity={0.15} /></g>;
                       })}
                       <rect x={0} y={900} width={1920} height={60} fill="#151424" />
-                      <Fig t={t} x={1100} y={900} s={2.1} color={MAN} walk={0.8} />
-                      <Fig t={t} x={640} y={900} s={2.0} color={WOMAN} female walk={1} ph={1.3} o={P('o19', 3.2, 0.6)} />
-                      {Array.from({length: 4}, (_, i) => <Heart key={i} x={620 + i * 40} y={520 - ((t * 60 + i * 50) % 160)} s={0.6} o={P('o19', 3.6, 0.5) * 0.85} />)}
-                      <path d="M760,600 L940,600" stroke={C.key} strokeWidth={6} strokeDasharray="16 12" strokeDashoffset={-t * 90} opacity={P('o19', 3.6, 0.5)} />
+                      <Fig t={t} x={1100} y={900} s={2.7} color={MAN} walk={0.8} />
+                      <Fig t={t} x={640} y={900} s={2.6} color={WOMAN} female walk={1} ph={1.3} o={P('o19', 3.2, 0.6)} />
+                      {Array.from({length: 4}, (_, i) => <Heart key={i} x={600 + i * 40} y={400 - ((t * 60 + i * 50) % 160)} s={0.6} o={P('o19', 3.6, 0.5) * 0.85} />)}
+                      <path d="M760,560 L960,560" stroke={C.key} strokeWidth={6} strokeDasharray="16 12" strokeDashoffset={-t * 90} opacity={P('o19', 3.6, 0.5)} />
                     </svg>
-                    <Tag x={1180} y={130} o={P('o19', 0.9, 0.4)} text="大してお金も使わず" color={GRAY} size={40} w={700} />
-                    <Tag x={1180} y={240} o={P('o19', 2.3, 0.4)} text="気が利くわけでもない" color={GRAY} size={40} w={700} />
+                    <Tag x={1420} y={110} o={P('o19', 0.9, 0.4)} text="大してお金も使わず" color={GRAY} size={50} w={760} />
+                    <Tag x={1420} y={230} o={P('o19', 2.3, 0.4)} text="気が利くわけでもない" color={GRAY} size={50} w={760} />
                   </div>
                   <div style={{position: 'absolute', inset: 0, opacity: 1 - street}}>
                     <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -994,8 +995,8 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                     <Tag x={560} y={110} o={nb} text="人の心の仕組み" size={44} w={700} />
                     <div style={{position: 'absolute', left: 1080, top: 140, width: 720, textAlign: 'center', opacity: word}}>
                       <div style={{fontFamily: SERIFB, fontSize: 44, color: C.ink, marginBottom: 30}}>次回のデートから使える</div>
-                      <Say x={360} y={60} p={word} lines={['「〇〇〇〇〇」']} size={84} gold />
-                      <div style={{position: 'absolute', left: 0, right: 0, top: 330, fontFamily: SERIF, fontSize: 60, color: C.key, textShadow: '0 0 30px rgba(255,90,30,0.6)'}}>具体的な一言</div>
+                      <Say x={360} y={90} p={word} lines={['「〇〇〇〇〇」']} size={84} gold />
+                      <div style={{position: 'absolute', left: 0, right: 0, top: 380, fontFamily: SERIF, fontSize: 64, color: C.key, textShadow: '0 0 30px rgba(255,90,30,0.6)'}}>具体的な一言</div>
                     </div>
                   </div>
                 </>
@@ -1057,10 +1058,10 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
                     <Dial t={t} x={480} y={400} val={v} label="もっと尽くす" color={C.key} o={ap} hi={hiL} />
                     <Dial t={t} x={1440} y={400} val={0.5} label="引く" color={COLD} o={ap * (1 - 0.6 * hiL)} />
                     <Fig t={t} x={960} y={930} s={1.7} color={MAN} dir={hiL > 0.5 ? -1 : (look as 1 | -1)} reach={hiL * 0.6} />
-                    <text x={960} y={300} textAnchor="middle" fontFamily={SERIF} fontSize={84} fill={C.ink} opacity={ap * (1 - hiL)}>2つの道</text>
+                    <text x={960} y={300} textAnchor="middle" fontFamily={SERIF} fontSize={84} fill={C.ink} opacity={ap * (1 - hiL)}>2つのどちらか</text>
                   </svg>
                   {[['もっといい店を予約する', 0.0], ['もっと高価なプレゼントを贈る', 1.4], ['もっとマメに連絡する', 2.8]].map(([s, off], i) => (
-                    <Tag key={i} x={480} y={680 + i * 90} o={P('003', off as number, 0.35)} text={s as string} color={C.key} size={36} w={760} />
+                    <Tag key={i} x={480} y={720 + i * 96} o={P('003', off as number, 0.35)} text={s as string} color={C.key} size={42} w={820} />
                   ))}
                   <svg width={1920} height={1080} style={{position: 'absolute', pointerEvents: 'none'}}>
                     <GiftBox x={1500} y={900} s={0.6 + 0.9 * P('003', 1.4, 1.2)} o={P('003', 1.4, 0.4) * (1 - 0)} />
@@ -1081,22 +1082,20 @@ export const Body8A: React.FC<Body8AProps> = ({lines, subs, duration}) => {
               const v = 0.5 - 0.42 * P('005', 0.3, 1.4);
               const ph2 = P('006', -0.2, 0.6);
               const bubbles = Math.max(0, 6 - Math.floor(P('005', 0.6, 3.0) * 6));
-              const late = P('005', 2.6, 0.5);
               return (
                 <>
                   <div style={{position: 'absolute', inset: 0, opacity: 1 - ph2}}>
                     <svg width={1920} height={1080} style={{position: 'absolute'}}>
                       <Dial t={t} x={560} y={420} val={v} label="引く" color={COLD} hi={P('004', 0, 0.4)} />
                     </svg>
-                    <Say x={560} y={760} p={P('005', 0.0, 0.4)} lines={['尽くしすぎて、重いと思われたのか']} size={38} think />
+                    <Say x={560} y={760} p={P('005', 0.0, 0.4)} lines={['尽くしすぎて、重いと思われたのか']} size={44} think />
                     <Phone x={1360} y={80} w={480} h={760}>
                       <div style={{position: 'absolute', left: 30, top: 50, fontFamily: SANS, fontSize: 28, color: C.ink}}>彼女</div>
                       {Array.from({length: 6}, (_, i) => (
                         <div key={i} style={{position: 'absolute', right: 26, top: 120 + i * 90, width: 200 + (i % 3) * 50, height: 56, borderRadius: 24, background: '#e9dcc0', opacity: i < bubbles ? 1 : 0.08, transition: 'none'}} />
                       ))}
-                      <div style={{position: 'absolute', left: 30, top: 660, fontFamily: SANS, fontSize: 30, color: COLD, opacity: late}}>既読のまま、返さない</div>
                     </Phone>
-                    <Tag x={1360} y={870} o={P('005', 1.4, 0.4)} text="連絡を減らす・そっけない態度" color={COLD} size={34} w={760} />
+                    <Tag x={1360} y={870} o={P('005', 1.4, 0.4)} text="連絡を減らす・そっけない態度" color={COLD} size={42} w={860} />
                   </div>
                   <div style={{position: 'absolute', inset: 0, opacity: ph2}}>
                     {pile.map((c, i) => {

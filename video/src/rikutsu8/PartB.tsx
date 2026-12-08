@@ -813,14 +813,14 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
               const eq = P('220', 0.2, 0.6), crack = Q('220', 0.4, 0.6);
               const ang = 16 * tip + Math.sin(t * 2) * 1.2;
               const rad = (ang * Math.PI) / 180;
-              const lx = 960 - 380 * Math.cos(rad), ly = 400 - 380 * Math.sin(rad), rx = 960 + 380 * Math.cos(rad), ry = 400 + 380 * Math.sin(rad);
+              const lx = 960 - 380 * Math.cos(rad), ly = 480 - 380 * Math.sin(rad), rx = 960 + 380 * Math.cos(rad), ry = 480 + 380 * Math.sin(rad);
               return (
                 <>
                   <Svg>
                     <g>
-                      <path d="M960,400 L960,880 M860,880 L1060,880" stroke={C.gold} strokeWidth={10} />
+                      <path d="M960,480 L960,900 M860,900 L1060,900" stroke={C.gold} strokeWidth={10} />
                       <line x1={lx} y1={ly} x2={rx} y2={ry} stroke={C.goldHi} strokeWidth={10} strokeLinecap="round" />
-                      <circle cx={960} cy={400} r={16} fill={C.goldHi} />
+                      <circle cx={960} cy={480} r={16} fill={C.goldHi} />
                       {[[lx, ly], [rx, ry]].map(([x, y], i) => (
                         <g key={i}>
                           <path d={`M${x},${y} L${x - 110},${y + 170} M${x},${y} L${x + 110},${y + 170}`} stroke="rgba(243,236,224,0.5)" strokeWidth={3} />
@@ -831,7 +831,7 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                       <Erlen id="bal" t={t} x={rx} y={ry + 120} s={0.42} level={0.9} warn={0.6} />
                     </g>
                     {/* 対等の等号にひびが入る */}
-                    <g opacity={eq} transform="translate(960,190) scale(0.6)">
+                    <g opacity={eq} transform="translate(960,110) scale(0.5)">
                       <rect x={-200} y={-60} width={400} height={34} rx={10} fill={C.ink} />
                       <rect x={-200} y={26} width={400} height={34} rx={10} fill={C.ink} />
                       <path d="M-20,-90 L20,-30 L-15,10 L25,60 L-10,100" stroke={C.crimsonHi} strokeWidth={8} fill="none" strokeDasharray="260" strokeDashoffset={260 * (1 - crack)} style={{filter: `drop-shadow(0 0 10px ${C.crimsonHi})`}} />
@@ -839,7 +839,7 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Label o={P('219', 0.3)} x={lx} y={ly + 230} text="うれしさ" size={40} color={WOMAN} />
                   <Label o={P('219', 0.3)} x={rx} y={Math.min(ry + 230, 860)} text="「返せていない」重さ" size={40} color={C.crimsonHi} />
-                  <Label o={eq} x={960} y={290} text="対等にいられない" size={56} color={C.ink} />
+                  <Label o={eq} x={960} y={170} text="対等にいられない" size={56} color={C.ink} />
                   <Label o={crack} x={960} y={930} text="尽くすほど、彼女は居心地が悪くなる" size={40} color={C.key} />
                 </>
               );
@@ -872,14 +872,14 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
               const scan = ramp(t, at('223', 0.25), at('223', 0.8));
               return (
                 <>
-                  <Phone x={960} y={60} w={800} h={760} title="彼女">
+                  <Phone x={960} y={120} w={800} h={600} title="彼女">
                     <div style={{position: 'absolute', left: 40, top: 230}}>
                       <div style={{opacity: P('222', 0.1, 0.4), transform: `translateY(${(1 - P('222', 0.1, 0.4)) * 26}px)`, position: 'relative', width: 700, height: 190}}>
-                        <div style={{position: 'absolute', inset: 0, boxSizing: 'border-box', fontFamily: SANS, fontSize: 44, lineHeight: 1.5, padding: '26px 34px', borderRadius: 34, background: '#2c3458', color: C.ink}}>
+                        <div style={{position: 'absolute', inset: 0, boxSizing: 'border-box', fontFamily: SANS, fontSize: 40, lineHeight: 1.5, padding: '26px 34px', borderRadius: 34, background: '#2c3458', color: C.ink}}>
                           本当にありがとうございました。<br />また今度ぜひ。
                         </div>
                         {/* 透けて見える本音 */}
-                        <div style={{position: 'absolute', inset: 0, boxSizing: 'border-box', fontFamily: SANS, fontSize: 44, lineHeight: 1.5, padding: '26px 34px', borderRadius: 34, background: 'linear-gradient(160deg, #7a0d1f, #3a0610)', color: '#fff',
+                        <div style={{position: 'absolute', inset: 0, boxSizing: 'border-box', fontFamily: SANS, fontSize: 40, lineHeight: 1.5, padding: '26px 34px', borderRadius: 34, background: 'linear-gradient(160deg, #7a0d1f, #3a0610)', color: '#fff',
                           border: `2px solid ${C.crimsonHi}`, boxShadow: `0 0 40px rgba(255,59,85,0.6)`, clipPath: `inset(0 ${(1 - scan) * 100}% 0 0 round 34px)`}}>
                           もうこれ以上、<br />借りを作りたくない
                         </div>
@@ -897,7 +897,7 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
           {/* ===== 225：借用書が長く伸びていく（ごちそう・予約・送り迎え） ===== */}
           <Shot t={t} w={win('225', '225', 0.3, 0.45)} enter="whipL" exit="whipL" cam={[1.0, 1.06, 0, 0, 0, -10]}>
             {(() => {
-              const items = ['ごちそう', 'ごちそう', 'いい店の予約', '気づかい', 'ごちそう', 'プレゼント'];
+              const items = ['ごちそう', 'いい店の予約', 'ごちそう', '気づかい', 'ごちそう', 'いい店の予約'];
               const len = ramp(t, S('225') + 0.2, S('225') + 2.6);
               return (
                 <>
@@ -960,9 +960,9 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Svg>
-                    <rect x={260} y={620} width={1400} height={18} rx={4} fill="rgba(217,179,106,0.5)" />
+                    <rect x={260} y={640} width={1400} height={18} rx={4} fill="rgba(217,179,106,0.5)" />
                     {labs.map((lb, i) => (
-                      <Jar key={i} t={t} x={560 + i * 400} y={620} s={1.1} label={lb} ph={i} o={ramp(t, at('230', 0.05 + i * 0.32), at('230', 0.05 + i * 0.32) + 0.4) * 0.7 + 0.3}
+                      <Jar key={i} t={t} x={560 + i * 400} y={640} s={1.55} label={lb} ph={i} o={ramp(t, at('230', 0.05 + i * 0.32), at('230', 0.05 + i * 0.32) + 0.4) * 0.7 + 0.3}
                         glow={need > 0 ? C.goldHi : undefined} />
                     ))}
                     {/* 二つのスイッチ */}
@@ -976,7 +976,7 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                     </g>
                   </Svg>
                   <Label o={P('229', 0.2)} x={960} y={110} text="便利な人は違う" size={50} color={COLD} />
-                  {labs.map((lb, i) => <Label key={i} o={ramp(t, at('230', 0.05 + i * 0.32), at('230', 0.05 + i * 0.32) + 0.4) * (1 - need)} x={560 + i * 400} y={240} text={`${lb}人`} size={30} color={C.dim} font={SANS} />)}
+                  {labs.map((lb, i) => <Label key={i} o={ramp(t, at('230', 0.05 + i * 0.32), at('230', 0.05 + i * 0.32) + 0.4) * (1 - need)} x={560 + i * 400} y={200} text={`${lb}人`} size={38} color={C.dim} font={SANS} />)}
                   <Label o={need} x={680} y={790} text="必要なとき" size={42} color={C.goldHi} />
                   <Label o={want} x={1340} y={790} text="会いたいとき" size={42} color={GRAY} />
                 </>
@@ -1017,8 +1017,8 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Label o={P('233', 0.2) * (1 - P('234', 0, 0.3))} x={430} y={240} text="尽くす男が、必ずやっていること" size={34} color={C.dim} font={SANS} />
                   <Tag x={430} y={250} o={P('234', 0)} text="お伺いを立てる" size={48} color={C.key} glow={0.4} />
-                  <Phone x={1240} y={30} w={720} h={900} title="彼女とのトーク">
-                    {qs.map((q, i) => <Bubble key={i} x={690} y={120 + i * 120} p={ramp(t, tm[i], tm[i] + 0.35)} text={q} me size={36} w={660} />)}
+                  <Phone x={1240} y={30} w={720} h={900} title="彼女とのトーク" o={ramp(t, S('234'), S('234') + 0.6)}>
+                    {qs.map((q, i) => <Bubble key={i} x={690} y={120 + i * 120} p={ramp(t, tm[i], tm[i] + 0.35)} text={q} me size={40} w={660} />)}
                   </Phone>
                 </>
               );
@@ -1053,7 +1053,7 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                   <Label o={Q('237', 0.55) * (1 - slide)} x={430} y={320} text="彼女の気持ちを大事にしているつもり" size={30} color={C.dim} font={SANS} />
                   <Label o={slide} x={1530} y={170} text="女性の耳には" size={46} color={C.key} />
                   <Phone x={px} y={30} w={720} h={900} title="彼女とのトーク" glow={backA > 0 ? 'rgba(255,59,85,0.35)' : undefined}>
-                    {qs.map((q, i) => <Bubble key={i} x={690} y={120 + i * 120} p={1} text={q} me size={36} w={660} flip={fl(i)} />)}
+                    {qs.map((q, i) => <Bubble key={i} x={690} y={120 + i * 120} p={1} text={q} me size={40} w={660} flip={fl(i)} />)}
                     <Bubble x={690} y={200} p={backA} text="僕は何も決められません" me size={44} w={660} tone="truth" flip={1 - backA} />
                     <Bubble x={690} y={480} p={backB} text="あなたの機嫌が怖いです" me size={44} w={660} tone="truth" flip={1 - backB} />
                   </Phone>
@@ -1067,11 +1067,11 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={win('240', '243', 0.35, 0.42)} enter="whipL" exit="punch" cam={[1.0, 1.07, 0, 0, 0, -10]}>
             {(() => {
               const docs = [
+                {s: '段取り', t0: at('240', 0.55)},
                 {s: '店を決める', t0: at('241', 0.0)},
                 {s: '次に会うか決める', t0: at('241', 0.45)},
                 {s: 'デートの判断', t0: at('242', 0.05)},
                 {s: '男の顔色', t0: at('242', 0.55)},
-                {s: '段取り', t0: at('240', 0.55)},
               ];
               const load = docs.reduce((s0, d) => s0 + ramp(t, d.t0 + 0.5, d.t0 + 0.9), 0);
               const strike = P('243', 0.2, 0.7);
@@ -1114,8 +1114,8 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
                       style={{filter: reveal > 0 ? `drop-shadow(0 0 ${30 * reveal}px rgba(255,122,46,0.6))` : undefined}} />
                     {Array.from({length: 8}, (_, i) => <circle key={i} cx={500 + i * 140} cy={1200 - ((t * 50 + i * 90) % 800)} r={5 + (i % 3) * 2} fill="none" stroke="rgba(200,230,255,0.5)" strokeWidth={2} />)}
                   </Svg>
-                  <Tag x={970} y={wl - 260} o={P('244', 0.1)} text="尽くしすぎ" size={42} color={C.goldHi} strike={notThis} />
-                  <Label o={P('244', 0.2) * (1 - dive)} x={960} y={110} text="女性が離れていく本当の理由" size={42} color={C.ink} />
+                  <Tag x={970} y={wl - 120} o={P('244', 0.1)} text="尽くしすぎ" size={42} color={C.goldHi} strike={notThis} />
+                  <Label o={P('244', 0.2) * (1 - dive)} x={960} y={50} text="女性が離れていく本当の理由" size={42} color={C.ink} />
                   <div style={{position: 'absolute', left: 0, right: 0, top: wl + 330, textAlign: 'center', opacity: reveal, fontFamily: SERIF, fontSize: 104, color: C.key, letterSpacing: 6,
                     textShadow: '0 0 40px rgba(255,90,30,0.7)', transform: `scale(${0.9 + 0.1 * reveal})`}}>リーダーシップのなさ</div>
                 </AbsoluteFill>
@@ -1312,28 +1312,37 @@ export const Body8B: React.FC<Body8BProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={win('312', '313', 0.3, 0.42)} enter="rise" exit="iris" cam={[1.04, 1.0]}>
             {(() => {
               const money = P('313', 0.1, 2.5);
+              const pile = ramp(t, S('313'), E('313') + 0.3);
               return (
                 <>
                   <Svg>
-                    <rect x={1220} y={760} width={240} height={30} rx={8} fill="rgba(217,179,106,0.35)" />
-                    <Person t={t} x={1340} y={820} s={1.6} color={WOMAN} female sit={0.9} ph={1} />
-                    <rect x={1160} y={430} width={360} height={200} rx={12} fill="none" stroke={C.key} strokeWidth={4} strokeDasharray="14 10" strokeDashoffset={-t * 30} opacity={P('312', 0.6)} />
-                    {/* お金が降る */}
-                    {Array.from({length: 18}, (_, i) => {
-                      const y = ((t * 260 + i * 63) % 700) + 100;
-                      return <Coin key={i} x={240 + (i % 6) * 70} y={y} s={0.9} o={money * (i / 18 < money ? 1 : 0)} />;
+                    {/* 左：男がお金を注ぎ続ける（山が育つ） */}
+                    <Person t={t} x={330} y={900} s={1.7} color={MAN} reach={0.9 * money} />
+                    {money > 0 && Array.from({length: 10}, (_, i) => {
+                      const u = (t * 0.9 + i / 10) % 1;
+                      return <Coin key={i} x={430 + u * 80} y={650 + u * u * 230} s={0.85} o={money} />;
                     })}
-                    {/* 価値の目盛り */}
-                    <g transform="translate(780,300)" opacity={money}>
-                      <rect x={0} y={0} width={60} height={520} rx={14} fill="rgba(8,10,20,0.85)" stroke="rgba(255,245,230,0.6)" strokeWidth={3} />
-                      <rect x={8} y={470 + Math.sin(t * 6) * 3} width={44} height={42} rx={8} fill={GRAY} />
-                      <path d="M30,-10 L30,-60" stroke={C.crimsonHi} strokeWidth={6} opacity={0} />
+                    {Array.from({length: Math.round(22 * pile)}, (_, i) => {
+                      const row = Math.floor(Math.sqrt(i * 1.6)), k = i - Math.round((row * row) / 1.6);
+                      return <ellipse key={'p' + i} cx={520 + ((i * 37) % 160) - 80} cy={895 - row * 16} rx={24} ry={9} fill={C.gold} stroke={C.goldHi} strokeWidth={2} opacity={money} data-k={k} />;
+                    })}
+                    {/* 中：彼女にとっての価値（上がらない） */}
+                    <g transform="translate(870,300)" opacity={money}>
+                      <rect x={0} y={0} width={110} height={560} rx={20} fill="rgba(8,10,20,0.85)" stroke="rgba(255,245,230,0.6)" strokeWidth={3} />
+                      {Array.from({length: 9}, (_, i) => <line key={i} x1={70} x2={104} y1={56 * (i + 1)} y2={56 * (i + 1)} stroke="rgba(255,245,230,0.4)" strokeWidth={2} />)}
+                      <rect x={10} y={500 + Math.sin(t * 6) * 3} width={90} height={50} rx={12} fill={GRAY} />
+                      <path d="M55,-30 L85,-80 L25,-80 Z" transform="rotate(180,55,-55)" fill={GRAY} opacity={0.7} />
                     </g>
+                    {/* 右：座って受け取るだけの彼女と、空っぽの「彼女の手間」 */}
+                    <rect x={1220} y={720} width={560} height={26} rx={10} fill="rgba(217,179,106,0.35)" />
+                    <Bust t={t} x={1500} y={620} s={1.4} color={WOMAN} female ph={1} />
+                    <rect x={1300} y={760} width={400} height={150} rx={12} fill="rgba(255,122,46,0.05)" stroke={C.key} strokeWidth={4} strokeDasharray="14 10" strokeDashoffset={-t * 30} opacity={P('312', 0.6)} />
                   </Svg>
-                  <Label o={P('312', 0.6)} x={1340} y={470} text="彼女の手間" size={40} color={C.key} />
-                  <Label o={P('312', 1.2)} x={1340} y={530} text="（1つも入っていない）" size={30} color={C.dim} font={SANS} />
-                  <Label o={money} x={410} y={130} text="どれだけお金をかけても" size={38} color={C.goldHi} />
-                  <Label o={money} x={810} y={890} text="彼女にとっての価値" size={34} color={C.ink} font={SANS} />
+                  <Label o={P('312', 0.2)} x={1500} y={250} text="座って受け取るだけ" size={40} color={WOMAN} />
+                  <Label o={P('312', 0.6)} x={1500} y={790} text="彼女の手間" size={40} color={C.key} />
+                  <Label o={P('312', 1.2)} x={1500} y={850} text="（1つも入っていない）" size={30} color={C.dim} font={SANS} />
+                  <Label o={money} x={430} y={200} text="どれだけお金をかけても" size={40} color={C.goldHi} />
+                  <Label o={money} x={925} y={210} text="彼女にとっての価値" size={36} color={C.ink} />
                 </>
               );
             })()}

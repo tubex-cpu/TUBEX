@@ -588,7 +588,7 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                   <Label o={r(b + 1.4, 0.4)} x={940} y={470} text={<span style={{color: C.crimsonHi}}>ただの図々しい男</span>} size={40} font={SERIFB} />
                   <Tag x={1180} y={130} o={r(c, 0.4)} text="引っ越しの手伝い" color={GRAY} size={36} strike={r(c + 0.9, 0.4)} />
                   <Tag x={1180} y={240} o={r(c + 0.5, 0.4)} text="長時間の相談" color={GRAY} size={36} strike={r(c + 1.2, 0.4)} />
-                  <Stamp x={1600} y={210} p={r(c + 1.6, 0.3)} text="NG" size={84} />
+                  <Stamp x={1560} y={330} p={r(c + 1.6, 0.3)} text="NG" size={84} />
                 </>
               );
             })()}
@@ -648,7 +648,7 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   {items.map((it, i) => (
-                    <Card key={i} t={t} x={260 + i * 350} y={130} o={r(it.t0, 0.45)} icon={it.icon} label={it.label} color={C.goldHi} ok={r(it.t0 + 0.5, 0.35)} glow={light * 0.6} ph={i} />
+                    <Card key={i} t={t} x={260 + i * 350} y={180} o={r(it.t0, 0.45)} icon={it.icon} label={it.label} color={C.goldHi} ok={r(it.t0 + 0.5, 0.35)} glow={light * 0.6} ph={i} />
                   ))}
                   <Svg>
                     <g opacity={r(c - 0.2, 0.5)}>
@@ -691,10 +691,10 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Label o={r(S('610') - 0.2, 0.4)} x={300} y={160} text="ルール2" size={40} color={C.crimsonHi} font={SANS} />
                   {items.map((it, i) => (
-                    <Card key={i} t={t} x={860 + i * 360} y={90} o={r(it.t0, 0.45)} icon={it.icon} label={it.label} sub={it.sub} color={[C.crimsonHi, AMBER, PINK][i]} glow={r(it.t0 + 0.2, 0.4) * (1 - 0.6 * r(c, 0.4))} ph={i} />
+                    <Card key={i} t={t} x={860 + i * 360} y={150} o={r(it.t0, 0.45)} icon={it.icon} label={it.label} sub={it.sub} color={[C.crimsonHi, AMBER, PINK][i]} glow={r(it.t0 + 0.2, 0.4) * (1 - 0.6 * r(c, 0.4))} ph={i} />
                   ))}
-                  <Bubble o={proud} x={1220} y={510} text="私を、認めてくれた" size={40} color={PINK} glow={proud} />
-                  <Label o={r(c + 0.2, 0.4)} x={600} y={470} text={<>相手が<span style={{color: C.goldHi}}>自信を持っている</span>分野で</>} size={38} font={SERIFB} />
+                  <Bubble o={proud} x={1220} y={560} text="私を、認めてくれた" size={40} color={PINK} glow={proud} />
+                  <Label o={r(c + 0.2, 0.4)} x={330} y={250} text={<>相手が<span style={{color: C.goldHi}}>自信を持っている</span><br />分野で</>} size={38} font={SERIFB} />
                 </>
               );
             })()}
@@ -774,7 +774,7 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
               const card = (i: number) => {
                 const chosen = i === 1;
                 const x0 = 720 + i * 220, y0 = 430;
-                const x = chosen ? x0 + (1300 - x0) * pick : x0;
+                const x = chosen ? x0 + (1260 - x0) * pick : x0;
                 const y = chosen ? y0 - 60 * Math.sin(pick * Math.PI) : y0;
                 const rot = (i ? 8 : -8) * fan * (chosen ? 1 - pick : 1);
                 const col = i ? C.crimsonHi : C.goldHi;
@@ -790,12 +790,12 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <Fig t={t} x={480} y={900} s={1.6} color={MAN} wave={0.5 * fan} />
-                    <Fig t={t} x={1480} y={900} s={1.55} color={WOMAN} female dir={-1} ph={1} wave={0.6 * r(at('617', 0.65), 0.4)} />
+                    <Fig t={t} x={1560} y={900} s={1.55} color={WOMAN} female dir={-1} ph={1} wave={0.6 * r(at('617', 0.65), 0.4)} />
                   </Svg>
                   {[0, 1].map(card)}
                   <Tag x={960} y={70} o={r(S('617') + 3.1, 0.35) * (1 - r(at('617', 0.68), 0.3))} text="「どこでもいいよ」と丸投げ" color={GRAY} size={36} mark="✕" strike={r(S('617') + 3.5, 0.4)} />
-                  <Label o={r(S('617') + 3.2, 0.4)} x={480} y={660} text={<>2つに絞る<br /><span style={{color: C.goldHi}}>＝ あなた</span></>} size={36} font={SERIFB} />
-                  <Label o={r(at('617', 0.78), 0.4)} x={1480} y={660} text={<>最後の一手<br /><span style={{color: PINK}}>＝ 彼女</span></>} size={36} font={SERIFB} />
+                  <Label o={r(S('617') + 3.2, 0.4)} x={220} y={640} text={<>2つに絞る<br /><span style={{color: C.goldHi}}>＝ あなた</span></>} size={36} font={SERIFB} />
+                  <Label o={r(at('617', 0.78), 0.4)} x={1790} y={640} text={<>最後の一手<br /><span style={{color: PINK}}>＝ 彼女</span></>} size={36} font={SERIFB} />
                 </>
               );
             })()}
@@ -906,7 +906,7 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                     </g>
                   </Svg>
                   <Label o={r(S('622') - 0.2, 0.4)} x={330} y={160} text="ルール3" size={40} color={AMBER} font={SANS} />
-                  <Tag x={1360} y={150} o={r(b + 0.1, 0.4)} text="組み立て家具の実験" color={C.gold} size={34} />
+                  <Tag x={1300} y={190} o={r(b + 0.1, 0.4)} text="組み立て家具の実験" color={C.gold} size={34} />
                   <Stamp x={1360} y={460} p={done} text="完成" color={C.goldHi} size={76} rot={-8} />
                   <Label o={r(at('623', 0.8), 0.4)} x={1360} y={880} text={<>手間が<span style={{color: C.goldHi}}>価値</span>になる</>} size={40} font={SERIFB} />
                 </>
@@ -934,7 +934,7 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Bubble o={r(a + 0.6, 0.35)} x={480} y={140} size={40} color={C.crimsonHi} text="「これ本当においしい。さすがだね」" />
                   <Label o={r(a - 0.1, 0.4)} x={480} y={880} text="選んでもらったワイン" size={34} color={C.dim} font={SANS} />
-                  <Phone x={1440} y={110} w={600} h={680} o={r(b - 0.3, 0.4)} title="彼女">
+                  <Phone x={1440} y={170} w={600} h={620} o={r(b - 0.3, 0.4)} title="彼女">
                     <svg width={548} height={130}><g transform="translate(274,62)"><Ico k="film" c={C.goldHi} s={1.1} /></g></svg>
                     <div style={{fontFamily: SANS, fontSize: 24, color: C.dim, textAlign: 'center', marginBottom: 20}}>教えてもらった映画</div>
                     <Msg o={r(b + 0.4, 0.3)} side="r" size={34} read={r(E('625') - 0.4, 0.3)} text="昨日観たよ。あのシーンがすごくよかった" />
@@ -987,10 +987,10 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={g.S14} enter="punch" exit="fade" cam={[1.0, 1.04]}>
             {(() => {
               const a = S('628'), b = S('629');
-              const show = r(b - 0.3, 0.6);
-              const go = r(b + 0.2, 0.5);
-              const fillR = 0.2 + 0.45 * ramp(t, b + 0.4, E('629') + 0.4);
-              const fillL = 0.7 - 0.4 * ramp(t, b + 0.4, E('629') + 0.4);
+              const show = r(a + 0.3, 0.6);
+              const go = r(a + 0.6, 0.5);
+              const fillR = 0.2 + 0.45 * ramp(t, a + 0.8, E('629') + 0.4);
+              const fillL = 0.7 - 0.4 * ramp(t, a + 0.8, E('629') + 0.4);
               return (
                 <>
                   <AbsoluteFill style={{opacity: show}}>
@@ -1000,9 +1000,9 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                     <Bottle t={t} x={300 + 0 * show} y={820 - 0 * show} s={1.35 - 0.25 * show} no={4} glow={0.6 + 0.4 * Math.sin(t * 3)} />
                   </Svg>
                   <Label o={r(a - 0.2, 0.4)} x={300} y={300 + 60 * show} text="ルール4" size={40} color={PINK} font={SANS} />
-                  <Tag x={1120} y={120} o={r(a + 0.5, 0.4) * (1 - show)} text="尽くすのを、やめなくていい" color={GREEN} size={44} mark="✓" />
-                  <Label o={show} x={1120} y={60} text={<>大事なのは、<span style={{color: C.crimsonHi}}>一方通行</span>を終わらせること</>} size={46} font={SERIFB} />
-                  <Tag x={1120} y={250} o={r(at('629', 0.5), 0.4)} text="一方通行" color={C.crimsonHi} size={34} strike={r(E('629') - 0.4, 0.4)} />
+                  <Tag x={1050} y={130} o={r(a + 0.5, 0.4) * (1 - r(b - 0.3, 0.4))} text="尽くすのを、やめなくていい" color={GREEN} size={44} mark="✓" />
+                  <Label o={r(b - 0.3, 0.5)} x={1050} y={110} text={<>大事なのは、<span style={{color: C.crimsonHi}}>一方通行</span>を終わらせること</>} size={46} font={SERIFB} />
+                  <Tag x={1050} y={230} o={r(at('629', 0.5), 0.4)} text="一方通行" color={C.crimsonHi} size={34} strike={r(E('629') - 0.4, 0.4)} />
                 </>
               );
             })()}
@@ -1034,10 +1034,10 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                   <AbsoluteFill style={{transform: `translateY(${-40 * eq}px) scale(${1 - 0.12 * eq})`, transformOrigin: '50% 60%'}}>
                     <FlowFlasks t={t} lx={700} rx={1220} y={880} go={go} back={back} fillL={level} fillR={level} id="ffB" glow={both} />
                     {t < d && [0, 1].map(pair)}
-                    <Label o={both} x={960} y={160} text={<span style={{color: C.goldHi}}>往復</span>} size={56} />
+                    <Label o={both * (1 - eq)} x={960} y={230} text={<span style={{color: C.goldHi}}>往復</span>} size={56} />
                   </AbsoluteFill>
-                  <Tag x={560} y={60} o={r(d, 0.4) * (1 - eq)} text="尽くす男と受け取る女" color={GRAY} size={34} strike={r(d + 0.6, 0.4)} />
-                  <Tag x={1360} y={60} o={r(d + 1.0, 0.4) * (1 - eq)} text="一緒に時間を作る2人" color={C.goldHi} size={38} />
+                  <Tag x={560} y={120} o={r(d, 0.4) * (1 - eq)} text="尽くす男と受け取る女" color={GRAY} size={34} strike={r(d + 0.6, 0.4)} />
+                  <Tag x={1300} y={120} o={r(d + 1.0, 0.4) * (1 - eq)} text="一緒に時間を作る2人" color={C.goldHi} size={38} />
                   {/* 反応式 */}
                   <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', opacity: eq, transform: `translateY(${(1 - eq) * -20}px)`}}>
                     <span style={{display: 'inline-block', padding: '18px 48px', borderRadius: 10, border: `2px solid ${C.gold}`, background: 'rgba(8,10,20,0.85)', fontFamily: SERIF, fontSize: 60, color: C.ink, letterSpacing: 4, boxShadow: '0 0 40px rgba(217,179,106,0.25)'}}>
@@ -1058,6 +1058,7 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <ellipse cx={960} cy={780} rx={560} ry={80} fill="#2a2030" />
+                    <g transform={`translate(960,${700 + Math.sin(t * 1.2) * 3})`}><Ico k="wine" c={C.crimsonHi} s={0.9} t={t} /></g>
                     <Fig t={t} x={560} y={920} s={1.6} color={MAN} lean={0.2 * talk} />
                     <Fig t={t} x={1380} y={920} s={1.6} color={WOMAN} female dir={-1} ph={1} talk={talk} />
                     {talk > 0 && Array.from({length: 5}, (_, i) => {
@@ -1067,8 +1068,8 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Tag x={960} y={60} o={r(a + 0.2, 0.4) * (1 - r(b - 0.2, 0.3))} text="もう1つ、大きな変化" color={C.goldHi} size={40} />
                   <Label o={r(b, 0.4) * (1 - r(c - 0.3, 0.3))} x={960} y={110} text={<>彼女が、<span style={{color: PINK}}>自分の話</span>をし始める</>} size={52} font={SERIFB} />
-                  <Bubble o={r(c, 0.35)} x={1020} y={150 - 110 * r(d, 0.4)} size={40} color={PINK} tail="r" dim={0.3 * r(d, 0.4)} text="「このワイン、実は昔旅行先で飲んで好きになって」" />
-                  <Bubble o={r(d, 0.35)} x={1180} y={270} size={42} color={AMBER} tail="r" text="「このお店、友達とよく行っててね」" />
+                  <Bubble o={r(c, 0.35)} x={900} y={170 - 70 * r(d, 0.4)} size={40} color={PINK} tail="r" dim={0.3 * r(d, 0.4)} text="「このワイン、実は昔旅行先で飲んで好きになって」" />
+                  <Bubble o={r(d, 0.35)} x={1050} y={260} size={42} color={AMBER} tail="r" text="「このお店、友達とよく行っててね」" />
                 </>
               );
             })()}
@@ -1105,8 +1106,8 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                       return <g key={i} transform={`translate(${1400 + (i - 3) * 60 + Math.sin(t + i) * 20},${520 - ph * 380})`} opacity={Math.sin(ph * Math.PI) * open}><Ico k="talk" c={[PINK, C.goldHi, AMBER, GREEN][i % 4]} s={0.5} /></g>;
                     })}
                   </Svg>
-                  <Label o={r(a - 0.2, 0.4)} x={520} y={80} text="尽くす男の前" size={48} color={GRAY} />
-                  <Label o={r(b - 0.2, 0.4)} x={1400} y={80} text="頼る男の前" size={48} color={AMBER} />
+                  <Label o={r(a - 0.2, 0.4)} x={520} y={120} text="尽くす男の前" size={48} color={GRAY} />
+                  <Label o={r(a + 1.0, 0.4)} x={1400} y={120} text="頼る男の前" size={48} color={AMBER} />
                   {[0, 1, 2].map((i) => (
                     <Bubble key={i} o={r(a + 0.4 + i * 0.5, 0.3)} x={560 + (i - 1) * 140} y={190 + i * 70} size={30} color={GRAY} tail="none" text="ありがとう" />
                   ))}
@@ -1401,8 +1402,8 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
 
           {/* ルールの進み具合（右上）：4本の小瓶のうち今のルールが光る */}
           {progO > 0 && (
-            <div style={{position: 'absolute', right: 56, top: 40, opacity: progO * 0.95, display: 'flex', alignItems: 'center', gap: 18, padding: '12px 24px', borderRadius: 12, background: 'rgba(8,10,20,0.6)', border: '1.5px solid rgba(217,179,106,0.45)'}}>
-              <svg width={170} height={64} viewBox="0 0 170 64">
+            <div style={{position: 'absolute', right: 28, top: 18, opacity: progO * 0.95, display: 'flex', alignItems: 'center', gap: 12, padding: '6px 16px', borderRadius: 12, background: 'rgba(8,10,20,0.6)', border: '1.5px solid rgba(217,179,106,0.45)'}}>
+              <svg width={112} height={42} viewBox="0 0 170 64">
                 {[0, 1, 2, 3].map((i) => {
                   const on = i + 1 <= ruleNo, cur = i + 1 === ruleNo;
                   const col = BOTTLE_COL[i];
@@ -1413,8 +1414,8 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
                   );
                 })}
               </svg>
-              <span style={{fontFamily: SANS, fontSize: 30, color: C.ink, letterSpacing: 2}}>
-                ルール <span style={{color: BOTTLE_COL[ruleNo - 1], fontSize: 38}}>{ruleNo}</span>
+              <span style={{fontFamily: SANS, fontSize: 22, color: C.ink, letterSpacing: 2}}>
+                ルール <span style={{color: BOTTLE_COL[ruleNo - 1], fontSize: 28}}>{ruleNo}</span>
                 <span style={{color: C.dim}}> / 4</span>
               </span>
             </div>
