@@ -28,10 +28,10 @@ const PhotoFrame: React.FC<{t: number; x: number; y: number; w: number; h: numbe
       </div>
     );
 /** 2つの写真の切り替え（a→b を p で） */
-const PhotoMix: React.FC<{t: number; w: number; h: number; a: Mood; b: Mood; p: number; ph?: number}> = ({t, w, h, a, b, p, ph = 0}) => (
-  <div style={{position: 'absolute', inset: 0, width: w, height: h}}>
-    <ProfilePhoto t={t} w={w} h={h} mood={a} ph={ph} />
-    <div style={{position: 'absolute', inset: 0, opacity: p}}><ProfilePhoto t={t} w={w} h={h} mood={b} ph={ph} /></div>
+const PhotoMix: React.FC<{t: number; w: number; h: number; p: number; ph?: number}> = ({t, w, h, p, ph = 0}) => (
+  <div style={{position: 'absolute', inset: 0, width: w, height: h, filter: `saturate(${0.2 + 0.8 * p})`}}>
+    <ProfilePhoto t={t} w={w} h={h} mood="ok" ph={ph} />
+    <div style={{position: 'absolute', inset: 0, opacity: 0.9 * (1 - p), background: 'linear-gradient(160deg,#1a1a22 0%,#0b0b10 100%)'}} />
   </div>
 );
 /** 全身の写真（2枚目）：明るい屋外に全身の人影。ジャケットの襟 */
@@ -358,10 +358,10 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                     <div style={{position: 'absolute', left: 520 - 230, width: 460, top: 740, textAlign: 'center', fontFamily: SERIFB, fontSize: 54, color: C.ink, letterSpacing: 4}}>{m.name}</div>
                   </div>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <Bust t={t} x={1500} y={780} s={1.9} color={WOMAN} female ph={1.2} />
-                    <path d={`M1340,560 Q1080,520 ${800 + Math.sin(t * 3) * 6},430`} fill="none" stroke={WOMAN} strokeWidth={4} strokeDasharray="10 12" strokeDashoffset={-t * 40} opacity={0.6} />
+                    <Bust t={t} x={1500} y={700} s={1.9} color={WOMAN} female ph={1.2} />
+                    <path d={`M1340,520 Q1080,480 ${800 + Math.sin(t * 3) * 6},400`} fill="none" stroke={WOMAN} strokeWidth={4} strokeDasharray="10 12" strokeDashoffset={-t * 40} opacity={0.6} />
                   </svg>
-                  <Say x={1240} y={150} p={sw} lines={m.look} size={50} think />
+                  <Say x={1400} y={250} p={sw} lines={m.look} size={50} think />
                 </>
               );
             })()}
@@ -407,7 +407,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                   <BigPhone x={520} y={470} glow={n / 4}>
                     <AppBar />
                     <div style={{position: 'absolute', left: 24, top: 96, width: 342, height: 560, borderRadius: 22, overflow: 'hidden'}}>
-                      <PhotoMix t={t} w={342} h={560} a="dark" b="ok" p={n / 4} />
+                      <PhotoMix t={t} w={342} h={560} p={n / 4} />
                       {n >= 3.9 && Array.from({length: 6}, (_, i) => <div key={i} style={{position: 'absolute', left: 40 + i * 50, top: 60 + ((i * 70 + t * 40) % 300), width: 8, height: 8, borderRadius: 4, background: '#fff', opacity: 0.7, boxShadow: '0 0 12px #fff'}} />)}
                     </div>
                     <div style={{position: 'absolute', left: 0, right: 0, top: 690, textAlign: 'center', fontFamily: SANS, fontSize: 26, color: n >= 3.9 ? OK : C.dim, letterSpacing: 3}}>{n >= 3.9 ? '勝てる1枚' : '1枚目'}</div>
@@ -484,7 +484,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                     <div style={{position: 'absolute', left: 24, top: 96, width: 342, height: 560, borderRadius: 22, overflow: 'hidden'}}><ProfilePhoto t={t} w={342} h={560} mood="ok" /></div>
                     <div style={{position: 'absolute', left: 0, right: 0, top: 690, textAlign: 'center', fontFamily: SANS, fontSize: 26, color: OK, letterSpacing: 3}}>画面の中で、先に</div>
                   </BigPhone>
-                  <Tag x={1440} y={20} o={P('518', 1.4)} text="写真しかない" color={APP} size={44} w={460} />
+                  <Tag x={1000} y={560} o={P('518', 1.4)} text="写真しかない" color={APP} size={44} w={400} />
                 </>
               );
             })()}
@@ -513,7 +513,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={W('520', '520', 0.3, 0.3)} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -20]}>
             {(() => {
               const a1 = P('520', 0.1, 0.6), a2 = P('520', 1.9, 0.6), tilt = ramp(t, S('520') + 2.3, S('520') + 3.0);
-              const ang = -16 * out3(tilt);
+              const ang = 16 * out3(tilt);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -550,10 +550,10 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                     <AppBar />
                     <ProfileCard t={t} mood="ok" name="Kさん" age="44歳" lines={['1枚目']} />
                   </BigPhone>
-                  <Tag x={760} y={-10} o={P('521', 0.4)} text="ただの顔確認ではない" color={C.gold} size={40} w={560} />
+                  <Tag x={1430} y={600} o={P('521', 0.4) * (1 - P('522', 0.6))} text="ただの顔確認ではない" color={C.gold} size={40} w={560} />
                   <div style={{position: 'absolute', left: lx - 140, top: ly, transform: `rotate(${-12 + 40 * bounce + Math.sin(t * 3) * 4}deg)`, opacity: P('521', 0.8) * (1 - bounce * 0.8),
                     padding: '14px 30px', borderRadius: 10, background: '#e9dcc0', color: '#5a3a20', fontFamily: SERIFB, fontSize: 52, letterSpacing: 6, boxShadow: '0 10px 30px rgba(0,0,0,0.5)', whiteSpace: 'nowrap'}}>おじさん</div>
-                  <Tag x={1450} y={640} o={P('522', 1.0)} text="一人の男として見てもらう" color={APP} size={42} w={640} />
+                  <Tag x={1430} y={600} o={P('522', 1.0)} text="一人の男として見てもらう" color={APP} size={42} w={640} />
                 </>
               );
             })()}
@@ -619,14 +619,14 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                     <g transform={`translate(${1060 + 360 * out3(out)},${0})`}>
                       <Bust t={t} x={0} y={640} s={2.4} color={C.ink} ph={0.6} />
                       <g transform="translate(0,640) scale(2.4)">
-                        <path d={mouth} fill="none" stroke="#1a1426" strokeWidth={3.2} strokeLinecap="round" transform="translate(0,-6)" />
+                        <path d={mouth} fill="none" stroke="#1a1426" strokeWidth={3.2} strokeLinecap="round" transform="translate(0,12)" />
                       </g>
                     </g>
                     {out > 0.5 && Array.from({length: 6}, (_, i) => <Heart key={i} x={1420 + Math.cos(i) * 180} y={360 + Math.sin(i * 1.7) * 120} s={0.6} color={C.goldHi} o={(out - 0.5) * 2 * (0.6 + 0.4 * Math.sin(t * 4 + i))} />)}
                   </svg>
-                  <Tag x={420} y={620} o={no} text="爆笑はいらない" color={GRAY} size={40} w={420} />
+                  <Tag x={420} y={620} o={no * (1 - ramp(t, S('525') + 2.2, S('525') + 2.6))} text="爆笑はいらない" color={GRAY} size={40} w={420} />
                   <Tag x={1060} y={70} o={ramp(t, S('525') + 2.4, S('525') + 2.9)} text="軽く口角を上げるだけ" color={OK} size={46} w={600} />
-                  <Tag x={1060} y={800} o={P('526', 0.3) * (1 - out)} text="不機嫌なおじさん" color={NG} size={42} w={460} />
+                  <Tag x={560} y={470} o={P('526', 0.3) * (1 - out)} text="不機嫌なおじさん" color={NG} size={42} w={460} />
                 </>
               );
             })()}
@@ -670,7 +670,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
           {/* ===== 530〜531：女性は写真をめくりながら、デートの夜を思い描く → 写真の並びはデートの予告編 ===== */}
           <Shot t={t} w={[S('530') - 0.3, E('531') + 0.5]} enter="fade" exit="fade" cam={[1.0, 1.06, 0, -30]}>
             {(() => {
-              const film = P('530', 2.6, 1.0);
+              const film = P('530', 0.3, 0.9);
               const scroll = (t * 90) % 480;
               return (
                 <>
@@ -786,7 +786,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                     </g>
                     {crack > 0 && <path d="M450,130 L420,260 L480,330 L400,470 L460,630" fill="none" stroke="#fff" strokeWidth={6} strokeDasharray={600} strokeDashoffset={600 * (1 - crack)} style={{filter: 'drop-shadow(0 0 8px #fff)'}} />}
                   </svg>
-                  <Tag x={960} y={600 - 300} o={ok * (1 - P('607', 0, 0.4))} text="悪い趣味ではない" color={OK} size={48} w={520} />
+                  <Tag x={960} y={540} o={ok * (1 - P('607', 0, 0.4))} text="悪い趣味ではない" color={OK} size={48} w={520} />
                   <Tag x={450} y={680} o={P('607', 0.6)} text="写真で先制パンチ" color={OK} size={38} w={440} />
                   <Tag x={1360} y={360} o={P('607', 1.8)} text="趣味欄で「おじさん感」全開" color={NG} size={40} w={640} />
                   <Stamp x={1360} y={700} p={crack} text="台無し" color={NG} size={64} />
@@ -817,12 +817,12 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
               const rows = [
                 {k: 'ゴルフ', her: false},
                 {k: '釣り', her: false},
-                {k: '一緒に行ける店', her: true},
+                {k: '女性が登場できる趣味', her: true},
               ];
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <Fig t={t} x={360} y={780} s={2.0} color={WOMAN} female ph={0.8} />
+                    <Fig t={t} x={330} y={860} s={2.6} color={WOMAN} female ph={0.8} />
                   </svg>
                   <div style={{position: 'absolute', left: 560, top: 100, opacity: dream, transform: `scale(${0.8 + 0.2 * out3(dream)})`, transformOrigin: '0% 100%'}}>
                     <div style={{width: 560, height: 300, borderRadius: 150, border: '3px dashed rgba(255,245,230,0.7)', background: 'rgba(26,32,58,0.85)', overflow: 'hidden', position: 'relative'}}>
@@ -902,17 +902,17 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                       <rect x={520} y={110} width={220} height={120} fill="#f3ece0" />
                       <path d="M500,110 L760,110 L730,70 L530,70 Z" fill={C.crimson} />
                       <text x={630} y={180} textAnchor="middle" fontFamily={SANS} fontSize={30} fill="#3a2a18">CAFE</text>
-                      <g transform={`translate(${160 + ((t - S('614')) * 60) % 300},440)`}><CarIcon c="#f3ece0" /></g>
+                      <g transform={`translate(${160 + ((t - S('614')) * 60) % 300},380)`}><CarIcon c="#f3ece0" /></g>
                     </svg>
-                    <div style={{position: 'absolute', left: 0, right: 0, bottom: 20, textAlign: 'center', fontFamily: SERIFB, fontSize: 40, color: '#14203a'}}>海沿いのカフェまで、車で</div>
+                    <div style={{position: 'absolute', left: 0, right: 0, bottom: 20, textAlign: 'center', fontFamily: SERIFB, fontSize: 40, color: '#fff'}}>海沿いのカフェまで、車で</div>
                   </div>
                   {/* 女性の人影と想像の吹き出し */}
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <g opacity={her}><Fig t={t} x={1460} y={900} s={2.0} color={WOMAN} female ph={1.1} /></g>
-                    {her > 0.5 && Array.from({length: 5}, (_, i) => <Heart key={i} x={1380 + i * 40} y={480 - ((t * 60 + i * 30) % 140)} s={0.5} o={her * (1 - ((t * 60 + i * 30) % 140) / 140)} />)}
+                    <g opacity={her}><Fig t={t} x={1580} y={900} s={2.5} color={WOMAN} female ph={1.1} /></g>
+                    {her > 0.5 && Array.from({length: 5}, (_, i) => <Heart key={i} x={1500 + i * 40} y={430 - ((t * 60 + i * 30) % 140)} s={0.5} o={her * (1 - ((t * 60 + i * 30) % 140) / 140)} />)}
                   </svg>
-                  <Say x={1460} y={170} p={her} lines={['私も一緒に行きたい']} size={52} think gold />
-                  <Tag x={1460} y={760 - 400 + 300} o={ramp(t, S('616') + 3.4, S('616') + 3.9)} text="反応は天と地ほど変わる" color={APP} size={38} w={520} />
+                  <Say x={1500} y={140} p={her} lines={['私も一緒に行きたい']} size={52} think gold />
+                  <Tag x={1110} y={760} o={ramp(t, S('616') + 3.4, S('616') + 3.9)} text="反応は天と地ほど変わる" color={APP} size={38} w={520} />
                 </>
               );
             })()}
@@ -943,7 +943,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                     })}
                   </div>
                   <Stamp x={1380} y={700} p={ramp(t, S('619') + 1.3, S('619') + 1.7)} text="重いおじさん" color={NG} size={66} rot={-10} />
-                  <Stamp x={700} y={60} p={out} text="一発アウト" color={C.crimsonHi} size={72} rot={-4} />
+                  <Stamp x={760} y={850} p={out} text="一発アウト" color={C.crimsonHi} size={72} rot={-4} />
                 </>
               );
             })()}
@@ -963,7 +963,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                       <text x={0} y={50} textAnchor="middle" fontFamily={SERIF} fontSize={60} fill={C.goldHi}>総括</text>
                       <line x1={-230} y1={-280} x2={230} y2={280} stroke={NG} strokeWidth={16 * x} strokeLinecap="round" />
                     </g>
-                    <Fig t={t} x={1360} y={820} s={2.0} color={WOMAN} female dir={-1} ph={0.5} />
+                    <Fig t={t} x={1360} y={900} s={2.7} color={WOMAN} female dir={-1} ph={0.5} />
                   </svg>
                   <Tag x={1360} y={140} o={P('620', 0.4)} text="初対面の女性が知りたいのは" color={APP} size={40} w={620} />
                 </>
@@ -992,7 +992,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                       return (
                         <div key={i} style={{position: 'absolute', top: 60 + rank * 120, left: 0, width: 640, height: 96, borderRadius: 14, display: 'flex', alignItems: 'center', gap: 24, padding: '0 26px', boxSizing: 'border-box', opacity: p,
                           border: `2px solid ${o.c}`, background: i < 2 ? 'rgba(255,217,138,0.1)' : 'rgba(255,255,255,0.04)', transform: `translateX(${(1 - p) * -60}px)`}}>
-                          <span style={{fontFamily: SERIF, fontSize: 52, color: o.c}}>{rank + 1}</span>
+                          <span style={{fontFamily: SANS, fontSize: 34, color: i < 2 ? '#1a1426' : C.dim, background: i < 2 ? o.c : 'transparent', border: `2px solid ${o.c}`, borderRadius: 8, padding: '2px 12px'}}>{i < 2 ? '先' : '後'}</span>
                           <span style={{fontFamily: SERIFB, fontSize: 46, color: i < 2 ? '#fff' : C.dim, whiteSpace: 'nowrap'}}>{o.k}</span>
                         </div>
                       );
@@ -1019,7 +1019,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                       </g>
                     </g>
                   </svg>
-                  <Tag x={960} y={850 - 20} o={ramp(t, S('624') + 1.2, S('624') + 1.6)} text="比重は、圧倒的に重い" color={C.goldHi} size={42} w={560} />
+                  <Tag x={1420} y={680} o={ramp(t, S('624') + 1.2, S('624') + 1.6)} text="比重は、圧倒的に重い" color={C.goldHi} size={42} w={560} />
                 </>
               );
             })()}
@@ -1087,14 +1087,14 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                 <svg width={1920} height={1080} style={{position: 'absolute'}}>
                   <path d="M960,840 L900,920 L1020,920 Z" fill={C.gold} />
                   <line x1={960} y1={840} x2={960} y2={400} stroke={C.gold} strokeWidth={10} />
-                  <g transform={`rotate(${-ang},960,400)`}>
+                  <g transform={`rotate(${ang},960,400)`}>
                     <line x1={460} y1={400} x2={1460} y2={400} stroke={C.goldHi} strokeWidth={12} strokeLinecap="round" />
-                    <g transform={`translate(460,400) rotate(${ang})`}>
+                    <g transform={`translate(460,400) rotate(${-ang})`}>
                       <line x1={0} y1={0} x2={0} y2={140} stroke={C.gold} strokeWidth={4} />
                       <rect x={-140} y={140} width={280} height={110} rx={14} fill="#1d243d" stroke={C.goldHi} strokeWidth={4} opacity={back} />
                       <text x={0} y={210} textAnchor="middle" fontFamily={SERIFB} fontSize={46} fill={C.goldHi} opacity={back}>年収</text>
                     </g>
-                    <g transform={`translate(1460,400) rotate(${ang})`}>
+                    <g transform={`translate(1460,400) rotate(${-ang})`}>
                       <line x1={0} y1={0} x2={0} y2={140} stroke={C.gold} strokeWidth={4} />
                       <rect x={-140} y={140} width={280} height={110} rx={14} fill="#3a1820" stroke={NG} strokeWidth={4} />
                       <text x={0} y={210} textAnchor="middle" fontFamily={SERIFB} fontSize={46} fill={NG}>年齢</text>
@@ -1116,14 +1116,14 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <Fig t={t} x={600} y={860} s={2.1} color={MAN} lean={0.3} ph={0.2} reach={0.5 + 0.3 * Math.sin(t * 8)} />
-                    <Fig t={t} x={1340 + 200 * back} y={860} s={2.0} color={WOMAN} female dir={-1} lean={-0.4 * back} ph={1.4} walk={back > 0 && back < 1 ? 1 : 0} />
+                    <Fig t={t} x={560} y={900} s={2.6} color={MAN} lean={0.3} ph={0.2} reach={0.5 + 0.3 * Math.sin(t * 8)} />
+                    <Fig t={t} x={1380 + 200 * back} y={900} s={2.5} color={WOMAN} female dir={-1} lean={-0.4 * back} ph={1.4} walk={back > 0 && back < 1 ? 1 : 0} />
                   </svg>
                   <Tag x={960} y={40} o={P('628', 0.2) * (1 - talk(0))} text="絶対に、自慢にしない" color={NG} size={50} w={640} />
                   {['僕の年収はね…', '役職はね…', 'それでね…'].map((s, k) => (
                     <div key={k} style={{position: 'absolute', left: 640 + k * 70, top: 120 + k * 110, opacity: talk(k), transform: `scale(${0.8 + 0.2 * talk(k)})`, padding: '14px 28px', borderRadius: 26, background: '#e9dcc0', color: '#2a2016', fontFamily: SANS, fontSize: 40, whiteSpace: 'nowrap', boxShadow: '0 8px 22px rgba(0,0,0,0.4)'}}>{s}</div>
                   ))}
-                  <Stamp x={1280} y={560} p={label} text="痛いおじさん" color={NG} size={62} rot={-8} />
+                  <Stamp x={1400} y={230} p={label} text="痛いおじさん" color={NG} size={62} rot={-8} />
                 </>
               );
             })()}
@@ -1138,7 +1138,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                   <BigPhone x={760} y={470} glow={0.3 + 0.5 * glow}>
                     <AppBar title="プロフィール" />
                     <div style={{position: 'absolute', left: 24, top: 96, width: 342, height: 300, borderRadius: 18, overflow: 'hidden'}}><ProfilePhoto t={t} w={342} h={300} mood="ok" /></div>
-                    <Field label="趣味" top={420} h={90}>和食とワインの店、海沿いのカフェ</Field>
+                    <Field label="趣味" top={420} h={90}>和食とワインの店</Field>
                     <Field label="年収" top={530} h={110} hi={glow} color={C.goldHi}>
                       <span style={{display: 'inline-block', width: 200 * fill, height: 30, borderRadius: 6, background: `linear-gradient(90deg, ${C.gold}, ${C.goldHi})`, opacity: 0.85, boxShadow: glow ? `0 0 ${20 * glow}px ${C.goldHi}` : undefined}} />
                     </Field>
