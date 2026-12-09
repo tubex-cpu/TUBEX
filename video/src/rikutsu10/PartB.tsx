@@ -1215,7 +1215,7 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Svg>
-                    <NGFolder x={960} y={560} s={1.4} fill={0.4 + 0.4 * suck} lid={lid} />
+                    <NGFolder x={960} y={560} s={1.9} fill={0.4 + 0.4 * suck} lid={lid} />
                     {coins > 0 && coins < 1 && [0, 1, 2, 3].map((i) => {
                       const k = cl(coins * 1.3 - i * 0.1);
                       const x = 1600 - 420 * Math.min(k * 2, 1) + 220 * Math.max(0, k * 2 - 1);
@@ -1253,46 +1253,55 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Label o={P('419', 0.1)} x={420} y={300} text="選んだ時点で負けが決まる場所" size={36} color={NG} font={SANS} />
                   <Label o={Q('419', 0.5)} x={1500} y={300} text="選んだ時点で逆転できる場所" size={36} color={C.goldHi} font={SANS} />
-                  <Label o={Q('420', 0.05) * (1 - go)} x={960} y={620} text="メッセージを磨く前に" size={40} color={C.dim} font={SANS} />
+                  <Label o={Q('420', 0.05) * (1 - go)} x={560} y={700} text="メッセージを磨く前に" size={40} color={C.dim} font={SANS} />
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== 421〜429：2つのアプリの戦い方（左：東カレデート／右：Tinder）。カメラが話す側に寄る ===== */}
-          <Shot t={t} w={win('421', '429', 0.3, 0.4)} enter="whipL" exit="fade" cam={[1.0, 1.0]}>
+          {/* ===== 421〜429：2つのアプリの戦い方（左：東カレデート／右：Tinder）。話している側が明るく浮き、反対側は沈む ===== */}
+          <Shot t={t} w={win('421', '429', 0.3, 0.4)} enter="whipL" exit="fade" cam={[1.0, 1.04, 0, 0, 0, -10]}>
             {(() => {
               const lf = ramp(t, S('422') - 0.3, S('422') + 0.3) - ramp(t, S('425') - 0.5, S('425') + 0.1);
               const rf = ramp(t, S('425') - 0.5, S('425') + 0.1) - ramp(t, S('429') - 0.3, S('429') + 0.4);
-              const z = 1 + 0.12 * (lf + rf), x = 300 * lf - 300 * rf;
               const glowAll = P('429', 0.1, 0.6);
-              const swipe = (t - S('426')) % 1.6 / 1.6;
+              const swipe = ((t - S('426')) % 1.6) / 1.6;
               const inSwipe = t > S('426') && t < E('426') + 0.2;
+              const side = (on: number, off: number): React.CSSProperties => ({position: 'absolute', inset: 0, opacity: 1 - 0.55 * off, transform: `scale(${1 + 0.03 * on})`, transformOrigin: on > 0 ? undefined : '50% 50%'});
               return (
-                <div style={{position: 'absolute', inset: 0, transform: `translate(${x}px,0) scale(${z})`, transformOrigin: '50% 40%'}}>
-                  <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(255,214,150,${0.06 + 0.06 * lf}) 0%, transparent 50%, rgba(255,90,122,${0.06 + 0.08 * rf}) 100%)`}} />
+                <>
                   <Svg>
-                    <line x1={960} y1={40} x2={960} y2={920} stroke={C.gold} strokeWidth={3} opacity={0.6} />
-                    <Fig t={t} x={280} y={930} s={1.4} color={glowAll > 0 || P('424', 0.6) > 0 ? '#ffe2a8' : MAN} o={P('422', 0)} />
-                    <Fig t={t} x={640} y={930} s={1.4} color={WOMAN} female dir={-1} ph={2} o={P('423', 0)} lean={0.12} />
-                    {P('423', 0.5) > 0 && <Heart x={460} y={700 + Math.sin(t * 3) * 6} s={0.8} o={P('423', 0.5)} />}
+                    <ellipse cx={480} cy={520} rx={440} ry={420} fill={C.goldHi} opacity={0.08 * lf + 0.04} style={{filter: 'blur(60px)'}} />
+                    <ellipse cx={1440} cy={520} rx={440} ry={420} fill={APP} opacity={0.1 * rf + 0.04} style={{filter: 'blur(60px)'}} />
+                    <line x1={960} y1={60} x2={960} y2={920} stroke={C.gold} strokeWidth={3} opacity={0.6} />
                   </Svg>
-                  <AppTile x={480} y={60} name="東カレデート" w={420} h={90} size={40} glow={0.3 + 0.5 * Math.max(lf, glowAll)} o={P('421', 0)} />
-                  <AppTile x={1440} y={60} name="Tinder" w={420} h={90} size={44} glow={0.3 + 0.5 * Math.max(rf, glowAll)} o={P('421', 0.3)} />
-                  <Tag x={480} y={140} o={P('422', 0.2)} text="年齢を隠さない" size={40} w={800} color={C.goldHi} />
-                  <Tag x={480} y={225} o={P('423', 0.3)} text="求めるのは「同年代のガキにはない余裕」" size={30} w={800} />
-                  <Tag x={480} y={315} o={Q('424', 0.05)} text="無理に若作りした写真" size={32} w={800} color={GRAY} strike={Q('424', 0.2, 0.3)} />
-                  <Tag x={480} y={395} o={Q('424', 0.15)} text="チャラい自己紹介" size={32} w={800} color={GRAY} strike={Q('424', 0.32, 0.3)} />
-                  <Tag x={480} y={480} o={Q('424', 0.55)} text="年相応の上質な大人として堂々と" size={36} w={800} color={C.key} />
-                  <BigPhone x={1440} y={500} s={0.62} glow={0.3 + 0.6 * rf}>
-                    <AppBar title="Tinder" />
-                    <ProfileCard t={t} name="Kさん" mood="ok" lines={['プロフィール文…', '…']} hideAge swipe={inSwipe ? Math.sin(swipe * Math.PI * 2) * 0.12 : 0} ph={5} />
-                    <div style={{position: 'absolute', left: 24, top: 96, width: 342, height: 400, borderRadius: 26, border: `${4 + 3 * P('425', 0.2)}px solid ${C.goldHi}`, opacity: P('425', 0.2), boxShadow: `0 0 ${30 + 30 * P('428', 0.5)}px ${C.goldHi}`}} />
-                    <div style={{position: 'absolute', left: 30, top: 108, padding: '4px 16px', borderRadius: 10, background: C.goldHi, color: '#2a1a08', fontFamily: SANS, fontSize: 26, opacity: P('425', 0.3)}}>1枚目</div>
-                  </BigPhone>
-                  <Tag x={1440} y={150} o={P('428', 0.1)} text="1枚目の写真に、全神経" size={36} w={700} color={C.key} />
-                  <Tag x={1440} y={850} o={P('427', 0.2)} text="プロフィール文は、おまけ" size={34} w={700} color={GRAY} />
-                </div>
+                  {/* 左：東カレデート */}
+                  <div style={{...side(lf, rf), transformOrigin: '25% 50%'}}>
+                    <Svg>
+                      <Fig t={t} x={280} y={930} s={1.4} color={glowAll > 0 || P('424', 0.6) > 0 ? '#ffe2a8' : MAN} o={P('422', 0)} />
+                      <Fig t={t} x={640} y={930} s={1.4} color={WOMAN} female dir={-1} ph={2} o={P('423', 0)} lean={0.12} />
+                      {P('423', 0.5) > 0 && <Heart x={460} y={700 + Math.sin(t * 3) * 6} s={0.8} o={P('423', 0.5)} />}
+                    </Svg>
+                    <AppTile x={480} y={100} name="東カレデート" w={420} h={84} size={40} glow={0.3 + 0.5 * Math.max(lf, glowAll)} o={P('421', 0)} />
+                    <Tag x={480} y={170} o={P('422', 0.2)} text="年齢を隠さない" size={40} w={800} color={C.goldHi} />
+                    <Tag x={480} y={255} o={P('423', 0.3)} text="求めるのは「同年代のガキにはない余裕」" size={30} w={800} />
+                    <Tag x={480} y={335} o={Q('424', 0.05)} text="無理に若作りした写真" size={32} w={800} color={GRAY} strike={Q('424', 0.2, 0.3)} />
+                    <Tag x={480} y={410} o={Q('424', 0.15)} text="チャラい自己紹介" size={32} w={800} color={GRAY} strike={Q('424', 0.32, 0.3)} />
+                    <Tag x={480} y={490} o={Q('424', 0.55)} text="年相応の上質な大人として堂々と" size={36} w={800} color={C.key} />
+                  </div>
+                  {/* 右：Tinder */}
+                  <div style={{...side(rf, lf), transformOrigin: '75% 50%'}}>
+                    <AppTile x={1440} y={100} name="Tinder" w={420} h={84} size={44} glow={0.3 + 0.5 * Math.max(rf, glowAll)} o={P('421', 0.3)} />
+                    <BigPhone x={1440} y={540} s={0.62} glow={0.3 + 0.6 * rf}>
+                      <AppBar title="Tinder" />
+                      <ProfileCard t={t} name="Kさん" mood="ok" lines={['プロフィール文…', '…']} hideAge swipe={inSwipe ? Math.sin(swipe * Math.PI * 2) * 0.12 : 0} ph={5} />
+                      <div style={{position: 'absolute', left: 24, top: 96, width: 342, height: 400, borderRadius: 26, border: `${4 + 3 * P('425', 0.2)}px solid ${C.goldHi}`, opacity: P('425', 0.2), boxShadow: `0 0 ${30 + 30 * P('428', 0.5)}px ${C.goldHi}`}} />
+                      <div style={{position: 'absolute', left: 30, top: 108, padding: '4px 16px', borderRadius: 10, background: C.goldHi, color: '#2a1a08', fontFamily: SANS, fontSize: 26, opacity: P('425', 0.3)}}>1枚目</div>
+                    </BigPhone>
+                    <Tag x={1440} y={170} o={P('428', 0.1)} text="1枚目の写真に、全神経" size={36} w={700} color={C.key} />
+                    <Tag x={1440} y={860} o={P('427', 0.2)} text="プロフィール文は、おまけ" size={34} w={700} color={GRAY} />
+                  </div>
+                </>
               );
             })()}
           </Shot>
