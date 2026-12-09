@@ -33,6 +33,14 @@ import {Rikutsu7B, Body7BProps} from './rikutsu7/PartB';
 import rikutsu7B from '../../episodes/rikutsu-007-vague-interest/video/partB_timeline.json';
 import {Rikutsu7C, Body7CProps} from './rikutsu7/PartC';
 import rikutsu7C from '../../episodes/rikutsu-007-vague-interest/video/partC_timeline.json';
+import {Rikutsu10A, Body10AProps} from './rikutsu10/PartA';
+import rikutsu10A from '../../episodes/rikutsu-010-app-long-message/video/partA_timeline.json';
+import {Rikutsu10B, Body10BProps} from './rikutsu10/PartB';
+import rikutsu10B from '../../episodes/rikutsu-010-app-long-message/video/partB_timeline.json';
+import {Rikutsu10C, Body10CProps} from './rikutsu10/PartC';
+import rikutsu10C from '../../episodes/rikutsu-010-app-long-message/video/partC_timeline.json';
+import {Rikutsu10D, Body10DProps} from './rikutsu10/PartD';
+import rikutsu10D from '../../episodes/rikutsu-010-app-long-message/video/partD_timeline.json';
 import {Rikutsu8A, Body8AProps} from './rikutsu8/PartA';
 import rikutsu8A from '../../episodes/rikutsu-008-favor-asking/video/partA_timeline.json';
 import {Rikutsu8B, Body8BProps} from './rikutsu8/PartB';
@@ -211,6 +219,46 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       durationInFrames={Math.ceil((rikutsu7C as Body7CProps).duration * 30)}
       defaultProps={rikutsu7C as Body7CProps}
+    />
+    {/* 恋と欲の化学 rikutsu-010 パートA（冒頭・タイトル・通説の否定・第1〜2章）。社長 2026-12-09「この台本で動画制作して」（台本 v1.3） */}
+    <Composition
+      id="Rikutsu10A"
+      component={Rikutsu10A}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu10A as Body10AProps).duration * 30)}
+      defaultProps={rikutsu10A as Body10AProps}
+    />
+    {/* 恋と欲の化学 rikutsu-010 パートB（第3〜4章）。社長 2026-12-09「この台本で動画制作して」（台本 v1.3） */}
+    <Composition
+      id="Rikutsu10B"
+      component={Rikutsu10B}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu10B as Body10BProps).duration * 30)}
+      defaultProps={rikutsu10B as Body10BProps}
+    />
+    {/* 恋と欲の化学 rikutsu-010 パートC（第5〜6章）。社長 2026-12-09「この台本で動画制作して」（台本 v1.3） */}
+    <Composition
+      id="Rikutsu10C"
+      component={Rikutsu10C}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu10C as Body10CProps).duration * 30)}
+      defaultProps={rikutsu10C as Body10CProps}
+    />
+    {/* 恋と欲の化学 rikutsu-010 パートD（第7章・結び・エンドカード）。社長 2026-12-09「この台本で動画制作して」（台本 v1.3） */}
+    <Composition
+      id="Rikutsu10D"
+      component={Rikutsu10D}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu10D as Body10DProps).duration * 30)}
+      defaultProps={rikutsu10D as Body10DProps}
     />
     {/* 恋と欲の化学 rikutsu-008 パートA（冒頭・タイトル・通説の否定・第1章）。社長 2026-12-08「台本OK、動画制作に進んで」（台本 v2.3） */}
     <Composition
