@@ -24,7 +24,7 @@
 | rikutsu-009-line-before-date2 | 恋と欲の化学（`channels/new-romance/`） | 初デートのあと、LINEで仲良くなろうとする男が2回目に進めない理由（候補5） | ゲートA 決定（2026-12-06）。07・08 の後 |
 | rikutsu-010-app-long-message | 恋と欲の化学（`channels/new-romance/`） | 40代が勝てるアプリは2つだけ（旧：マッチングアプリで長文を送る男に、返信が来ない理由） | 台本 v1（2026-12-09）。社長の確認待ち |
 | rikutsu-011-sex-appeal | 恋と欲の化学（`channels/new-romance/`） | 色気の正体（顔ではなく、体の開き方と声） | 台本 v1（2026-12-09）。社長の確認待ち |
-| rikutsu-012-conversation | 恋と欲の化学（`channels/new-romance/`） | 女が沼る男の会話 | 企画書作成（2026-12-09）。005 と研究・答えが重なるため社長の判断待ち |
+| rikutsu-012-conversation | 恋と欲の化学（`channels/new-romance/`） | 女が沼る男の会話 | 台本 v1（2026-12-09）。社長の確認待ち |
 | rikutsu-013-younger-women | 恋と欲の化学（`channels/new-romance/`） | 年下女性が年上の男に惹かれる理由 | 企画書作成（2026-12-09）。010 と研究が重なる点と経験則の回答待ち |
 | rikutsu-014-composure | 恋と欲の化学（`channels/new-romance/`） | 余裕のある男 | 企画書作成（2026-12-09）。ゲートA・経験則（余裕の源）の回答待ち |
 | shoku-karakuri-week1 | 新規チャンネル「食のからくり帳」（`channels/shoku-karakuri/`） | 初週の企画。案は `channels/shoku-karakuri/week1_plan.md` | **制作中止**（2026-11-13 社長）。新規着手しない。既存の成果物・PR は記録として残す |
