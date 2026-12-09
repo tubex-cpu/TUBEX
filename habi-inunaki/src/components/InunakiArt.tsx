@@ -434,7 +434,7 @@ export const HouseCount: React.FC<{readonly groups: ReadonlyArray<{readonly n: n
 		<Frame bg="ink" push={0.04}>
 			<Dust t={t} n={24} />
 			{title ? (
-				<Txt x={960} y={150} size={64} color={GOLD_SOFT} glow>
+				<Txt x={960} y={230} size={64} color={GOLD_SOFT} glow>
 					{title}
 				</Txt>
 			) : null}
