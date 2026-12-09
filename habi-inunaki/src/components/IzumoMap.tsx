@@ -13,6 +13,27 @@ type LL = readonly [number, number];
 
 // 地名（経度・緯度）
 export const P = {
+	// 犬鳴村・杉沢村判決
+	oldTunnel: [130.5473, 33.676],
+	inunakiPass: [130.5467, 33.6753],
+	inunakiDam: [130.566, 33.69],
+	gobekkan: [130.572, 33.684],
+	wakita: [130.588, 33.706],
+	inoShrine: [130.512, 33.672],
+	hisayama: [130.50006, 33.64669],
+	miyawaka: [130.66739, 33.72369],
+	fukuokaCity: [130.402, 33.59],
+	tagawa: [130.8061, 33.6389],
+	rikimaru: [130.64, 33.69],
+	aomoriAirport: [140.68861, 40.73333],
+	kosugi: [140.7584, 40.7335],
+	aomoriCity: [140.74, 40.822],
+	hirosaki: [140.46383, 40.60311],
+	shinwa: [140.40, 40.65],
+	mitsuke: [138.91275, 37.53158],
+	tsuyama: [134.00447, 35.06911],
+	inunakiJ: [130.55, 33.68],
+	izumisano: [135.3, 34.36],
 	// 諏訪大社判決
 	honmiya: [138.1197, 35.998],
 	maemiya: [138.1288, 35.9927],

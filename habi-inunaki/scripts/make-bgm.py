@@ -1,7 +1,7 @@
 """オリジナルBGM 3曲をシンセで生成する（著作権フリー）。
 動画の各パートより長い通し曲として作り、ループさせない（同じ小節をくり返さない）。
   python3 scripts/make-bgm.py
-出力: public/bgm/bgm1-ikaruga.mp3（前半）, bgm2-yumedono.mp3（中盤）, bgm3-tenjukoku.mp3（後半）
+出力: public/bgm/bgm1-touge.mp3（前半）, bgm2-zuido.mp3（中盤）, bgm3-kotei.mp3（後半）
 """
 import subprocess, wave
 from pathlib import Path
@@ -11,7 +11,7 @@ from scipy.signal import lfilter
 
 ROOT = Path(__file__).resolve().parent.parent
 SR = 44100
-rng = np.random.default_rng(622)
+rng = np.random.default_rng(1691)
 
 NOTE = {'C': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3, 'E': 4, 'F': 5, 'F#': 6, 'Gb': 6, 'G': 7, 'G#': 8, 'Ab': 8, 'A': 9, 'A#': 10, 'Bb': 10, 'B': 11}
 
@@ -178,9 +178,9 @@ def sections(bars, size):
 out = ROOT / 'public/bgm'
 out.mkdir(parents=True, exist_ok=True)
 
-# 1. 前半「斑鳩」：Eの都節音階。低い持続音、遠い大太鼓、琴の旋律
-tr = Track(48, 1010)
-miyako = ['C3', 'Db3', 'F3', 'G3', 'Ab3', 'C4', 'Db4', 'F4', 'G4', 'Ab4', 'C5']
+# 1. 前半「峠」：暗い短調の音階。低い持続音、遠い大太鼓、琴の旋律（約12分）
+tr = Track(44, 720)
+miyako = ['C3', 'Db3', 'Eb3', 'G3', 'Ab3', 'C4', 'Db4', 'Eb4', 'G4', 'Ab4', 'C5']
 keys = [0, 0, -2, 3, 0, -5, 0, 2, -2, 0, 5, 0]
 for si, (b0, n) in enumerate(sections(tr.bars, 8)):
     key = keys[si % len(keys)]
@@ -200,10 +200,10 @@ for si, (b0, n) in enumerate(sections(tr.bars, 8)):
                 if rng.random() < 0.55:
                     pos = int(np.clip(pos + rng.choice([-2, -1, 1, 2, 0]), 0, len(miyako) - 1))
                     tr.add(bar * 4 + k + rng.choice([0, 0.5]), koto(shift(miyako[pos], key), 3.0, 0.07, rng.uniform(-0.5, 0.5)))
-tr.render(out / 'bgm1-ikaruga.mp3', 0.45)
+tr.render(out / 'bgm1-touge.mp3', 0.5)
 
-# 2. 中盤「夢殿」：Aマイナー。刻むベース、大太鼓の連打、琴のトレモロで緊張感（約22分）
-tr = Track(60, 990)
+# 2. 中盤「隧道」：Aマイナー。刻むベース、大太鼓の連打、琴のトレモロで緊張感（約8分）
+tr = Track(64, 500)
 pool = [['A2', 'C3', 'E3'], ['F2', 'A2', 'C3'], ['E2', 'G#2', 'B2'], ['D2', 'F2', 'A2'], ['G2', 'B2', 'D3'], ['C3', 'E3', 'G3'], ['Bb2', 'D3', 'F3'], ['B2', 'D3', 'F3']]
 keys = [1, 1, -2, 3, 1, -4, 0, 2, 1, -1]
 for si, (b0, n) in enumerate(sections(tr.bars, 8)):
@@ -229,12 +229,12 @@ for si, (b0, n) in enumerate(sections(tr.bars, 8)):
                 if rng.random() < 0.75:
                     nn = ch[rng.integers(0, 3)]
                     tr.add(bar * 4 + k * 0.5, koto(shift(nn, key) * rng.choice([2, 4]), 0.9, 0.05, 0.4 if k % 2 else -0.4))
-tr.render(out / 'bgm2-yumedono.mp3', 0.3)
+tr.render(out / 'bgm2-zuido.mp3', 0.3)
 
-# 3. 後半「天寿国」：Cメジャー中心。温かいピアノと持続音（約25分）
-tr = Track(54, 1180)
-pool = [['C3', 'E3', 'G3'], ['B2', 'D3', 'G3'], ['A2', 'C3', 'E3'], ['F2', 'A2', 'C3'], ['D3', 'F3', 'A3'], ['G2', 'B2', 'D3'], ['E2', 'G2', 'B2'], ['F2', 'A2', 'D3']]
-scale = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5']
+# 3. 後半「湖底」：Dマイナー中心。冷たいピアノと持続音（約14分）
+tr = Track(52, 860)
+pool = [['D3', 'F3', 'A3'], ['C3', 'E3', 'G3'], ['Bb2', 'D3', 'F3'], ['A2', 'C#3', 'E3'], ['G2', 'Bb2', 'D3'], ['F2', 'A2', 'C3'], ['E2', 'G2', 'Bb2'], ['Bb2', 'D3', 'G3']]
+scale = ['D4', 'E4', 'F4', 'G4', 'A4', 'Bb4', 'C5', 'D5', 'E5', 'F5']
 keys = [-3, -3, 0, -5, 2, -3, -1, 0]
 for si, (b0, n) in enumerate(sections(tr.bars, 8)):
     key = keys[si % len(keys)]
@@ -253,4 +253,4 @@ for si, (b0, n) in enumerate(sections(tr.bars, 8)):
             for half in (0, 2):
                 pos = int(np.clip(pos + rng.choice([-2, -1, -1, 1, 1, 2, 0]), 0, len(scale) - 1))
                 tr.add(bar * 4 + half, piano(shift(scale[pos], key), 3.0, 0.09 if half == 0 else 0.08, 0.3))
-tr.render(out / 'bgm3-tenjukoku.mp3', 0.35)
+tr.render(out / 'bgm3-kotei.mp3', 0.4)
