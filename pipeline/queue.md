@@ -22,7 +22,7 @@
 | rikutsu-007-vague-interest | 恋と欲の化学（`channels/new-romance/`） | 好意をストレートに伝える男より、「少し曖昧な男」が女性の頭から離れなくなる理由 | ゲートA 決定（2026-12-06、社長・Gemini 判定）。最優先。社長「Aで進めて」（2026-12-06）：005 第3章を前提に、曖昧さが効く相手・逆効果の相手の見分け方を本題にする。企画書作成中 |
 | rikutsu-008-favor-asking | 恋と欲の化学（`channels/new-romance/`） | 気になる女性に「尽くす男」ほど、恋愛対象から外れる理由（小さな頼みごとをしない罠） | ゲートA 決定（2026-12-06、社長・Gemini 判定）。最優先。企画書（論文確認・競合・5段階の骨子・3組）作成中 |
 | rikutsu-009-line-before-date2 | 恋と欲の化学（`channels/new-romance/`） | 初デートのあと、LINEで仲良くなろうとする男が2回目に進めない理由（候補5） | ゲートA 決定（2026-12-06）。07・08 の後 |
-| rikutsu-010-app-long-message | 恋と欲の化学（`channels/new-romance/`） | 40代が勝てるアプリは2つだけ（旧：マッチングアプリで長文を送る男に、返信が来ない理由） | ゲートA 決定（2026-12-06）。2026-12-09 企画書 v3.2（`episodes/rikutsu-010-app-long-message/03_plan.md`）。②③のサムネ・タイトルは社長の確認待ち |
+| rikutsu-010-app-long-message | 恋と欲の化学（`channels/new-romance/`） | 40代が勝てるアプリは2つだけ（旧：マッチングアプリで長文を送る男に、返信が来ない理由） | 台本 v1（2026-12-09）。社長の確認待ち |
 | rikutsu-011-sex-appeal | 恋と欲の化学（`channels/new-romance/`） | 色気の正体（顔ではなく、体の開き方と声） | 企画書作成（2026-12-09）。ゲートA 待ち |
 | rikutsu-012-conversation | 恋と欲の化学（`channels/new-romance/`） | 女が沼る男の会話 | 企画書作成（2026-12-09）。005 と研究・答えが重なるため社長の判断待ち |
 | rikutsu-013-younger-women | 恋と欲の化学（`channels/new-romance/`） | 年下女性が年上の男に惹かれる理由 | 企画書作成（2026-12-09）。010 と研究が重なる点と経験則の回答待ち |
