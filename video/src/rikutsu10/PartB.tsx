@@ -652,8 +652,8 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
                     ))}
                     <rect x={2 * 180 + 560} y={170} width={120} height={720} rx={16} fill="none" stroke={C.key} strokeWidth={4} strokeDasharray="12 10" opacity={Q('328', 0.3) * (1 - mix)} />
                   </Svg>
-                  <Label o={P('328', 0.1) * (1 - mix)} x={960} y={60} text={<span>学期の初め：評価が<span style={{color: C.key}}>ピタッと揃う</span></span>} size={46} />
-                  <Label o={mix} x={960} y={60} text={<span>学期の終わり：評価が<span style={{color: C.key}}>バラバラ</span></span>} size={46} />
+                  <Label o={P('328', 0.1) * (1 - cl(mix * 2))} x={960} y={100} text={<span>学期の初め：評価が<span style={{color: C.key}}>ピタッと揃う</span></span>} size={46} />
+                  <Label o={cl(mix * 2 - 1)} x={960} y={100} text={<span>学期の終わり：評価が<span style={{color: C.key}}>バラバラ</span></span>} size={46} />
                   <Tag x={1660} y={140} o={Q('328', 0.6) * (1 - mix)} text="スペック表" size={36} w={300} color={C.key} />
                 </>
               );
@@ -948,7 +948,7 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
                     <g transform={`translate(1360,420) rotate(${-10 + Math.sin(t * 30) * 4 * whistle})`} opacity={P('344', 0.3)}>
                       <path d="M-150,-40 L40,-40 Q120,-40 120,40 Q120,120 40,120 Q-40,120 -40,40 L-150,40 Z" fill="#c9ced8" stroke="#fff" strokeWidth={4} />
                       <circle cx={40} cy={40} r={34} fill="#5a6070" />
-                      <path d="M-150,-40 L-170,-60 M-150,40 L-170,60" stroke="#fff" strokeWidth={4} />
+                      <circle cx={-172} cy={0} r={24} fill="none" stroke="#fff" strokeWidth={6} />
                     </g>
                     {whistle > 0 && [0, 1, 2].map((i) => <path key={i} d={`M${1520 + i * 40},${300 - i * 30} q${30},${-30} ${60},0`} fill="none" stroke={C.goldHi} strokeWidth={6} opacity={whistle * (0.5 + 0.5 * Math.sin(t * 20 + i))} />)}
                   </Svg>
@@ -976,7 +976,7 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
                     <Glove x={900 + 380 * out3(fly) - 60 * block} y={460} s={1.1} o={fly} rot={-4 + 10 * block} />
                     <rect x={1420} y={280} width={330} height={360} rx={24} fill={`rgba(255,90,30,${0.15 * block})`} stroke={C.key} strokeWidth={6} opacity={block} />
                   </Svg>
-                  <div style={{position: 'absolute', left: 1585, top: 350, transform: `translateX(-50%) scale(${1.6 - 0.6 * out3(block)})`, fontFamily: SERIF, fontSize: 150, color: C.key, opacity: block, textShadow: '0 0 40px rgba(255,90,30,0.8)', whiteSpace: 'nowrap'}}>44歳</div>
+                  <div style={{position: 'absolute', left: 1585, top: 380, transform: `translateX(-50%) scale(${1.6 - 0.6 * out3(block)})`, fontFamily: SERIF, fontSize: 110, color: C.key, opacity: block, textShadow: '0 0 40px rgba(255,90,30,0.8)', whiteSpace: 'nowrap'}}>44歳</div>
                   <Label o={block} x={1585} y={680} text="数字で正体を暴かれる" size={38} color={C.ink} />
                 </>
               );
@@ -1061,7 +1061,7 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
               const walk = Q('404', 0.3, 2.6);
               return (
                 <>
-                  <AppTile x={960} y={70} name="東カレデート" w={440} h={100} size={42} glow={0.5} />
+                  <AppTile x={960} y={110} name="東カレデート" w={440} h={90} size={42} glow={0.5} />
                   <Svg>
                     {/* 審査の門 */}
                     <g opacity={P('404', 0)}>
