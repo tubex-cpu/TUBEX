@@ -1044,7 +1044,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                     })}
                     <Fig t={t} x={1620} y={860} s={1.3} color={OLD} dir={-1} droop={0.4} o={P('202', 1.6, 0.5)} />
                   </svg>
-                  {icons.map(([s, at2], i) => <Tag key={s} x={420 + i * 400} y={180} o={ramp(t, at2 - 0.1, at2 + 0.3)} text={s} color={C.goldHi} size={42} w={400} />)}
+                  {icons.map(([s, at2], i) => <Tag key={s} x={380 + i * 480} y={180} o={ramp(t, at2 - 0.1, at2 + 0.3)} text={s} color={C.goldHi} size={42} w={400} />)}
                   <Tag x={820} y={400} o={P('202', 1.2, 0.4) * (1 - ramp(t, kw('203', '身内びいき', false) - 0.3, kw('203', '身内びいき', false)))} text="同じ側の人間" color={APP} size={44} w={420} />
                   <Stamp x={820} y={440} p={ramp(t, kw('203', '身内びいき', false), kw('203', '身内びいき', false) + 0.3)} text="身内びいき" color={APP} size={90} rot={-6} />
                 </>
@@ -1086,7 +1086,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                   </svg>
                   {grp.map(([s, id, x, off]) => <Tag key={s} x={x} y={260} o={P(id, off, 0.4) * (1 - fillQ * 0.6)} text={s} color={APP} size={40} w={440} />)}
                   <Tag x={960} y={100} o={P('204', 0.3, 0.4)} text="20代、30代の女性の毎日" color={C.goldHi} size={46} w={700} />
-                  <Tag x={1600} y={420} o={P('207', 1.6, 0.4)} text="入る隙間がない" color={NG} size={42} w={420} />
+                  <Tag x={1560} y={560} o={P('207', 1.6, 0.4)} text="入る隙間がない" color={NG} size={42} w={420} />
                 </>
               );
             })()}
@@ -1110,7 +1110,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                       </g>
                     ))}
                   </svg>
-                  <Tag x={960} y={60} o={P('208', 0.4, 0.4) * (1 - bars)} text="「普段誰と接しているか」が、脳の認識を変える" color={C.goldHi} size={40} w={1100} />
+                  <Tag x={900} y={120} o={P('208', 0.4, 0.4) * (1 - bars)} text="「普段誰と接しているか」が、脳の認識を変える" color={C.goldHi} size={40} w={1100} />
                   {/* 210：いま多く接している年代 */}
                   <div style={{position: 'absolute', left: 360, top: 300, width: 1200, opacity: bars}}>
                     <div style={{fontFamily: SANS, fontSize: 40, color: C.gold, letterSpacing: 8, textAlign: 'center', marginBottom: 50}}>いま、どの年代と多く接しているか</div>
@@ -1170,7 +1170,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
               const ask = P('218', 0.2, 0.4);
               return (
                 <>
-                  <Tag x={960} y={60} o={P('214', 0, 0.4)} text="さらに追い打ちをかける研究" color={C.gold} size={40} w={700} />
+                  <Tag x={900} y={120} o={P('214', 0, 0.4)} text="さらに追い打ちをかける研究" color={C.gold} size={40} w={700} />
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     {/* 中央に知らない顔、左右の箱へ振り分け */}
                     <g opacity={1 - sortQ}>
@@ -1250,13 +1250,13 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   {/* 222：ドミノの列 */}
-                  <div style={{opacity: row * (1 - exp) * (1 - P('225', 0, 0.3))}}>
+                  <div style={{opacity: row * (1 - P('223', 0, 0.5))}}>
                     {Array.from({length: 7}, (_, i) => <Domino key={i} x={300 + i * 220} y={760} w={120} h={260} lines={['']} fall={ramp(t, S('222') + 1.4 + i * 0.18, S('222') + 1.7 + i * 0.18)} hot={0.4} />)}
                     <Tag x={960} y={200} o={1} text="減点のドミノ倒し" color={NG} size={64} w={800} />
                   </div>
                   {/* 223〜224：会わずに文字の情報だけ増える → 好意が下がる */}
                   <div style={{opacity: exp}}>
-                    <Tag x={960} y={60} o={1} text="会わずに、文字の情報だけが増えると" color={C.gold} size={40} w={900} />
+                    <Tag x={900} y={120} o={1} text="会わずに、文字の情報だけが増えると" color={C.gold} size={40} w={900} />
                     <svg width={1920} height={1080} style={{position: 'absolute'}}>
                       {Array.from({length: 8}, (_, i) => {
                         const o = cl(pages * 8 - i);
@@ -1313,10 +1313,10 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     <rect x={0} y={720} width={1920} height={8} fill="rgba(255,245,230,0.25)" />
                   </svg>
-                  <Tag x={960} y={60} o={P('226', 0.2, 0.4) * (1 - P('227', 0, 0.3))} text="アプリに当てはめると" color={C.gold} size={44} w={600} />
-                  <Say x={560} y={60} p={P('227', 0.6, 0.35) * (1 - P('228', 0, 0.3))} lines={['最初の違和感']} size={46} think />
-                  <Say x={980} y={60} p={P('228', 1.0, 0.35) * (1 - P('229', 0, 0.3))} lines={['ほら、やっぱりおじさんじゃん']} size={46} think />
-                  <Say x={1200} y={60} p={P('229', 3.2, 0.35) * (1 - P('230', 0, 0.3))} lines={['うわ、職場の上司みたい']} size={46} think />
+                  <Tag x={900} y={120} o={P('226', 0.2, 0.4) * (1 - P('227', 0, 0.3))} text="アプリに当てはめると" color={C.gold} size={44} w={600} />
+                  <Say x={520} y={130} p={P('227', 0.6, 0.35) * (1 - P('228', 0, 0.3))} lines={['最初の違和感']} size={46} think />
+                  <Say x={900} y={130} p={P('228', 1.0, 0.35) * (1 - P('229', 0, 0.3))} lines={['ほら、やっぱりおじさんじゃん']} size={46} think />
+                  <Say x={1000} y={130} p={P('229', 3.2, 0.35) * (1 - P('230', 0, 0.3))} lines={['うわ、職場の上司みたい']} size={46} think />
                   <Stamp x={960} y={860} p={nashi} text="ナシ枠" color={NG} size={110} rot={-6} />
                 </>
               );
@@ -1360,7 +1360,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                       <path d="M-30,-10 L-30,-40 Q0,-80 30,-40 L30,-10" fill="none" stroke={NG} strokeWidth={12} />
                     </g>
                   </svg>
-                  <Tag x={960} y={920} o={lock} text="二度と出られない" color={NG} size={46} w={520} />
+                  <Tag x={960} y={175} o={lock} text="二度と出られない" color={NG} size={46} w={520} />
                 </>
               );
             })()}
