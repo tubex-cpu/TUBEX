@@ -304,7 +304,7 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
               <Dinner t={t} x={960} y={620} s={1.05} lamp={1} />
             </Svg>
             {['職場', '友人の紹介', '行きつけの店'].map((s, i) => (
-              <Tag key={s} x={520 + i * 440} y={70} o={Q('303', 0.05 + i * 0.3) * (1 - P('304', 0, 0.4))} text={s} size={40} w={400} />
+              <Tag key={s} x={520 + i * 440} y={130} o={Q('303', 0.05 + i * 0.3) * (1 - P('304', 0, 0.4))} text={s} size={40} w={400} />
             ))}
             <Label o={P('304', 0.1)} x={960} y={60} text="女性が最初に受け取るのは" size={46} color={C.goldHi} />
             <Tag x={1250} y={150} o={Q('304', 0.5)} text="あなたの年齢" size={40} w={420} strike={Q('304', 0.72, 0.35)} />
@@ -385,8 +385,9 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <Fig t={t} x={360} y={900} s={2.3} color={MAN} lean={0.15 * fly} />
-                    <Glove x={300 + 900 * out3(fly)} y={470} s={1.3} rot={-4} />
-                    <Burst x={1420} y={470} r={240 * hit} o={hit * (1 - ramp(t, S('309') + 1.4, S('309') + 2.2))} />
+                    <Burst x={1500} y={380} r={220 * hit} o={hit * (1 - ramp(t, S('309') + 1.4, S('309') + 2.2))} />
+                    <Heart x={1500} y={370} s={2.2 + 0.6 * hit + 0.05 * Math.sin(t * 6)} o={0.85} />
+                    <Glove x={300 + 1000 * out3(fly)} y={380} s={1.2} rot={-4} />
                     <Fig t={t} x={1640} y={900} s={2.1} color={WOMAN} female dir={-1} ph={2} lean={-0.2 * hit} />
                   </Svg>
                   <Tag x={760} y={250} o={P('309', 0.3)} text="大人の男の雰囲気" size={40} w={500} color={C.goldHi} />
@@ -404,10 +405,10 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
               const appAt = [S('311'), at('312', 0.0), at('312', 0.3), at('312', 0.62)];
               return (
                 <>
-                  <Label o={P('310', 0)} x={480} y={70} text="リアルの出会い" size={44} color={C.goldHi} />
-                  <Label o={P('310', 0.6)} x={1440} y={70} text={<span style={{color: APP2}}>マッチングアプリ</span>} size={44} />
-                  {real.map((s, i) => <OrderRow key={s} x={170} y={170 + i * 130} w={620} n={i + 1} text={s} p={P('310', 0.1 + i * 0.15)} dim={i === 3 ? 0 : 0.2} />)}
-                  {app.map((s, i) => <OrderRow key={s} x={1130} y={170 + i * 130} w={620} n={i + 1} text={s} p={ramp(t, appAt[i], appAt[i] + 0.4)} hot={i === 0 ? fadeWin(t, S('311'), E('312') + 1, 0.3) : 0} dim={i === 3 ? 0.4 : 0} color={APP} />)}
+                  <Label o={P('310', 0)} x={480} y={110} text="リアルの出会い" size={44} color={C.goldHi} />
+                  <Label o={P('310', 0.6)} x={1440} y={110} text={<span style={{color: APP2}}>マッチングアプリ</span>} size={44} />
+                  {real.map((s, i) => <OrderRow key={s} x={170} y={200 + i * 130} w={620} n={i + 1} text={s} p={P('310', 0.1 + i * 0.15)} dim={i === 3 ? 0 : 0.2} />)}
+                  {app.map((s, i) => <OrderRow key={s} x={1130} y={200 + i * 130} w={620} n={i + 1} text={s} p={ramp(t, appAt[i], appAt[i] + 0.4)} hot={i === 0 ? fadeWin(t, S('311'), E('312') + 1, 0.3) : 0} dim={i === 3 ? 0.4 : 0} color={APP} />)}
                   <Svg>
                     {/* 真逆：矢印が入れ替わる */}
                     <g opacity={P('310', 0.9)}>
@@ -583,8 +584,9 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
               const warm = Q('324', 0.2, 2.2);
               return (
                 <>
-                  <AbsoluteFill style={{background: `linear-gradient(90deg, rgba(127,216,255,${0.08 * cold}) 0%, transparent 50%, rgba(255,90,122,${0.1 * warm}) 100%)`}} />
                   <Svg>
+                    <ellipse cx={480} cy={520} rx={460} ry={420} fill={COLD} opacity={0.1 * cold} style={{filter: 'blur(60px)'}} />
+                    <ellipse cx={1440} cy={520} rx={460} ry={420} fill={APP} opacity={0.12 * warm} style={{filter: 'blur(60px)'}} />
                     <line x1={960} y1={90} x2={960} y2={900} stroke={C.gold} strokeWidth={3} opacity={0.6} />
                     {/* 左：スマホで文字を読む */}
                     <Fig t={t} x={430} y={880} s={2.0} color={WOMAN} female droop={0.4} reach={0.6} />
@@ -600,10 +602,10 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
                     {warm > 0.2 && [0, 1, 2].map((i) => <Heart key={i} x={1400 + (i - 1) * 50} y={470 - ((t * 60 + i * 40) % 140)} s={0.7} o={warm * (1 - ((t * 60 + i * 40) % 140) / 140)} />)}
                     <path d={`M1760,${600} L1760,${600 - 260 * warm} M1730,${640 - 260 * warm} L1760,${600 - 260 * warm} L1790,${640 - 260 * warm}`} fill="none" stroke={APP} strokeWidth={12} strokeLinecap="round" opacity={warm > 0.05 ? 1 : 0} />
                   </Svg>
-                  <Label o={P('322', 0.2)} x={480} y={70} text={<span style={{color: COLD}}>画面で文字を読む</span>} size={50} />
-                  <Label o={P('322', 0.6)} x={1440} y={70} text={<span style={{color: APP2}}>リアルで顔を見て話す</span>} size={50} />
-                  <Label o={cold} x={480} y={160} text="アラ探しをして、冷めていく" size={40} color={C.ink} />
-                  <Label o={warm} x={1440} y={160} text="相手を理解して、惹かれていく" size={40} color={C.ink} />
+                  <Label o={P('322', 0.2)} x={480} y={100} text={<span style={{color: COLD}}>画面で文字を読む</span>} size={50} />
+                  <Label o={P('322', 0.6)} x={1440} y={100} text={<span style={{color: APP2}}>リアルで顔を見て話す</span>} size={50} />
+                  <Label o={cold} x={480} y={180} text="アラ探しをして、冷めていく" size={40} color={C.ink} />
+                  <Label o={warm} x={1440} y={180} text="相手を理解して、惹かれていく" size={40} color={C.ink} />
                 </>
               );
             })()}
@@ -805,8 +807,8 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
               <ellipse cx={1420} cy={560} rx={260} ry={340} fill={C.goldHi} opacity={0.12 + 0.04 * Math.sin(t * 3)} style={{filter: 'blur(40px)'}} />
               <Fig t={t} x={1420} y={880} s={2.6} color="#ffe2a8" o={P('335', 0.3)} />
             </Svg>
-            <Label o={P('335', 0.1)} x={520} y={60} text="画面で選ぶ「理想の男」" size={40} color={APP2} />
-            <Label o={P('335', 0.3)} x={1420} y={60} text="リアルで落ちる「本命の男」" size={40} color={C.goldHi} />
+            <Label o={P('335', 0.1)} x={520} y={100} text="画面で選ぶ「理想の男」" size={40} color={APP2} />
+            <Label o={P('335', 0.3)} x={1420} y={100} text="リアルで落ちる「本命の男」" size={40} color={C.goldHi} />
           </Shot>
 
           {/* ===== 336〜337：このチャンネルの見立て。時間を味方につけた恋 ===== */}
@@ -844,7 +846,7 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   {panels.map((pn, i) => pn.p > 0 && (
-                    <div key={i} style={{position: 'absolute', left: pn.x - 120, top: 90, width: 240, height: 170, opacity: pn.p, borderRadius: 16, background: 'rgba(8,10,20,0.75)', border: `2px solid ${pn.work ? C.gold : APP}`,
+                    <div key={i} style={{position: 'absolute', left: pn.x - 120, top: 130, width: 240, height: 170, opacity: pn.p, borderRadius: 16, background: 'rgba(8,10,20,0.75)', border: `2px solid ${pn.work ? C.gold : APP}`,
                       transform: `translateY(${(1 - pn.p) * 30}px)`}}>
                       <svg width={240} height={170} style={{position: 'absolute'}}>
                         {pn.work ? (
@@ -859,8 +861,8 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
                       <div style={{position: 'absolute', right: 12, bottom: 6, fontFamily: SANS, fontSize: 26, color: C.dim}}>{(i % 3) + 1}回目</div>
                     </div>
                   ))}
-                  <Label o={Q('338', 0.1)} x={540} y={290} text="職場で何度も話す" size={36} color={C.goldHi} font={SANS} />
-                  <Label o={Q('338', 0.55)} x={1380} y={290} text="紹介で何度か食事をする" size={36} color={APP2} font={SANS} />
+                  <Label o={Q('338', 0.1)} x={540} y={320} text="職場で何度も話す" size={36} color={C.goldHi} font={SANS} />
+                  <Label o={Q('338', 0.55)} x={1380} y={320} text="紹介で何度か食事をする" size={36} color={APP2} font={SANS} />
                   <Svg>
                     <ellipse cx={960} cy={720} rx={220 * (0.5 + shine)} ry={300} fill={C.goldHi} opacity={0.2 * shine} style={{filter: 'blur(40px)'}} />
                     <Fig t={t} x={960} y={930} s={2.0} color={shine > 0.5 ? '#ffe2a8' : MAN} o={P('339', 0)} />
@@ -1000,11 +1002,11 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
               const win3 = P('350', 0, 0.6);
               return (
                 <>
-                  <Label o={P('347', 0)} x={960} y={50} text={<span>逆に言えば、<span style={{color: C.key}}>勝てる条件</span>は3つ</span>} size={54} />
+                  <Label o={P('347', 0)} x={960} y={95} text={<span>逆に言えば、<span style={{color: C.key}}>勝てる条件</span>は3つ</span>} size={54} />
                   {conds.map((c, i) => {
                     const p = P(ids[i], 0.1, 0.5);
                     return p > 0 ? (
-                      <div key={i} style={{position: 'absolute', left: 300, top: 180 + i * 210, width: 1320, height: 170, opacity: cl(p * 1.6), transform: `translateX(${(1 - out3(p)) * 80}px)`, display: 'flex', alignItems: 'center', gap: 40,
+                      <div key={i} style={{position: 'absolute', left: 300, top: 210 + i * 210, width: 1320, height: 170, opacity: cl(p * 1.6), transform: `translateX(${(1 - out3(p)) * 80}px)`, display: 'flex', alignItems: 'center', gap: 40,
                         padding: '0 44px', borderRadius: 18, background: 'rgba(8,10,20,0.78)', border: `2px solid ${win3 > 0.5 ? C.goldHi : C.gold}`, boxShadow: win3 > 0 ? `0 0 ${30 * win3}px rgba(255,214,150,0.45)` : undefined}}>
                         <svg width={100} height={100}>
                           <circle cx={50} cy={50} r={44} fill="none" stroke={C.goldHi} strokeWidth={5} />
@@ -1174,11 +1176,11 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
                 <>
                   {names.map((n, i) => <AppTile key={n} x={480 + i * 480} y={140} name={n} w={360} h={130} size={50} o={Q('414', ks[i])} cross={P('416', 0.1 + i * 0.15, 0.4)} />)}
                   <Svg>
-                    <g opacity={P('415', 0)}>
+                    <g opacity={P('414', 0.3)}>
                       <line x1={160} y1={880} x2={1800} y2={880} stroke="rgba(255,245,230,0.25)" strokeWidth={3} />
-                      <Tank x={1420} y={760} s={1.1} t={t} />
+                      <g opacity={P('415', 0)}><Tank x={1420} y={760} s={1.1} t={t} /></g>
                       <g transform={`translate(${380 + 360 * charge},0)`}>
-                        <Fig t={t} x={0} y={880} s={1.7} color={MAN} walk={1} lean={0.3} />
+                        <Fig t={t} x={0} y={880} s={1.7} color={MAN} walk={charge > 0 && charge < 1 ? 1 : 0} lean={0.3 * P('415', 0)} />
                         <line x1={-40} y1={700} x2={260} y2={600} stroke="#c9b26a" strokeWidth={10} strokeLinecap="round" />
                         <path d="M250,603 L300,586 L262,620 Z" fill="#e8dcc4" />
                       </g>
