@@ -23,6 +23,10 @@
 | rikutsu-008-favor-asking | 恋と欲の化学（`channels/new-romance/`） | 気になる女性に「尽くす男」ほど、恋愛対象から外れる理由（小さな頼みごとをしない罠） | ゲートA 決定（2026-12-06、社長・Gemini 判定）。最優先。企画書（論文確認・競合・5段階の骨子・3組）作成中 |
 | rikutsu-009-line-before-date2 | 恋と欲の化学（`channels/new-romance/`） | 初デートのあと、LINEで仲良くなろうとする男が2回目に進めない理由（候補5） | ゲートA 決定（2026-12-06）。07・08 の後 |
 | rikutsu-010-app-long-message | 恋と欲の化学（`channels/new-romance/`） | 40代が勝てるアプリは2つだけ（旧：マッチングアプリで長文を送る男に、返信が来ない理由） | ゲートA 決定（2026-12-06）。2026-12-09 企画書 v3.2（`episodes/rikutsu-010-app-long-message/03_plan.md`）。②③のサムネ・タイトルは社長の確認待ち |
+| rikutsu-011-sex-appeal | 恋と欲の化学（`channels/new-romance/`） | 色気の正体（顔ではなく、体の開き方と声） | 企画書作成（2026-12-09）。ゲートA 待ち |
+| rikutsu-012-conversation | 恋と欲の化学（`channels/new-romance/`） | 女が沼る男の会話 | 企画書作成（2026-12-09）。005 と研究・答えが重なるため社長の判断待ち |
+| rikutsu-013-younger-women | 恋と欲の化学（`channels/new-romance/`） | 年下女性が年上の男に惹かれる理由 | 企画書作成（2026-12-09）。010 と研究が重なる点と経験則の回答待ち |
+| rikutsu-014-composure | 恋と欲の化学（`channels/new-romance/`） | 余裕のある男 | 企画書作成（2026-12-09）。ゲートA・経験則（余裕の源）の回答待ち |
 | shoku-karakuri-week1 | 新規チャンネル「食のからくり帳」（`channels/shoku-karakuri/`） | 初週の企画。案は `channels/shoku-karakuri/week1_plan.md` | **制作中止**（2026-11-13 社長）。新規着手しない。既存の成果物・PR は記録として残す |
 | habi-001-sumer | ① ハビ判事（`channels/habi-judge/`） | 日本人とシュメール判決（社長作の台本あり） | **納品済み・重複制作しない**（2026-10-25 指示）。公開実績は別途URLで確認し、未確認でも再制作しない |
 | habi-002-mu | ① ハビ判事 | ムー大陸（社長選択 2026-10-26）。約60分 | ゲートA 承認済み（2026-10-26）。台本初稿 `episodes/habi-002-mu/05_script.md`（約53分で確定）。一次資料の確認・Codex 監査・タイトル（工程4）が残る |
