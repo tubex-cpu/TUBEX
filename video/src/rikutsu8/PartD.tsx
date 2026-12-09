@@ -443,6 +443,8 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
   const {fps} = useVideoConfig();
   const t = f / fps;
   const L = (id: string) => lines.find((l) => l.id === id)!;
+  // エンドカードはチャンネル登録の案内（918）の声と同時に出す。918 がなければ end から
+  const END_ID = lines.some((l) => l.id === '918') ? '918' : 'end';
   const S = (id: string) => L(id).start, E = (id: string) => L(id).end;
   const win = (a: string, b: string, pre = 0.45, post = 0.5) => [S(a) - pre, E(b) + post] as const;
   const r = (a: number, d = 0.45) => ramp(t, a, a + d);
@@ -522,7 +524,7 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
     Z7: win('913', '916', 0.3, 0.3),
     Z8: win('917', '917', 0.3, 0.3),
   };
-  const gEnd = [S('end') - 0.3, duration] as const;
+  const gEnd = [S(END_ID) - 0.3, duration] as const;
 
   // ルールの進み具合（画面右上）
   const ruleNo = t < S('610') - 0.3 ? 1 : t < S('622') - 0.3 ? 2 : t < S('628') - 0.3 ? 3 : 4;
@@ -1374,11 +1376,11 @@ export const Body8D: React.FC<Body8DProps> = ({lines, subs, duration}) => {
           {t >= gEnd[0] && (
             <AbsoluteFill style={{opacity: ramp(t, gEnd[0], gEnd[0] + 0.8), alignItems: 'center', justifyContent: 'center'}}>
               {(() => {
-                const pBtn = ramp(t, S('end') + 0.8, S('end') + 1.6);
-                const press = fadeWin(t, S('end') + 2.6, S('end') + 3.4, 0.2);
+                const pBtn = ramp(t, S(END_ID) + 0.8, S(END_ID) + 1.6);
+                const press = fadeWin(t, S(END_ID) + 2.6, S(END_ID) + 3.4, 0.2);
                 return (
                   <div style={{textAlign: 'center', marginTop: -40}}>
-                    <div style={{fontFamily: SERIF, fontSize: 140, color: '#fff', letterSpacing: 14, marginTop: 20, textShadow: '0 0 40px rgba(255,190,120,0.45)', transform: `scale(${1 + 0.02 * ramp(t, S('end'), duration)})`}}>
+                    <div style={{fontFamily: SERIF, fontSize: 140, color: '#fff', letterSpacing: 14, marginTop: 20, textShadow: '0 0 40px rgba(255,190,120,0.45)', transform: `scale(${1 + 0.02 * ramp(t, S(END_ID), duration)})`}}>
                       恋と欲の<span style={{color: C.key}}>化学</span>
                     </div>
                     <div style={{marginTop: 18, fontFamily: SERIF, fontSize: 64, letterSpacing: 6}}>
