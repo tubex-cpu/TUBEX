@@ -1,4 +1,4 @@
-"""Wikimedia Commons から本能寺の変判決の写真をダウンロードする。
+"""Wikimedia Commons から犬鳴村・杉沢村判決の写真をダウンロードする。
 
 使い方:  python3 scripts/fetch-photos.py
   - scripts/photo-picks.json（保存名 → Commonsのファイル名）を読み、
