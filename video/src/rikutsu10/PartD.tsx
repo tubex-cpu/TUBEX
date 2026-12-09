@@ -11,7 +11,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
   C, SERIF, SANS, SERIFB, cl, ramp, fadeWin, rng, out3, useFonts, LabBackground, Subs, Line, Sub, TelopWin,
   Shot, Fig, Bust, Heart, Tag, Stamp, Dinner, Fork, Cal, ChapterCard, Slam, slamLands, SW, FactTelop, Telop2, TType,
-  BigPhone, AppBar, ProfilePhoto, ProfileCard, NGFolder, CountUp, TrapHUD, PopChart, EndCard, useBokeh,
+  BigPhone, AppBar, ProfilePhoto, ProfileCard, CountUp, TrapHUD, PopChart, EndCard, useBokeh,
   APP, APP2, OK, NG, MAN, WOMAN, GRAY,
 } from './Kit10';
 
@@ -52,7 +52,7 @@ const ChatHead: React.FC<{name?: string}> = ({name = 'Mさん'}) => (
   </div>
 );
 const InputBar: React.FC<{t: number; typing?: number}> = ({t, typing = 0}) => (
-  <div style={{position: 'absolute', left: 14, right: 14, bottom: 16, height: 58, borderRadius: 29, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', paddingLeft: 22, zIndex: 2}}>
+  <div style={{position: 'absolute', left: 14, right: 14, bottom: 16, height: 58, borderRadius: 29, background: '#1e2440', border: '1px solid rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', paddingLeft: 22, zIndex: 2}}>
     {typing > 0 && <Bars n={1} w={190 * typing} />}
     <div style={{width: 3, height: 30, marginLeft: 6, background: APP2, opacity: Math.sin(t * 7) > 0 ? 1 : 0}} />
   </div>
@@ -175,8 +175,8 @@ export const Body10D: React.FC<Body10DProps> = ({lines, subs, duration}) => {
   ];
 
   // ---- 効果音の位置（ゴミ箱・一括削除）と山場の揺れ ----
-  const TRASH = at('705', 0.74);
-  const DEL = at('913', 0.62);
+  const TRASH = at('705', 0.81);  // 効果音（narration.py の FX）は語の終わり＝行の82.8%
+  const DEL = at('913', 0.65);  // 効果音は行の66.7%
   const LANDS = SL.flatMap((x) => slamLands(x.a, x.rows));
   const BEATS = [TRASH, S('707') + 0.4, at('906', 0.62), DEL, S('730') + 0.6];
   const shake = LANDS.reduce((s, b) => s + (t >= b ? 0.5 * Math.exp(-(t - b) * 9) : 0), 0) + BEATS.reduce((s, b) => s + (t >= b ? 0.8 * Math.exp(-(t - b) * 7) : 0), 0);
@@ -359,7 +359,7 @@ export const Body10D: React.FC<Body10DProps> = ({lines, subs, duration}) => {
                     {xs.map((x, i) => (
                       <g key={i}>
                         <Pin x={x} y={700} on={i === 2 ? lit : 0} o={r(a + 0.4 + i * 0.2)} t={t} ph={i} />
-                        {i !== 2 && lit > 0.5 && <path d={`M${x - 26},560 L${x + 26},612 M${x + 26},560 L${x - 26},612`} stroke={NG} strokeWidth={9} strokeLinecap="round" opacity={r(at('710', 0.36) + i * 0.1, 0.3)} />}
+                        {i !== 2 && lit > 0.5 && <path d={`M${x - 26},440 L${x + 26},492 M${x + 26},440 L${x - 26},492`} stroke={NG} strokeWidth={9} strokeLinecap="round" opacity={r(at('710', 0.36) + i * 0.1, 0.3)} />}
                       </g>
                     ))}
                   </Svg>
@@ -402,7 +402,7 @@ export const Body10D: React.FC<Body10DProps> = ({lines, subs, duration}) => {
                     </g>
                   </Svg>
                   <Label o={plus} x={1300} y={560} text="プラスは少し" size={36} color={OK} font={SANS} />
-                  <Label o={minus} x={1560} y={300} text="マイナスは大きい" size={36} color={NG} font={SANS} />
+                  <Label o={minus} x={1560} y={250} text="マイナスは大きい" size={36} color={NG} font={SANS} />
                 </>
               );
             })()}
@@ -459,8 +459,8 @@ export const Body10D: React.FC<Body10DProps> = ({lines, subs, duration}) => {
                     {/* トーク画面 */}
                     <div style={{position: 'absolute', inset: 0, opacity: toChat, transform: `translateX(${(1 - toChat) * 390}px)`}}>
                       <ChatHead />
-                      <PB y={130} p={r(c + 0.2, 0.5)} me w={300} size={25} glow={0.6}>写真のパスタ美味しそうですね、どこのお店ですか？</PB>
-                      <PB y={300} p={r(at('718', 0.6), 0.5)} me w={300} size={25}>その店、ずっと行ってみたかったんです</PB>
+                      <PB y={120} p={r(c + 0.2, 0.5)} me w={320} size={28} glow={0.6}>写真のパスタ美味しそうですね、どこのお店ですか？</PB>
+                      <PB y={330} p={r(at('718', 0.6), 0.5)} me w={320} size={28}>その店、ずっと行ってみたかったんです</PB>
                       <InputBar t={t} />
                     </div>
                   </BigPhone>
@@ -611,12 +611,6 @@ export const Body10D: React.FC<Body10DProps> = ({lines, subs, duration}) => {
                     </BigPhone>
                   </div>
                   <Label o={r(a + 0.2)} x={1400} y={170} text="何十往復も、ダラダラ" size={56} color={C.dim} />
-                  <Svg>
-                    {Array.from({length: 8}, (_, i) => {
-                      const k = ((t * 0.9 + i / 8) % 1);
-                      return <path key={i} d={`M1240,${330 + i * 6} q160,${-40 + k * 80} 320,0`} stroke={GRAY} strokeWidth={3} fill="none" opacity={0.4 * (1 - fade)} />;
-                    })}
-                  </Svg>
                   <div style={{position: 'absolute', left: 1400 - 260, top: 420, width: 520, height: 120, opacity: r(at('727', 0.55)) * (1 - 0.6 * r(E('727') - 0.6, 0.6)), filter: `grayscale(${fade})`, transform: `translateY(${Math.sin(t * 1.4) * 5}px)`,
                     textAlign: 'center', fontFamily: SERIF, fontSize: 84, color: C.ink, letterSpacing: 6}}>ただの<span style={{color: C.key}}>44歳</span></div>
                 </>
@@ -657,7 +651,7 @@ export const Body10D: React.FC<Body10DProps> = ({lines, subs, duration}) => {
               const a = S('730');
               const step = ramp(t, a + 0.3, E('730') + 0.2);
               const out = ramp(t, a + 0.3, a + 1.0);
-              const mx = 520 + step * 760, wx = 1380;
+              const mx = 520 + step * 560, wx = 1260;
               return (
                 <>
                   <BigPhone x={520} y={500} s={0.85} glow={0.6 * (1 - step)}>
@@ -669,7 +663,7 @@ export const Body10D: React.FC<Body10DProps> = ({lines, subs, duration}) => {
                     <Shop x={1520} y={860} s={1.0} t={t} glow={step} />
                     <path d="M0,862 L1920,862" stroke="rgba(255,245,230,0.25)" strokeWidth={3} />
                     <Fig t={t} x={mx} y={860} s={1.6 - 0.2 * (1 - out)} color={MAN} walk={step < 1 ? 1 : 0} o={out} />
-                    <Fig t={t} x={wx + 260} y={860} s={1.5} color={WOMAN} female dir={-1} o={r(a + 1.5, 0.6)} ph={2} />
+                    <Fig t={t} x={wx} y={860} s={1.5} color={WOMAN} female dir={-1} o={r(a + 1.5, 0.6)} ph={2} />
                   </Svg>
                   <Label o={r(at('730', 0.5))} x={960} y={90} text={<>ここから、<span style={{color: C.goldHi}}>本当の勝負</span>が始まる</>} size={56} />
                 </>
@@ -830,7 +824,8 @@ export const Body10D: React.FC<Body10DProps> = ({lines, subs, duration}) => {
                   <div style={{position: 'absolute', left: 960 - 160, top: 300, width: 320}}>
                     <Stamp x={160} y={130} p={r(DEL + 0.6, 0.3)} text="残る" size={64} color={C.goldHi} rot={-10} />
                   </div>
-                  <Svg><NGFolder x={960} y={800} s={0.6} o={1 - r(DEL + 0.8, 0.5)} fill={0.2} lid={0} label="一括削除" /></Svg>
+                  <Tag x={960} y={720} o={r(S('913') + 0.2) * (1 - r(DEL + 0.4, 0.4))} text="数字だけで一括削除" color={NG} size={44} w={700} />
+                  <Label o={r(DEL + 0.6)} x={960} y={730} text={<>もう、<span style={{color: C.goldHi}}>削除される男ではない</span></>} size={50} />
                 </>
               );
             })()}
