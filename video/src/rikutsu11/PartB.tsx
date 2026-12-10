@@ -30,7 +30,7 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const mix = (c1: string, c2: string, k: number) => {
   const p = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
   const a = p(c1), b = p(c2);
-  return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], cl(k)))).join(',')})`;
+  return '#' + a.map((v, i) => Math.round(lerp(v, b[i], cl(k))).toString(16).padStart(2, '0')).join('');
 };
 
 // =====================================================================
@@ -52,12 +52,12 @@ const StandFig: React.FC<{t: number; x: number; y: number; s?: number; ph?: numb
   const br = Math.sin(t * 1.6 + ph) * 2.2;
   const trem = tense * Math.sin(t * 31 + ph) * 1.2;
   const hipY = -215;
-  const sy = -380 - 12 * puff - 12 * tense + 22 * shrink + br;
-  const sw = 62 + 12 * open - 16 * shrink + 14 * puff;
-  const leg = 22 + 40 * open - 10 * shrink + 34 * puff;
-  const a1 = lerp(6 + 46 * open - 14 * shrink + Math.sin(t * 1.3 + ph) * 3, 8, cross);
-  const a2 = lerp(12 * open - 70 * shrink, -96, cross);
-  const a1R = lerp(a1, 158, flip), a2R = lerp(a2, -118, flip);
+  const sy = -380 - 12 * puff - 12 * tense + 30 * shrink + br;
+  const sw = 62 + 12 * open - 22 * shrink + 14 * puff;
+  const leg = 22 + 40 * open - 12 * shrink + 34 * puff;
+  const a1 = lerp(6 + 46 * open - 12 * shrink + 30 * puff + Math.sin(t * 1.3 + ph) * 3, 8, cross);
+  const a2 = lerp(12 * open - 72 * shrink - 100 * puff, -96, cross);
+  const a1R = lerp(a1, 160, flip), a2R = lerp(a2, 72, flip);
   const arm = (u: number, f: number, front?: boolean) => (
     <g transform={`rotate(${u})`}>
       <line x1={0} y1={0} x2={0} y2={92} stroke={front ? JACKET2 : JACKET} strokeWidth={30} strokeLinecap="round" />
@@ -87,7 +87,7 @@ const StandFig: React.FC<{t: number; x: number; y: number; s?: number; ph?: numb
       <circle cx={0} cy={sy + 136} r={4} fill="rgba(255,255,255,0.35)" />
       {/* 首と頭 */}
       <rect x={-12} y={sy - 30} width={24} height={36} rx={6} fill={SKIN} />
-      <g transform={`translate(0,${sy - 18 + 16 * shrink - 6 * puff})`}><Head t={t} ph={ph} tilt={-5 * puff * 0} /></g>
+      <g transform={`translate(0,${sy - 18 + 26 * shrink - 8 * puff}) scale(${1 - 0.06 * shrink})`}><Head t={t} ph={ph} /></g>
       {/* 腕（組んだ腕は胸の前） */}
       <g transform={`translate(${-sw + 12},${sy + 16})`}>{arm(a1, a2, cross > 0.5)}</g>
       <g transform={`translate(${sw - 12},${sy + 16}) scale(-1,1)`}>{arm(a1R, a2R, cross > 0.5)}</g>
@@ -102,7 +102,7 @@ const SeatFront: React.FC<{t: number; x: number; y: number; s?: number; ph?: num
   const sy = -430 - 16 * puff + 16 * relax + br;
   const sw = 64 + 16 * puff;
   const kx = 46 + 96 * puff + 26 * relax, fx = kx + 26 * puff + 8 * relax;
-  const a1 = lerp(lerp(8, 10, puff), 36, relax), a2 = lerp(lerp(-10, -98, puff), -40, relax);
+  const a1 = lerp(lerp(8, 10, puff), 62, relax), a2 = lerp(lerp(-10, -98, puff), -32, relax);
   const neck = 30 + 10 * relax - 14 * puff;
   const arm = (u: number, f: number) => (
     <g transform={`rotate(${u})`}>
@@ -164,7 +164,7 @@ const SeatSide: React.FC<{t: number; x: number; y: number; s?: number; ph?: numb
   const fist = clench * (1 + 0.08 * Math.sin(t * 20));
   return (
     <g transform={`translate(${x},${y}) scale(${s})`} opacity={o} style={gray ? {filter: `grayscale(${gray}) brightness(${1 - 0.3 * gray})`} : undefined}>
-      {aura > 0 && <ellipse cx={0} cy={-260} rx={260} ry={280} fill={C.goldHi} opacity={0.2 * aura} style={{filter: 'blur(40px)'}} />}
+      {aura > 0 && <ellipse cx={0} cy={-260} rx={240} ry={260} fill={C.goldHi} opacity={0.13 * aura} style={{filter: 'blur(50px)'}} />}
       <ellipse cx={20} cy={4} rx={230} ry={14} fill="#000" opacity={0.35} />
       {/* 椅子（横から） */}
       <path d="M-124,-206 L-150,-520" stroke="#4a2c3c" strokeWidth={26} strokeLinecap="round" />
@@ -322,11 +322,11 @@ const List3: React.FC<{t: number; x: number; y: number; items: string[]; at: num
         const on = i === cur;
         return (
           <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, height: 92, opacity: 0.25 + 0.75 * ap, borderRadius: 10, padding: '0 12px', background: on ? 'rgba(255,190,120,0.12)' : 'transparent'}}>
-            <svg width={52} height={52}>
+            <svg width={52} height={52} style={{flexShrink: 0}}>
               <rect x={3} y={3} width={46} height={46} rx={8} fill="none" stroke={on ? C.goldHi : 'rgba(255,245,230,0.6)'} strokeWidth={3} />
               <path d="M11,27 L22,38 L42,12" fill="none" stroke={C.goldHi} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={56} strokeDashoffset={56 * (1 - ck)} />
             </svg>
-            <span style={{fontFamily: SANS, fontSize: 30, color: C.gold, width: 40}}>{i + 1}</span>
+            <span style={{fontFamily: SANS, fontSize: 30, color: C.gold, width: 30, flexShrink: 0}}>{i + 1}</span>
             <span style={{fontFamily: SERIFB, fontSize: 44, color: C.ink, whiteSpace: 'nowrap', letterSpacing: 2}}>{s2}</span>
           </div>
         );
@@ -401,20 +401,20 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
     C2: win('209', '210', 0.3, 0.4),
     D1: win('211', '212'),
     E1: win('213', '214'),
-    E2: win('215', '215'),
-    E3: win('217', '217', 0.5, 0.35),
+    E2: win('215', '216', 0.35, 0.2),
+    E3: win('217', '219', 0.4, 0.2),
     F1: win('220', '220', 0.3, 0.35),
-    G1: win('221', '222'),
-    I1: win('302', '303', 0.4, 0.35),
+    G1: win('221', '223'),
+    I1: win('301', '303', 0.2, 0.35),
     J1: win('304', '307'),
-    K1: win('308', '312', 0.35, 0.3),
+    K1: win('308', '313', 0.35, 0.3),
     L1: win('314', '317'),
-    L2: win('318', '318'),
+    L2: win('318', '319'),
     L3: win('320', '320', 0.3, 0.5),
-    M1: win('322', '322', 0.2, 0.35),
+    M1: win('321', '322', 0.2, 0.35),
     N1: win('323', '327'),
     N2: win('328', '329'),
-    O1: win('331', '334', 0.3, 0.6),
+    O1: win('330', '334', 0.3, 0.6),
   };
 
   return (
@@ -526,6 +526,7 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
             {(() => {
               const c = S('210');
               const thru = r(c + 0.2, 0.7);
+              const done = r(HA + 29 * HGAP + HFLY, 0.4);
               return (
                 <>
                   <Photo t={t} x={420} y={250} w={360} h={470} open={1} ph={1} glow={cl(nL / 26)} />
@@ -548,7 +549,11 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
                   <div style={{position: 'absolute', left: 960 - 260, top: 260, width: 520, textAlign: 'center'}}>
                     <div style={{fontFamily: SANS, fontSize: 34, color: C.dim, letterSpacing: 6}}>「いいね」</div>
                     <div style={{fontFamily: SERIF, fontSize: 96, color: C.ink}}>{nL + nR}<span style={{fontSize: 44, marginLeft: 8}}>回</span></div>
-                    <div style={{fontFamily: SANS, fontSize: 30, color: C.dim, letterSpacing: 4, opacity: r(HA + 30 * HGAP + HFLY, 0.4)}}>30回のうち</div>
+                    <div style={{marginTop: 30, opacity: done, transform: `scale(${0.8 + 0.2 * out3(done)})`}}>
+                      <div style={{fontFamily: SANS, fontSize: 32, color: C.ink, letterSpacing: 4}}>30回のうち</div>
+                      <div style={{fontFamily: SERIF, fontSize: 84, color: C.goldHi, textShadow: `0 0 30px ${C.gold}`}}>← 26回</div>
+                      <div style={{fontFamily: SANS, fontSize: 30, color: C.goldHi, letterSpacing: 2}}>体を開いた写真</div>
+                    </div>
                   </div>
                   {/* 各写真の下の数 */}
                   <div style={{position: 'absolute', left: 420 - 200, top: 790, width: 400, textAlign: 'center', fontFamily: SERIF, fontSize: 80, color: C.goldHi, textShadow: `0 0 30px ${C.gold}`}}>{nL}<span style={{fontSize: 38, marginLeft: 8, color: C.ink}}>回</span></div>
@@ -563,8 +568,8 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={g.D1} enter="fade" exit="whipL" cam={[1.0, 1.07, -20, 20]}>
             {(() => {
               const a = S('211'), b = S('212');
-              const k = Math.floor((t - a) * 3.2);
-              const ph = ((t - a) * 3.2) % 1;
+              const k = Math.floor((t - a) * 2.2);
+              const ph = ((t - a) * 2.2) % 1;
               const isOpen = k % 2 === 0;
               const two = r(b + 0.6, 0.5);
               return (
@@ -591,15 +596,23 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Label o={r(a + 0.1)} x={960} y={60} text={<>実際に会う<span style={{color: AMBER}}>スピードデート</span></>} size={60} />
-                  <Svg><DateGrid t={t} a={b} dur={2.2} x={180} y={260} /></Svg>
+                  <Svg>
+                    <g opacity={1 - r(b - 0.2, 0.5)}>
+                      <ellipse cx={960} cy={700} rx={260} ry={40} fill="#2a1e1a" stroke="rgba(255,176,98,0.5)" strokeWidth={2} />
+                      <Bust t={t} x={700} y={560} s={1.5} color={MAN} />
+                      <Bust t={t} x={1220} y={560} s={1.5} color={WOMAN} female ph={2} />
+                      <circle cx={960} cy={690} r={60} fill={AMBER} opacity={0.15 + 0.05 * Math.sin(t * 3)} style={{filter: 'blur(16px)'}} />
+                    </g>
+                    <g opacity={r(b - 0.2, 0.5)}><DateGrid t={t} a={b} dur={2.2} x={150} y={300} /></g>
+                  </Svg>
                   {/* 録画中の印 */}
-                  <div style={{position: 'absolute', left: 120, top: 170, display: 'flex', alignItems: 'center', gap: 12, opacity: r(b) * (0.6 + 0.4 * Math.sin(t * 6)), fontFamily: SANS, fontSize: 30, color: '#fff', letterSpacing: 4}}>
+                  <div style={{position: 'absolute', left: 120, top: 220, display: 'flex', alignItems: 'center', gap: 12, opacity: r(b) * (0.6 + 0.4 * Math.sin(t * 6)), fontFamily: SANS, fontSize: 30, color: '#fff', letterSpacing: 4}}>
                     <div style={{width: 22, height: 22, borderRadius: 11, background: NG}} />録画
                   </div>
-                  <div style={{position: 'absolute', left: 1050, top: 300, width: 700, opacity: r(b)}}>
+                  <div style={{position: 'absolute', left: 1020, top: 330, width: 760, opacity: r(b)}}>
                     <CountUp t={t} a={b} to={144} unit="回のデート" size={170} dur={2.2} />
                   </div>
-                  <Tag x={1400} y={580} o={r(at('214', 0.5))} text="「また会いたい」につながる仕草は？" color={AMBER} size={38} w={740} />
+                  <Tag x={1400} y={620} o={r(at('214', 0.5))} text="「また会いたい」につながる仕草は？" color={AMBER} size={38} w={740} />
                 </>
               );
             })()}
@@ -609,7 +622,7 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={g.E2} enter="fade" exit="zoom" cam={[1.0, 1.06]}>
             {(() => {
               const a = S('215');
-              const cards = ['好意を示す仕草', '強さを見せる仕草', '？', '？', '？'];
+              const cards = [['好意を示す', '仕草'], ['強さを見せる', '仕草'], ['？'], ['？'], ['？']];
               const pick = r(at('215', 0.62), 0.6);
               return (
                 <>
@@ -618,15 +631,15 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
                     const isPick = i === 2;
                     const fade = isPick ? 0 : pick;
                     return (
-                      <div key={i} style={{position: 'absolute', left: cx - 150, top: 260 + Math.sin(t * 1.3 + i) * 6 - (isPick ? 40 * pick : 0), width: 300, height: 380, borderRadius: 20, opacity: p * (1 - 0.75 * fade),
+                      <div key={i} style={{position: 'absolute', left: cx - 150, top: 300 + Math.sin(t * 1.3 + i) * 6 - (isPick ? 40 * pick : 0), width: 300, height: 380, borderRadius: 20, opacity: p * (1 - 0.75 * fade),
                         transform: `scale(${isPick ? 1 + 0.12 * pick : 1 - 0.06 * fade})`, background: isPick ? `linear-gradient(160deg, rgba(70,50,20,${0.6 + 0.3 * pick}), rgba(20,14,8,0.95))` : 'linear-gradient(160deg, #1d2440, #0c1020)',
                         border: `3px solid ${isPick ? mix('#6d7387', C.goldHi, pick) : 'rgba(255,255,255,0.25)'}`, boxShadow: isPick ? `0 0 ${60 * pick}px rgba(255,217,138,0.6)` : '0 12px 30px rgba(0,0,0,0.5)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
-                        <div style={{fontFamily: SERIF, fontSize: s.length > 2 ? 38 : 110, color: isPick ? C.goldHi : C.ink, lineHeight: 1.5, padding: '0 20px'}}>{isPick && pick > 0.5 ? '1つ' : s}</div>
+                        <div style={{fontFamily: SERIF, fontSize: s.length > 1 ? 40 : 110, color: isPick ? C.goldHi : C.ink, lineHeight: 1.5, whiteSpace: 'nowrap'}}>{isPick && pick > 0.5 ? '1つ' : s.map((x, j) => <div key={j}>{x}</div>)}</div>
                       </div>
                     );
                   })}
-                  <Label o={pick} x={960} y={110} text={<>いちばん効いていたのは、<span style={{color: C.goldHi}}>たった1つ</span></>} size={56} />
+                  <Label o={pick} x={960} y={150} text={<>いちばん効いていたのは、<span style={{color: C.goldHi}}>たった1つ</span></>} size={56} />
                 </>
               );
             })()}
@@ -675,12 +688,10 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Svg>
-                    <StandFig t={t} x={960} y={860} s={1.2} open={turn} shrink={1 - turn} ph={1} aura={turn} />
-                    {/* 顔のまわり：変わらない（鍵） */}
-                    <circle cx={960} cy={860 - 1.2 * (380 - 22 * (1 - turn)) - 50} r={70} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={3} strokeDasharray="8 8" opacity={r(a + 0.2)} />
+                    <StandFig t={t} x={560} y={900} s={1.25} open={turn} shrink={1 - turn} ph={1} aura={turn} />
                   </Svg>
-                  <Tag x={540} y={230} o={r(a + 0.2)} text="顔　→　そのまま" color="rgba(255,255,255,0.4)" size={44} w={560} fg={C.dim} />
-                  <Tag x={1380} y={480} o={r(at('220', 0.45))} text="体の開き方　→　今日から変えられる" color={C.goldHi} size={44} w={860} />
+                  <Tag x={1240} y={260} o={r(a + 0.2)} text="顔は、そのまま" color="rgba(255,255,255,0.4)" size={46} w={560} fg={C.dim} />
+                  <Tag x={1240} y={420} o={r(at('220', 0.45))} text="体の開き方は、今日から変えられる" color={C.goldHi} size={48} w={900} />
                 </>
               );
             })()}
@@ -747,8 +758,8 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Svg>
-                    <SeatFront t={t} x={480} y={880} s={0.86} puff={1} ph={1} o={1 - 0.45 * r(a + 0.6)} />
-                    <SeatFront t={t} x={1260} y={880} s={0.86} relax={r(a + 0.3, 1.2)} ph={1} hl={all > 0 ? 'none' : hl[0]} hlP={hl[1]} leak={all} />
+                    <SeatFront t={t} x={480} y={940} s={1.0} puff={1} ph={1} o={1 - 0.45 * r(a + 0.6)} />
+                    <SeatFront t={t} x={1260} y={940} s={1.0} relax={r(a + 0.3, 1.2)} ph={1} hl={all > 0 ? 'none' : hl[0]} hlP={hl[1]} leak={all} />
                   </Svg>
                   <Label o={r(a)} x={480} y={70} text={<span style={{color: NG}}>力んだ男</span>} size={52} />
                   <Label o={r(a + 0.3)} x={1260} y={70} text={<span style={{color: C.goldHi}}>力の抜けた男</span>} size={52} />
@@ -772,7 +783,7 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <StandFig t={t} x={620} y={900} s={1.2} tense={st} puff={0.4 * st} flip={fl} ph={1} />
-                    <Bust t={t} x={1500} y={700} s={1.3} color={WOMAN} female ph={2} o={r(a + 0.3)} />
+                    <Bust t={t} x={1480} y={640} s={1.2} color={WOMAN} female ph={2} o={r(a + 0.3)} />
                     {/* 低く作った声（波） */}
                     {step === 1 && Array.from({length: 3}, (_, i) => {
                       const q = ((t - c) * 1.2 + i / 3) % 1;
@@ -800,7 +811,7 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <StandFig t={t} x={620} y={900} s={1.2} tense={1} puff={0.4} flip={0.85} ph={1} />
-                    <Bust t={t} x={1450} y={700} s={1.4} color={WOMAN} female ph={2} />
+                    <Bust t={t} x={1450} y={640} s={1.3} color={WOMAN} female ph={2} />
                     <line x1={1380} y1={560} x2={760} y2={420} stroke={WOMAN} strokeWidth={3} strokeDasharray="10 12" opacity={r(a + 0.4) * 0.7} strokeDashoffset={-t * 40} />
                   </Svg>
                   <Tag x={620} y={120} o={r(a + 0.1)} text="本人は、色気を出しているつもり" color={C.key} size={40} w={720} />
@@ -855,10 +866,10 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
               const tags: [string, number, number][] = [['椅子の端に浅く、背中が丸まる', c, d], ['膝の上で手を握りしめる', d, e], ['スマホを何度も見る', e, E('327') + 0.4]];
               return (
                 <>
-                  <Svg><SeatSide t={t} x={720} y={900} s={1.25} depth={0} hunch={hu} clench={cn} phone={phn} hlHand={cn * fadeWin(t, d, e + 0.2, 0.3)} ph={1} /></Svg>
-                  <Label o={r(a + 0.1) * (1 - r(b - 0.1))} x={1250} y={260} text={<>力が抜けていない男は、<br /><span style={{color: C.key}}>どこでバレる？</span></>} size={60} />
-                  <Label o={r(b + 0.1) * (1 - r(c - 0.1))} x={1250} y={300} text={<>いちばん分かりやすいのは<span style={{color: C.goldHi}}>座り方</span></>} size={54} />
-                  {tags.map(([s, a0, b0], i) => <Tag key={i} x={1250} y={240 + i * 110} o={r(a0 + 0.1) * (t < b0 ? 1 : 0.5)} text={s} color={t < b0 ? NG : 'rgba(255,255,255,0.3)'} size={40} w={720} />)}
+                  <Svg><SeatSide t={t} x={470} y={920} s={1.2} depth={0} hunch={hu} clench={cn} phone={phn} hlHand={cn * fadeWin(t, d, e + 0.2, 0.3)} ph={1} /></Svg>
+                  <Label o={r(a + 0.1) * (1 - r(b - 0.1))} x={1280} y={260} text={<>力が抜けていない男は、<br /><span style={{color: C.key}}>どこでバレる？</span></>} size={60} />
+                  <Label o={r(b + 0.1) * (1 - r(c - 0.1))} x={1280} y={300} text={<>いちばん分かりやすいのは<span style={{color: C.goldHi}}>座り方</span></>} size={54} />
+                  {tags.map(([s, a0, b0], i) => <Tag key={i} x={1280} y={260 + i * 120} o={r(a0 + 0.1) * (t < b0 ? 1 : 0.5)} text={s} color={t < b0 ? NG : 'rgba(255,255,255,0.3)'} size={40} w={720} />)}
                 </>
               );
             })()}
@@ -872,10 +883,10 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Svg><SeatSide t={t} x={520} y={900} s={1.15} depth={0} hunch={1} clench={0.6} ph={1} /></Svg>
-                  <Photo t={t} x={1180} y={180} w={360} h={470} shrink={1} ph={1} o={pin} dx={(1 - out3(pin)) * 400} tilt={5} label="第2章の「縮こまった写真」" labelColor="#9fb0d0" />
-                  <Label o={r(at('328', 0.55))} x={850} y={80} text={<span style={{color: C.key}}>同じ姿</span>} size={70} />
-                  <Svg><Bust t={t} x={1620} y={760} s={1.1} color={WOMAN} female ph={2} o={r(b)} /></Svg>
-                  <Say x={1560} y={360} p={r(b + 0.2, 0.4)} lines={['「この人、', '自信がないんだな」']} size={40} think />
+                  <Photo t={t} x={1080} y={200} w={360} h={470} shrink={1} ph={1} o={pin} dx={(1 - out3(pin)) * 400} tilt={5} label="第2章の「縮こまった写真」" labelColor="#9fb0d0" />
+                  <Label o={r(at('328', 0.55))} x={800} y={80} text={<span style={{color: C.key}}>同じ姿</span>} size={70} />
+                  <Svg><Bust t={t} x={1580} y={640} s={1.1} color={WOMAN} female ph={2} o={r(b)} /></Svg>
+                  <Say x={1440} y={260} p={r(b + 0.2, 0.4)} lines={['「この人、', '自信がないんだな」']} size={40} think />
                 </>
               );
             })()}
@@ -889,10 +900,10 @@ export const Body11B: React.FC<Body11BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Svg>
-                    <SeatSide t={t} x={480} y={900} s={1.15} depth={dp} hunch={1 - dp} clench={0} pocket={pk > 0 && pk < 1 ? pk : 0} aura={r(d, 0.8)} ph={1} />
+                    <SeatSide t={t} x={430} y={930} s={1.25} depth={dp} hunch={1 - dp} clench={0} pocket={pk > 0 && pk < 1 ? pk : 0} aura={r(d, 0.8)} ph={1} />
                   </Svg>
-                  <List3 t={t} x={860} y={160} items={['深く座って、背もたれに預ける', '腕は組まず、肘掛けに置く', 'スマホは、テーブルに出さない']} at={[a, b, c]} w={820} />
-                  <Label o={r(d + 0.2)} x={1270} y={600} text={<><span style={{color: C.goldHi}}>開いているのに、</span>力んでいない</>} size={52} />
+                  <List3 t={t} x={840} y={220} items={['深く座って、背もたれに預ける', '腕は組まず、肘掛けに置く', 'スマホは、テーブルに出さない']} at={[a, b, c]} w={820} />
+                  <Label o={r(d + 0.2)} x={1250} y={690} text={<><span style={{color: C.goldHi}}>開いているのに、</span>力んでいない</>} size={52} />
                 </>
               );
             })()}

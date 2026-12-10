@@ -322,7 +322,7 @@ const Photo: React.FC<{t: number; x: number; y: number; k: number; p: number; ma
       </div>
       {mark > 0 && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 160, textAlign: 'center', opacity: cl(mark * 2), transform: `scale(${1.6 - 0.6 * out3(mark)}) rotate(-12deg)`}}>
-          <span style={{fontFamily: SERIF, fontSize: 64, letterSpacing: 6, color: ok ? C.goldHi : C.crimsonHi, border: `6px solid ${ok ? C.goldHi : C.crimsonHi}`, borderRadius: 12, padding: '4px 22px', background: 'rgba(10,10,20,0.45)'}}>{ok ? '選ばれる' : '捨てられる'}</span>
+          <span style={{fontFamily: SERIF, fontSize: 52, letterSpacing: 4, whiteSpace: 'nowrap', color: ok ? C.goldHi : C.crimsonHi, border: `6px solid ${ok ? C.goldHi : C.crimsonHi}`, borderRadius: 12, padding: '4px 22px', background: 'rgba(10,10,20,0.45)'}}>{ok ? '選ばれる' : '捨てられる'}</span>
         </div>
       )}
     </div>
@@ -488,7 +488,7 @@ export const Body11D: React.FC<Body11DProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Tag x={960} y={70} o={r(a + 0.1)} text="自分で決めた店が、ハズレ" color={AMBER} size={44} w={800} />
                   <Say x={760} y={190} p={r(b + 0.05, 0.4)} lines={['ごめん、ここはハズレだったね。', '次は俺のとっておきに連れていくよ']} size={40} gold tail="l" />
-                  <Stamp x={1450} y={250} p={r(subAt('603', 1) + 0.3, 0.3) * (1 - r(b - 0.1, 0.3))} text="言い訳しない" size={52} color={C.goldHi} rot={-8} />
+                  <Stamp x={1560} y={350} p={r(subAt('603', 1) + 0.3, 0.3) * (1 - r(b - 0.1, 0.3))} text="言い訳しない" size={46} color={C.goldHi} rot={-8} />
                 </>
               );
             })()}
@@ -509,8 +509,8 @@ export const Body11D: React.FC<Body11DProps> = ({lines, subs, duration}) => {
                     <ellipse cx={1260} cy={680} rx={190} ry={230} fill={C.goldHi} opacity={0.16 * calm} style={{filter: 'blur(30px)'}} />
                     {calm > 0 && [0, 1, 2].map((i) => <Heart key={i} x={1220 + i * 40} y={420 - ((t * 50 + i * 40) % 120)} s={0.55} color={WOMAN} o={calm * (1 - ((t * 50 + i * 40) % 120) / 120)} />)}
                   </Svg>
-                  <Say x={900} y={250} p={r(a + 0.1, 0.4) * (1 - r(b - 0.2, 0.3))} lines={['今度、一緒に行こう']} size={40} tail="l" />
-                  <Say x={1180} y={260} p={no * (1 - r(b - 0.2, 0.3))} lines={['ごめんね']} size={40} tail="r" />
+                  <Say x={640} y={250} p={r(a + 0.1, 0.4) * (1 - r(b - 0.2, 0.3))} lines={['自分から誘う']} size={40} tail="r" />
+                  <Say x={1330} y={260} p={no * (1 - r(b - 0.2, 0.3))} lines={['断られても、根に持たない']} size={40} tail="l" />
                   <Tag x={700} y={120} o={r(a + 1.3) * (1 - r(b - 0.2, 0.3))} text="断られても、根に持たない" color={C.goldHi} size={44} w={760} />
                   <Label o={calm} x={960} y={150} text={<>女性にとって、これほど<span style={{color: C.goldHi}}>安心できる男</span>はいない</>} size={56} />
                 </>
@@ -531,9 +531,9 @@ export const Body11D: React.FC<Body11DProps> = ({lines, subs, duration}) => {
                     <Man t={t} x={520} y={860} s={2.0} k={k} color={GRAY} ph={1} />
                     <Fig t={t} x={1560} y={860} s={2.0} color={WOMAN} female dir={-1} ph={2} o={r(d - 0.1)} />
                   </Svg>
-                  <Label o={r(a + 0.1) * (1 - r(d - 0.2))} x={520} y={150} text={<>失敗が怖くて、<span style={{color: C.crimsonHi}}>動けない</span></>} size={60} />
-                  <Tag x={1150} y={200} o={r(b + 0.1)} text="断られるのが怖い → 誘わない" color={C.crimsonHi} size={42} w={820} />
-                  <Tag x={1150} y={320} o={r(c + 0.1)} text="外したくない → 決めない" color={C.crimsonHi} size={42} w={820} />
+                  <Label o={r(a + 0.1) * (1 - r(d - 0.2))} x={470} y={130} text={<>失敗が怖くて、<span style={{color: C.crimsonHi}}>動けない</span></>} size={54} />
+                  <Tag x={1260} y={250} o={r(b + 0.1)} text="断られるのが怖い → 誘わない" color={C.crimsonHi} size={42} w={820} />
+                  <Tag x={1260} y={370} o={r(c + 0.1)} text="外したくない → 決めない" color={C.crimsonHi} size={42} w={820} />
                   <Say x={540} y={250} p={r(d + 0.6, 0.4)} lines={['君が選んだからね']} size={44} tail="l" />
                   {push > 0 && (
                     <div style={{position: 'absolute', left: 640 + push * 640, top: 560, transform: `rotate(${push * 8}deg)`, opacity: cl(push * 4), padding: '14px 34px', borderRadius: 10, border: `3px solid ${C.crimsonHi}`, background: 'rgba(40,8,16,0.9)',
@@ -734,9 +734,9 @@ export const Body11D: React.FC<Body11DProps> = ({lines, subs, duration}) => {
               const p1 = r(b - 0.1), p2 = r(b + 0.9), p3 = r(b + 1.7, 0.6);
               return (
                 <>
-                  <Tag x={480} y={330} o={p1} text="優しさ" color={WOMAN} size={64} w={500} />
-                  <Label o={p2} x={890} y={330} text="＋" size={90} color={C.goldHi} />
-                  <Tag x={1370} y={330} o={p2} text="自分で決めて引き受ける強さ" color={C.goldHi} size={52} w={900} />
+                  <Tag x={560} y={330} o={p1} text="優しさ" color={WOMAN} size={60} w={400} />
+                  <Label o={p2} x={790} y={320} text="＋" size={90} color={C.goldHi} />
+                  <Tag x={1260} y={330} o={p2} text="自分で決めて引き受ける強さ" color={C.goldHi} size={52} w={860} />
                   <Svg>
                     <Man t={t} x={960} y={860} s={1.6} k={0} glow={p3} o={p3} />
                   </Svg>
