@@ -625,7 +625,7 @@ const Body11C: React.FC<Body11CProps> = ({lines, subs, duration}) => {
                     </g>
                   </svg>
                   <div style={{position: 'absolute', left: X0 + 40, top: 278, fontFamily: SERIFB, fontSize: 36, color: '#2a1a16', opacity: cl(her * 3), whiteSpace: 'nowrap'}}>最後まで聞く</div>
-                  <div style={{position: 'absolute', left: X0 + W1 + G / 2 - 100, top: 380, width: 200, textAlign: 'center', fontFamily: SERIF, fontSize: 52, color: C.goldHi, opacity: gap, textShadow: `0 0 20px ${C.gold}`}}>一拍</div>
+                  <div style={{position: 'absolute', left: X0 + W1 + G / 2 - 100, top: 350, width: 200, textAlign: 'center', fontFamily: SERIF, fontSize: 52, color: C.goldHi, opacity: gap, textShadow: `0 0 20px ${C.gold}`}}>一拍</div>
                   <div style={{position: 'absolute', left: X0 + W1 + G + 40, top: 598, fontFamily: SERIFB, fontSize: 36, color: '#2a1a16', opacity: cl(me * 3), whiteSpace: 'nowrap'}}>話す</div>
                 </>
               );
@@ -836,7 +836,7 @@ const Body11C: React.FC<Body11CProps> = ({lines, subs, duration}) => {
                   </svg>
                   <Tag x={X0 + Wd * 0.42} y={60} o={myth * mythO} text="低ければ低いほどいい" color={C.dim} size={38} w={560} strike={strike} />
                   <Tag x={X0 + Wd * PEAK * 0.88 + 60} y={60} o={pk} text="ちょうどいい低さ" color={C.goldHi} size={44} w={500} />
-                  <Tag x={X0 + Wd * 0.3} y={Y0 + 200} o={P('505', 0.6)} text="低くすると好まれる" color={C.goldHi} size={34} w={440} />
+                  <Tag x={X0 + Wd * 0.2} y={Y0 + 150} o={P('505', 0.6)} text="低くすると好まれる" color={C.goldHi} size={34} w={440} />
                 </>
               );
             })()}
