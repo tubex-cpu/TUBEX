@@ -521,7 +521,7 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={960 + 520 * sp} y={880} s={2.7} color={DULL} droop={0.6} o={sp} ph={1.5} />
                     <line x1={960} y1={160} x2={960} y2={900} stroke={AMBER} strokeWidth={4} opacity={div} strokeDasharray={`${740 * div} 2000`} style={{filter: `drop-shadow(0 0 12px ${AMBER})`}} />
                   </svg>
-                  <div style={{position: 'absolute', left: 960 - 520 * sp - 60, top: 380, width: 120, textAlign: 'center', fontFamily: SERIF, fontSize: 110, color: C.goldHi, opacity: P('o11', 0.6, 0.5) * (1 - sp), textShadow: `0 0 30px ${AMBER2}`}}>？</div>
+                  <div style={{position: 'absolute', left: 1140 - 520 * sp - 60, top: 300, width: 120, textAlign: 'center', fontFamily: SERIF, fontSize: 110, color: C.goldHi, opacity: P('o11', 0.6, 0.5) * (1 - sp), textShadow: `0 0 30px ${AMBER2}`}}>？</div>
                   <Tag x={960} y={130} o={P('o11', 0.4, 0.4) * (1 - sp)} text="色気の正体" color={AMBER} size={58} w={500} />
                   <Tag x={440} y={150} o={sp} text="色気が出る40代・50代" color={AMBER} size={42} w={560} />
                   <Tag x={1480} y={150} o={sp} text="ただのおじさん" color={DULL} size={42} w={460} />
@@ -1116,7 +1116,7 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                   </svg>
                   {['店', '時間', '次の約束'].map((s, i) => {
                     const x = 1240 - 460 * out3(take), y = 170 + i * 58;
-                    return <div key={s} style={{position: 'absolute', left: x - 100, top: y, width: 200, padding: '8px 0', textAlign: 'center', borderRadius: 12, opacity: 1 - lean, background: 'rgba(40,28,14,0.9)', border: `2px solid ${AMBER}`, fontFamily: SERIFB, fontSize: 32, color: C.ink, whiteSpace: 'nowrap'}}>{s}</div>;
+                    return <div key={s} style={{position: 'absolute', left: x - 100, top: y, width: 200, padding: '8px 0', textAlign: 'center', borderRadius: 12, opacity: cl(1 - lean * 2.5), background: 'rgba(40,28,14,0.9)', border: `2px solid ${AMBER}`, fontFamily: SERIFB, fontSize: 32, color: C.ink, whiteSpace: 'nowrap'}}>{s}</div>;
                   })}
                   <Tag x={1400} y={180} o={P('140', 0.4, 0.4) * (1 - lean)} text="何も考えなくていい" color={AMBER} size={42} w={460} />
                   <Tag x={960} y={120} o={lean} text="身を預けていればいい" color={C.goldHi} size={48} w={600} />
