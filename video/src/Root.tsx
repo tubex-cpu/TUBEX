@@ -33,6 +33,14 @@ import {Rikutsu7B, Body7BProps} from './rikutsu7/PartB';
 import rikutsu7B from '../../episodes/rikutsu-007-vague-interest/video/partB_timeline.json';
 import {Rikutsu7C, Body7CProps} from './rikutsu7/PartC';
 import rikutsu7C from '../../episodes/rikutsu-007-vague-interest/video/partC_timeline.json';
+import {Rikutsu15A, Body15AProps} from './rikutsu15/PartA';
+import rikutsu15A from '../../episodes/rikutsu-015-ikeoji/video/partA_timeline.json';
+import {Rikutsu15B, Body15BProps} from './rikutsu15/PartB';
+import rikutsu15B from '../../episodes/rikutsu-015-ikeoji/video/partB_timeline.json';
+import {Rikutsu15C, Body15CProps} from './rikutsu15/PartC';
+import rikutsu15C from '../../episodes/rikutsu-015-ikeoji/video/partC_timeline.json';
+import {Rikutsu15D, Body15DProps} from './rikutsu15/PartD';
+import rikutsu15D from '../../episodes/rikutsu-015-ikeoji/video/partD_timeline.json';
 import {Rikutsu11A, Body11AProps} from './rikutsu11/PartA';
 import rikutsu11A from '../../episodes/rikutsu-011-sex-appeal/video/partA_timeline.json';
 import {Rikutsu11B, Body11BProps} from './rikutsu11/PartB';
@@ -227,6 +235,46 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       durationInFrames={Math.ceil((rikutsu7C as Body7CProps).duration * 30)}
       defaultProps={rikutsu7C as Body7CProps}
+    />
+    {/* 恋と欲の化学 rikutsu-015 パートA。社長 2026-12-10「これで動画制作をスタートして」（台本 v3.7） */}
+    <Composition
+      id="Rikutsu15A"
+      component={Rikutsu15A}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu15A as Body15AProps).duration * 30)}
+      defaultProps={rikutsu15A as Body15AProps}
+    />
+    {/* 恋と欲の化学 rikutsu-015 パートB。社長 2026-12-10「これで動画制作をスタートして」（台本 v3.7） */}
+    <Composition
+      id="Rikutsu15B"
+      component={Rikutsu15B}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu15B as Body15BProps).duration * 30)}
+      defaultProps={rikutsu15B as Body15BProps}
+    />
+    {/* 恋と欲の化学 rikutsu-015 パートC。社長 2026-12-10「これで動画制作をスタートして」（台本 v3.7） */}
+    <Composition
+      id="Rikutsu15C"
+      component={Rikutsu15C}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu15C as Body15CProps).duration * 30)}
+      defaultProps={rikutsu15C as Body15CProps}
+    />
+    {/* 恋と欲の化学 rikutsu-015 パートD。社長 2026-12-10「これで動画制作をスタートして」（台本 v3.7） */}
+    <Composition
+      id="Rikutsu15D"
+      component={Rikutsu15D}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu15D as Body15DProps).duration * 30)}
+      defaultProps={rikutsu15D as Body15DProps}
     />
     {/* 恋と欲の化学 rikutsu-011 パートA。社長 2026-12-10「011を動画化」（台本 v1.3） */}
     <Composition

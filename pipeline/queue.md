@@ -27,7 +27,7 @@
 | rikutsu-012-conversation | 恋と欲の化学（`channels/new-romance/`） | 女が沼る男の会話 | 台本 v1（2026-12-09）。社長の確認待ち |
 | rikutsu-013-younger-women | 恋と欲の化学（`channels/new-romance/`） | 年下女性が年上の男に惹かれる理由 | 企画書作成（2026-12-09）。010 と研究が重なる点と経験則の回答待ち |
 | rikutsu-014-composure | 恋と欲の化学（`channels/new-romance/`） | 余裕のある男 | 企画書作成（2026-12-09）。ゲートA・経験則（余裕の源）の回答待ち |
-| rikutsu-015-ikeoji | 恋と欲の化学（`channels/new-romance/`） | 人生後半イケおじになる男（年齢で差が開く理由） | 台本 v3.6（2026-12-10、第6章に自慢話の経験則を追加）。社長の確認・経験則の回答待ち |
+| rikutsu-015-ikeoji | 恋と欲の化学（`channels/new-romance/`） | 人生後半イケおじになる男（年齢で差が開く理由） | 台本 v3.7・動画制作中（2026-12-10、第6章に自慢話の経験則を追加）。社長の確認・経験則の回答待ち |
 | shoku-karakuri-week1 | 新規チャンネル「食のからくり帳」（`channels/shoku-karakuri/`） | 初週の企画。案は `channels/shoku-karakuri/week1_plan.md` | **制作中止**（2026-11-13 社長）。新規着手しない。既存の成果物・PR は記録として残す |
 | habi-001-sumer | ① ハビ判事（`channels/habi-judge/`） | 日本人とシュメール判決（社長作の台本あり） | **納品済み・重複制作しない**（2026-10-25 指示）。公開実績は別途URLで確認し、未確認でも再制作しない |
 | habi-002-mu | ① ハビ判事 | ムー大陸（社長選択 2026-10-26）。約60分 | ゲートA 承認済み（2026-10-26）。台本初稿 `episodes/habi-002-mu/05_script.md`（約53分で確定）。一次資料の確認・Codex 監査・タイトル（工程4）が残る |
