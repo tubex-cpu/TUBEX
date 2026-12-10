@@ -27,10 +27,10 @@ const mix = (a: string, b: string, k: number) => {
 const BarBack: React.FC<{t: number; id: string; o?: number; counter?: number; lamps?: number[]}> = ({t, id, o = 1, counter = 780, lamps = [480, 960, 1440]}) => {
   const bottles = useMemo(() => {
     const r = rng(id.length * 31 + 7);
-    return [250, 400].flatMap((sy) => Array.from({length: 26}, (_, i) => ({x: 160 + i * 62 + r() * 20, y: sy, h: 60 + r() * 60, w: 18 + r() * 14, g: r() < 0.3})));
+    return [250, 400].flatMap((sy) => Array.from({length: 38}, (_, i) => ({x: -260 + i * 64 + r() * 20, y: sy, h: 60 + r() * 60, w: 18 + r() * 14, g: r() < 0.3})));
   }, [id]);
   return (
-    <svg width={1920} height={1080} style={{position: 'absolute'}} opacity={o}>
+    <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}} opacity={o}>
       <defs>
         <linearGradient id={`${id}cone`} x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stopColor={AMBER} stopOpacity={0.32} />
@@ -41,8 +41,8 @@ const BarBack: React.FC<{t: number; id: string; o?: number; counter?: number; la
           <stop offset="1" stopColor="#24160d" />
         </linearGradient>
       </defs>
-      <rect x={0} y={0} width={1920} height={1080} fill="rgba(60,30,10,0.25)" />
-      {[250, 400].map((sy) => <rect key={sy} x={120} y={sy} width={1680} height={8} fill="rgba(255,180,90,0.22)" />)}
+      <rect x={-400} y={-100} width={2720} height={1600} fill="rgba(60,30,10,0.25)" />
+      {[250, 400].map((sy) => <rect key={sy} x={-300} y={sy} width={2520} height={8} fill="rgba(255,180,90,0.22)" />)}
       {bottles.map((b, i) => (
         <g key={i} opacity={0.5}>
           <rect x={b.x} y={b.y - b.h} width={b.w} height={b.h} rx={5} fill={b.g ? 'rgba(255,190,110,0.35)' : 'rgba(120,70,40,0.45)'} />
@@ -58,9 +58,9 @@ const BarBack: React.FC<{t: number; id: string; o?: number; counter?: number; la
           <ellipse cx={lx} cy={154} rx={40} ry={8} fill="#ffe0a8" style={{filter: `drop-shadow(0 0 18px ${AMBER})`}} />
         </g>
       ))}
-      <rect x={0} y={counter} width={1920} height={30} fill={`url(#${id}top)`} />
-      <rect x={0} y={counter} width={1920} height={3} fill={AMBER} opacity={0.6} />
-      <rect x={0} y={counter + 30} width={1920} height={400} fill="#140c08" />
+      <rect x={-400} y={counter} width={2720} height={30} fill={`url(#${id}top)`} />
+      <rect x={-400} y={counter} width={2720} height={3} fill={AMBER} opacity={0.6} />
+      <rect x={-400} y={counter + 30} width={2720} height={700} fill="#140c08" />
     </svg>
   );
 };
@@ -341,11 +341,11 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                     {bokeh.map((b, i) => <circle key={i} cx={b.x + Math.sin(t * 0.4 + b.ph) * 14} cy={b.y} r={b.s} fill={i % 3 ? AMBER : C.goldHi} opacity={0.06 + 0.04 * Math.sin(t * 1.1 + b.ph)} style={{filter: 'blur(8px)'}} />)}
                   </svg>
                   <BarBack t={t} id="a1" />
-                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
+                  <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <Bust t={t} x={960} y={640} s={2.1} color={MAN} bow={0.9 - 0.5 * yo} />
-                    <rect x={0} y={780} width={1920} height={30} fill="#3a2414" />
-                    <rect x={0} y={780} width={1920} height={3} fill={AMBER} opacity={0.6} />
-                    <rect x={0} y={810} width={1920} height={300} fill="#140c08" />
+                    <rect x={-400} y={780} width={2720} height={30} fill="#3a2414" />
+                    <rect x={-400} y={780} width={2720} height={3} fill={AMBER} opacity={0.6} />
+                    <rect x={-400} y={810} width={2720} height={700} fill="#140c08" />
                     <g transform="translate(1180,780)"><path d="M-30,-110 L30,-110 L24,0 L-24,0 Z" fill="rgba(255,190,110,0.25)" stroke="rgba(255,235,200,0.7)" strokeWidth={3} /><rect x={-24} y={-60} width={48} height={58} fill={AMBER2} opacity={0.6} /></g>
                     <Candle x={700} y={776} t={t} s={1.1} />
                   </svg>
@@ -667,12 +667,12 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                     <ellipse cx={960} cy={880} rx={640} ry={34} fill="rgba(0,0,0,0.4)" />
                     <Fig t={t} x={600} y={880} s={2.6} color={MAN} />
                     <Fig t={t} x={1320} y={880} s={2.6} color={MAN} ph={0.8} />
-                    <Heart x={600} y={300} s={2.2} color={C.crimsonHi} o={yes} />
-                    <g transform="translate(1320,300)" opacity={no}><circle r={60} fill="none" stroke={NG} strokeWidth={8} /><path d="M-34,-34 L34,34 M34,-34 L-34,34" stroke={NG} strokeWidth={10} strokeLinecap="round" /></g>
+                    <Heart x={600} y={200} s={2.0} color={C.crimsonHi} o={yes} />
+                    <g transform="translate(1320,200)" opacity={no}><circle r={60} fill="none" stroke={NG} strokeWidth={8} /><path d="M-34,-34 L34,34 M34,-34 L-34,34" stroke={NG} strokeWidth={10} strokeLinecap="round" /></g>
                   </svg>
                   <Tag x={960} y={130} o={P('010', 0, 0.4)} text="同じ顔なのに" color={C.gold} size={50} w={500} />
-                  <Tag x={600} y={420} o={yes} text="選ばれる" color={C.crimsonHi} size={40} w={300} />
-                  <Tag x={1320} y={420} o={no} text="選ばれない" color={DULL} size={40} w={300} />
+                  <Tag x={600} y={290} o={yes} text="選ばれる" color={C.crimsonHi} size={36} w={300} />
+                  <Tag x={1320} y={290} o={no} text="選ばれない" color={DULL} size={36} w={300} />
                 </>
               );
             })()}
@@ -729,14 +729,14 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                     {lock > 0 && <ellipse cx={1560} cy={580} rx={160} ry={190} fill={AMBER} opacity={0.18 * lock} style={{filter: 'blur(26px)'}} />}
                     <Watch x={1280} y={700} s={0.4} t={t} />
                     <g opacity={g1}>{[0, 1, 2].map((i) => <path key={i} transform={`translate(${740 + i * 60},${500 - i * 20}) scale(${0.6 + 0.3 * Math.sin(t * 4 + i)})`} d="M0,-14 L4,-4 L14,0 L4,4 L0,14 L-4,4 L-14,0 L-4,-4 Z" fill="#fff" />)}</g>
-                    <rect x={0} y={760} width={1920} height={24} fill="#3a2414" />
+                    <rect x={-400} y={760} width={2720} height={24} fill="#3a2414" />
                     <Bust t={t} x={260} y={640} s={1.6} color={WOMAN} female ph={2} />
                     <Bust t={t} x={460} y={660} s={1.5} color={WOMAN} female ph={3} />
                     <Gaze t={t} x1={290} y1={570} x2={tgt} y2={570} p={pp} />
                     <Gaze t={t} x1={490} y1={590} x2={tgt} y2={590} p={pp * 0.95} color={C.goldHi} />
                   </svg>
-                  <Tag x={800} y={170} o={g1} text="いちばんイケメン" color={DULL} size={38} w={420} strike={lock} />
-                  <Tag x={1180} y={250} o={g2} text="いちばん高い時計" color={DULL} size={38} w={420} strike={lock} />
+                  <Tag x={800} y={170} o={g1 * (1 - zoomM)} text="いちばんイケメン" color={DULL} size={38} w={420} strike={lock} />
+                  <Tag x={1180} y={250} o={g2 * (1 - zoomM)} text="いちばん高い時計" color={DULL} size={38} w={420} strike={lock} />
                   <Tag x={1560} y={170} o={lock} text="あの男" color={AMBER} size={50} w={320} />
                   {/* 015：顔でも経験でもない。もっと目に見えるところ（中身は伏せる） */}
                   <svg width={1920} height={1080} style={{position: 'absolute', opacity: zoomM}}>
