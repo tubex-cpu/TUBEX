@@ -521,7 +521,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     <Fig t={t * 1.4} x={CX} y={CY + R - 14} s={1.45} color={MAN} walk={1.0} ph={0.2} lean={0.1} />
                   </svg>
                   <Tag x={330} y={180} o={P('405', 0, 0.5)} text="40代を過ぎると" color={C.gold} size={40} w={460} />
-                  <Tag x={1080} y={30} o={P('405', 1.6)} text="慣れたものだけで回る" color={ASH} fg={C.ink} size={40} w={560} />
+                  <Tag x={330} y={270} o={P('405', 1.6)} text="慣れたものだけで回る" color={ASH} fg={C.ink} size={38} w={520} />
                   {[['失敗しない', c1], ['恥もかかない', c2]].map(([s2, p], i) => (
                     <div key={i} style={{position: 'absolute', left: 130, top: 380 + i * 130, display: 'flex', alignItems: 'center', gap: 20, opacity: cl((p as number) * 1.5), transform: `translateX(${(1 - out3(p as number)) * -60}px)`}}>
                       <svg width={60} height={60}><rect x={4} y={4} width={52} height={52} rx={10} fill="none" stroke={WARM} strokeWidth={3} />
@@ -598,21 +598,21 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     <Aura x={480} y={460} r={240} color={WARM2} t={t} o={0.7} />
                     <Quilt x={480} y={450} q={q} t={t} />
                     <Bust t={t} x={480} y={790} s={1.1} color={PERSON} />
-                    <Aura x={1440} y={460} r={240} color={WARM2} t={t} o={0.7} ph={2} />
-                    <Camera x={1440} y={440} s={1.15} t={t} />
-                    <Bust t={t} x={1440} y={790} s={1.1} color={PERSON} ph={2} />
+                    <Aura x={1400} y={460} r={240} color={WARM2} t={t} o={0.7} ph={2} />
+                    <Camera x={1400} y={440} s={1.1} t={t} />
+                    <Bust t={t} x={1400} y={790} s={1.1} color={PERSON} ph={2} />
                     <g opacity={hrs} transform="translate(960,560)">
-                      <circle r={190} fill="rgba(8,10,20,0.8)" stroke={C.goldHi} strokeWidth={4} />
+                      <circle r={190} fill="rgba(8,10,20,0.8)" stroke={C.goldHi} strokeWidth={4} opacity={0.8} />
                       {Array.from({length: 12}, (_, i) => {
                         const a = (i / 12) * Math.PI * 2;
-                        return <line key={i} x1={Math.cos(a) * 160} y1={Math.sin(a) * 160} x2={Math.cos(a) * 176} y2={Math.sin(a) * 176} stroke="rgba(243,236,224,0.5)" strokeWidth={3} />;
+                        return <line key={i} x1={Math.cos(a) * 196} y1={Math.sin(a) * 196} x2={Math.cos(a) * 212} y2={Math.sin(a) * 212} stroke="rgba(243,236,224,0.5)" strokeWidth={3} />;
                       })}
-                      <line x1={0} y1={0} x2={0} y2={-150} stroke={C.goldHi} strokeWidth={4} opacity={0.35} transform={`rotate(${hand})`} />
+                      <circle cx={Math.sin((hand * Math.PI) / 180) * 190} cy={-Math.cos((hand * Math.PI) / 180) * 190} r={10} fill={C.goldHi} style={{filter: `drop-shadow(0 0 10px ${C.goldHi})`}} />
                     </g>
                   </svg>
                   <Tag x={960} y={40} o={P('409', 0.1)} text="片方は、一から習う" color={C.goldHi} size={42} w={520} />
                   <Tag x={480} y={170} o={P('409', 0.8)} text="キルト" color={WARM} size={40} w={300} />
-                  <Tag x={1440} y={170} o={P('409', 1.8)} text="デジタルカメラの撮影" color={WARM} size={36} w={460} />
+                  <Tag x={1360} y={180} o={P('409', 1.8)} text="デジタルカメラの撮影" color={WARM} size={34} w={460} />
                   <div style={{position: 'absolute', left: 710, top: 440, width: 500, opacity: hrs}}>
                     <CountUp t={t} a={S('410') + 0.3} to={16} unit="時間以上" label="週に平均" size={140} dur={1.2} />
                   </div>
@@ -639,12 +639,12 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                       return <text key={i} x={360 + i * 180} y={440 - q * 70} textAnchor="middle" fontFamily={SANS} fontSize={34} fill={C.dim} opacity={(1 - q) * 0.9}>ははは</text>;
                     })}
                     <Bust t={t} x={1440} y={600} s={1.1} color={PERSON} ph={2} />
-                    <rect x={1240} y={700} width={400} height={20} rx={6} fill="#3a2418" />
+                    <rect x={1220} y={790} width={440} height={20} rx={6} fill="#3a2418" />
                     {[0, 1, 2, 3].map((i) => {
-                      const tx = 1380 + (i % 2) * 70, ty = 600 + Math.floor(i / 2) * 50;
+                      const tx = 1372 + (i % 2) * 70, ty = 694 + Math.floor(i / 2) * 48;
                       const p = cl(pz * 4 - i);
-                      const sx = tx + (1 - p) * (i % 2 ? 120 : -120), sy = ty + (1 - p) * -30;
-                      return <rect key={i} x={sx} y={sy - 60 + 100} width={62} height={44} rx={6} fill={['#7fa6d8', '#e9dcc0', '#c45a72', C.gold][i]} opacity={0.85} />;
+                      const sx = tx + (1 - p) * (i % 2 ? 160 : -160), sy = ty + (1 - p) * -20;
+                      return <rect key={i} x={sx} y={sy} width={66} height={44} rx={6} fill={['#7fa6d8', '#e9dcc0', '#c45a72', C.gold][i]} opacity={0.9} stroke="rgba(255,255,255,0.4)" strokeWidth={2} />;
                     })}
                   </svg>
                   <Tag x={960} y={40} o={P('411', 0)} text="もう片方は" color={ASH} fg={C.ink} size={42} w={360} />
