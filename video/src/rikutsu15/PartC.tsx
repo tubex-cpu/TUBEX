@@ -361,7 +361,10 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
   const L = (id: string) => lines.find((l) => l.id === id)!;
   const S = (id: string) => L(id).start, E = (id: string) => L(id).end;
   const P = (id: string, off = 0, d = 0.45) => ramp(t, S(id) + off, S(id) + off + d);
-  const num = (a: number, to: number, dur = 1.2, style: 'plain' | 'comma' | 'man' = 'plain') => fmtNum(to * out3(cl((t - a) / dur)), style);
+  const num = (a: number, to: number, dur = 1.2, style: 'plain' | 'comma' | 'man' = 'plain') => {
+    const v = to * out3(cl((t - a) / dur));
+    return fmtNum(to >= 100000 ? Math.round(v / 10000) * 10000 : v, style);
+  };
   const bokeh = useBokeh(1504, 22);
 
   const TEL: TT[] = [
@@ -1186,7 +1189,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     {node(you, fatYou * 0.8, 'you')}
                   </svg>
                   <div style={{position: 'absolute', left: you[0] - 60, top: you[1] + 64, width: 120, textAlign: 'center', fontFamily: SERIFB, fontSize: 34, color: C.ink, opacity: P('503', 0)}}>あなた</div>
-                  <NumBox x={400} y={150} w={560} o={P('503', 1.4, 0.4)} num={num(S('503') + 1.5, 57, 1.2)} unit="パーセント上がる" label="太る確率" size={130} color={FAT} />
+                  <NumBox x={400} y={70} w={560} o={P('503', 1.4, 0.4)} num={num(S('503') + 1.5, 57, 1.2)} unit="パーセント上がる" label="太る確率" size={130} color={FAT} />
                   {[['友人', 720], ['友人の友人', 1060], ['友人の友人の友人', 1400]].map(([s2, x], i) => (
                     <div key={i} style={{position: 'absolute', left: (x as number) - 160, top: 880, width: 320, textAlign: 'center', fontFamily: SANS, fontSize: 30, color: i === 0 ? C.ink : C.dim, opacity: i === 0 ? P('503', 0.4) : i === 1 ? w2 : w3, whiteSpace: 'nowrap'}}>{s2 as string}</div>
                   ))}
@@ -1286,6 +1289,13 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                       return <Heart key={i} x={1290 + Math.cos(a) * 210} y={450 + Math.sin(a) * 250} s={0.55} o={pop * 0.85} color={C.crimsonHi} />;
                     })}
                   </svg>
+                  {[880, 1290].map((x, i) => {
+                    const o = P('509', 0.5 + i * 0.4, 0.4) * (1 - P('510', 0.1 + i * 0.8, 0.3));
+                    return o <= 0 ? null : (
+                      <div key={i} style={{position: 'absolute', left: x - 150, top: 250 + Math.sin(t * 2 + i) * 6, width: 300, height: 380, border: '3px dashed rgba(243,236,224,0.35)', borderRadius: 6, opacity: o,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIFB, fontSize: 120, color: i === 0 ? 'rgba(200,214,240,0.55)' : 'rgba(240,190,180,0.55)'}}>?</div>
+                    );
+                  })}
                   <Photo t={t} x={880} y={250} color={MAN} p={P('510', 0.2)} glow={up} rot={-2} />
                   <Photo t={t} x={1290} y={250} color={WOMAN} female p={P('510', 1.0)} glow={pop * 0.5} rot={2} ph={2} />
                   {up > 0 && <svg width={1920} height={1080} style={{position: 'absolute'}}><path d={`M880,${190 - Math.sin(t * 4) * 6} l-32,38 h22 v32 h20 v-32 h22 Z`} fill={C.goldHi} opacity={up} /></svg>}
@@ -1355,7 +1365,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     </g>
                     {drop > 0 && <path d={`M760,${700 + Math.sin(t * 4) * 6} l-32,-38 h22 v-32 h20 v32 h22 Z`} fill={RED} opacity={drop} />}
                   </svg>
-                  <Stamp x={1100} y={460} p={P('514', 0.6, 0.4) * hO} text="落とし穴" size={80} color={RED} rot={-8} />
+                  <Stamp x={1295} y={330} p={P('514', 0.6, 0.4) * hO} text="落とし穴" size={62} color={RED} rot={-8} />
                   <Photo t={t} x={760} y={250} color={MAN} p={ph} gray={drop} rot={-2} />
                   <Photo t={t} x={1170} y={230} h={420} color={C.goldHi} p={P('515', 1.0)} glow={P('515', 1.6, 0.6)} rot={2} tall={1} />
                   <Tag x={1170} y={710} o={P('515', 1.2)} text="魅力的な男友だち" color={C.goldHi} size={38} w={440} />
@@ -1565,6 +1575,8 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                         </g>
                       );
                     })}
+                    <Fig t={t} x={960} y={900} s={1.6} color={MAN} ph={0.3} o={P('529', 0.8, 0.5) * (1 - you)} />
+                    <text x={960} y={560} textAnchor="middle" fontFamily={SERIFB} fontSize={34} fill={C.ink} opacity={P('529', 1.0, 0.5) * (1 - you)}>今のあなた</text>
                     <Aura x={960} y={720} r={200} color={ASH} t={t} o={you} />
                     <Fig t={t * 0.5} x={960} y={900} s={1.6} color={ASH} droop={0.9} lean={0.45} o={you} />
                   </svg>

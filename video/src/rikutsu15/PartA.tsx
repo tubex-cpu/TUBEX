@@ -881,7 +881,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
           {/* ===== 115〜118：変わり方は人によってまったく違う → 10年後ミラー（k=0.2）。同じ50年で2人に分かれる ===== */}
           <Shot t={t} w={win('115', '118', 0.3, 0.4)} enter="blur" exit="iris" cam={[1.0, 1.05]}>
             {(() => {
-              const fan = P('115', 0, 0.4) * (1 - P('117', 0, 0.5)), go = 0.18 + 0.82 * ramp(t, S('115'), E('116'));
+              const fan = P('115', 0, 0.4) * (1 - P('117', 0, 0.5)), go = 0.5 + 0.5 * ramp(t, S('115'), E('116'));
               const mir = P('117', 0.1, 0.5), k = 0.2 * ramp(t, S('118'), S('118') + 3.0);
               const ends = [300, 520, 740, 960, 1180, 1400, 1620];
               return (
@@ -890,9 +890,10 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                     <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                       {ends.map((ex, i) => {
                         const col = mixh(WARM, ASH, i / 6);
-                        const d = `M960,900 Q960,620 ${ex},280`;
+                        const cx = 960 + (ex - 960) * 0.3;
+                        const d = `M960,900 Q${cx},620 ${ex},280`;
                         const p = go * (0.75 + 0.05 * (i % 3));
-                        const bx = (1 - p) * (1 - p) * 960 + 2 * (1 - p) * p * 960 + p * p * ex, by = (1 - p) * (1 - p) * 900 + 2 * (1 - p) * p * 620 + p * p * 280;
+                        const bx = (1 - p) * (1 - p) * 960 + 2 * (1 - p) * p * cx + p * p * ex, by = (1 - p) * (1 - p) * 900 + 2 * (1 - p) * p * 620 + p * p * 280;
                         const orbs = P('116', 0, 1.5);
                         return (
                           <g key={i}>
@@ -951,14 +952,14 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                       const [x, y] = pts[Math.round(r * 40 * 0.85)];
                       const o = ramp(t, S('120') - 0.2, S('120') + 0.2);
                       const fall = falls[i] ? drop : 0;
-                      return <Fig key={i} t={t} x={x} y={y + fall * 300 - 4} s={0.8} color={falls[i] ? mixh(MAN, ASH, drop) : mixh(MAN, IKE, drop)} droop={fall} ph={i} o={o * (1 - 0.5 * fall)} />;
+                      return <Fig key={i} t={t} x={x} y={y + fall * 240 - 4} s={0.8} color={falls[i] ? mixh(MAN, ASH, drop) : mixh(MAN, IKE, drop)} droop={fall} ph={i} o={o * (1 - 0.7 * fall)} />;
                     })}
                   </svg>
                   <div style={{position: 'absolute', left: X(50) - 200, top: 200, width: 400, textAlign: 'center', opacity: pk, fontFamily: SERIF, fontSize: 80, color: C.ink, whiteSpace: 'nowrap'}}>
                     <span style={{color: C.goldHi}}><Num t={t} a={kw('119', '50歳', false) - 0.2} to={50} /></span>歳前後
                   </div>
                   <Tag x={560} y={110} o={K('119', '出会い系', 0.3, 0.4)} text="出会い系の記録" color={C.gold} size={44} w={420} />
-                  <Tag x={1000} y={600} o={P('120', 0.6, 0.4)} text="全員ではない" color={ASH} size={46} w={380} />
+                  <Tag x={1440} y={620} o={P('120', 0.6, 0.4)} text="全員ではない" color={ASH} size={46} w={380} />
                 </>
               );
             })()}
@@ -1163,7 +1164,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <ellipse cx={560} cy={900} rx={170} ry={24} fill="rgba(0,0,0,0.4)" />
                     <Fig t={t} x={560} y={900} s={2.4} color={mixh(MAN, IKE, warmth * 0.7)} lean={0.25 * lis} ph={0.3} />
-                    <Fig t={t} x={980 + 260 * away} y={905} s={2.2} color={WOMAN} female dir={away > 0.15 ? 1 : -1} walk={away > 0 && away < 1 ? 1 : 0} ph={2} o={1 - 0.8 * away} />
+                    <Fig t={t} x={980 + 160 * away} y={905} s={2.2} color={WOMAN} female dir={away > 0.15 ? 1 : -1} walk={away > 0 && away < 1 ? 1 : 0} ph={2} o={1 - away} />
                     {lis > 0 && <path d="M600,560 L940,560" stroke={WARM} strokeWidth={4} strokeDasharray="10 12" strokeDashoffset={-t * 40} opacity={lis} />}
                     {at.map((a, i) => {
                       const p = ramp(t, a - 0.2, a + 0.2);
@@ -1216,10 +1217,10 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                     <path d={up} fill="none" stroke={C.goldHi} strokeWidth={12} strokeLinecap="round" strokeDasharray={1400} strokeDashoffset={1400 * (1 - b)} style={{filter: `drop-shadow(0 0 12px ${C.gold})`}} />
                     {a > 0.98 && <path d="M1480,712 L1510,750 L1462,752 Z" fill="#b8bdcc" />}
                     {b > 0.98 && <circle cx={1500} cy={380} r={16 + 5 * Math.sin(t * 6)} fill={C.goldHi} />}
-                    {b > 0.5 && <circle cx={900} cy={545} r={30 + 50 * ((t * 0.8) % 1)} fill="none" stroke={WARM} strokeWidth={3} opacity={1 - ((t * 0.8) % 1)} />}
+                    {b > 0.5 && <circle cx={1050} cy={550} r={30 + 50 * ((t * 0.8) % 1)} fill="none" stroke={WARM} strokeWidth={3} opacity={1 - ((t * 0.8) % 1)} />}
                   </svg>
                   <Tag x={480} y={220} o={a} text="若い頃の顔" color="#b8bdcc" size={46} w={360} />
-                  <Tag x={1200} y={760 - 380} o={b} text="人に合わせる力" color={C.goldHi} size={46} w={420} fg={C.goldHi} />
+                  <Tag x={1330} y={540} o={b} text="人に合わせる力" color={C.goldHi} size={46} w={420} fg={C.goldHi} />
                 </>
               );
             })()}
