@@ -277,6 +277,7 @@ export const Body15B: React.FC<Body15BProps> = ({lines, subs, duration}) => {
   ];
   const winAll = [...TT.map((x) => ({a: x.a, b: x.b, k: 1})), ...FT.map((x) => ({a: x.a, b: x.b, k: 1})), ...SL.map((x) => ({a: x.a, b: x.b, k: x.dimK ?? 1}))];
   const dim = Math.max(0, ...winAll.map((x) => x.k * fadeWin(t, x.a, x.b, 0.3)));
+  const dimBlur = Math.max(0, ...winAll.filter((x) => x.k >= 0.5).map((x) => x.k * fadeWin(t, x.a, x.b, 0.3)));
   const telops: TelopWin[] = [
     ...TT.map((x) => ({a: x.a, b: x.b, text: x.parts.map((p) => p[0]).join('')})),
     ...FT.map((x) => ({a: x.a, b: x.b, text: x.parts.map((p) => p[0]).join('')})),
@@ -329,7 +330,7 @@ export const Body15B: React.FC<Body15BProps> = ({lines, subs, duration}) => {
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <AbsoluteFill style={{transform: `translate(${shx}px,${shy}px)`}}>
-        <AbsoluteFill style={{opacity: 1 - 0.72 * dim, filter: dim > 0.01 ? `blur(${dim * 7}px)` : undefined}}>
+        <AbsoluteFill style={{opacity: 1 - 0.72 * dim, filter: dimBlur > 0.01 ? `blur(${dimBlur * 7}px)` : undefined}}>
           <LabBackground t={t + 520} warm={0.4 + 0.3 * warmK} />
           {/* 朝〜夕方の暖色（人生後半の明るさ）と、くすみの灰色 */}
           <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 50% at ${40 + 15 * Math.sin(t * 0.05)}% 38%, ${WARM}${Math.round(0x22 * warmK).toString(16).padStart(2, '0')} 0%, transparent 72%)`}} />
@@ -1082,7 +1083,7 @@ export const Body15B: React.FC<Body15BProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== 360：山場。50代で急にモテる男の正体は、40代で変えた毎日の皿（10年後ミラー k=0.5 と光る皿） ===== */}
-          <Shot t={t} w={g.L2} enter="iris" exit="fade" cam={[1.0, 1.1, 0, 0, 30, -10]}>
+          <Shot t={t} w={g.L2} enter="iris" exit="fade" cam={[1.0, 1.05, 0, 0, 0, 10]}>
             {(() => {
               const a = S('360');
               const land = slamLands(SL[4].a, SL[4].rows).slice(-1)[0];
@@ -1092,20 +1093,20 @@ export const Body15B: React.FC<Body15BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     {/* 光る皿から、道が2本に分かれる（左：血色の道／右：くすみの道）。同じ男が10年後ミラーの k=0.5 で分かれて立つ */}
-                    <path d="M700,1000 L120,260 L760,260 Z" fill={WARM} opacity={(0.1 + 0.03 * Math.sin(t * 2)) * (0.4 + 0.6 * shine)} style={{filter: 'blur(26px)'}} />
-                    <path d={`M960,940 Q900,760 ${lerp(960, 620, rd)},${lerp(940, 560, rd)}`} fill="none" stroke={WARM2} strokeWidth={34} strokeLinecap="round" opacity={0.55} style={{filter: `drop-shadow(0 0 ${14 + 14 * shine}px ${WARM2})`}} />
-                    <path d={`M960,940 Q1020,760 ${lerp(960, 1300, rd)},${lerp(940, 600, rd)}`} fill="none" stroke={ASH2} strokeWidth={30} strokeLinecap="round" opacity={0.5} />
-                    <Man t={t} x={600} y={600 + 180} s={1.05 * (1 + 0.04 * shine)} skin={mixc(face(0.7), WARM, shine)} glow={0.6 + 0.4 * shine} walk={0.25} ph={1} o={r(a + 0.1, 0.6)} />
-                    <Man t={t * 0.7} x={1320} y={620 + 180} s={0.95} skin={face(0.05)} belly={0.8} droop={0.8} wr={0.8} ph={1} o={r(a + 0.3, 0.6) * (1 - 0.35 * shine)} suit="#2a3044" />
-                    <Plate x={960} y={950} s={1.15} glow={0.6 + 0.6 * shine + 0.2 * Math.sin(t * 4)} o={r(a, 0.5)}><VegHeap /></Plate>
+                    <path d="M720,960 L300,380 L760,380 Z" fill={WARM} opacity={(0.1 + 0.03 * Math.sin(t * 2)) * (0.4 + 0.6 * shine)} style={{filter: 'blur(26px)'}} />
+                    <path d={`M880,950 Q760,${lerp(950, 990, rd)} ${lerp(880, 560, rd)},${lerp(950, 935, rd)}`} fill="none" stroke={WARM2} strokeWidth={22} strokeLinecap="round" opacity={0.55} style={{filter: `drop-shadow(0 0 ${14 + 14 * shine}px ${WARM2})`}} />
+                    <path d={`M1040,950 Q1160,${lerp(950, 990, rd)} ${lerp(1040, 1380, rd)},${lerp(950, 935, rd)}`} fill="none" stroke={ASH2} strokeWidth={20} strokeLinecap="round" opacity={0.5} />
+                    <Man t={t} x={600} y={930} s={1.05 * (1 + 0.04 * shine)} skin={mixc(face(0.7), WARM, shine)} glow={0.6 + 0.4 * shine} walk={0.25} ph={1} o={r(a + 0.1, 0.6)} />
+                    <Man t={t * 0.7} x={1340} y={930} s={0.92} skin={face(0.05)} belly={0.8} droop={0.8} wr={0.8} ph={1} o={r(a + 0.3, 0.6) * (1 - 0.35 * shine)} suit="#2a3044" />
+                    <Plate x={960} y={940} s={1.1} glow={0.6 + 0.6 * shine + 0.2 * Math.sin(t * 4)} o={r(a, 0.5)}><VegHeap /></Plate>
                     {Array.from({length: 18}, (_, i) => {
                       const q = (t * 0.32 + i / 18) % 1;
-                      const [px, py] = bz([960 + Math.sin(i * 2.1) * 60, 920], [860, 700], [620, 420], q);
+                      const [px, py] = bz([960 + Math.sin(i * 2.1) * 60, 910], [820, 640], [610, 560], q);
                       return <circle key={i} cx={px} cy={py} r={6 + 2 * Math.sin(i)} fill={[CARROT, TOMATO, PUMPKIN][i % 3]} opacity={(0.3 + 0.7 * shine) * Math.min(1, (1 - q) * 3, q * 6)} />;
                     })}
                   </Svg>
-                  <Label o={r(a + 0.6) * 0.9} x={600} y={830} text={<K c={C.goldHi}>イケおじ</K>} size={40} />
-                  <Label o={r(a + 0.8) * 0.8} x={1320} y={850} text={<span style={{color: 'rgba(200,204,216,0.8)'}}>老けて見えるだけ</span>} size={34} />
+                  <Label o={r(a + 0.6) * 0.9} x={420} y={760} text={<K c={C.goldHi}>イケおじ</K>} size={40} />
+                  <Label o={r(a + 0.8) * 0.8} x={1560} y={760} text={<span style={{color: 'rgba(200,204,216,0.8)'}}>老けて見えるだけ</span>} size={34} />
                 </>
               );
             })()}

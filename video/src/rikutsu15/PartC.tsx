@@ -206,7 +206,7 @@ const Tile: React.FC<{x: number; y: number; p: number; on: number; label: string
     </div>
   );
 /** 文字のカード（第4章の「珍しいもの」など） */
-const Card: React.FC<{x: number; y: number; w?: number; p: number; on?: number; text: string; color?: string; o?: number; icon?: React.ReactNode}> = ({x, y, w = 400, p, on = 0, text, color = C.goldHi, o = 1, icon}) =>
+const Card: React.FC<{x: number; y: number; w?: number; p: number; on?: number; text: string; color?: string; o?: number; icon?: React.ReactNode}> = ({x, y, w = 470, p, on = 0, text, color = C.goldHi, o = 1, icon}) =>
   p <= 0 || o <= 0 ? null : (
     <div style={{position: 'absolute', left: x - w / 2, top: y, width: w, height: 120, display: 'flex', alignItems: 'center', gap: 22, padding: '0 26px', borderRadius: 14, opacity: cl(p * 1.5) * o,
       transform: `translateX(${(1 - out3(p)) * 100}px) scale(${1 + 0.05 * on})`, background: `linear-gradient(90deg, rgba(40,30,20,${0.6 + 0.3 * on}), rgba(8,10,20,0.8))`,
@@ -591,7 +591,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
             {(() => {
               const q = ramp(t, S('409') + 0.6, E('410'));
               const hrs = P('410', 0, 0.5);
-              const hand = (t - S('410')) * 300;
+              const hand = (t - S('410')) * 90;
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -785,7 +785,6 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     <g opacity={dome}>
                       <Dome x={960} y={830} rx={440} ry={420} t={t} gray={0.8} />
                       <Fig t={t * 0.4} x={960} y={830} s={2.1} color={mixc('#cfd8ea', ASH, 0.5 + 0.5 * g)} droop={0.6} lean={0.3} />
-                      <circle cx={966} cy={830 - 168 * 2.1 + 8} r={12} fill={ASH2} stroke="rgba(243,236,224,0.4)" strokeWidth={2} />
                     </g>
                   </svg>
                   {nodes.map(([x, s2, p], i) => (
@@ -945,7 +944,14 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
               const pnl = (i: number, label: string, sub: string, body: React.ReactNode) => {
                 const p = ramp(t, panels[i] - 0.3, panels[i] + 0.2), on = cur === i ? 1 : 0;
                 const x = 800 + i * 330;
-                return p <= 0 ? null : (
+                if (p <= 0) {
+                  const ph0 = P('432', 0.5 + i * 0.25, 0.4);
+                  return ph0 <= 0 ? null : (
+                    <div key={i} style={{position: 'absolute', left: x - 150, top: 300, width: 300, height: 440, opacity: ph0 * 0.7, borderRadius: 18, border: '2px dashed rgba(255,207,154,0.5)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontSize: 120, color: 'rgba(255,207,154,0.45)'}}>？</div>
+                  );
+                }
+                return (
                   <div key={i} style={{position: 'absolute', left: x - 150, top: 300, width: 300, height: 440, opacity: cl(p * 1.5), transform: `translateY(${(1 - out3(p)) * 60}px) scale(${1 + 0.04 * on})`, borderRadius: 18,
                     background: 'linear-gradient(170deg, rgba(60,40,24,0.92), rgba(12,10,8,0.92))', border: `2px solid ${on ? C.goldHi : 'rgba(217,179,106,0.35)'}`, boxShadow: on ? '0 0 36px rgba(255,190,90,0.45)' : undefined, overflow: 'hidden'}}>
                     <svg width={300} height={330} style={{position: 'absolute'}}>{body}</svg>
@@ -975,8 +981,8 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                   {pnl(1, 'ジム', '20代のトレーナー', (
                     <g>
                       <Fig t={t} x={110} y={270} s={0.85} color={WARM} ph={0.1} reach={1.0} />
-                      <line x1={40} y1={270 - 165 * 0.85} x2={180} y2={270 - 165 * 0.85} stroke="rgba(243,236,224,0.85)" strokeWidth={6} />
-                      {[44, 176].map((x) => <rect key={x} x={x - 9} y={270 - 165 * 0.85 - 28} width={18} height={56} rx={4} fill="#5d6273" stroke="rgba(243,236,224,0.7)" strokeWidth={2} />)}
+                      <line x1={40} y1={270 - 215 * 0.85} x2={180} y2={270 - 215 * 0.85} stroke="rgba(243,236,224,0.85)" strokeWidth={6} />
+                      {[44, 176].map((x) => <rect key={x} x={x - 9} y={270 - 215 * 0.85 - 28} width={18} height={56} rx={4} fill="#5d6273" stroke="rgba(243,236,224,0.7)" strokeWidth={2} />)}
                       <Fig t={t} x={230} y={270} s={0.9} color={YOUNG} dir={-1} ph={1.6} reach={0.4 + 0.2 * Math.sin(t * 2)} />
                     </g>
                   ))}

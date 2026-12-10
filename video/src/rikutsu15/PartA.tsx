@@ -17,9 +17,16 @@ import {ForkMap, MirrorPair, WARM, WARM2, ASH, ASH2, mixc} from './Kit15';
 
 export type Body15AProps = {duration: number; lines: Line[]; subs: Sub[]};
 
+/** 色を混ぜて #rrggbb で返す（混ぜた色をさらに混ぜられるように） */
+const mixh = (a: string, b: string, k: number) => {
+  const m = mixc(a, b, k).match(/\d+/g)!.map(Number);
+  return '#' + m.map((v) => v.toString(16).padStart(2, '0')).join('');
+};
 const NG = '#ff4d4d', SEPIA = '#e8d2b0', IKE = '#e9d3be';
 
 // ---------- このパートの小物 ----------
+/** 場面の中の全面の背景（Shot は字幕の安全域のため縮むので、外側まで広げて縁を見せない） */
+const Bleed: React.FC<{bg: string}> = ({bg}) => <div style={{position: 'absolute', left: -300, top: -200, width: 2520, height: 1600, background: bg}} />;
 /** ぼかした光（SVG のぼかしフィルターは四角く切れるので、放射グラデーションで描く） */
 const Glow: React.FC<{cx: number; cy: number; rx: number; ry: number; col: string; o?: number}> = ({cx, cy, rx, ry, col, o = 1}) => {
   const id = `gl${col.replace(/[^0-9a-zA-Z]/g, '')}`;
@@ -43,14 +50,14 @@ const Sky: React.FC<{t: number; id: string; o?: number; sun?: number; hz?: numbe
     <defs>
       <linearGradient id={`${id}sk`} x1="0" x2="0" y1="0" y2="1">
         <stop offset="0" stopColor="#0b1122" />
-        <stop offset="0.5" stopColor={mixc('#3e2a4a', '#22263a', cold)} />
-        <stop offset="0.85" stopColor={mixc('#d9804a', '#4a4e60', cold)} />
-        <stop offset="1" stopColor={mixc('#ffd4a0', '#6d7387', cold)} />
+        <stop offset="0.5" stopColor={mixh('#3e2a4a', '#22263a', cold)} />
+        <stop offset="0.85" stopColor={mixh('#d9804a', '#4a4e60', cold)} />
+        <stop offset="1" stopColor={mixh('#ffd4a0', '#6d7387', cold)} />
       </linearGradient>
     </defs>
     <rect x={-400} y={-300} width={2720} height={hz + 300} fill={`url(#${id}sk)`} />
-    <Glow cx={sx} cy={hz - 30} rx={(420) * 1.35} ry={(420) * 1.35} col={mixc(WARM2, '#7d8499', cold)} o={0.22 * sun} />
-    <circle cx={sx} cy={hz - 50 + (1 - sun) * 140} r={96} fill={mixc('#ffe6b8', '#a0a6b6', cold)} opacity={sun * (0.9 + 0.1 * Math.sin(t * 1.5))} />
+    <Glow cx={sx} cy={hz - 30} rx={(420) * 1.35} ry={(420) * 1.35} col={mixh(WARM2, '#7d8499', cold)} o={0.22 * sun} />
+    <circle cx={sx} cy={hz - 50 + (1 - sun) * 140} r={96} fill={mixh('#ffe6b8', '#a0a6b6', cold)} opacity={sun * (0.9 + 0.1 * Math.sin(t * 1.5))} />
     <rect x={-400} y={hz} width={2720} height={900} fill="#0c0e18" />
     <rect x={-400} y={hz} width={2720} height={3} fill={WARM} opacity={0.55 * (1 - cold)} />
   </svg>
@@ -193,9 +200,9 @@ const Badge: React.FC<{x: number; y: number; text: string; fall: number; t: numb
   const dy = fall > 0.25 ? Math.pow((fall - 0.25) / 0.75, 2) * 700 : 0;
   return (
     <div style={{position: 'absolute', left: x - 110, top: y + dy + Math.sin(t * 2 + ph) * 6, width: 220, height: 120, opacity: 1 - cl((fall - 0.6) * 2.5),
-      transform: `rotate(${(fall > 0.25 ? 40 * (fall - 0.25) : 0) * (ph ? -1 : 1)}deg)`, borderRadius: 60, border: `4px solid ${mixc('#ffd98a', '#7d8499', cr)}`,
+      transform: `rotate(${(fall > 0.25 ? 40 * (fall - 0.25) : 0) * (ph ? -1 : 1)}deg)`, borderRadius: 60, border: `4px solid ${mixh('#ffd98a', '#7d8499', cr)}`,
       background: `rgba(${fall > 0 ? '40,40,52' : '60,40,18'},0.85)`, boxShadow: `0 0 ${30 * (1 - cr)}px ${C.goldHi}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-      <span style={{fontFamily: SERIF, fontSize: 60, color: mixc('#ffd98a', '#9aa0b0', cr), letterSpacing: 4}}>{text}</span>
+      <span style={{fontFamily: SERIF, fontSize: 60, color: mixh('#ffd98a', '#9aa0b0', cr), letterSpacing: 4}}>{text}</span>
       {cr > 0 && <svg width={220} height={120} style={{position: 'absolute', left: 0, top: 0}}><path d="M110,0 L96,40 L124,62 L104,120" fill="none" stroke="#0b0d16" strokeWidth={6} strokeDasharray={160} strokeDashoffset={160 * (1 - cr)} /></svg>}
     </div>
   );
@@ -206,7 +213,7 @@ const TabletFace: React.FC<{glow: number}> = ({glow}) => (
   <div style={{position: 'absolute', inset: 0, borderRadius: 18, background: 'linear-gradient(160deg, #4a4a56 0%, #2a2a34 60%, #1c1c24 100%)', border: '4px solid #8a8aa0',
     boxShadow: `inset 0 0 60px rgba(0,0,0,0.6), 0 0 ${20 + 40 * glow}px rgba(255,200,120,${0.15 + 0.3 * glow})`}}>
     <div style={{position: 'absolute', inset: 18, borderRadius: 10, border: '2px solid rgba(200,200,220,0.35)'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', fontFamily: SERIF, fontSize: 64, letterSpacing: 4, lineHeight: 1.5, color: mixc('#c8c8d4', '#ffe6b8', glow), whiteSpace: 'nowrap',
+    <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', fontFamily: SERIF, fontSize: 64, letterSpacing: 4, lineHeight: 1.5, color: mixh('#c8c8d4', '#ffe6b8', glow), whiteSpace: 'nowrap',
       textShadow: `0 3px 0 rgba(0,0,0,0.6), 0 0 ${24 * glow}px rgba(255,200,120,0.6)`}}>
       <div>「性格は、</div>
       <div>大人になったらもう変わらない」</div>
@@ -380,7 +387,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                         return (
                           <g key={i} opacity={pR}>
                             {me && <Glow cx={x} cy={y - 50} rx={(60) * 1.35} ry={(80) * 1.35} col={WARM} o={0.4 * one} />}
-                            <Fig t={t} x={x} y={y} s={0.5} color={me ? mixc(ASH, IKE, one) : ASH} droop={me ? 0.6 * (1 - one) : 0.6} lean={me ? 0 : 0.3} ph={i * 0.7} />
+                            <Fig t={t} x={x} y={y} s={0.5} color={me ? mixh(ASH, IKE, one) : ASH} droop={me ? 0.6 * (1 - one) : 0.6} lean={me ? 0 : 0.3} ph={i * 0.7} />
                           </g>
                         );
                       })}
@@ -409,7 +416,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                     <path d="M900,-50 L1020,-50 L1260,960 L660,960 Z" fill={WARM} opacity={0.16 * spot} style={{filter: 'blur(10px)'}} />
                     <ellipse cx={960} cy={940} rx={220} ry={30} fill={WARM} opacity={0.35 * spot} />
                     <Glow cx={960} cy={760} rx={(150) * 1.35} ry={(260) * 1.35} col={WARM} o={0.25 * spot} />
-                    <Fig t={t} x={960} y={940} s={2.3} color={mixc(ASH, IKE, spot)} ph={0.4} />
+                    <Fig t={t} x={960} y={940} s={2.3} color={mixh(ASH, IKE, spot)} ph={0.4} />
                     {/* 標本ケース */}
                     <g opacity={cs}>
                       <rect x={770} y={350 + (1 - cs) * -60} width={380} height={610} rx={6} fill="rgba(200,220,255,0.06)" stroke="rgba(230,240,255,0.75)" strokeWidth={4} />
@@ -490,11 +497,11 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
               const ring = t > kw('o05', '決定づける', false) ? ((t - kw('o05', '決定づける', false)) % 1.4) / 1.4 : 0;
               return (
                 <>
-                  <AbsoluteFill style={{background: `radial-gradient(ellipse 45% 50% at 22% 28%, rgba(255,190,120,${0.15 + 0.3 * lp}) 0%, transparent 70%), radial-gradient(ellipse 45% 50% at 80% 30%, rgba(125,132,153,${0.1 + 0.25 * rp}) 0%, transparent 70%)`}} />
+                  <Bleed bg={`radial-gradient(ellipse 45% 50% at 22% 28%, rgba(255,190,120,${0.15 + 0.3 * lp}) 0%, transparent 70%), radial-gradient(ellipse 45% 50% at 80% 30%, rgba(125,132,153,${0.1 + 0.25 * rp}) 0%, transparent 70%)`} />
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <path d="M700,1100 L900,600 L1020,600 L1220,1100 Z" fill="#1a1c2a" />
-                    <path d="M900,610 Q800,460 420,330" fill="none" stroke={mixc('#3a3c4c', WARM2, lp)} strokeWidth={70} strokeLinecap="round" opacity={0.85} />
-                    <path d="M1020,610 Q1120,460 1500,330" fill="none" stroke={mixc('#3a3c4c', ASH2, rp)} strokeWidth={70} strokeLinecap="round" opacity={0.85} />
+                    <path d="M900,610 Q800,460 420,330" fill="none" stroke={mixh('#3a3c4c', WARM2, lp)} strokeWidth={70} strokeLinecap="round" opacity={0.85} />
+                    <path d="M1020,610 Q1120,460 1500,330" fill="none" stroke={mixh('#3a3c4c', ASH2, rp)} strokeWidth={70} strokeLinecap="round" opacity={0.85} />
                     <path d="M900,610 Q800,460 420,330" fill="none" stroke={WARM} strokeWidth={6} strokeDasharray="20 18" strokeDashoffset={-t * 60} opacity={lp} />
                     {/* 左の行き先：光る男と女性たち */}
                     <g opacity={lp}>
@@ -535,7 +542,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                         <rect x={980 + i * 150} y={800 - i * 40} width={150} height={40 + i * 40} fill={i <= 1 ? `rgba(255,207,154,${(0.25 + 0.5 * step) * (i ? cl(step * 2 - 1) : 1)})` : '#1a1c2a'} stroke={WARM} strokeWidth={2} />
                       </g>
                     ))}
-                    <Fig t={t} x={820 + 385 * step} y={800 - 40 * cl(step * 1.6 - 0.6)} s={2.3} color={mixc(MAN, IKE, step)} walk={step > 0 && step < 1 ? 1 : 0.2} ph={0.5} />
+                    <Fig t={t} x={820 + 385 * step} y={800 - 40 * cl(step * 1.6 - 0.6)} s={2.3} color={mixh(MAN, IKE, step)} walk={step > 0 && step < 1 ? 1 : 0.2} ph={0.5} />
                   </svg>
                   <div style={{position: 'absolute', left: 260, top: 200, width: 360, height: 400, borderRadius: 20, overflow: 'hidden', opacity: cl(cal * 1.4), transform: `perspective(1400px) rotateX(${(1 - out3(cal)) * 70}deg)`, transformOrigin: '50% 0%',
                     background: '#f3ece0', boxShadow: `0 0 50px rgba(255,190,120,0.45)`}}>
@@ -640,12 +647,12 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
               const fear = K('003', 'さらに', 0.1, 1.2);
               return (
                 <>
-                  <AbsoluteFill style={{background: `radial-gradient(ellipse 50% 60% at 50% 40%, rgba(255,214,150,${0.16 * (1 - fear)}) 0%, transparent 70%), radial-gradient(ellipse 70% 70% at 50% 50%, rgba(196,22,46,${0.22 * fear * (0.7 + 0.3 * Math.sin(t * 5))}) 0%, transparent 75%)`}} />
+                  <Bleed bg={`radial-gradient(ellipse 50% 60% at 50% 40%, rgba(255,214,150,${0.16 * (1 - fear)}) 0%, transparent 70%), radial-gradient(ellipse 70% 70% at 50% 50%, rgba(196,22,46,${0.22 * fear * (0.7 + 0.3 * Math.sin(t * 5))}) 0%, transparent 75%)`} />
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     {[620, 1300].map((lx, i) => <path key={i} d={`M${lx - 30},0 L${lx + 30},0 L${lx + 230},900 L${lx - 230},900 Z`} fill={WARM} opacity={0.1 * (1 - fear)} />)}
                     <ellipse cx={800} cy={920} rx={260} ry={30} fill="rgba(0,0,0,0.45)" />
                     <g transform={`translate(${Math.sin(t * 30) * 2 * fear},0)`}>
-                      <Fig t={t} x={800} y={920} s={2.8} color={mixc(MAN, ASH, fear)} lean={-0.35 * (1 - fear) + 0.4 * fear} droop={0.6 * fear} ph={0.2} />
+                      <Fig t={t} x={800} y={920} s={2.8} color={mixh(MAN, ASH, fear)} lean={-0.35 * (1 - fear) + 0.4 * fear} droop={0.6 * fear} ph={0.2} />
                     </g>
                     <g opacity={it[2]}><Watch x={850} y={580} s={0.55} t={t} /></g>
                     <g opacity={it[0]}><Bag x={620} y={920} s={1.1} /><Bag x={980} y={920} s={0.95} col="#3a1820" /></g>
@@ -666,7 +673,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
               const op = ramp(t, S('004') + 0.2, E('004') + 0.6);
               return (
                 <>
-                  <AbsoluteFill style={{background: `radial-gradient(ellipse ${20 + 60 * op}% ${30 + 50 * op}% at 50% 48%, rgba(255,214,150,${0.2 + 0.5 * op}) 0%, transparent 70%)`}} />
+                  <Bleed bg={`radial-gradient(ellipse ${20 + 60 * op}% ${30 + 50 * op}% at 50% 48%, rgba(255,214,150,${0.2 + 0.5 * op}) 0%, transparent 70%)`} />
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     {Array.from({length: 9}, (_, i) => <path key={i} d={`M960,500 L${960 + Math.cos(i * 0.7 - 2.8) * 1400},${500 + Math.sin(i * 0.7 - 2.8) * 1400}`} stroke={C.goldHi} strokeWidth={30} opacity={0.08 * op} />)}
                     <rect x={560 - 380 * op} y={160} width={400} height={760} fill="#1a1420" stroke={C.gold} strokeWidth={4} />
@@ -733,15 +740,15 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
-                    <line x1={200} y1={300} x2={200 + 1520 * tl} y2={300} stroke={C.gold} strokeWidth={6} strokeLinecap="round" />
-                    <path d={`M${200 + 1520 * tl - 6},280 L${200 + 1520 * tl + 22},300 L${200 + 1520 * tl - 6},320`} fill={C.gold} opacity={tl} />
-                    {Array.from({length: 13}, (_, i) => <line key={i} x1={200 + i * 120} y1={288} x2={200 + i * 120} y2={312} stroke={C.gold} strokeWidth={3} opacity={ramp(tl, i / 13, i / 13 + 0.05)} />)}
-                    <Fig t={t} x={260 + 1300 * q} y={296} s={1.0} color={mixc(MAN, IKE, q)} walk={1} ph={0.3} />
+                    <line x1={200} y1={320} x2={200 + 1520 * tl} y2={320} stroke={C.gold} strokeWidth={6} strokeLinecap="round" />
+                    <path d={`M${200 + 1520 * tl - 6},300 L${200 + 1520 * tl + 22},320 L${200 + 1520 * tl - 6},340`} fill={C.gold} opacity={tl} />
+                    {Array.from({length: 13}, (_, i) => <line key={i} x1={200 + i * 120} y1={308} x2={200 + i * 120} y2={332} stroke={C.gold} strokeWidth={3} opacity={ramp(tl, i / 13, i / 13 + 0.05)} />)}
+                    <Fig t={t} x={260 + 1300 * q} y={316} s={1.0} color={mixh(MAN, IKE, q)} walk={1} ph={0.3} />
                   </svg>
-                  <Tag x={960} y={110} o={K('104', '何十年', 0.2, 0.4)} text="何十年も追いかけた研究" color={C.gold} size={46} w={620} />
+                  <Tag x={960} y={30} o={K('104', '何十年', 0.2, 0.4)} text="何十年も追いかけた研究" color={C.gold} size={46} w={620} />
                   {bars.map(([lab, k, col], i) => {
                     const a = kw('105', k, false);
-                    return <VBar key={lab} t={t} x={330 + i * 420} y={400} v={0.15 + 0.7 * ramp(t, a - 0.1, a + 1.0)} label={lab} col={col} o={ramp(t, a - 0.5, a - 0.1)} h={340} />;
+                    return <VBar key={lab} t={t} x={330 + i * 420} y={420} v={0.15 + 0.7 * ramp(t, a - 0.1, a + 1.0)} label={lab} col={col} o={ramp(t, a - 0.5, a - 0.1)} h={340} />;
                   })}
                 </>
               );
@@ -774,9 +781,9 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                     {s2 > 0.95 && <path d={`M${X(60) - 10},360 L${X(60) + 26},376 L${X(60) - 4},400`} fill={WARM} />}
                     {s2 > 0 && <circle cx={X(40)} cy={470} r={14 + 10 * Math.sin(t * 6)} fill="none" stroke={WARM} strokeWidth={3} opacity={1 - s2 * 0.5} />}
                   </svg>
-                  <Tag x={(X(20) + X(40)) / 2} y={250} o={P('106', 1.2, 0.4)} text="変化がいちばん大きい" color={C.goldHi} size={40} w={460} />
-                  <Tag x={X(50) + 40} y={260} o={P('107', 0.2, 0.4)} text="そこで止まらない" color={WARM} size={40} w={400} />
-                  {['40代', '50代'].map((s, i) => <Tag key={s} x={[X(45), X(55)][i]} y={[480, 440][i] - 20} o={tg[i]} text={s} color={WARM} size={48} w={180} fg={C.goldHi} />)}
+                  <Tag x={(X(20) + X(40)) / 2 + 30} y={560} o={P('106', 1.2, 0.4)} text="変化がいちばん大きい" color={C.goldHi} size={40} w={460} />
+                  <Tag x={X(50) + 200} y={210} o={P('107', 0.2, 0.4)} text="そこで止まらない" color={WARM} size={40} w={400} />
+                  {['40代', '50代'].map((s, i) => <Tag key={s} x={[X(45), X(55)][i]} y={[350, 300][i]} o={tg[i]} text={s} color={WARM} size={48} w={180} fg={C.goldHi} />)}
                   <Tag x={1250} y={600} o={K('108', 'まだ変わります', 0.3, 0.4)} text="まだ変わる" color={WARM} size={48} w={320} fg={C.goldHi} />
                 </>
               );
@@ -797,7 +804,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                   <div style={{opacity: pa}}>
                     <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                       <Glow cx={960} cy={600} rx={(240) * 1.35} ry={(320) * 1.35} col={WARM} o={0.15} />
-                      <Fig t={t} x={960} y={900} s={2.7} color={mixc(MAN, IKE, 0.4)} lean={-0.1} ph={0.4} />
+                      <Fig t={t} x={960} y={900} s={2.7} color={mixh(MAN, IKE, 0.4)} lean={-0.1} ph={0.4} />
                     </svg>
                     <Tag x={960} y={170} o={pa} text="鍛えて変えることまでできる" color={WARM} size={54} w={800} fg={C.goldHi} />
                   </div>
@@ -840,7 +847,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                     </div>
                     <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                       <Glow cx={530} cy={700} rx={(300) * 1.35} ry={(220) * 1.35} col={WARM} o={0.12 * grow} />
-                      {[0, 1, 2, 3].map((i) => <Fig key={i} t={t} x={350 + i * 120} y={880} s={1.35} color={mixc(ASH, IKE, grow)} droop={0.5 * (1 - grow)} lean={0.2 * (1 - grow) - 0.1 * grow} ph={i * 1.3} />)}
+                      {[0, 1, 2, 3].map((i) => <Fig key={i} t={t} x={350 + i * 120} y={880} s={1.35} color={mixh(ASH, IKE, grow)} droop={0.5 * (1 - grow)} lean={0.2 * (1 - grow) - 0.1 * grow} ph={i * 1.3} />)}
                       {[0, 1, 2, 3].map((i) => <Fig key={i} t={t} x={1210 + i * 120} y={880} s={1.35} color={ASH} droop={0.5} lean={0.2} ph={i * 1.1 + 0.5} />)}
                     </svg>
                     <HBar t={t} x={290} y={290} w={480} v={0.25 + 0.6 * grow} col={C.goldHi} label="続けた人たち" />
@@ -858,11 +865,11 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Sky t={t} id="s13" hz={790} sx={760} cold={cold} sun={1 - 0.7 * cold} />
-                  <AbsoluteFill style={{background: `radial-gradient(ellipse 40% 50% at 85% 55%, rgba(196,22,46,${0.3 * cold * (0.7 + 0.3 * Math.sin(t * 4))}) 0%, transparent 70%)`}} />
+                  <Bleed bg={`radial-gradient(ellipse 40% 50% at 85% 55%, rgba(196,22,46,${0.3 * cold * (0.7 + 0.3 * Math.sin(t * 4))}) 0%, transparent 70%)`} />
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <path d="M-200,830 L1300,800 L2200,780" stroke="#2a2c3c" strokeWidth={60} fill="none" />
                     <path d="M1300,800 L2200,780" stroke="#05060c" strokeWidth={70} fill="none" opacity={cold} />
-                    <Fig t={t} x={760 + 120 * P('113', 0, 2.0) * (1 - cold)} y={800} s={2.4} color={mixc(IKE, MAN, cold)} walk={1 - cold} ph={0.3} />
+                    <Fig t={t} x={760 + 120 * P('113', 0, 2.0) * (1 - cold)} y={800} s={2.4} color={mixh(IKE, MAN, cold)} walk={1 - cold} ph={0.3} />
                   </svg>
                   <Tag x={960} y={140} o={P('113', 0.3, 0.4) * (1 - cold)} text="ここまでは、いい話" color={WARM} size={52} w={600} fg={C.goldHi} />
                   <Tag x={1240} y={300} o={P('114', 0.3, 0.4)} text="怖いのは、この先" color={C.crimsonHi} size={56} w={560} />
@@ -874,7 +881,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
           {/* ===== 115〜118：変わり方は人によってまったく違う → 10年後ミラー（k=0.2）。同じ50年で2人に分かれる ===== */}
           <Shot t={t} w={win('115', '118', 0.3, 0.4)} enter="blur" exit="iris" cam={[1.0, 1.05]}>
             {(() => {
-              const fan = P('115', 0, 0.4) * (1 - P('117', 0, 0.5)), go = ramp(t, S('115'), E('116'));
+              const fan = P('115', 0, 0.4) * (1 - P('117', 0, 0.5)), go = 0.18 + 0.82 * ramp(t, S('115'), E('116'));
               const mir = P('117', 0.1, 0.5), k = 0.2 * ramp(t, S('118'), S('118') + 3.0);
               const ends = [300, 520, 740, 960, 1180, 1400, 1620];
               return (
@@ -882,7 +889,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                   <div style={{opacity: fan}}>
                     <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                       {ends.map((ex, i) => {
-                        const col = mixc(WARM, ASH, i / 6);
+                        const col = mixh(WARM, ASH, i / 6);
                         const d = `M960,900 Q960,620 ${ex},280`;
                         const p = go * (0.75 + 0.05 * (i % 3));
                         const bx = (1 - p) * (1 - p) * 960 + 2 * (1 - p) * p * 960 + p * p * ex, by = (1 - p) * (1 - p) * 900 + 2 * (1 - p) * p * 620 + p * p * 280;
@@ -894,7 +901,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                               const fq = cl(orbs * 1.6 - j * 0.2);
                               return fq > 0 ? <circle key={j} cx={ex + (j - 1) * 26} cy={180 + 100 * out3(fq)} r={9} fill={C.goldHi} opacity={0.9 * (1 - fq * 0.4)} style={{filter: `drop-shadow(0 0 8px ${C.gold})`}} /> : null;
                             })}
-                            <Fig t={t} x={bx} y={by} s={0.75 + 0.35 * (1 - p)} color={mixc(MAN, col, p)} walk={1} ph={i} />
+                            <Fig t={t} x={bx} y={by} s={0.75 + 0.35 * (1 - p)} color={mixh(MAN, col, p)} walk={1} ph={i} />
                           </g>
                         );
                       })}
@@ -944,7 +951,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                       const [x, y] = pts[Math.round(r * 40 * 0.85)];
                       const o = ramp(t, S('120') - 0.2, S('120') + 0.2);
                       const fall = falls[i] ? drop : 0;
-                      return <Fig key={i} t={t} x={x} y={y + fall * 300 - 4} s={0.8} color={falls[i] ? mixc(MAN, ASH, drop) : mixc(MAN, IKE, drop)} droop={fall} ph={i} o={o * (1 - 0.5 * fall)} />;
+                      return <Fig key={i} t={t} x={x} y={y + fall * 300 - 4} s={0.8} color={falls[i] ? mixh(MAN, ASH, drop) : mixh(MAN, IKE, drop)} droop={fall} ph={i} o={o * (1 - 0.5 * fall)} />;
                     })}
                   </svg>
                   <div style={{position: 'absolute', left: X(50) - 200, top: 200, width: 400, textAlign: 'center', opacity: pk, fontFamily: SERIF, fontSize: 80, color: C.ink, whiteSpace: 'nowrap'}}>
@@ -968,9 +975,10 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                   <div style={{opacity: a2}}>
                     <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                       <Glow cx={600} cy={640} rx={(200) * 1.35} ry={(300) * 1.35} col={WARM} o={0.12 + 0.15 * sp} />
-                      <Fig t={t} x={600} y={880} s={2.5} color={mixc(MAN, IKE, sp)} ph={0.3} />
-                      <Sprout x={600} y={560} p={sp} t={t} s={1.3} />
-                      <Fig t={t * (1 - 0.5 * stn)} x={1320} y={880} s={2.5} color={mixc(MAN, ASH2, stn)} droop={0.6 * stn} ph={1.3} />
+                      <Fig t={t} x={600} y={880} s={2.5} color={mixh(MAN, IKE, sp)} ph={0.3} />
+                      <path d="M730,880 L790,880 L780,830 L740,830 Z" fill="#5a3a22" stroke={C.gold} strokeWidth={2} opacity={sp} />
+                      <Sprout x={760} y={832} p={sp} t={t} s={1.9} />
+                      <Fig t={t * (1 - 0.5 * stn)} x={1320} y={880} s={2.5} color={mixh(MAN, ASH2, stn)} droop={0.6 * stn} ph={1.3} />
                       <g opacity={stn}>{[0, 1, 2, 3, 4].map((i) => <path key={i} d={kakuPath(26 + (i % 3) * 8, 6, 0.25, i + 2, 0)} transform={`translate(${1290 + (i % 3) * 34},${560 + i * 50})`} fill="#4a4e5e" stroke="#9aa0b0" strokeWidth={2} />)}</g>
                       <text x={960} y={640} textAnchor="middle" fontFamily={SERIF} fontSize={200} fill={C.goldHi} opacity={0.5 + 0.3 * Math.sin(t * 4)}>？</text>
                     </svg>
@@ -978,7 +986,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                     <Tag x={1320} y={180} o={stn} text="固めてしまう" color={ASH} size={48} w={420} />
                   </div>
                   <div style={{opacity: b2}}>
-                    <AbsoluteFill style={{background: `radial-gradient(ellipse 55% 55% at 50% 60%, rgba(255,150,90,${0.22 + 0.06 * Math.sin(t * 3)}) 0%, transparent 70%)`}} />
+                    <Bleed bg={`radial-gradient(ellipse 55% 55% at 50% 60%, rgba(255,150,90,${0.22 + 0.06 * Math.sin(t * 3)}) 0%, transparent 70%)`} />
                     <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                       {[150, 340, 1580, 1770].map((x, i) => <Fig key={x} t={t} x={x} y={980} s={2.1} color={WOMAN} female dir={i < 2 ? 1 : -1} lean={-0.3} ph={i * 1.7} />)}
                       {Array.from({length: 10}, (_, i) => {
@@ -1005,17 +1013,17 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
               const bolt = fail * (1 - split);
               return (
                 <>
-                  <AbsoluteFill style={{background: `radial-gradient(ellipse 30% 50% at 30% 60%, rgba(255,190,120,${0.18 * kind}) 0%, transparent 70%), radial-gradient(ellipse 30% 50% at 68% 60%, rgba(125,132,153,${0.18 * hard}) 0%, transparent 70%)`}} />
+                  <Bleed bg={`radial-gradient(ellipse 30% 50% at 30% 60%, rgba(255,190,120,${0.18 * kind}) 0%, transparent 70%), radial-gradient(ellipse 30% 50% at 68% 60%, rgba(125,132,153,${0.18 * hard}) 0%, transparent 70%)`} />
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <g opacity={bolt}>
                       <path d="M980,250 L930,360 L990,370 L920,500" fill="none" stroke={C.crimsonHi} strokeWidth={10} strokeLinejoin="round" style={{filter: `drop-shadow(0 0 14px ${C.crimsonHi})`}} />
                     </g>
                     <ellipse cx={xl} cy={900} rx={150} ry={22} fill="rgba(0,0,0,0.4)" />
                     {split > 0.02 && <ellipse cx={xr} cy={900} rx={150} ry={22} fill="rgba(0,0,0,0.4)" />}
-                    <Fig t={t} x={xl} y={900} s={2.5} color={mixc(MAN, IKE, kind)} dir={kind > 0.3 ? -1 : 1} reach={0.6 * kind} lean={0.15 * kind} ph={0.3} />
+                    <Fig t={t} x={xl} y={900} s={2.5} color={mixh(MAN, IKE, kind)} dir={kind > 0.3 ? -1 : 1} reach={0.6 * kind} lean={0.15 * kind} ph={0.3} />
                     {split > 0.02 && (
                       <g transform={`translate(${Math.sin(t * 40) * 2 * hard},0)`}>
-                        <Fig t={t} x={xr} y={900} s={2.5} color={mixc(MAN, ASH2, hard)} lean={-0.2 * hard} ph={1.1} o={split} />
+                        <Fig t={t} x={xr} y={900} s={2.5} color={mixh(MAN, ASH2, hard)} lean={-0.2 * hard} ph={1.1} o={split} />
                         {hard > 0 && [0, 1, 2, 3, 4, 5].map((i) => {
                           const an = -2.6 + i * 0.42;
                           return <line key={i} x1={xr + Math.cos(an) * 150} y1={560 + Math.sin(an) * 120} x2={xr + Math.cos(an) * (190 + 10 * Math.sin(t * 9 + i))} y2={560 + Math.sin(an) * (160 + 10 * Math.sin(t * 9 + i))} stroke={NG} strokeWidth={6} strokeLinecap="round" opacity={hard} />;
@@ -1049,13 +1057,13 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                       return <circle key={i} cx={(side ? 1280 : 600) + ((i * 37) % 120) - 60} cy={60 + q * 300} r={7} fill={C.goldHi} opacity={(1 - q) * 0.8} />;
                     })}
                     <g opacity={lo}>
-                      <Kaku t={t} x={600} y={480} r={200} n={lp < 1 ? 18 : 48} amp={0.3 * (1 - lp)} col={mixc('#cfd8ea', WARM, lp)} seed={2} glow={lp}>
-                        <Fig t={t} x={0} y={130} s={1.15} color={mixc(MAN, IKE, lp)} ph={0.3} />
+                      <Kaku t={t} x={600} y={480} r={200} n={lp < 1 ? 18 : 48} amp={0.3 * (1 - lp)} col={mixh('#cfd8ea', WARM, lp)} seed={2} glow={lp}>
+                        <Fig t={t} x={0} y={130} s={1.15} color={mixh(MAN, IKE, lp)} ph={0.3} />
                       </Kaku>
                     </g>
                     <g opacity={ro}>
-                      <Kaku t={t} x={1280} y={480} r={180} n={30} amp={0.12 + 0.34 * rp} col={mixc('#cfd8ea', ASH, 0.3 + 0.7 * rp)} seed={5}>
-                        <Fig t={t} x={0} y={120} s={1.05} color={mixc(MAN, ASH2, rp)} droop={0.6 * rp} ph={1.3} />
+                      <Kaku t={t} x={1280} y={480} r={180} n={30} amp={0.12 + 0.34 * rp} col={mixh('#cfd8ea', ASH, 0.3 + 0.7 * rp)} seed={5}>
+                        <Fig t={t} x={0} y={120} s={1.05} color={mixh(MAN, ASH2, rp)} droop={0.6 * rp} ph={1.3} />
                       </Kaku>
                     </g>
                   </svg>
@@ -1076,7 +1084,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <Glow cx={1240} cy={640} rx={(200) * 1.35} ry={(300) * 1.35} col={WARM} o={0.25 * yu} />
                     <Fig t={t} x={620} y={900} s={2.5} color="#dfe8ff" ph={0.3} />
-                    <Fig t={t} x={1240} y={900} s={2.5} color={mixc(MAN, IKE, yu)} ph={1.3} lean={-0.1 * yu} />
+                    <Fig t={t} x={1240} y={900} s={2.5} color={mixh(MAN, IKE, yu)} ph={1.3} lean={-0.1 * yu} />
                     {[0, 1, 2].map((i) => <Spark key={i} x={560 + i * 60} y={360 + (i % 2) * 40} s={0.8} o={0.5 + 0.5 * Math.sin(t * 4 + i)} />)}
                   </svg>
                   <Tag x={620} y={250} o={P('207', 0.3, 0.4)} text="若い頃にモテた男" color="#cfe0ff" size={44} w={440} />
@@ -1097,11 +1105,11 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
               const box = P('210', 0.3, 0.4), age = K('210', '40代', 0.4, 0.4);
               return (
                 <>
-                  <AbsoluteFill style={{background: `radial-gradient(ellipse 70% 70% at 50% 45%, rgba(200,150,90,${0.25 * sep}) 0%, rgba(40,28,16,${0.35 * sep}) 80%)`}} />
+                  <Bleed bg={`radial-gradient(ellipse 70% 70% at 50% 45%, rgba(200,150,90,${0.25 * sep}) 0%, rgba(40,28,16,${0.35 * sep}) 80%)`} />
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <ellipse cx={800} cy={900} rx={180} ry={24} fill="rgba(0,0,0,0.4)" />
-                    <Fig t={t} x={800} y={900} s={2.5} color={mixc(SEPIA, MAN, 1 - sep)} lean={-0.2 * sep} ph={0.2} />
-                    {[0, 1, 2].map((i) => <Fig key={i} t={t} x={1600 - (560 - i * 150) * come} y={905} s={2.15} color={mixc('#f0d0c0', WOMAN, 1 - sep)} female dir={-1} walk={come < 1 ? 1 : 0} ph={i * 1.3} o={sep} />)}
+                    <Fig t={t} x={800} y={900} s={2.5} color={mixh(SEPIA, MAN, 1 - sep)} lean={-0.2 * sep} ph={0.2} />
+                    {[0, 1, 2].map((i) => <Fig key={i} t={t} x={1600 - (560 - i * 150) * come} y={905} s={2.15} color={mixh('#f0d0c0', WOMAN, 1 - sep)} female dir={-1} walk={come < 1 ? 1 : 0} ph={i * 1.3} o={sep} />)}
                     {sep > 0 && come > 0.6 && Array.from({length: 5}, (_, i) => { const q = ((t * 0.5 + i * 0.2) % 1); return <Heart key={i} x={1000 + i * 90} y={560 - q * 200} s={0.55} o={(1 - q) * sep} />; })}
                   </svg>
                   <Tag x={330} y={90} o={P('208', 0, 0.4) * sep} text="若い頃" color={SEPIA} size={44} w={260} />
@@ -1109,11 +1117,11 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                   <div style={{position: 'absolute', left: 800 - 170, top: 200, width: 340, textAlign: 'center', opacity: badge * sep, transform: `scale(${0.8 + 0.2 * out3(badge)})`}}>
                     <span style={{display: 'inline-block', padding: '12px 34px', borderRadius: 50, border: `4px solid ${C.goldHi}`, fontFamily: SERIF, fontSize: 56, color: C.goldHi, letterSpacing: 4, boxShadow: `0 0 30px ${C.gold}`}}>顔と勢い</span>
                   </div>
-                  <div style={{position: 'absolute', left: 1080, top: 240, opacity: box, display: 'flex', alignItems: 'center', gap: 22, padding: '22px 34px', borderRadius: 14, border: `2px solid ${ASH}`, background: 'rgba(8,10,20,0.7)'}}>
+                  <div style={{position: 'absolute', left: 980, top: 240, opacity: box, display: 'flex', alignItems: 'center', gap: 22, padding: '22px 34px', borderRadius: 14, border: `2px solid ${ASH}`, background: 'rgba(8,10,20,0.7)'}}>
                     <svg width={56} height={56}><rect x={4} y={4} width={48} height={48} rx={8} fill="none" stroke="#fff" strokeWidth={4} /></svg>
                     <span style={{fontFamily: SERIFB, fontSize: 44, color: C.ink, whiteSpace: 'nowrap'}}>人に合わせる練習</span>
                   </div>
-                  <div style={{position: 'absolute', left: 1080, top: 400, width: 470, opacity: age}}>
+                  <div style={{position: 'absolute', left: 980, top: 400, width: 470, opacity: age}}>
                     <CountUp t={t} a={kw('210', '40代', false) - 0.3} to={40} unit="代" size={150} dur={0.8} />
                   </div>
                 </>
@@ -1130,7 +1138,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <ellipse cx={960} cy={910} rx={200} ry={26} fill="rgba(0,0,0,0.45)" />
-                    <Fig t={t * (1 - 0.4 * tired)} x={960} y={910} s={2.7} color={mixc(MAN, ASH, cl(fall + tired))} droop={1.1 * tired} lean={0.5 * tired} reach={0.5 * (1 - fall)} ph={0.2} />
+                    <Fig t={t * (1 - 0.4 * tired)} x={960} y={910} s={2.7} color={mixh(MAN, ASH, cl(fall + tired))} droop={1.1 * tired} lean={0.5 * tired} reach={0.5 * (1 - fall)} ph={0.2} />
                   </svg>
                   <Badge x={760} y={340} text="顔" fall={fall} t={t} />
                   <Badge x={1160} y={340} text="勢い" fall={fall} t={t} ph={1} />
@@ -1154,7 +1162,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <ellipse cx={560} cy={900} rx={170} ry={24} fill="rgba(0,0,0,0.4)" />
-                    <Fig t={t} x={560} y={900} s={2.4} color={mixc(MAN, IKE, warmth * 0.7)} lean={0.25 * lis} ph={0.3} />
+                    <Fig t={t} x={560} y={900} s={2.4} color={mixh(MAN, IKE, warmth * 0.7)} lean={0.25 * lis} ph={0.3} />
                     <Fig t={t} x={980 + 260 * away} y={905} s={2.2} color={WOMAN} female dir={away > 0.15 ? 1 : -1} walk={away > 0 && away < 1 ? 1 : 0} ph={2} o={1 - 0.8 * away} />
                     {lis > 0 && <path d="M600,560 L940,560" stroke={WARM} strokeWidth={4} strokeDasharray="10 12" strokeDashoffset={-t * 40} opacity={lis} />}
                     {at.map((a, i) => {
@@ -1163,7 +1171,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                       return p > 0 ? <rect key={i} x={x} y={y - 44 - (1 - out3(p)) * 160} width={80} height={44} rx={4} fill={C.goldHi} stroke="#8a6a2a" strokeWidth={2} opacity={p} style={{filter: `drop-shadow(0 0 ${8 + 10 * smooth}px ${C.gold})`}} /> : null;
                     })}
                     <g opacity={P('217', 0, 0.5)}>
-                      <Kaku t={t} x={1480} y={420} r={80} n={smooth < 1 ? 14 : 40} amp={0.32 * (1 - smooth)} col={mixc('#cfd8ea', WARM, smooth)} seed={4} glow={smooth} />
+                      <Kaku t={t} x={1480} y={420} r={80} n={smooth < 1 ? 14 : 40} amp={0.32 * (1 - smooth)} col={mixh('#cfd8ea', WARM, smooth)} seed={4} glow={smooth} />
                     </g>
                   </svg>
                   <Tag x={760} y={100} o={P('213', 0.2, 0.4) * (1 - P('214', 0, 0.3))} text="若い頃にモテなかった男は" color={WARM} size={46} w={620} fg={C.goldHi} />
@@ -1232,7 +1240,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <ellipse cx={760} cy={900} rx={180} ry={24} fill="rgba(0,0,0,0.45)" />
-                    <Fig t={t} x={760} y={900} s={2.5} color={mixc(MAN, ASH2, P('223', 0, 1.5))} lean={-0.25} ph={0.6} />
+                    <Fig t={t} x={760} y={900} s={2.5} color={mixh(MAN, ASH2, P('223', 0, 1.5))} lean={-0.25} ph={0.6} />
                     {[0, 1, 2, 3, 4].map((i) => {
                       const x = 1100 + i * 80, y = 900 - i * 44;
                       const f = cl(cr * 1.6 - i * 0.15);
@@ -1254,7 +1262,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
               const g = P('225', 0, 0.8);
               return (
                 <>
-                  <AbsoluteFill style={{background: `radial-gradient(ellipse 30% 50% at 38% 60%, rgba(255,190,120,${0.1 + 0.15 * g}) 0%, transparent 70%)`}} />
+                  <Bleed bg={`radial-gradient(ellipse 30% 50% at 38% 60%, rgba(255,190,120,${0.1 + 0.15 * g}) 0%, transparent 70%)`} />
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <MirrorPair t={t} k={0.35} x={960} y={860} s={1.8} walk={0.7} />
                   </svg>
