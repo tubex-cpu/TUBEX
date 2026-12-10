@@ -1,8 +1,8 @@
 // 恋と欲の化学 rikutsu-010「40代が勝てるアプリは2つだけ」パートA（冒頭・タイトル・通説の否定・第1章・第2章）。
-// 社長 2026-12-09「この台本で動画制作して」（台本 v1.3）。文ごとの時間は episodes/rikutsu-010-app-long-message/video/partA_timeline.json。
-// 010 の新しい工夫：スマホのアプリ画面そのものを主役にする（「44歳」のカードが読まれる前にスワイプで消える、「おじさん」ラベルで一括削除、
+// 社長 2026-12-09「この台本で動画制作して」（台本 v1.4：冒頭は o01〜o15。罠の名前・データの数字・3つのポイントの中身は冒頭で伏せる）。文ごとの時間は episodes/rikutsu-010-app-long-message/video/partA_timeline.json。
+// 010 の新しい工夫：スマホのアプリ画面そのものを主役にする（「44歳」のカードが読まれる前にスワイプで消える、伏せた2枚の罠の札、
 // 恋愛対象外フォルダに吸い込まれる、2つの罠を大きな札→右上の罠トラッカーで常に見せる、減点のドミノ倒し）。
-// 効果音（narration.py の FX：「スワイプ」「一括削除」「ゴミ箱」「一発アウト」「恋愛対象外フォルダ」）の位置で画面も同じ動きをさせる。
+// 効果音（narration.py の FX：「スワイプ」「一括削除」「ゴミ箱」「恋愛対象外フォルダ」）＋o09「消されていく」の位置で画面も同じ動きをさせる。
 // 絵はすべて SVG/HTML の自作。アプリ名は出さない。数字は台本にあるものだけ（グラフは傾向の線と 18歳・50歳 のみ）。
 import React, {useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -139,10 +139,10 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
     return l.start + ((l.end - l.start) * (j + (endOf ? k.length : 0))) / l.text.length;
   };
 
-  // ---- 強調テロップ（15個） ----
+  // ---- 強調テロップ（15個。冒頭は o05・o07・o11 の3つ） ----
   const SL0: SW[][] = [[['秒で', true]], [['スワイプされて', false]], [['消えています', true]]];
-  const SL1: SW[][] = [[['いちばんの武器を', false]], [['丸ごと', true], ['奪い取る場所', false]]];
-  const SL2: SW[][] = [[['文章をいくら磨いても、', false]], [['40代は', false], ['一生勝てません', true]]];
+  const SL1: SW[][] = [[['それも、', false], ['大間違い', true]]];
+  const SL2: SW[][] = [[['文章をいくら磨いても、', false]], [['一生勝てない', true]]];
   const SL3: SW[][] = [[['間違った戦場で、', true]], [['間違った努力', true]]];
   const SL4: SW[][] = [[['男の価値は、', false]], [['50歳まで', true], ['上がり続ける', false]]];
   const SL5: SW[][] = [[['本人にも', false], ['止められない、', false]], [['脳の', false], ['自動処理', true]]];
@@ -151,9 +151,8 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
   const swipeAt = kw('o05', 'スワイプ');
   const TEL: TW[] = [
     {a: S('o05') + 0.3, b: E('o05') + 0.35, kind: 'side', rows: SL0, mode: 'drop', text: '秒でスワイプされて消えています'},
-    {a: S('o08') + 2.5, b: E('o08') + 0.3, kind: 'fact', label: 'データが証明している事実', parts: [['男の人気は、', false], ['50歳前後', true], ['まで上がり続ける', false]], text: '男の人気は、50歳前後まで上がり続ける', size: 84},
-    {a: S('o13') + 1.3, b: E('o13') + 0.35, kind: 'slam', rows: SL1, mode: 'zoom', text: 'いちばんの武器を丸ごと奪い取る場所'},
-    {a: S('o23') + 2.3, b: E('o23') + 0.35, kind: 'slam', rows: SL2, mode: 'drop', text: '文章をいくら磨いても、40代は一生勝てません'},
+    {a: kw('o07', 'それも', false) - 0.1, b: E('o07') + 0.35, kind: 'slam', rows: SL1, mode: 'zoom', text: 'それも大間違いです'},
+    {a: kw('o11', '文章を', false) - 0.1, b: E('o11') + 0.35, kind: 'slam', rows: SL2, mode: 'drop', text: '文章をいくら磨いても、一生勝てません'},
     {a: S('009') + 0.15, b: E('009') + 0.35, kind: 'serif', size: 104, parts: [['どちらも、完全に', false], ['方向違い', true]], text: 'どちらも、完全に方向を間違えています'},
     {a: S('014') + 0.1, b: E('014') + 0.35, kind: 'slam', rows: SL3, mode: 'zoom', text: '間違った戦場で、間違った努力'},
     {a: S('109') + 0.1, b: E('109') + 0.35, kind: 'slam', rows: SL4, mode: 'drop', text: '男の価値は、50歳まで上がり続ける'},
@@ -169,13 +168,13 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
   // 「若い子の気持ちは分かる」は、完全な勘違い（2行で出す）
   const dim = Math.max(0, ...TEL.filter((x) => x.kind !== 'side').map((x) => fadeWin(t, x.a, x.b, 0.3)));
 
-  // ---- 叩きつける文字の着地で揺れる＋見せ場の光（スワイプ・一括削除・一発アウト・ゴミ箱・フォルダ） ----
+  // ---- 叩きつける文字の着地で揺れる＋見せ場の光（スワイプ・消されていく・一括削除・ゴミ箱・フォルダ） ----
   const LANDS = TEL.filter((x) => x.kind === 'slam' || x.kind === 'side').flatMap((x) => slamLands(x.a, x.rows!));
-  const delAt = kw('o16', '一括削除'), outAt = kw('o21', '一発アウト'), trashAt = kw('012', 'ゴミ箱'), fold1 = kw('013', '恋愛対象外フォルダ'), fold2 = kw('233', '恋愛対象外フォルダ');
-  const HITS = [swipeAt, delAt, outAt, trashAt, fold1, fold2];
+  const goneAt = kw('o09', '消されていく'), delAt = kw('o13', '一括削除'), trashAt = kw('012', 'ゴミ箱'), fold1 = kw('013', '恋愛対象外フォルダ'), fold2 = kw('233', '恋愛対象外フォルダ');
+  const HITS = [swipeAt, goneAt, delAt, trashAt, fold1, fold2];
   const shake = LANDS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 9) * 0.7 : 0), 0) + HITS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 8) : 0), 0);
   const shx = Math.sin(t * 90) * 9 * shake, shy = Math.cos(t * 77) * 7 * shake;
-  const BEATS = [S('o07') + 0.3, S('o20') + 1.8, S('105') + 3.6, S('115') + 1.2];
+  const BEATS = [S('o08') + 0.3, kw('o12', '普通に勝てます', false), S('105') + 3.6, S('115') + 1.2];
   const flash = Math.max(0, ...BEATS.map((b) => (t >= b ? Math.exp(-(t - b) * 7) : 0)));
   const redFlash = Math.max(0, ...HITS.map((b) => (t >= b ? Math.exp(-(t - b) * 6) : 0)));
   const endFade = 1 - ramp(t, duration - 0.9, duration - 0.05);
@@ -201,7 +200,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
         <AbsoluteFill style={{opacity: 1 - 0.72 * dim, filter: dim > 0.01 ? `blur(${dim * 7}px)` : undefined, transform: `translate(${shx}px,${shy}px)`}}>
           <LabBackground t={t + 1000} warm={0.45 + 0.25 * Math.sin(t * 0.05)} />
 
-          {/* ===== o01〜o05：彼女のスマホ。60代・50代のカードが飛び、「44歳」のカードが読まれる前にスワイプで消える ===== */}
+          {/* ===== o01〜o05：彼女のスマホ。50代・40代のカードが飛び、「44歳」のカードが読まれる前にスワイプで消える ===== */}
           <Shot t={t} w={[0, E('o05') + 0.4]} enter="fade" exit="whipL" cam={[1.0, 1.03]}>
             {(() => {
               const zin = ramp(t, S('o05') - 0.2, S('o05') + 0.8);
@@ -222,8 +221,8 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                       return <Heart key={i} x={460 + 560 * q} y={560 - Math.sin(q * Math.PI) * 140} s={0.9} color={APP} o={Math.sin(q * Math.PI)} />;
                     })}
                   </svg>
-                  {/* 年代の札 */}
-                  {['40代', '50代', '60代'].map((s, i) => <Tag key={s} x={210 + i * 200} y={150} o={P('o01', 0.5 + i * 0.5, 0.3) * (1 - P('o02', 0, 0.4))} text={s} color={APP} size={46} w={200} />)}
+                  {/* 年代の札（40代・50代） */}
+                  {['40代', '50代'].map((s, i) => <Tag key={s} x={300 + i * 220} y={150} o={P('o01', 0.6 + i * 0.6, 0.3) * (1 - P('o02', 0, 0.4))} text={s} color={APP} size={50} w={220} />)}
                   {/* o03〜o04：読まれない自己紹介と1通目 */}
                   <div style={{position: 'absolute', left: 120, top: 110, width: 720, opacity: W('o03', -0.2, E('o04') + 0.2)}}>
                     <div style={{padding: '26px 34px', borderRadius: 18, background: 'rgba(20,26,48,0.9)', border: '1.5px solid rgba(255,245,230,0.4)'}}>
@@ -238,14 +237,14 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                       はじめまして。プロフィールを拝見し、<br />山登りがお好きと知り、私も…
                     </div>
                     <Stamp x={560} y={150} p={unread} text="未読" color={NG} size={70} />
-                    <Stamp x={540} y={440} p={P('o04', 3.6, 0.4)} text="0文字も届かない" color={NG} size={48} rot={-8} />
+                    <Stamp x={500} y={440} p={P('o04', 3.6, 0.4)} text="1秒すら見られていない" color={NG} size={44} rot={-8} />
                   </div>
                   {/* スマホ（女性の画面） */}
                   <BigPhone x={px} y={470 + 60 * zin} s={1 + 0.14 * zin} glow={0.4 + 0.6 * glow}>
                     <AppBar />
                     <ProfileCard t={t} age="44歳" name="Kさん" lines={intro} mood="plain" ageGlow={glow} swipe={sw} stamp="NOPE" stampP={ramp(t, swipeAt - 0.3, swipeAt)} />
-                    <ProfileCard t={t} age="50代" name="Mさん" lines={intro} mood="selfie" swipe={-out3(s2)} o={t < 3 ? 1 : 0} ph={1} />
-                    <ProfileCard t={t} age="60代" name="Hさん" lines={intro} mood="dark" swipe={-out3(s1)} o={t < 1.6 ? 1 : 0} ph={2} />
+                    <ProfileCard t={t} age="48歳" name="Mさん" lines={intro} mood="selfie" swipe={-out3(s2)} o={t < 3 ? 1 : 0} ph={1} />
+                    <ProfileCard t={t} age="53歳" name="Hさん" lines={intro} mood="dark" swipe={-out3(s1)} o={t < 1.6 ? 1 : 0} ph={2} />
                     {sw < -0.6 && (
                       <div style={{position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', fontFamily: SANS, fontSize: 28, color: 'rgba(255,255,255,0.5)', opacity: ramp(t, swipeAt + 0.1, swipeAt + 0.5)}}>次のお相手を表示中…</div>
                     )}
@@ -265,273 +264,209 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== o06〜o07：「やっぱり、おじさんはダメか」→「大間違い」 ===== */}
+          {/* ===== o06〜o07：「やっぱり、おじさんはダメか」→ 強調テロップ「それも、大間違い」で顔が上がる ===== */}
           <Shot t={t} w={win('o06', 'o07', 0.3, 0.4)} enter="whipL" exit="blur" cam={[1.05, 1.0]}>
             {(() => {
-              const no = P('o07', 0.2, 0.35);
+              const no = P('o07', 0.4, 0.6);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     <ellipse cx={960} cy={900} rx={420} ry={40} fill="rgba(0,0,0,0.45)" />
+                    {/* 消したアプリのアイコンのかけら（足もと） */}
+                    {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={760 + i * 90} y={870 - Math.abs(Math.sin(t * 1.2 + i)) * 10} width={30} height={30} rx={8} fill={APP} opacity={0.35} transform={`rotate(${i * 37 + t * 20},${775 + i * 90},885)`} />)}
                     <Fig t={t} x={960} y={900} s={2.6} color={MAN} droop={1 - 0.8 * no} lean={-0.15 + 0.15 * no} />
                   </svg>
-                  <div style={{transform: `translateX(${no > 0 && no < 1 ? Math.sin(t * 80) * 10 : 0}px)`, position: 'absolute', inset: 0}}>
-                    <Say x={960} y={110} p={P('o06', 0, 0.4)} lines={['やっぱり、おじさんはダメか']} size={60} think />
-                  </div>
-                  <Stamp x={960} y={360} p={no} text="大間違い" color={NG} size={120} rot={-8} />
+                  <Say x={960} y={110} p={P('o06', 0, 0.4) * (1 - P('o07', 0, 0.4))} lines={['やっぱり、おじさんはダメか']} size={60} think />
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== o08〜o09：男の人気は 50歳前後まで上がり続ける（傾向の線） ===== */}
-          <Shot t={t} w={win('o08', 'o09', 0.3, 0.4)} enter="blur" exit="whipL" cam={[1.0, 1.05, 0, -30]}>
+          {/* ===== o08：あるデータ（中身は伏せる）。女性は年上の男をまったく嫌っていない ===== */}
+          <Shot t={t} w={win('o08', 'o08', 0.3, 0.4)} enter="blur" exit="whipL" cam={[1.0, 1.05, 0, -20]}>
             {(() => {
-              const pm = ramp(t, S('o08') + 0.2, S('o08') + 2.4);
-              const hq = P('o09', 0.4, 1.4);
+              const doc = P('o08', 0, 0.6);
+              const elder = kw('o08', '年上の男', false);
+              const kirai = kw('o08', '嫌っていません', false);
+              const pair = ramp(t, elder - 0.3, elder + 0.3);
+              const strike = ramp(t, kirai - 0.1, kirai + 0.4);
               return (
                 <>
-                  <PopChart p={0} pm={pm} />
-                  <Tag x={1238} y={120} o={ramp(t, S('o08') + 2.0, S('o08') + 2.4)} text="50歳前後で頂点" color={C.goldHi} size={40} w={500} />
-                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <g opacity={P('o09', 0, 0.4)}>
-                      <Fig t={t} x={1720} y={880} s={1.5} color={WOMAN} female dir={-1} />
-                      <Heart x={1680 - 430 * out3(hq)} y={600 - 280 * out3(hq) - Math.sin(hq * Math.PI) * 80} s={1.2} color={APP} o={hq > 0 ? 1 : 0} />
-                      {hq >= 1 && <circle cx={1238} cy={340} r={30 + 40 * ((t * 1.2) % 1)} fill="none" stroke={APP} strokeWidth={4} opacity={1 - ((t * 1.2) % 1)} />}
-                    </g>
-                  </svg>
-                  <Tag x={1700} y={940} o={P('o09', 1.0, 0.4)} text="嫌っていない" color={APP} size={40} w={380} />
-                </>
-              );
-            })()}
-          </Shot>
-
-          {/* ===== o10〜o11：40代のカードだけが、中身を見られる前に次々消される。アプリの残酷な仕組み ===== */}
-          <Shot t={t} w={win('o10', 'o11', 0.3, 0.35)} enter="whipL" exit="zoomOut" cam={[1.0, 1.06]}>
-            {(() => {
-              const cards = [0, 1, 2, 3];
-              const tilt = P('o11', 0.2, 0.8);
-              return (
-                <>
-                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    {/* 仕組み：歯車が回る */}
-                    <g opacity={tilt}>
-                      <Gear x={560} y={300} r={130} rot={t * 30} />
-                      <Gear x={430} y={520} r={90} n={8} rot={-t * 44} color={NG} />
-                      <Gear x={1380} y={320} r={110} rot={-t * 36} color={NG} />
-                      <Gear x={1500} y={560} r={80} n={8} rot={t * 50} />
-                    </g>
-                    {/* 消されたカードの山（左） */}
-                    {cards.map((i) => {
-                      const q = P('o10', 0.6 + i * 0.85, 0.5);
-                      return q > 0 ? <rect key={i} x={260 - i * 6} y={680 - i * 18} width={260} height={150} rx={14} fill="#1d243d" stroke="rgba(255,77,77,0.6)" strokeWidth={3} transform={`rotate(${-8 + i * 5},390,760)`} opacity={q * (1 - tilt)} /> : null;
-                    })}
-                  </svg>
-                  <Tag x={390} y={880} o={P('o10', 0.8, 0.4) * (1 - tilt)} text="中身は未読のまま" color={NG} size={38} w={420} />
-                  <BigPhone x={960} y={450} s={1 - 0.2 * tilt} tilt={-6 * tilt} glow={0.3 + 0.7 * tilt}>
-                    <AppBar />
-                    {cards.slice().reverse().map((i) => {
-                      const sw = -out3(P('o10', 0.4 + i * 0.85, 0.4));
-                      return <ProfileCard key={i} t={t} age="40代" name={['Kさん', 'Yさん', 'Sさん', 'Tさん'][i]} lines={['…', '…']} mood={(['plain', 'selfie', 'blank', 'dark'] as const)[i]} swipe={sw} ph={i} ageGlow={0.6} o={sw > -0.99 ? 1 : 0} />;
-                    })}
-                    <div style={{position: 'absolute', inset: 0, background: `rgba(255,40,60,${0.18 * tilt})`}} />
-                  </BigPhone>
-                  <Tag x={960} y={60} o={tilt} text="マッチングアプリという場所の" color={NG} size={40} w={800} />
-                  <div style={{position: 'absolute', left: 0, right: 0, top: 830, textAlign: 'center', fontFamily: SERIF, fontSize: 84, color: NG, letterSpacing: 10, opacity: P('o11', 1.0, 0.4), textShadow: `0 0 30px ${NG}`}}>残酷な仕組み</div>
-                </>
-              );
-            })()}
-          </Shot>
-
-          {/* ===== o12〜o13：ただの出会いの場ではない。年上の男の「いちばんの武器」を奪い取る ===== */}
-          <Shot t={t} w={win('o12', 'o13', 0.3, 0.35)} enter="zoom" exit="blur" cam={[1.0, 1.04]}>
-            {(() => {
-              const suck = P('o13', 0.2, 1.0);
-              const ox = 640 + (1400 - 640) * out3(suck), oy = 640 - 140 * out3(suck) - Math.sin(suck * Math.PI) * 160;
-              return (
-                <>
-                  <Tag x={700} y={70} o={P('o12', 0, 0.35)} text="ただの出会いの場" color={APP} size={56} w={800} strike={P('o12', 1.0, 0.5)} />
-                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <Fig t={t} x={520} y={900} s={2.4} color={MAN} reach={0.5 * (1 - suck)} lean={0.2 * suck} />
-                    {suck < 1 && (
-                      <g transform={`translate(${ox},${oy}) scale(${1 - 0.8 * suck})`}>
-                        <circle r={90 + 6 * Math.sin(t * 5)} fill={C.goldHi} opacity={0.25} style={{filter: 'blur(14px)'}} />
-                        <circle r={54} fill={C.goldHi} style={{filter: `drop-shadow(0 0 24px ${C.gold})`}} />
-                        <path d="M-22,10 L0,-28 L22,10 Z" fill="#3a2a18" opacity={0.7} />
-                      </g>
-                    )}
-                    {suck > 0 && suck < 1 && [0, 1, 2, 3, 4].map((i) => <circle key={i} cx={ox - 60 * i * (1 - suck)} cy={oy + Math.sin(i) * 20} r={10 - i * 1.5} fill={C.goldHi} opacity={0.5 - i * 0.08} />)}
-                  </svg>
-                  <Tag x={640} y={400} o={P('o13', 0, 0.3) * (1 - suck)} text="いちばんの武器" color={C.goldHi} size={44} w={460} />
-                  <BigPhone x={1400} y={500} s={0.82} glow={0.5 + 0.5 * suck} tilt={Math.sin(t * 2) * 2}>
-                    <AppBar />
-                    <svg width={390} height={780} style={{position: 'absolute'}}>
-                      {[0, 1, 2, 3, 4].map((i) => <Heart key={i} x={60 + i * 68} y={720 - ((t * 60 + i * 70) % 560)} s={0.7} color={APP} o={(1 - suck) * 0.7} />)}
-                      <circle cx={195} cy={390} r={140 * suck} fill="none" stroke={C.goldHi} strokeWidth={6} opacity={suck * (1 - suck) * 3} />
-                    </svg>
-                  </BigPhone>
-                </>
-              );
-            })()}
-          </Shot>
-
-          {/* ===== o14〜o16：同世代の群れ（身内）と「別の生き物」。「おじさん」ラベルを貼られて一括削除 ===== */}
-          <Shot t={t} w={win('o14', 'o16', 0.3, 0.4)} enter="whipR" exit="whipL" cam={[1.02, 1.0]}>
-            {(() => {
-              const ring = P('o14', 0.3, 0.8);
-              const other = P('o15', 0.2, 0.6);
-              const lab = P('o16', 2.0, 0.35);
-              const sel = ramp(t, delAt - 1.2, delAt - 0.8);
-              const del = ramp(t, delAt - 0.1, delAt + 0.4);
-              const women = [[360, 0], [470, 1], [580, 0], [690, 1], [800, 0], [420, 1], [640, 0]];
-              const men = [1200, 1330, 1460, 1590, 1720];
-              return (
-                <>
-                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <ellipse cx={580} cy={800} rx={330 * ring} ry={110 * ring} fill="rgba(255,90,122,0.12)" stroke={APP} strokeWidth={4} strokeDasharray="14 10" strokeDashoffset={-t * 30} opacity={ring} />
-                    {women.map(([x, fm], i) => <Fig key={i} t={t} x={x} y={i > 4 ? 760 : 840} s={i > 4 ? 1.0 : 1.2} color={fm ? WOMAN : PEER} female={!!fm} ph={i * 0.9} o={P('o14', i * 0.08, 0.4)} dir={x > 580 ? -1 : 1} />)}
-                    {/* 間の見えない壁 */}
-                    <line x1={1030} y1={260} x2={1030} y2={900} stroke="rgba(255,245,230,0.4)" strokeWidth={4} strokeDasharray="16 14" opacity={other} />
-                    <g opacity={other * (1 - del)} transform={`translate(${1460 * del},${560 * del}) scale(${1 - 0.9 * del})`}>
-                      {sel > 0 && <rect x={1110} y={470} width={700} height={400} rx={14} fill={`rgba(255,77,77,${0.12 * sel})`} stroke={NG} strokeWidth={5} strokeDasharray="20 12" strokeDashoffset={-t * 60} opacity={sel} />}
-                      {men.map((x, i) => <Fig key={i} t={t} x={x} y={840} s={1.25} color={lab > 0.5 ? OLD : OTHER} ph={i * 1.3} dir={-1} />)}
-                    </g>
-                    {del > 0 && del < 1 && Array.from({length: 18}, (_, i) => {
-                      const an = (i / 18) * Math.PI * 2;
-                      return <rect key={i} x={1460 + Math.cos(an) * 400 * del} y={670 + Math.sin(an) * 260 * del} width={18} height={18} fill={NG} opacity={1 - del} transform={`rotate(${i * 30 + t * 200},${1460 + Math.cos(an) * 400 * del},${670 + Math.sin(an) * 260 * del})`} />;
-                    })}
-                  </svg>
-                  <Tag x={580} y={300} o={P('o14', 1.0, 0.4)} text="同じ世代＝身内" color={APP} size={46} w={520} />
-                  <Tag x={1460} y={300} o={other * (1 - cl(lab * 4))} text="別の生き物" color={OTHER} size={46} w={460} />
-                  {/* 「おじさん」ラベル（付箋が貼られる） */}
-                  {lab > 0 && del < 1 && (
-                    <div style={{position: 'absolute', left: 1460 - 230, top: 330, width: 460, textAlign: 'center', opacity: cl(lab * 2) * (1 - del), transform: `scale(${1.8 - 0.8 * out3(lab)}) rotate(-5deg)`}}>
-                      <span style={{display: 'inline-block', fontFamily: SERIF, fontSize: 84, color: '#2a1a10', background: '#ffd98a', padding: '8px 40px', borderRadius: 8, letterSpacing: 8, boxShadow: '0 10px 30px rgba(0,0,0,0.5)'}}>おじさん</span>
+                  {/* 伏せたデータ（中身はぼかしたまま） */}
+                  <div style={{position: 'absolute', left: 170, top: 200, width: 600, height: 640, borderRadius: 20, background: 'linear-gradient(170deg, #1d2440 0%, #0d1122 100%)', border: `2px solid ${C.gold}`,
+                    opacity: doc, transform: `rotate(${-4 + Math.sin(t * 0.8) * 1.5}deg) translateY(${(1 - out3(doc)) * 60 + Math.sin(t * 1.3) * 8}px)`, boxShadow: '0 30px 70px rgba(0,0,0,0.6)'}}>
+                    <div style={{position: 'absolute', left: 0, right: 0, top: 34, textAlign: 'center', fontFamily: SERIF, fontSize: 60, color: C.goldHi, letterSpacing: 10}}>あるデータ</div>
+                    <div style={{position: 'absolute', left: 60, right: 60, top: 150, filter: 'blur(7px)'}}>
+                      {Array.from({length: 7}, (_, i) => (
+                        <div key={i} style={{height: 26, marginTop: 30, borderRadius: 13, width: `${55 + 40 * Math.abs(Math.sin(i * 1.7 + t * 0.6))}%`, background: i % 3 === 1 ? 'rgba(255,214,150,0.55)' : 'rgba(255,245,230,0.35)'}} />
+                      ))}
                     </div>
-                  )}
-                  {/* 削除の確認ボタン */}
-                  <div style={{position: 'absolute', left: 1260, top: 930, width: 400, textAlign: 'center', opacity: sel * (1 - del), fontFamily: SANS, fontSize: 34, color: '#fff'}}>
-                    <span style={{padding: '12px 36px', borderRadius: 40, background: NG, transform: `scale(${1 - 0.1 * ramp(t, delAt - 0.4, delAt - 0.1)})`, display: 'inline-block'}}>まとめて削除</span>
-                  </div>
-                  <Stamp x={1460} y={600} p={ramp(t, delAt + 0.05, delAt + 0.35)} text="一括削除" color={NG} size={110} rot={-8} />
-                </>
-              );
-            })()}
-          </Shot>
-
-          {/* ===== o17：もう1つ、致命的な罠 ===== */}
-          <Shot t={t} w={win('o17', 'o17', 0.3, 0.3)} enter="whipR" exit="fade" cam={[1.06, 1.0]}>
-            <FaceDown t={t} x={720} y={170} w={340} h={480} p={P('o17', 0, 0.5)} mark="罠" />
-            <FaceDown t={t} x={1200} y={170} w={340} h={480} p={P('o17', 0.6, 0.5)} mark="罠" ph={1} />
-            <div style={{position: 'absolute', left: 0, right: 0, top: 720, textAlign: 'center', fontFamily: SERIF, fontSize: 90, color: '#fff', letterSpacing: 8, opacity: P('o17', 0.9, 0.4)}}>
-              もう<span style={{color: NG, textShadow: `0 0 30px ${NG}`}}>1つ</span>
-            </div>
-          </Shot>
-
-          {/* ===== o18〜o21：リアル（雰囲気で先制パンチ）とアプリ（年齢の数字で一発アウト）の対比 ===== */}
-          <Shot t={t} w={win('o18', 'o21', 0.3, 0.4)} enter="fade" exit="whipL" cam={[1.0, 1.03]}>
-            {(() => {
-              const app = ramp(t, S('o20') - 0.3, S('o20') + 0.3);
-              const lo = 1 - 0.65 * app, ro = 0.35 + 0.65 * app;
-              const punch = P('o19', 3.0, 0.6);
-              const boom = ramp(t, kw('o20', 'ドカン') - 0.35, kw('o20', 'ドカン'));
-              const out = ramp(t, outAt - 0.3, outAt);
-              const sw = -out3(ramp(t, outAt + 0.4, outAt + 0.9));
-              const traits = ['落ち着き', '余裕', '清潔感'];
-              return (
-                <>
-                  {/* 左：リアル */}
-                  <div style={{position: 'absolute', left: 70, top: 110, width: 870, height: 820, borderRadius: 18, overflow: 'hidden', border: `1.5px solid ${C.gold}`, background: 'rgba(30,22,20,0.55)', opacity: lo}}>
-                    <div style={{position: 'absolute', left: 0, right: 0, top: 20, textAlign: 'center', fontFamily: SANS, fontSize: 40, color: C.goldHi, letterSpacing: 12}}>リアル</div>
-                    <svg width={870} height={820} style={{position: 'absolute'}}>
-                      <ellipse cx={300} cy={420} rx={220 + 20 * Math.sin(t * 2)} ry={300} fill={C.goldHi} opacity={0.12 + 0.12 * P('o19', 0, 1)} style={{filter: 'blur(30px)'}} />
-                      <Candle x={440} y={690} t={t} s={0.8} />
-                      <Glass x={380} y={700} s={0.8} />
-                      <rect x={0} y={700} width={870} height={120} fill="#1a1218" />
-                      <Fig t={t} x={280} y={720} s={1.9} color={MAN} reach={0.3 * punch} />
-                      <Fig t={t} x={640} y={720} s={1.8} color={WOMAN} female dir={-1} ph={2} lean={-0.1 * punch} />
-                      {punch > 0 && <path d={`M360,420 Q450,${360 - 40 * punch} ${360 + 200 * punch},420`} fill="none" stroke={C.goldHi} strokeWidth={8} strokeLinecap="round" opacity={1 - P('o19', 4.6, 0.6)} />}
-                      {punch >= 1 && <Heart x={640} y={300 - 20 * Math.sin(t * 3)} s={1.1} color={APP} o={P('o19', 3.6, 0.4)} />}
-                      {/* 年齢は知らせる前（「？歳」） */}
-                      <g opacity={P('o18', 1.0, 0.4) * (1 - P('o19', 2.8, 0.3))}><rect x={210} y={250} width={140} height={60} rx={10} fill="rgba(8,10,20,0.75)" stroke="rgba(255,245,230,0.4)" /><text x={280} y={292} textAnchor="middle" fontFamily={SANS} fontSize={34} fill={C.dim}>？歳</text></g>
+                    <svg width={600} height={640} style={{position: 'absolute', left: 0, top: 0}}>
+                      <g transform={`translate(300,${400 + Math.sin(t * 2) * 6})`}>
+                        <circle r={92} fill="rgba(8,10,20,0.78)" stroke={C.goldHi} strokeWidth={5} />
+                        <circle r={92 + 14 * ((t * 0.9) % 1)} fill="none" stroke={C.goldHi} strokeWidth={3} opacity={1 - ((t * 0.9) % 1)} />
+                        <text y={40} textAnchor="middle" fontFamily={SERIF} fontSize={120} fill={C.goldHi}>？</text>
+                      </g>
                     </svg>
-                    {traits.map((s, i) => <Tag key={s} x={170 + i * 260} y={110} o={P('o19', 0.1 + i * 0.45, 0.3)} text={s} color={C.goldHi} size={40} w={260} />)}
-                    <Tag x={435} y={190} o={P('o19', 3.0, 0.3)} text="先制パンチ" color={C.key} size={44} w={400} />
                   </div>
-                  {/* 右：アプリ */}
-                  <div style={{position: 'absolute', left: 980, top: 110, width: 870, height: 820, borderRadius: 18, overflow: 'hidden', border: `1.5px solid ${APP}`, background: 'rgba(30,14,26,0.55)', opacity: ro}}>
-                    <div style={{position: 'absolute', left: 0, right: 0, top: 20, textAlign: 'center', fontFamily: SANS, fontSize: 40, color: APP, letterSpacing: 12}}>アプリ</div>
-                  </div>
-                  <div style={{opacity: ro}}>
-                    <BigPhone x={1415} y={540} s={0.78} glow={boom}>
-                      <AppBar />
-                      <ProfileCard t={t} age="44歳" name="Kさん" lines={intro} mood="plain" ageGlow={boom} swipe={sw} stamp="アウト" stampP={out} />
-                      <SwipeFinger p={ramp(t, outAt + 0.3, outAt + 1.0)} y={380} />
-                    </BigPhone>
-                    {/* 名前の横にドカンと出る数字 */}
-                    {boom > 0 && (
-                      <div style={{position: 'absolute', left: 1000, right: 90, top: 190, textAlign: 'center', fontFamily: SERIF, fontSize: 230, color: C.key, opacity: cl(boom * 2) * (1 - out * 0.7),
-                        transform: `scale(${2.2 - 1.2 * out3(boom)})`, textShadow: '0 0 50px rgba(255,90,30,0.85)', letterSpacing: 6}}>44歳</div>
-                    )}
-                  </div>
+                  {/* 女性 → 年上の男 にハートが届く */}
+                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
+                    <ellipse cx={1400} cy={900} rx={420} ry={34} fill="rgba(0,0,0,0.4)" />
+                    <Fig t={t} x={1160} y={900} s={1.7} color={WOMAN} female o={P('o08', 0.4, 0.5)} />
+                    <Fig t={t} x={1640} y={900} s={1.9} color={MAN} dir={-1} o={pair} />
+                    {pair > 0 && [0, 1, 2].map((i) => {
+                      const q = ((t - elder + i * 0.55) % 1.65) / 1.65;
+                      if (t < elder + 0.2 - i * 0.55 + 0.55 * i) return null;
+                      return <Heart key={i} x={1200 + 400 * q} y={560 - Math.sin(q * Math.PI) * 150} s={1.0} color={APP} o={Math.sin(q * Math.PI)} />;
+                    })}
+                  </svg>
+                  <Tag x={1640} y={400} o={pair} text="年上の男" color={C.goldHi} size={42} w={340} />
+                  <Tag x={1400} y={170} o={ramp(t, elder + 0.1, elder + 0.5) * (1 - 0.6 * strike)} text="嫌われている？" color={OTHER} size={46} w={520} strike={strike} />
+                  <Tag x={1400} y={270} o={ramp(t, kirai + 0.3, kirai + 0.7)} text="まったく嫌っていない" color={APP} size={52} w={640} />
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== o22〜o24：2つの罠の札。重なる場所で戦う限り勝てない → 外に出れば勝てる ===== */}
-          <Shot t={t} w={win('o22', 'o24', 0.3, 0.4)} enter="zoom" exit="blur" cam={[1.0, 1.03]}>
+          {/* ===== o09：それなのに、アプリの中の40代・50代だけが、中身を見られる前に消されていく ===== */}
+          <Shot t={t} w={win('o09', 'o09', 0.3, 0.4)} enter="whipL" exit="zoomOut" cam={[1.0, 1.06]}>
             {(() => {
-              const mv = ramp(t, S('o23') - 0.2, S('o23') + 0.8);
-              const outq = P('o24', 1.0, 2.2);
-              const k = 1 - 0.55 * out3(mv);
-              const cx1 = 560 + (330 - 560) * out3(mv), cx2 = 1360 + (1590 - 1360) * out3(mv);
-              const zone = mv;
-              const mx = 960 + 560 * out3(outq);
+              const ages = ['40代', '50代', '40代', '50代', '40代'];
+              const at = (i: number) => (i < 4 ? S('o09') + 0.7 + i * 0.9 : goneAt - 0.35);
+              const gone = ramp(t, goneAt - 0.25, goneAt + 0.1);
               return (
                 <>
-                  <div style={{position: 'absolute', left: cx1 - 260, top: 150 - 40 * mv, width: 520, height: 640, transform: `scale(${k})`, transformOrigin: '50% 0%'}}>
-                    <TrapCard t={t} x={260} y={0} p={P('o22', 0.1, 0.7)} n="罠①" title={['同世代', 'フィルター']} kind={1} glow={1 - P('o22', 2.2, 0.4)} />
+                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
+                    {/* 消されたカードの山（左） */}
+                    {ages.map((_, i) => {
+                      const q = ramp(t, at(i) + 0.3, at(i) + 0.7);
+                      return q > 0 ? (
+                        <g key={i} opacity={q} transform={`rotate(${-10 + i * 5},420,720)`}>
+                          <rect x={300 - i * 6} y={650 - i * 18} width={240} height={140} rx={14} fill="#1d243d" stroke="rgba(255,77,77,0.6)" strokeWidth={3} />
+                          <text x={330 - i * 6} y={700 - i * 18} fontFamily={SANS} fontSize={30} fill={C.key}>{ages[i]}</text>
+                          {[0, 1].map((k) => <rect key={k} x={330 - i * 6} y={720 - i * 18 + k * 26} width={150 - k * 40} height={10} rx={5} fill="rgba(255,255,255,0.18)" />)}
+                        </g>
+                      ) : null;
+                    })}
+                    {/* 右：スワイプする手（女性） */}
+                    <Fig t={t} x={1640} y={900} s={1.7} color={WOMAN} female dir={-1} reach={0.35 + 0.25 * Math.abs(Math.sin(t * 3.4))} o={P('o09', 0.2, 0.4)} />
+                  </svg>
+                  <Tag x={430} y={150} o={P('o09', 0, 0.4)} text="アプリの中の40代・50代" color={APP} size={46} w={720} />
+                  <Tag x={420} y={880} o={P('o09', 1.4, 0.4)} text="中身は未読のまま" color={NG} size={40} w={440} />
+                  <BigPhone x={1000} y={460} s={0.98} tilt={-3 * gone} glow={0.3 + 0.7 * gone}>
+                    <AppBar />
+                    {ages.slice().reverse().map((a, ri) => {
+                      const i = ages.length - 1 - ri;
+                      const sw = -out3(ramp(t, at(i), at(i) + 0.4));
+                      return <ProfileCard key={i} t={t} age={a} name={['Kさん', 'Yさん', 'Sさん', 'Tさん', 'Nさん'][i]} lines={['……', '……']} mood={(['plain', 'selfie', 'blank', 'dark', 'plain'] as const)[i]} swipe={sw} ph={i} ageGlow={0.6} o={sw > -0.99 ? 1 : 0} />;
+                    })}
+                    {[0, 1, 2, 3, 4].map((i) => <SwipeFinger key={i} p={ramp(t, at(i) - 0.15, at(i) + 0.45)} y={380} />)}
+                    <div style={{position: 'absolute', inset: 0, background: `rgba(255,40,60,${0.2 * gone})`}} />
+                  </BigPhone>
+                  <Stamp x={1000} y={470} p={gone} text="問答無用" color={NG} size={96} rot={-10} />
+                </>
+              );
+            })()}
+          </Shot>
+
+          {/* ===== o10〜o12：「2つの残酷な罠」（中身は伏せ札）→ 2つの罠が重なる場所で文章を磨く男 → 罠の外に出れば勝てる ===== */}
+          <Shot t={t} w={win('o10', 'o12', 0.3, 0.45)} enter="zoom" exit="blur" cam={[1.0, 1.04]}>
+            {(() => {
+              const mv = ramp(t, S('o11') - 0.2, S('o11') + 0.9);
+              const zone = out3(mv);
+              const c1 = P('o10', 0.2, 0.6), c2 = P('o10', 0.9, 0.6);
+              const ttl = ramp(t, kw('o10', '2つの', false) - 0.2, kw('o10', '2つの', false) + 0.2);
+              const outq = ramp(t, S('o12') + 0.8, S('o12') + 2.8);
+              const lit = P('o12', 0.2, 0.8);
+              const mx = 960 + 680 * out3(outq);
+              const won = ramp(t, kw('o12', '普通に勝てます', false) - 0.1, kw('o12', '普通に勝てます', false) + 0.3);
+              return (
+                <>
+                  {/* o10：伏せた2枚の札 */}
+                  <FaceDown t={t} x={700 + 120 * zone} y={170 + 260 * zone} w={360 - 200 * zone} h={480 - 270 * zone} p={c1 * (1 - mv)} mark="？" />
+                  <FaceDown t={t} x={1220 - 120 * zone} y={170 + 260 * zone} w={360 - 200 * zone} h={480 - 270 * zone} p={c2 * (1 - mv)} mark="？" ph={1} />
+                  <Tag x={700} y={70} o={c1 * (1 - mv)} text="罠①" color={NG} size={48} w={260} />
+                  <Tag x={1220} y={70} o={c2 * (1 - mv)} text="罠②" color={NG} size={48} w={260} />
+                  <div style={{position: 'absolute', left: 0, right: 0, top: 700, textAlign: 'center', fontFamily: SERIF, fontSize: 104, color: '#fff', letterSpacing: 10, opacity: ttl * (1 - mv),
+                    transform: `scale(${1.2 - 0.2 * out3(ttl)})`}}>
+                    2つの<span style={{color: NG, textShadow: `0 0 34px ${NG}`}}>残酷な罠</span>
                   </div>
-                  <div style={{position: 'absolute', left: cx2 - 260, top: 150 - 40 * mv, width: 520, height: 640, transform: `scale(${k})`, transformOrigin: '50% 0%'}}>
-                    <TrapCard t={t} x={260} y={0} p={P('o22', 2.2, 0.7)} n="罠②" title={['先制パンチの', '封鎖']} kind={2} ph={1.4} />
-                  </div>
+                  {/* o11〜o12：2つの罠が重なる場所 */}
                   {zone > 0 && (
                     <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                      <circle cx={840} cy={600} r={290 * zone} fill="rgba(255,77,77,0.13)" stroke={NG} strokeWidth={4} />
-                      <circle cx={1080} cy={600} r={290 * zone} fill="rgba(255,77,77,0.13)" stroke={NG} strokeWidth={4} />
-                      <text x={960} y={380} textAnchor="middle" fontFamily={SANS} fontSize={34} fill={NG} opacity={zone * (1 - outq)} letterSpacing={6}>2つの罠が重なる場所</text>
+                      <g opacity={1 - 0.45 * outq}>
+                        <circle cx={820} cy={560} r={290 * zone} fill="rgba(255,77,77,0.13)" stroke={NG} strokeWidth={4} />
+                        <circle cx={1100} cy={560} r={290 * zone} fill="rgba(255,77,77,0.13)" stroke={NG} strokeWidth={4} />
+                        <text x={650} y={575} textAnchor="middle" fontFamily={SERIF} fontSize={54} fill={NG} opacity={zone}>罠①</text>
+                        <text x={1270} y={575} textAnchor="middle" fontFamily={SERIF} fontSize={54} fill={NG} opacity={zone}>罠②</text>
+                        <text x={960} y={235} textAnchor="middle" fontFamily={SANS} fontSize={40} fill={NG} opacity={zone * (1 - outq)} letterSpacing={6}>2つの罠が重なる場所</text>
+                      </g>
                       {/* 外の明るい場所 */}
-                      <ellipse cx={1600} cy={860} rx={260} ry={60} fill={OK} opacity={0.08 + 0.25 * P('o24', 0.2, 0.8)} style={{filter: 'blur(10px)'}} />
-                      <Fig t={t} x={mx} y={860} s={1.6} color={MAN} walk={outq > 0 && outq < 1 ? 1 : 0} reach={outq > 0 ? 0 : 0.6} />
-                      {outq === 0 && [0, 1, 2].map((i) => <text key={i} x={1010 + i * 26} y={560 - ((t * 60 + i * 30) % 90)} fontFamily={SANS} fontSize={28} fill="rgba(255,245,230,0.7)">あ</text>)}
-                      {outq >= 1 && [0, 1, 2].map((i) => <Heart key={i} x={1460 + i * 90} y={620 - ((t * 50 + i * 40) % 120)} s={0.8} color={APP} o={P('o24', 3.2, 0.4)} />)}
+                      <ellipse cx={1640} cy={780} rx={260} ry={60} fill={OK} opacity={0.06 + 0.3 * lit} style={{filter: 'blur(12px)'}} />
+                      <Fig t={t} x={mx} y={760} s={1.5} color={MAN} walk={outq > 0 && outq < 1 ? 1 : 0} reach={outq > 0 ? 0 : 0.55 + 0.06 * Math.sin(t * 10)} droop={outq > 0 ? 0 : 0.3} />
+                      {/* 重なる場所の中：文章を磨き続ける（文字が湧いては消える） */}
+                      {outq === 0 && Array.from({length: 6}, (_, i) => {
+                        const q = (t * 0.8 + i / 6) % 1;
+                        return <text key={i} x={1000 + (i % 3) * 34} y={560 - q * 140} fontFamily={SANS} fontSize={30} fill="rgba(255,245,230,0.75)" opacity={1 - q}>{'文章を磨く'[i % 5]}</text>;
+                      })}
+                      {outq >= 1 && [0, 1, 2].map((i) => <Heart key={i} x={1500 + i * 140} y={(i === 1 ? 380 : 440) - ((t * 50 + i * 40) % 100)} s={0.85} color={APP} o={won} />)}
                     </svg>
                   )}
-                  <Tag x={1600} y={940} o={P('o24', 3.0, 0.4)} text="40代は普通に勝てる" color={OK} size={42} w={520} />
+                  <Tag x={1560} y={860} o={won} text="罠の外に出れば、普通に勝てる" color={OK} size={42} w={680} />
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== o25〜o27：今日の予告（2つの仕組み・たった2つのアプリ〈名前は伏せる〉・写真／趣味欄／年収） ===== */}
-          <Shot t={t} w={[S('o25') - 0.3, E('o27') + 0.45]} enter="whipR" exit="fade" cam={[1.0, 1.04]}>
+          {/* ===== o13〜o15：今日の予告（2つの仕組み・たった2つのアプリ・たった3つのポイント。中身はすべて伏せる） ===== */}
+          <Shot t={t} w={[S('o13') - 0.3, E('o15') + 0.45]} enter="whipR" exit="fade" cam={[1.0, 1.04]}>
             {(() => {
-              const c1 = P('o25', 0, 0.5), c2 = P('o26', 0, 0.5), c3 = P('o27', 0.3, 0.5);
-              const items: [string, number][] = [['写真', kw('o27', '写真', false)], ['趣味欄', kw('o27', '趣味欄', false)], ['年収', kw('o27', '年収', false)]];
-              const col = (x: number, o: number, n: string, label: string, child: React.ReactNode) => (
+              const c1 = P('o13', 0, 0.5), c2 = P('o14', 0, 0.5), c3 = P('o15', 0.3, 0.5);
+              const del = ramp(t, delAt - 0.1, delAt + 0.4);
+              const pt0 = kw('o15', 'たった3つのポイント', false);
+              const col = (x: number, o: number, n: string, label: string, child: React.ReactNode, size = 58) => (
                 <div style={{position: 'absolute', left: x - 280, top: 120, width: 560, height: 800, opacity: o, transform: `translateY(${(1 - out3(o)) * 60}px)`}}>
                   <div style={{textAlign: 'center', fontFamily: SANS, fontSize: 34, color: C.gold, letterSpacing: 10}}>{n}</div>
-                  <div style={{textAlign: 'center', fontFamily: SERIF, fontSize: 58, color: '#fff', marginTop: 10, whiteSpace: 'nowrap'}}>{label}</div>
+                  <div style={{textAlign: 'center', fontFamily: SERIF, fontSize: size, color: '#fff', marginTop: 10, whiteSpace: 'nowrap'}}>{label}</div>
                   <div style={{position: 'absolute', left: 0, top: 200, width: 560, height: 560}}>{child}</div>
+                </div>
+              );
+              const trap = (left: number, top: number, rot: number, n: string, ph: number) => (
+                <div style={{position: 'absolute', left, top, width: 220, height: 280, borderRadius: 16, border: `3px solid ${NG}`, background: 'rgba(58,12,24,0.85)', transform: `rotate(${rot}deg) translateY(${Math.sin(t * 1.4 + ph) * 6}px)`,
+                  textAlign: 'center', fontFamily: SERIF, color: '#fff', boxShadow: `0 0 ${24 + 10 * Math.sin(t * 3 + ph)}px rgba(255,77,77,0.45)`}}>
+                  <div style={{fontSize: 40, marginTop: 34, color: NG}}>{n}</div>
+                  <div style={{fontSize: 110, lineHeight: 1.2}}>？</div>
                 </div>
               );
               return (
                 <>
+                  {/* まだ明かしていない枠（2・3）を薄く見せておく */}
+                  {([[960, c2, '2'], [1540, c3, '3']] as [number, number, string][]).map(([x, c, n]) => {
+                    const o = c1 * (1 - c) * (0.55 + 0.15 * Math.sin(t * 2.4 + x));
+                    return o > 0.01 ? (
+                      <div key={n} style={{position: 'absolute', left: x - 230, top: 200, width: 460, height: 640, borderRadius: 26, border: '3px dashed rgba(255,245,230,0.35)', opacity: o,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontSize: 220, color: 'rgba(255,245,230,0.22)', transform: `translateY(${Math.sin(t * 1.3 + x) * 6}px)`}}>{n}</div>
+                    ) : null;
+                  })}
                   {col(380, c1, '1', '2つの仕組み', (
                     <>
-                      <div style={{position: 'absolute', left: 40, top: 20, width: 220, height: 300, borderRadius: 16, border: `3px solid ${NG}`, background: 'rgba(58,12,24,0.8)', transform: `rotate(-6deg) translateY(${Math.sin(t * 1.4) * 6}px)`, textAlign: 'center', fontFamily: SERIF, fontSize: 40, color: '#fff', paddingTop: 70, lineHeight: 1.4}}>罠①<br />同世代</div>
-                      <div style={{position: 'absolute', left: 300, top: 40, width: 220, height: 300, borderRadius: 16, border: `3px solid ${NG}`, background: 'rgba(58,12,24,0.8)', transform: `rotate(6deg) translateY(${Math.sin(t * 1.4 + 1) * 6}px)`, textAlign: 'center', fontFamily: SERIF, fontSize: 40, color: '#fff', paddingTop: 70, lineHeight: 1.4}}>罠②<br />先制パンチ</div>
+                      {trap(40, 0, -6, '罠①', 0)}
+                      {trap(300, 20, 6, '罠②', 1)}
+                      {/* 一括削除される40代・50代のカード */}
+                      <svg width={560} height={260} style={{position: 'absolute', left: 0, top: 330}}>
+                        {[0, 1, 2, 3].map((i) => {
+                          const an = (i / 4) * Math.PI * 2 + 0.6;
+                          const x0 = 70 + i * 120, y0 = 70;
+                          return (
+                            <g key={i} transform={`translate(${x0 + Math.cos(an) * 120 * del},${y0 + Math.sin(an) * 60 * del + Math.sin(t * 2 + i) * 3}) rotate(${(i % 2 ? 5 : -5) + 200 * del}) scale(${1 - 0.7 * del})`} opacity={1 - del}>
+                              <rect x={-50} y={-60} width={100} height={120} rx={12} fill="#1d243d" stroke="rgba(255,245,230,0.5)" strokeWidth={2} />
+                              <circle cx={0} cy={-18} r={20} fill={MAN} opacity={0.7} />
+                              <text y={40} textAnchor="middle" fontFamily={SANS} fontSize={26} fill={C.key}>{i % 2 ? '50代' : '40代'}</text>
+                            </g>
+                          );
+                        })}
+                      </svg>
+                      <Stamp x={280} y={420} p={del} text="一括削除" color={NG} size={78} rot={-8} />
                     </>
                   ))}
                   {col(960, c2, '2', 'たった2つのアプリ', (
@@ -543,26 +478,32 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                           <div style={{marginTop: 20, fontFamily: SERIF, fontSize: 64, color: '#fff', letterSpacing: 4}}>？？</div>
                         </div>
                       ))}
+                      <Tag x={280} y={430} o={P('o14', 0.8, 0.4)} text="罠をすり抜けて勝てる" color={OK} size={36} w={520} />
                     </>
                   ))}
-                  {col(1540, c3, '3', '女性が先に見ている所', (
-                    <div style={{position: 'absolute', left: 90, top: 0, width: 380, height: 520, borderRadius: 24, background: '#161c33', border: '2px solid rgba(255,245,230,0.5)', overflow: 'hidden'}}>
-                      {items.map(([s, at2], i) => {
-                        const on = ramp(t, at2 - 0.1, at2 + 0.3);
-                        const box = i === 0 ? {left: 20, top: 20, width: 340, height: 250} : {left: 20, top: 290 + (i - 1) * 110, width: 340, height: 90};
-                        return (
-                          <div key={s} style={{position: 'absolute', ...box, borderRadius: 14, background: i === 0 ? 'linear-gradient(160deg,#39425e,#1a2036)' : 'rgba(255,255,255,0.06)', border: `3px solid ${on > 0.05 ? C.key : 'rgba(255,255,255,0.15)'}`,
-                            boxShadow: on > 0.05 ? `0 0 ${30 * on}px rgba(255,122,46,0.7)` : undefined, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontSize: 44, color: on > 0.05 ? '#fff' : 'rgba(255,255,255,0.35)', letterSpacing: 6}}>{s}</div>
-                        );
-                      })}
-                    </div>
-                  ))}
+                  {col(1540, c3, '3', 'たった3つのポイント', (
+                    <>
+                      <div style={{position: 'absolute', left: 0, right: 0, top: -40, textAlign: 'center', fontFamily: SANS, fontSize: 32, color: C.ink, letterSpacing: 2, whiteSpace: 'nowrap'}}>女性が1通目より先に見ている</div>
+                      <div style={{position: 'absolute', left: 90, top: 10, width: 380, height: 520, borderRadius: 24, background: '#161c33', border: '2px solid rgba(255,245,230,0.5)', overflow: 'hidden'}}>
+                        {[0, 1, 2].map((i) => {
+                          const on = ramp(t, pt0 + i * 0.4 - 0.1, pt0 + i * 0.4 + 0.3);
+                          return (
+                            <div key={i} style={{position: 'absolute', left: 20, top: 20 + i * 165, width: 340, height: 145, borderRadius: 14, background: 'rgba(255,255,255,0.06)', border: `3px solid ${on > 0.05 ? C.key : 'rgba(255,255,255,0.15)'}`,
+                              boxShadow: on > 0.05 ? `0 0 ${30 * on}px rgba(255,122,46,0.7)` : undefined, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26, fontFamily: SANS, color: on > 0.05 ? '#fff' : 'rgba(255,255,255,0.35)'}}>
+                              <span style={{fontSize: 30, letterSpacing: 2}}>ポイント{i + 1}</span>
+                              <span style={{fontFamily: SERIF, fontSize: 84, color: on > 0.05 ? C.key : 'rgba(255,255,255,0.35)', transform: `scale(${1 + 0.08 * on * Math.sin(t * 5 + i)})`, display: 'inline-block'}}>？</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </>
+                  ), 54)}
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== タイトル：スマホとハート。「40代が勝てる」「アプリは2つだけ」 ===== */}
+          {/* ===== タイトル：スマホとハート。「40代・50代が勝てる」「アプリは2つだけ」 ===== */}
           <Shot t={t} w={[tA, tB]} enter="fade" exit="fade" cam={[1.05, 1.0]}>
             {(() => {
               const p1 = ramp(t, tA + 0.2, tA + 1.0), p2 = ramp(t, tA + 0.8, tA + 1.6), p3 = ramp(t, tA + 1.5, tA + 2.3), p4 = ramp(t, tA + 2.2, tA + 3.2);
@@ -586,7 +527,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                     <div style={{textAlign: 'center', marginTop: -130}}>
                       <div style={{fontFamily: SANS, fontSize: 34, letterSpacing: 16, color: C.gold, marginBottom: 36, opacity: p1}}>恋と欲の化学</div>
                       <div style={{fontFamily: SERIF, fontSize: 120, color: C.ink, letterSpacing: 10, opacity: p2, transform: `translateX(${(1 - p2) * -40}px)`, whiteSpace: 'nowrap'}}>
-                        <span style={{color: C.goldHi}}>40代</span>が勝てる
+                        <span style={{color: C.goldHi}}>40代・50代</span>が勝てる
                       </div>
                       <div style={{fontFamily: SERIF, fontSize: 140, letterSpacing: 10, marginTop: 14, opacity: p3, transform: `scale(${1.25 - 0.25 * out3(p3)})`, whiteSpace: 'nowrap',
                         background: `linear-gradient(100deg, ${APP2} 0%, ${APP} 40%, ${C.key} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 30px rgba(255,90,122,0.55))'}}>アプリは2つだけ</div>
@@ -597,7 +538,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          <ChapterCard t={t} a={S('c0')} b={E('c0') + 0.2} no="通説の否定" num="00" title={['「40代は無理」「文章を磨けばいい」、', 'どちらも間違い']} size={66} color={APP} />
+          <ChapterCard t={t} a={S('c0')} b={E('c0') + 0.2} no="通説の否定" num="00" title={['「40代・50代は無理」', '「文章を磨けばいい」', 'どちらも間違い']} size={68} color={APP} />
 
           {/* ===== 001：2つの道に分かれる ===== */}
           <Shot t={t} w={win('001', '001', 0.3, 0.35)} enter="zoom" exit="whipL" cam={[1.0, 1.06, 0, 0, 0, -20]}>
@@ -793,7 +734,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                   </svg>
                   <Tag x={540} y={300} o={1} text="あなたが戦っている場所" color={C.key} size={36} w={520} />
                   <Tag x={1460} y={290} o={1} text="女性が切っている場所" color={NG} size={36} w={480} />
-                  <Tag x={960} y={120} o={z} text="アプリで負け続ける40代の正体" color={C.goldHi} size={50} w={900} />
+                  <Tag x={960} y={120} o={z} text="アプリで負け続ける理由" color={C.goldHi} size={50} w={900} />
                 </>
               );
             })()}
@@ -937,7 +878,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                     <AppBar />
                     {[0, 1, 2, 3, 4].reverse().map((i) => {
                       const sw = -out3(P('111', 0.3 + i * 0.7, 0.35));
-                      return <ProfileCard key={i} t={t} age="40代" name={['Kさん', 'Yさん', 'Sさん', 'Tさん', 'Nさん'][i]} lines={['…']} mood={(['plain', 'selfie', 'blank', 'dark', 'plain'] as const)[i]} swipe={sw} ageGlow={0.5} ph={i} o={sw > -0.99 ? 1 : 0} />;
+                      return <ProfileCard key={i} t={t} age={i % 2 ? '50代' : '40代'} name={['Kさん', 'Yさん', 'Sさん', 'Tさん', 'Nさん'][i]} lines={['…']} mood={(['plain', 'selfie', 'blank', 'dark', 'plain'] as const)[i]} swipe={sw} ageGlow={0.5} ph={i} o={sw > -0.99 ? 1 : 0} />;
                     })}
                   </BigPhone>
                   <Tag x={1480} y={70} o={P('111', 1.0, 0.4)} text="アプリでは、ボロ負け" color={NG} size={44} w={520} />
@@ -998,7 +939,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          <ChapterCard t={t} a={S('c2')} b={E('c2') + 0.2} no="第2章" num="02" title={['同世代フィルター。あなたは', '「人間」ではなく「ラベル」で処理されている']} size={60} color={NG} />
+          <ChapterCard t={t} a={S('c2')} b={E('c2') + 0.2} no="第2章" num="02" title={['同世代フィルター。', 'あなたは「人間」ではなく', '「ラベル」で処理されている']} size={66} color={NG} />
 
           {/* ===== 201：女性の頭の中の「同世代フィルター」。同世代は通り、年上は弾かれる ===== */}
           <Shot t={t} w={win('201', '201', 0.3, 0.35)} enter="zoom" exit="whipL" cam={[1.0, 1.05]}>
@@ -1092,7 +1033,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 208〜210：普段誰と接しているかで、顔の見分けが変わる ===== */}
+          {/* ===== 208〜210：普段だれと接しているかで、人の見方（顔の見分け）が変わる ===== */}
           <Shot t={t} w={win('208', '210', 0.3, 0.35)} enter="whipL" exit="blur" cam={[1.0, 1.04]}>
             {(() => {
               const sharp = P('209', 0.6, 1.0);
@@ -1110,7 +1051,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                       </g>
                     ))}
                   </svg>
-                  <Tag x={900} y={120} o={P('208', 0.4, 0.4) * (1 - bars)} text="「普段誰と接しているか」が、脳の認識を変える" color={C.goldHi} size={40} w={1100} />
+                  <Tag x={900} y={120} o={P('208', 0.4, 0.4) * (1 - bars)} text="「普段だれと接しているか」で、人の見方が変わる" color={C.goldHi} size={40} w={1100} />
                   {/* 210：いま多く接している年代 */}
                   <div style={{position: 'absolute', left: 360, top: 300, width: 1200, opacity: bars}}>
                     <div style={{fontFamily: SANS, fontSize: 40, color: C.gold, letterSpacing: 8, textAlign: 'center', marginBottom: 50}}>いま、どの年代と多く接しているか</div>
@@ -1284,9 +1225,11 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                       })}
                     </div>
                     <svg width={1920} height={1080} style={{position: 'absolute', opacity: mag}}>
-                      <g transform={`translate(${700 + 20 * Math.sin(t * 2)},250)`}>
-                        <circle r={70} fill="rgba(127,216,255,0.12)" stroke="#fff" strokeWidth={6} />
-                        <line x1={50} y1={50} x2={120} y2={120} stroke="#fff" strokeWidth={14} strokeLinecap="round" />
+                      {/* 虫めがねは箱の左外から「44歳」をのぞく（文字にはかけない） */}
+                      <g transform={`translate(${470 + 8 * Math.sin(t * 2)},${222 + 6 * Math.cos(t * 2)})`}>
+                        <circle r={58} fill="rgba(127,216,255,0.12)" stroke="#fff" strokeWidth={6} />
+                        <line x1={-42} y1={42} x2={-100} y2={100} stroke="#fff" strokeWidth={14} strokeLinecap="round" />
+                        <path d="M66,0 L82,-10 L82,10 Z" fill={C.key} opacity={0.6 + 0.4 * Math.sin(t * 6)} />
                       </g>
                     </svg>
                   </div>
@@ -1323,11 +1266,19 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 231〜233：このチャンネルの見立て。色眼鏡 → ドミノ → 恋愛対象外フォルダから二度と出られない ===== */}
+          {/* ===== 231〜233：このチャンネルの見立て。年齢を見た瞬間に「おじさん」判定 → 読むたびに減点 → 恋愛対象外フォルダから二度と出られない ===== */}
           <Shot t={t} w={win('231', '233', 0.3, 0.35)} enter="fade" exit="whipL" cam={[1.0, 1.05]}>
             {(() => {
-              const glass = P('232', 0, 0.6);
-              const wave = (i: number) => ramp(t, S('232') + 1.8 + i * 0.16, S('232') + 2.1 + i * 0.16);
+              const card = P('232', 0, 0.5);
+              const ageHot = P('232', 0.5, 0.5);
+              const ojiAt = kw('232', 'おじさんだ');
+              const oji = ramp(t, ojiAt - 0.25, ojiAt + 0.05);
+              const r0 = kw('232', '読むたびに', false), r1 = E('232') - 0.1;
+              const rows: [string, string][] = [['自己紹介', 'お疲れ様です。…'], ['趣味', 'ゴルフ'], ['仕事', '……'], ['休日', '……']];
+              const rowAt = (i: number) => r0 + ((r1 - r0) * i) / rows.length;
+              const scan = cl((t - r0) / (r1 - r0)) * rows.length;
+              const hits = rows.filter((_, i) => t >= rowAt(i) + 0.25).length;
+              const love = 1 - 0.2 * ageHot - 0.18 * rows.reduce((a, _, i) => a + ramp(t, rowAt(i) + 0.2, rowAt(i) + 0.5), 0);
               const toF = P('233', 0, 0.3);
               const fq = ramp(t, fold2 - 0.8, fold2);
               const lid = ramp(t, fold2 + 0.1, fold2 + 0.6);
@@ -1337,23 +1288,53 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                   <div style={{position: 'absolute', left: 0, right: 0, top: 60, textAlign: 'center', opacity: P('231', 0, 0.4)}}>
                     <span style={{fontFamily: SANS, fontSize: 40, color: C.goldHi, letterSpacing: 10, padding: '10px 40px', borderTop: `2px solid ${C.gold}`, borderBottom: `2px solid ${C.gold}`}}>このチャンネルの見立て</span>
                   </div>
-                  <div style={{opacity: 1 - toF}}>
+                  {/* 232：プロフィール。年齢で「おじさん」判定 → 1行読むたびに減点 */}
+                  <div style={{opacity: card * (1 - toF)}}>
+                    <div style={{position: 'absolute', left: 260, top: 220, width: 760, padding: '30px 40px 20px', borderRadius: 22, background: 'rgba(20,26,48,0.94)', border: '2px solid rgba(255,245,230,0.45)',
+                      transform: `translateY(${(1 - out3(card)) * 40 + Math.sin(t * 1.2) * 5}px)`, boxShadow: '0 30px 70px rgba(0,0,0,0.55)'}}>
+                      <div style={{display: 'flex', alignItems: 'baseline', gap: 24, fontFamily: SANS, color: '#fff'}}>
+                        <span style={{fontSize: 44}}>Kさん</span>
+                        <span style={{fontSize: 56 + 14 * ageHot, color: ageHot > 0.05 ? C.key : '#fff', textShadow: ageHot > 0.05 ? `0 0 ${30 * ageHot}px rgba(255,90,30,0.9)` : undefined}}>44歳</span>
+                      </div>
+                      {rows.map(([k, v], i) => {
+                        const cur = scan > i && scan < i + 1;
+                        const hit = ramp(t, rowAt(i) + 0.2, rowAt(i) + 0.45);
+                        return (
+                          <div key={k} style={{position: 'relative', marginTop: 18, padding: '12px 18px', borderRadius: 12, background: cur ? 'rgba(127,216,255,0.12)' : 'rgba(255,255,255,0.04)', border: `2px solid ${hit > 0.05 ? 'rgba(255,77,77,0.7)' : 'transparent'}`,
+                            fontFamily: SANS, fontSize: 36, color: hit > 0.5 ? '#ffb0b0' : '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                            <span style={{whiteSpace: 'nowrap'}}>{k}：{v}</span>
+                            <span style={{fontFamily: SERIFB, fontSize: 34, color: '#fff', background: NG, padding: '2px 18px', borderRadius: 8, opacity: hit, transform: `scale(${1.6 - 0.6 * out3(hit)})`, display: 'inline-block', letterSpacing: 2}}>減点</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    {/* 「おじさん」の付箋が年齢の上に貼られる */}
+                    {oji > 0 && (
+                      <div style={{position: 'absolute', left: 660, top: 210, opacity: cl(oji * 2), transform: `scale(${1.8 - 0.8 * out3(oji)}) rotate(-6deg)`, transformOrigin: '50% 50%'}}>
+                        <span style={{display: 'inline-block', fontFamily: SERIF, fontSize: 70, color: '#2a1a10', background: '#ffd98a', padding: '6px 34px', borderRadius: 8, letterSpacing: 8, boxShadow: '0 10px 30px rgba(0,0,0,0.5)'}}>おじさん</span>
+                      </div>
+                    )}
+                    {/* 右：好意のメーター（数字なし）。減点のたびに下がる */}
                     <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                      {/* 色眼鏡 */}
-                      <g transform={`translate(330,${400 - 30 * (1 - glass)})`} opacity={glass}>
-                        <circle cx={-80} cy={0} r={70} fill="rgba(255,77,77,0.35)" stroke="#fff" strokeWidth={6} />
-                        <circle cx={80} cy={0} r={70} fill="rgba(255,77,77,0.35)" stroke="#fff" strokeWidth={6} />
-                        <path d="M-10,0 Q0,-14 10,0" stroke="#fff" strokeWidth={6} fill="none" />
-                        <text x={0} y={18} textAnchor="middle" fontFamily={SANS} fontSize={44} fill={C.key}>44歳</text>
-                      </g>
+                      <rect x={1340} y={300} width={130} height={560} rx={22} fill="rgba(255,255,255,0.06)" stroke="rgba(255,245,230,0.5)" strokeWidth={3} />
+                      <rect x={1350} y={310 + 540 * (1 - love)} width={110} height={540 * love} rx={16} fill={APP} style={{filter: `drop-shadow(0 0 14px ${APP})`}} />
+                      <Heart x={1405} y={240} s={1.4} color={APP} o={0.35 + 0.65 * love} />
+                      <text x={1405} y={920} textAnchor="middle" fontFamily={SANS} fontSize={38} fill={C.ink}>好意</text>
+                      {hits > 0 && <text x={1530} y={330 + 540 * (1 - love)} fontFamily={SERIFB} fontSize={44} fill={NG} opacity={0.6 + 0.4 * Math.sin(t * 8)}>▼</text>}
                     </svg>
-                    {Array.from({length: 8}, (_, i) => <Domino key={i} x={640 + i * 150} y={760} w={96} h={220} lines={['1行']} size={30} fall={wave(i)} hot={wave(i)} o={P('232', 1.0, 0.4)} />)}
                   </div>
+                  {/* 233：恋愛対象外フォルダへ。鍵がかかって二度と出られない */}
                   <svg width={1920} height={1080} style={{position: 'absolute', opacity: toF}}>
                     <NGFolder x={960} y={600} s={1.7} fill={fq} lid={lid} />
                     {fq < 1 && fq > 0 && <g transform={`translate(${420 + 540 * fq},${360 + 180 * fq - Math.sin(fq * Math.PI) * 100}) scale(${1 - 0.6 * fq}) rotate(${-14 + 30 * fq})`}>
                       <rect x={-110} y={-150} width={220} height={300} rx={16} fill="#161c33" stroke="rgba(255,245,230,0.6)" strokeWidth={3} />
                       <text x={-80} y={40} fontFamily={SANS} fontSize={42} fill={C.key}>44歳</text>
+                      <rect x={-90} y={-120} width={150} height={46} rx={6} fill="#ffd98a" transform="rotate(-6)" />
+                    </g>}
+                    {fq === 0 && <g transform={`translate(420,${360 + Math.sin(t * 2) * 8}) rotate(-14)`}>
+                      <rect x={-110} y={-150} width={220} height={300} rx={16} fill="#161c33" stroke="rgba(255,245,230,0.6)" strokeWidth={3} />
+                      <text x={-80} y={40} fontFamily={SANS} fontSize={42} fill={C.key}>44歳</text>
+                      <rect x={-90} y={-120} width={150} height={46} rx={6} fill="#ffd98a" transform="rotate(-6)" />
                     </g>}
                     <g transform={`translate(1220,${440 + 30 * (1 - lock)})`} opacity={lock}>
                       <rect x={-50} y={-10} width={100} height={84} rx={12} fill={NG} />
