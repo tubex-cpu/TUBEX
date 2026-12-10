@@ -895,9 +895,9 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     <Bust t={t * 0.6} x={700} y={660} s={1.7} color={mixc('#cfd8ea', ASH, g)} bow={0.3} />
                     <Glass x={880} y={760} s={1.1} />
                   </svg>
-                  <Say x={1270} y={170} p={P('428', 1.0, 0.4) * bar} lines={['昔はさ…']} size={46} tail="l" />
-                  <Say x={1380} y={350} p={P('428', 2.0, 0.4) * bar} lines={['あの頃は…']} size={46} tail="l" />
-                  <Say x={1260} y={530} p={P('428', 3.0, 0.4) * bar} lines={['若い頃の俺は…']} size={46} tail="l" />
+                  <Say x={1270} y={170} p={P('428', 1.0, 0.4) * bar} lines={['……']} size={46} tail="l" />
+                  <Say x={1380} y={350} p={P('428', 2.0, 0.4) * bar} lines={['……']} size={46} tail="l" />
+                  <Say x={1260} y={530} p={P('428', 3.0, 0.4) * bar} lines={['……']} size={46} tail="l" />
                 </>
               );
             })()}
@@ -1021,7 +1021,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                   </svg>
                   <Tag x={640} y={110} o={P('437', 0)} text="経験の厚み" color={C.goldHi} size={42} w={380} />
                   <Tag x={1120} y={110} o={P('437', 0.9)} text="偉そうにしない" color={WARM} size={42} w={420} />
-                  <Say x={880} y={240} p={P('438', 0.2, 0.4)} lines={['それ、知らないな。', '教えて']} size={42} tail="l" gold />
+                  <Say x={880} y={240} p={P('438', 0.2, 0.4)} lines={['「教えて」']} size={42} tail="l" gold />
                 </>
               );
             })()}
