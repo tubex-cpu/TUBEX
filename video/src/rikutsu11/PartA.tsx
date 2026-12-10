@@ -282,7 +282,7 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
   const SL5: SW[][] = [[['いい人だけど、', false]], [['男としてはナシ', true]]];
   const SL6: SW[][] = [[['それは優しさではなく、', false]], [['「決められない男」', true]]];
   const SL7: SW[][] = [[['本物のアルファは、', false]], [['怒鳴るボス', true], ['ではない', false]]];
-  type TW = {a: number; b: number; text: string; kind: 'slam' | 'fact' | 'serif'; rows?: SW[][]; mode?: 'drop' | 'zoom'; parts?: [string, boolean][]; label?: string; accent?: string; size?: number};
+  type TW = {a: number; b: number; text: string; kind: 'slam' | 'fact' | 'serif' | 'two'; rows?: SW[][]; mode?: 'drop' | 'zoom'; parts?: [string, boolean][]; label?: string; accent?: string; size?: number};
   const hiAt = kw('008', '高級品', false);
   const TEL: TW[] = [
     {a: kw('o03', '全部', false) - 0.1, b: E('o03') + 0.35, kind: 'slam', rows: SL0, mode: 'zoom', text: '全部、ムダです'},
@@ -298,7 +298,7 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
     {a: S('150') + 0.6, b: E('150') + 0.35, kind: 'fact', label: 'アメリカの研究', parts: [['いちばん高い評価は、', false], ['優しさと強さの両方', true]], text: 'いちばん高く評価されたのは優しさと強さを両方見せた男', size: 88},
     {a: S('154') + 0.05, b: E('154') + 0.6, kind: 'serif', size: 120, parts: [['群れは、', false], ['家族', true], ['でした', false]], text: '群れは家族でした'},
     {a: S('157') + 0.1, b: E('157') + 0.35, kind: 'slam', rows: SL7, mode: 'drop', text: '本物のアルファは怒鳴るボスではありません'},
-    {a: kw('162', 'その両方', false) - 0.1, b: E('162') + 0.35, kind: 'serif', size: 100, parts: [['両方を持った男の体からは、', false], ['力みが消える', true]], text: '両方を持った男の体からは力みが消えます'},
+    {a: kw('162', 'その両方', false) - 0.1, b: E('162') + 0.35, kind: 'two', size: 120, parts: [['力みが', false], ['消える', true]], text: '両方を持った男の体からは力みが消えます'},
   ];
   const dim = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
 
@@ -797,11 +797,11 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                       <Fig t={t} x={860} y={880} s={2.6} color={mix(MAN, KIND, 0.25)} reach={0.15} />
                       <Fig t={t} x={1000} y={880} s={1.3} color={WOMAN} ph={2} dir={-1} />
                       <Fig t={t} x={1150} y={880} s={2.3} color={WOMAN} female ph={1} dir={-1} o={P('106', 2.0, 0.5)} />
-                      <Heart x={960} y={330} s={1.6} color={C.crimsonHi} o={P('106', 0.3, 0.4)} />
+                      <Heart x={1000} y={500} s={1.2} color={C.crimsonHi} o={P('106', 0.3, 0.4)} />
                     </g>
                   </svg>
-                  {chipsS.map((s, i) => <Tag key={s} x={960} y={130 + i * 90} o={ramp(t, atS[i] - 0.5, atS[i] - 0.1) * (1 - P('105', 0, 0.4))} text={s} color={STR} size={42} w={480} />)}
-                  {chipsK.map((s, i) => <Tag key={s} x={960} y={130 + i * 90} o={ramp(t, atK[i] - 0.4, atK[i])} text={s} color={KIND} size={42} w={480} />)}
+                  {chipsS.map((s, i) => <Tag key={s} x={[640, 960, 1280][i]} y={140 + (i % 2) * 70} o={ramp(t, atS[i] - 0.5, atS[i] - 0.1) * (1 - P('105', 0, 0.4))} text={s} color={STR} size={40} w={360} />)}
+                  {chipsK.map((s, i) => <Tag key={s} x={[640, 960, 1280][i]} y={140 + (i % 2) * 70} o={ramp(t, atK[i] - 0.4, atK[i])} text={s} color={KIND} size={40} w={360} />)}
                 </>
               );
             })()}
@@ -1018,23 +1018,23 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                   {panel(70, '決められない男', DULL, P('127', 0, 0.5))}
                   {panel(1030, '決める男', AMBER, P('127', 0.3, 0.5))}
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <Fig t={t} x={250} y={860} s={1.3} color={WOMAN} female o={P('127', 0, 0.5)} />
-                    <Fig t={t} x={720} y={860} s={1.35} color={DULL} dir={-1} droop={0.4} o={P('127', 0, 0.5)} ph={1} />
-                    <Fig t={t} x={1210} y={860} s={1.3} color={WOMAN} female o={P('127', 0.3, 0.5)} ph={2} />
-                    <Fig t={t} x={1680} y={860} s={1.35} color={mix(MAN, AMBER, 0.35)} dir={-1} o={P('127', 0.3, 0.5)} ph={3} />
+                    <Fig t={t} x={260} y={860} s={1.6} color={WOMAN} female o={P('127', 0, 0.5)} />
+                    <Fig t={t} x={710} y={860} s={1.7} color={DULL} dir={-1} droop={0.4} o={P('127', 0, 0.5)} ph={1} />
+                    <Fig t={t} x={1220} y={860} s={1.6} color={WOMAN} female o={P('127', 0.3, 0.5)} ph={2} />
+                    <Fig t={t} x={1670} y={860} s={1.7} color={mix(MAN, AMBER, 0.35)} dir={-1} o={P('127', 0.3, 0.5)} ph={3} />
                   </svg>
                   {/* 左：決められない */}
-                  <Bubble x={110} y={200} p={q1 * (1 - q3)} text="何食べたい？" size={34} w={500} />
-                  <Bubble x={850} y={300} p={a1 * (1 - q3)} text="どっちでもいいよ" me size={34} w={500} gray={x1} />
-                  <Bubble x={110} y={200} p={q3} text="次、いつ空いてる？" me={false} size={34} w={560} gray={x3} />
-                  {[[650, 330, x1 * (1 - q3)], [380, 230, x3]].map(([x, y, p], i) => (p as number) > 0 && (
+                  <Bubble x={110} y={200} p={q1 * (1 - q3)} text="何食べたい？" size={40} w={500} />
+                  <Bubble x={850} y={310} p={a1 * (1 - q3)} text="どっちでもいいよ" me size={40} w={500} gray={x1} />
+                  <Bubble x={850} y={250} p={q3} text="次、いつ空いてる？" me size={40} w={560} gray={x3} />
+                  {[[440, 330, x1 * (1 - q3)], [380, 270, x3]].map(([x, y, p], i) => (p as number) > 0 && (
                     <svg key={i} width={120} height={120} style={{position: 'absolute', left: (x as number) - 60, top: (y as number) - 20, opacity: p as number}}><path d="M20,20 L100,100 M100,20 L20,100" stroke={NG} strokeWidth={12} strokeLinecap="round" /></svg>
                   ))}
                   {/* 右：決める */}
-                  <Bubble x={1070} y={200} p={P('128', 0, 0.4) * (1 - q3)} text="何食べたい？" size={34} w={500} />
-                  <Bubble x={1810} y={300} p={a2 * (1 - q3)} text="この店にしよう" me size={36} w={520} />
-                  <Bubble x={1810} y={400} p={ramp(t, kw('129', 'ここの魚', false) - 0.2, kw('129', 'ここの魚', false) + 0.2) * (1 - q3)} text="ここの魚がうまいんだ" me size={36} w={560} />
-                  <Bubble x={1810} y={260} p={a3} text="来週の金曜、空けておいて" me size={36} w={680} />
+                  <Bubble x={1070} y={200} p={P('128', 0, 0.4) * (1 - q3)} text="何食べたい？" size={40} w={500} />
+                  <Bubble x={1810} y={310} p={a2 * (1 - q3)} text="この店にしよう" me size={40} w={560} />
+                  <Bubble x={1810} y={410} p={ramp(t, kw('129', 'ここの魚', false) - 0.2, kw('129', 'ここの魚', false) + 0.2) * (1 - q3)} text="ここの魚がうまいんだ" me size={40} w={600} />
+                  <Bubble x={1810} y={250} p={a3} text="来週の金曜、空けておいて" me size={40} w={740} />
                 </>
               );
             })()}
@@ -1049,7 +1049,7 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
               const cards = ['店', '時間', '次の約束'];
               return (
                 <>
-                  <div style={{position: 'absolute', left: 0, right: 0, top: 110, textAlign: 'center', fontFamily: SERIF, fontSize: 80, color: C.ink, letterSpacing: 6, opacity: eq, whiteSpace: 'nowrap'}}>
+                  <div style={{position: 'absolute', left: 0, right: 0, top: 60, textAlign: 'center', fontFamily: SERIF, fontSize: 72, color: C.ink, letterSpacing: 6, opacity: eq, whiteSpace: 'nowrap'}}>
                     決めない <span style={{color: AMBER}}>＝</span> 優しさ
                     <span style={{fontFamily: SANS, fontSize: 40, color: C.dim, marginLeft: 20}}>という勘違い</span>
                   </div>
@@ -1058,10 +1058,10 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={480} y={880} s={2.5} color={mix(MAN, KIND, 0.2)} droop={0.2} />
                     <Fig t={t} x={1460} y={880} s={2.4} color={WOMAN} female dir={-1} ph={2} />
                   </svg>
-                  <Say x={600} y={290} p={think * (1 - give)} lines={['彼女に合わせてあげたい', '押しつけたら嫌われる']} size={40} think />
+                  <Say x={640} y={180} p={think * (1 - give)} lines={['彼女に合わせてあげたい', '押しつけたら嫌われる']} size={40} think />
                   {cards.map((s, i) => {
                     const p = cl(give * 1.6 - i * 0.3);
-                    const x = 560 + 820 * out3(p), y = 470 - i * 80 - Math.sin(p * Math.PI) * 120;
+                    const x = 560 + 560 * out3(p), y = 470 - i * 80 - Math.sin(p * Math.PI) * 120;
                     return p > 0 ? <div key={s} style={{position: 'absolute', left: x - 110, top: y, width: 220, padding: '12px 0', textAlign: 'center', borderRadius: 12, background: 'rgba(30,24,40,0.9)', border: `2px solid ${WOMAN}`, fontFamily: SERIFB, fontSize: 36, color: C.ink, whiteSpace: 'nowrap', transform: `rotate(${(1 - p) * 20 - 6 + i * 6}deg)`}}>{s}</div> : null;
                   })}
                   <Tag x={1460} y={180} o={give > 0.9 ? 1 : 0} text="全部を女性にゆだねる" color={NG} size={40} w={520} />
@@ -1089,7 +1089,7 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                   {qs.map((s, i) => {
                     const p = ramp(t, at[i] - 0.4, at[i]);
                     return p > 0 ? (
-                      <div key={s} style={{position: 'absolute', left: 1160 - 190, top: 300 - i * 88 - (1 - out3(p)) * 160 + tired * 40, width: 380, padding: '14px 0', textAlign: 'center', borderRadius: 14, opacity: p,
+                      <div key={s} style={{position: 'absolute', left: 1160 - 190, top: 190 - i * 76 - (1 - out3(p)) * 160 + tired * 30, width: 380, padding: '14px 0', textAlign: 'center', borderRadius: 14, opacity: p,
                         background: 'rgba(30,24,40,0.92)', border: `2px solid ${WOMAN}`, fontFamily: SERIFB, fontSize: 36, color: C.ink, whiteSpace: 'nowrap', transform: `rotate(${[-3, 4, -2][i] + Math.sin(t * 2 + i) * 1.5}deg)`}}>{s}</div>
                     ) : null;
                   })}
@@ -1115,8 +1115,8 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
                     {lean > 0.3 && [0, 1].map((i) => { const q = ((t + i * 0.9) % 1.8) / 1.8; return <Heart key={i} x={980 + i * 40} y={360 - q * 140} s={0.9} color={C.crimsonHi} o={Math.sin(q * Math.PI) * lean} />; })}
                   </svg>
                   {['店', '時間', '次の約束'].map((s, i) => {
-                    const x = 1240 - 460 * out3(take), y = 220 + i * 76;
-                    return <div key={s} style={{position: 'absolute', left: x - 100, top: y, width: 200, padding: '10px 0', textAlign: 'center', borderRadius: 12, opacity: 1 - 0.7 * lean, background: 'rgba(40,28,14,0.9)', border: `2px solid ${AMBER}`, fontFamily: SERIFB, fontSize: 32, color: C.ink, whiteSpace: 'nowrap'}}>{s}</div>;
+                    const x = 1240 - 460 * out3(take), y = 170 + i * 58;
+                    return <div key={s} style={{position: 'absolute', left: x - 100, top: y, width: 200, padding: '8px 0', textAlign: 'center', borderRadius: 12, opacity: 1 - lean, background: 'rgba(40,28,14,0.9)', border: `2px solid ${AMBER}`, fontFamily: SERIFB, fontSize: 32, color: C.ink, whiteSpace: 'nowrap'}}>{s}</div>;
                   })}
                   <Tag x={1400} y={180} o={P('140', 0.4, 0.4) * (1 - lean)} text="何も考えなくていい" color={AMBER} size={42} w={460} />
                   <Tag x={960} y={120} o={lean} text="身を預けていればいい" color={C.goldHi} size={48} w={600} />
@@ -1239,23 +1239,21 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
               const noAlpha = P('156', 0.3, 0.6);
               return (
                 <>
-                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                    <path d="M0,700 L260,520 L480,640 L760,440 L1060,620 L1340,470 L1640,600 L1920,500 L1920,1080 L0,1080 Z" fill="#141a2c" />
-                    <path d="M0,780 L360,690 L760,760 L1200,700 L1600,760 L1920,720 L1920,1080 L0,1080 Z" fill="#0d1220" />
+                  <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+                    <path d="M-400,640 L0,700 L260,520 L480,640 L760,440 L1060,620 L1340,470 L1640,600 L1920,500 L2320,620 L2320,1500 L-400,1500 Z" fill="#141a2c" />
+                    <path d="M-400,760 L0,780 L360,690 L760,760 L1200,700 L1600,760 L1920,720 L2320,760 L2320,1500 L-400,1500 Z" fill="#0d1220" />
                     {/* 13年の夏（日差しの印が並ぶ） */}
                     <g opacity={1 - fam}>
-                      {Array.from({length: 13}, (_, i) => <Sun key={i} t={t} x={300 + i * 110} y={300} s={1} o={yrs * 13 > i ? 1 : 0.12} />)}
+                      {Array.from({length: 13}, (_, i) => <Sun key={i} t={t} x={300 + i * 110} y={420} s={1} o={yrs * 13 > i ? 1 : 0.12} />)}
                     </g>
                     {/* 家族の群れ */}
                     <g opacity={fam}>
                       {[[0, 1.35, '#b8a58a'], [1, 1.35, '#9aa3b8'], [2, 0.85, '#c3c7cf'], [3, 0.8, '#c3c7cf'], [4, 0.85, '#c3c7cf']].map(([i, s, c]) => {
                         const ii = i as number;
-                        const x0 = [620, 820, 1040, 1180, 1320][ii];
-                        const x = x0 + walk * 600 - (ii < 2 ? -260 * walk : 0);
-                        const order = ii < 2 ? x0 + 900 * walk : x0 + 300 * walk;
-                        return <Wolf key={ii} t={t} x={walk > 0 ? order : x} y={ii < 2 ? 860 : 870} s={s as number} color={c as string} walk={walk > 0 && walk < 1 ? 1 : 0} ph={ii} />;
+                        const x0 = [700, 1250, 920, 1040, 1420][ii], x1 = [1460, 1680, 820, 980, 1140][ii];
+                        return <Wolf key={ii} t={t} x={x0 + (x1 - x0) * walk} y={ii < 2 ? 860 : 870} s={s as number} color={c as string} walk={walk > 0 && walk < 1 ? 1 : 0} ph={ii} />;
                       })}
-                      {walk <= 0 && <path d="M720,700 Q920,620 1080,740 M920,700 Q1100,640 1220,740 M920,700 Q1200,620 1360,740" fill="none" stroke={C.goldHi} strokeWidth={3} strokeDasharray="6 8" opacity={0.6} />}
+                      {walk <= 0 && <path d="M780,700 Q860,640 950,760 M1300,700 Q1180,640 1070,770 M1300,700 Q1380,660 1440,770" fill="none" stroke={C.goldHi} strokeWidth={3} strokeDasharray="6 8" opacity={0.6} />}
                     </g>
                   </svg>
                   <div style={{position: 'absolute', left: 0, right: 0, top: 120, opacity: 1 - fam}}>
@@ -1282,8 +1280,8 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <div style={{opacity: 1 - man}}>
-                    <svg width={1920} height={1080} style={{position: 'absolute'}}>
-                      <path d="M0,820 L1920,820 L1920,1080 L0,1080 Z" fill="#0d1220" />
+                    <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+                      <path d="M-400,820 L2320,820 L2320,1500 L-400,1500 Z" fill="#0d1220" />
                       <Wolf t={t} x={1100} y={860} s={1.8} color="#b8a58a" walk={1} ph={0} />
                       {[0, 1, 2].map((i) => <Wolf key={i} t={t} x={760 - i * 170} y={866} s={0.95} color="#c3c7cf" walk={1} ph={i + 1} />)}
                       <path d="M1300,700 L1480,700" stroke={AMBER} strokeWidth={8} strokeDasharray="20 14" strokeDashoffset={-t * 60} />
@@ -1338,7 +1336,7 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
         </AbsoluteFill>
 
         {/* 力みメーター（011 の新しい工夫） */}
-        <RikimiMeter t={t} o={rkO * (1 - dim * 0.7)} v={rkV} />
+        <RikimiMeter t={t} o={rkO} v={rkV} />
 
         {flash > 0.01 && <AbsoluteFill style={{background: '#fff', opacity: flash * 0.3, mixBlendMode: 'screen'}} />}
 
@@ -1346,7 +1344,12 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
         {TEL.map((x, i) =>
           x.kind === 'slam' ? <Slam key={i} t={t} a={x.a} b={x.b} rows={x.rows!} mode={x.mode} size={x.rows === SL4 ? 96 : 110} y={330} />
           : x.kind === 'fact' ? <FactTelop key={i} t={t} a={x.a} b={x.b} label={x.label!} parts={x.parts!} accent={x.accent} size={x.size} />
-          : <Telop key={i} t={t} a={x.a} b={x.b} parts={x.parts!} size={x.size ?? 100} y={420} />,
+          : x.kind === 'two' ? (
+            <React.Fragment key={i}>
+              <Telop t={t} a={x.a} b={x.b} parts={[['両方を持った男の体からは、', false]]} size={84} y={330} />
+              <Telop t={t} a={x.a} b={x.b} parts={x.parts!} size={x.size} y={460} />
+            </React.Fragment>
+          ) : <Telop key={i} t={t} a={x.a} b={x.b} parts={x.parts!} size={x.size ?? 100} y={420} />,
         )}
 
         <Subs t={t} subs={subs} telops={TEL.map((x) => ({a: x.a, b: x.b, text: x.text}) as TelopWin)} />

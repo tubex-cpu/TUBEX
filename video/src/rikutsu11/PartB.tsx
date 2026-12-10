@@ -37,14 +37,16 @@ const mix = (c1: string, c2: string, k: number) => {
 // 同じ男（顔なし）。髪の分け目・紺のジャケット・白いシャツ・深紅のネクタイは、どの姿勢でも同じ
 // =====================================================================
 type Pose = {open?: number; shrink?: number; puff?: number; cross?: number; flip?: number; tense?: number};
-const Head: React.FC<{t: number; ph: number; tilt?: number}> = ({t, ph, tilt = 0}) => (
-  <g transform={`rotate(${Math.sin(t * 0.9 + ph) * 3 + tilt})`}>
+const Head: React.FC<{t: number; ph: number; tilt?: number; bow?: number}> = ({t, ph, tilt = 0, bow = 0}) => (
+  <g transform={`rotate(${Math.sin(t * 0.9 + ph) * 3 + tilt}) scale(1,${1 - 0.1 * bow})`}>
     <ellipse cx={-35} cy={-36} rx={6} ry={11} fill={SKIN} />
     <ellipse cx={35} cy={-36} rx={6} ry={11} fill={SKIN} />
     <ellipse cx={0} cy={-40} rx={34} ry={41} fill={SKIN} />
     {/* 横分けの髪（同じ人物の目印） */}
     <path d="M-36,-34 Q-40,-86 2,-84 Q40,-84 37,-36 Q33,-62 12,-64 Q-6,-70 -14,-60 Q-24,-52 -36,-34 Z" fill={HAIR} />
     <path d="M-14,-62 Q-4,-74 14,-66" stroke="rgba(255,255,255,0.18)" strokeWidth={2} fill="none" />
+    {/* うつむくと頭頂の髪が多く見える */}
+    {bow > 0 && <path d={`M-35,-40 Q-36,-84 0,-84 Q36,-84 35,-40 Q18,${-40 + 22 * bow} 0,${-36 + 26 * bow} Q-18,${-40 + 22 * bow} -35,-40 Z`} fill={HAIR} opacity={cl(bow * 1.4)} />}
   </g>
 );
 /** 立った男（正面）。x,y は足元。高さ約 480 */
@@ -87,7 +89,7 @@ const StandFig: React.FC<{t: number; x: number; y: number; s?: number; ph?: numb
       <circle cx={0} cy={sy + 136} r={4} fill="rgba(255,255,255,0.35)" />
       {/* 首と頭 */}
       <rect x={-12} y={sy - 30} width={24} height={36} rx={6} fill={SKIN} />
-      <g transform={`translate(0,${sy - 18 + 26 * shrink - 8 * puff}) scale(${1 - 0.06 * shrink})`}><Head t={t} ph={ph} /></g>
+      <g transform={`translate(0,${sy - 18 + 36 * shrink - 8 * puff}) scale(${1 - 0.06 * shrink})`}><Head t={t} ph={ph} bow={shrink} /></g>
       {/* 腕（組んだ腕は胸の前） */}
       <g transform={`translate(${-sw + 12},${sy + 16})`}>{arm(a1, a2, cross > 0.5)}</g>
       <g transform={`translate(${sw - 12},${sy + 16}) scale(-1,1)`}>{arm(a1R, a2R, cross > 0.5)}</g>
@@ -104,11 +106,12 @@ const SeatFront: React.FC<{t: number; x: number; y: number; s?: number; ph?: num
   const kx = 46 + 96 * puff + 26 * relax, fx = kx + 26 * puff + 8 * relax;
   const a1 = lerp(lerp(8, 10, puff), 62, relax), a2 = lerp(lerp(-10, -98, puff), -32, relax);
   const neck = 30 + 10 * relax - 14 * puff;
+  const ua = 92 - 30 * puff;  // 腕を組むと肘が上がり、前腕が胸の前に来る
   const arm = (u: number, f: number) => (
     <g transform={`rotate(${u})`}>
-      <line x1={0} y1={0} x2={0} y2={92} stroke={puff > 0.5 ? JACKET2 : JACKET} strokeWidth={30} strokeLinecap="round" />
-      <g transform={`translate(0,92) rotate(${f})`}>
-        <line x1={0} y1={0} x2={0} y2={78} stroke={puff > 0.5 ? JACKET2 : JACKET} strokeWidth={26} strokeLinecap="round" />
+      <line x1={0} y1={0} x2={0} y2={ua} stroke={puff > 0.5 ? JACKET2 : JACKET} strokeWidth={30} strokeLinecap="round" />
+      <g transform={`translate(0,${ua}) rotate(${f})`}>
+        <line x1={0} y1={0} x2={0} y2={78} stroke={puff > 0.5 ? JACKET2 : JACKET} strokeWidth={puff > 0.5 ? 30 : 26} strokeLinecap="round" />
         <circle cx={0} cy={92} r={14} fill={SKIN} />
       </g>
     </g>
