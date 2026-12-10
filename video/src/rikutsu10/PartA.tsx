@@ -142,7 +142,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
   // ---- 強調テロップ（15個。冒頭は o05・o07・o11 の3つ） ----
   const SL0: SW[][] = [[['秒で', true]], [['スワイプされて', false]], [['消えています', true]]];
   const SL1: SW[][] = [[['それも、', false], ['大間違い', true]]];
-  const SL2: SW[][] = [[['文章をいくら磨いても、', false]], [['一生勝てない', true]]];
+  const SL2: SW[][] = [[['プロフィールをいくら磨いても、', false]], [['一生勝てない', true]]];
   const SL3: SW[][] = [[['間違った戦場で、', true]], [['間違った努力', true]]];
   const SL4: SW[][] = [[['男の価値は、', false]], [['50歳まで', true], ['上がり続ける', false]]];
   const SL5: SW[][] = [[['本人にも', false], ['止められない、', false]], [['脳の', false], ['自動処理', true]]];
@@ -152,7 +152,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
   const TEL: TW[] = [
     {a: S('o05') + 0.3, b: E('o05') + 0.35, kind: 'side', rows: SL0, mode: 'drop', text: '秒でスワイプされて消えています'},
     {a: kw('o07', 'それも', false) - 0.1, b: E('o07') + 0.35, kind: 'slam', rows: SL1, mode: 'zoom', text: 'それも大間違いです'},
-    {a: kw('o11', '文章を', false) - 0.1, b: E('o11') + 0.35, kind: 'slam', rows: SL2, mode: 'drop', text: '文章をいくら磨いても、一生勝てません'},
+    {a: kw('o11', 'プロフィールを', false) - 0.1, b: E('o11') + 0.35, kind: 'slam', rows: SL2, mode: 'drop', text: 'プロフィールをいくら磨いても、一生勝てません'},
     {a: S('009') + 0.15, b: E('009') + 0.35, kind: 'serif', size: 104, parts: [['どちらも、完全に', false], ['方向違い', true]], text: 'どちらも、完全に方向を間違えています'},
     {a: S('014') + 0.1, b: E('014') + 0.35, kind: 'slam', rows: SL3, mode: 'zoom', text: '間違った戦場で、間違った努力'},
     {a: S('109') + 0.1, b: E('109') + 0.35, kind: 'slam', rows: SL4, mode: 'drop', text: '男の価値は、50歳まで上がり続ける'},
@@ -369,7 +369,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== o10〜o12：「2つの残酷な罠」（中身は伏せ札）→ 2つの罠が重なる場所で文章を磨く男 → 罠の外に出れば勝てる ===== */}
+          {/* ===== o10〜o12：「2つの残酷な罠」（中身は伏せ札）→ 2つの罠が重なる場所でプロフィールを磨く男 → 罠の外に出れば勝てる ===== */}
           <Shot t={t} w={win('o10', 'o12', 0.3, 0.45)} enter="zoom" exit="blur" cam={[1.0, 1.04]}>
             {(() => {
               const mv = ramp(t, S('o11') - 0.2, S('o11') + 0.9);
@@ -404,10 +404,10 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                       {/* 外の明るい場所 */}
                       <ellipse cx={1640} cy={780} rx={260} ry={60} fill={OK} opacity={0.06 + 0.3 * lit} style={{filter: 'blur(12px)'}} />
                       <Fig t={t} x={mx} y={760} s={1.5} color={MAN} walk={outq > 0 && outq < 1 ? 1 : 0} reach={outq > 0 ? 0 : 0.55 + 0.06 * Math.sin(t * 10)} droop={outq > 0 ? 0 : 0.3} />
-                      {/* 重なる場所の中：文章を磨き続ける（文字が湧いては消える） */}
+                      {/* 重なる場所の中：プロフィールを磨き続ける（文字が湧いては消える） */}
                       {outq === 0 && Array.from({length: 6}, (_, i) => {
                         const q = (t * 0.8 + i / 6) % 1;
-                        return <text key={i} x={1000 + (i % 3) * 34} y={560 - q * 140} fontFamily={SANS} fontSize={30} fill="rgba(255,245,230,0.75)" opacity={1 - q}>{'文章を磨く'[i % 5]}</text>;
+                        return <text key={i} x={1000 + (i % 3) * 34} y={560 - q * 140} fontFamily={SANS} fontSize={30} fill="rgba(255,245,230,0.75)" opacity={1 - q}>{'プロフィール'[i % 6]}</text>;
                       })}
                       {outq >= 1 && [0, 1, 2].map((i) => <Heart key={i} x={1500 + i * 140} y={(i === 1 ? 380 : 440) - ((t * 50 + i * 40) % 100)} s={0.85} color={APP} o={won} />)}
                     </svg>
