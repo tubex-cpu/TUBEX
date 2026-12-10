@@ -35,7 +35,7 @@
 
 ### F06 強さ（支配性）だけでは女性の評価は上がらず、優しさ（向社会性）が評価を上げ、両方そろった男が最も高く評価された
 - 出典：Jensen-Campbell, L. A., Graziano, W. G., & West, S. G. (1995). Dominance, prosocial orientation, and female preferences: Do nice guys really finish last? Journal of Personality and Social Psychology, 68(3), 427-440.
-- 確認した範囲：二次資料のみ（Psychology Today「Do nice guys really finish last?」https://www.psychologytoday.com/us/blog/meet-catch-and-keep/201405/do-nice-guys-really-finish-last 、1995年の新聞報道 The Spokesman-Review）。論文の要旨・本文は、この環境のネットワーク制限（psycnet.apa.org に接続できない）で未確認。**一次資料の確認が取れるまで仮置き。取れなければ台本から外す。**
+- 確認した範囲：二次資料のみ（Psychology Today「Do nice guys really finish last?」https://www.psychologytoday.com/us/blog/meet-catch-and-keep/201405/do-nice-guys-really-finish-last 、1995年の新聞報道 The Spokesman-Review）。論文の要旨・本文は、この環境のネットワーク制限（psycnet.apa.org に接続できない）で未確認。**社長判断（2026-12-10「仮置きのまま残して」）：台本に残す。一次資料（論文要旨）が確認できる環境になったら確認し、要旨と食い違えば直す。**
 - 台本：「アメリカの研究では、強さだけを見せた男は、女性からの評価が上がりませんでした。評価を上げたのは、優しさです。そして、いちばん高く評価されたのは、優しさと強さを、両方見せた男でした」
 
 ### F07 「アルファ（ボスのオオカミ）」の考え方は飼育下の観察から広まり、野生の群れは親が導く家族だった
