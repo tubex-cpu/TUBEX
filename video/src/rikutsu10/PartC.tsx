@@ -817,7 +817,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
               const rows = [
                 {k: 'ゴルフ', her: false},
                 {k: '釣り', her: false},
-                {k: '女性が登場できる趣味', her: true},
+                {k: '「一緒に行きたい」趣味', her: true},
               ];
               return (
                 <>
@@ -960,7 +960,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                       <rect x={-200} y={-260} width={400} height={520} rx={10} fill="#3a2a18" stroke={C.gold} strokeWidth={4} />
                       {Array.from({length: 8}, (_, i) => <rect key={i} x={200} y={-250 + i * 64} width={40} height={56} fill="#e9dcc0" opacity={0.8} />)}
                       <text x={0} y={-40} textAnchor="middle" fontFamily={SERIF} fontSize={60} fill={C.goldHi}>人生の</text>
-                      <text x={0} y={50} textAnchor="middle" fontFamily={SERIF} fontSize={60} fill={C.goldHi}>総括</text>
+                      <text x={0} y={50} textAnchor="middle" fontFamily={SERIF} fontSize={60} fill={C.goldHi}>苦労話</text>
                       <line x1={-230} y1={-280} x2={230} y2={280} stroke={NG} strokeWidth={16 * x} strokeLinecap="round" />
                     </g>
                     <Fig t={t} x={1360} y={900} s={2.7} color={WOMAN} female dir={-1} ph={0.5} />
@@ -1019,7 +1019,7 @@ const Body10C: React.FC<Body10CProps> = ({lines, subs, duration}) => {
                       </g>
                     </g>
                   </svg>
-                  <Tag x={1420} y={680} o={ramp(t, S('624') + 1.2, S('624') + 1.6)} text="比重は、圧倒的に重い" color={C.goldHi} size={42} w={560} />
+                  <Tag x={1420} y={680} o={ramp(t, S('624') + 1.2, S('624') + 1.6)} text="メッセージより圧倒的に見られる" color={C.goldHi} size={42} w={560} />
                 </>
               );
             })()}

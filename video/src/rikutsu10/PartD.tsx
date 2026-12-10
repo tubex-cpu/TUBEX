@@ -128,7 +128,7 @@ const AgeWall: React.FC<{x: number; y: number; fall: number; t: number}> = ({x, 
         const bx = -90 + b.c * 60 + (b.r % 2 ? 15 : 0) + b.vx * p, by = -480 + b.r * 60 + p * p * (520 - b.r * 30);
         return <rect key={i} x={bx} y={by} width={56} height={54} rx={4} fill="#5a3a30" stroke="#c08060" strokeWidth={2} opacity={1 - 0.8 * p} transform={`rotate(${b.rot * p},${bx + 28},${by + 27})`} />;
       })}
-      <text x={0} y={-500 - 6 * Math.sin(t * 2)} textAnchor="middle" fontFamily={SERIFB} fontSize={44} fill="#f0c8a8" opacity={1 - fall}>年齢の壁</text>
+      <text x={0} y={-500 - 6 * Math.sin(t * 2)} textAnchor="middle" fontFamily={SERIFB} fontSize={44} fill="#f0c8a8" opacity={1 - fall}>この年齢はムリ</text>
     </g>
   );
 };

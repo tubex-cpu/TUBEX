@@ -230,13 +230,13 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
   // ---- 強調テロップ（約5.6分で14個。言い切り・数字の場面に置き、文言は台本から取る） ----
   const TEL: TT[] = [
     {a: at('309', 0.4), b: E('309') + 0.45, type: 'slam', size: 104, parts: [['年齢をバラす前に、', false], ['\n', false], ['「先制パンチ」', true]]},
-    {a: at('317', 0.42), b: E('317') + 0.4, type: 'stamp', size: 110, parts: [['数字のまま', false], ['強制ロック', true]]},
+    {a: at('317', 0.42), b: E('317') + 0.4, type: 'stamp', size: 110, parts: [['数字だけで', false], ['容赦なく切り捨て', true]]},
     {a: S('325') - 0.05, b: E('325') + 0.4, type: 'serif', size: 100, parts: [['画面とリアルでは、', false], ['\n', false], ['結果が', false], ['真逆', true]]},
     {a: at('330', 0.3), b: at('330', 0.3) + 2.5, type: 'stamp', size: 104, parts: [['スペック表は', false], ['ゴミ箱行き', true]]},
     {a: at('335', 0.3), b: E('335') + 0.4, type: 'title', size: 76, parts: [['「理想の男」と「本命の男」は、', false], ['\n', false], ['まったくの', false], ['別人', true]]},
-    {a: S('342') - 0.05, b: E('342') + 0.55, type: 'slam2', size: 86, parts: [['「年齢の壁」は、', false], ['\n', false], ['会う前の', false], ['頭の中', true], ['にしか', false], ['存在しない', false]]},
-    {a: S('346') - 0.05, b: E('346') + 0.35, type: 'warn', size: 96, parts: [['40代は、アプリで', false], ['\n', false], ['とりわけ', false], ['ボロ負け', true]]},
-    {a: S('350') - 0.05, b: E('350') + 0.8, type: 'title', size: 92, parts: [['40代は、アプリでも', false], ['\n', false], ['十分に', false], ['勝てます', true]]},
+    {a: S('342') - 0.05, b: E('342') + 0.55, type: 'slam2', size: 86, parts: [['「この年齢はムリ」は、', false], ['\n', false], ['会う前の', false], ['勝手なイメージ', true]]},
+    {a: S('346') - 0.05, b: E('346') + 0.35, type: 'warn', size: 96, parts: [['40代・50代は、アプリで', false], ['\n', false], ['とりわけ', false], ['ボロ負け', true]]},
+    {a: S('350') - 0.05, b: E('350') + 0.8, type: 'title', size: 92, parts: [['40代・50代は、アプリでも', false], ['\n', false], ['十分に', false], ['勝てます', true]]},
     {a: S('402') + 0.1, b: E('402') + 0.4, type: 'slam', size: 104, parts: [['勝負になるアプリは、', false], ['\n', false], ['たった', false], ['2つ', true]]},
     {a: S('407') - 0.05, b: E('407') + 0.4, type: 'serif', size: 96, parts: [['年上であることを、', false], ['\n', false], ['そのまま', false], ['武器', true], ['にできる', false]]},
     {a: at('415', 0.4), b: E('415') + 0.4, type: 'warn', size: 92, parts: [['竹槍で', false], ['戦車', true], ['に突っ込むようなもの', false]]},
@@ -977,7 +977,7 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
                     <rect x={1420} y={280} width={330} height={360} rx={24} fill={`rgba(255,90,30,${0.15 * block})`} stroke={C.key} strokeWidth={6} opacity={block} />
                   </Svg>
                   <div style={{position: 'absolute', left: 1585, top: 380, transform: `translateX(-50%) scale(${1.6 - 0.6 * out3(block)})`, fontFamily: SERIF, fontSize: 110, color: C.key, opacity: block, textShadow: '0 0 40px rgba(255,90,30,0.8)', whiteSpace: 'nowrap'}}>44歳</div>
-                  <Label o={block} x={1585} y={680} text="数字で正体を暴かれる" size={38} color={C.ink} />
+                  <Label o={block} x={1585} y={680} text="年齢の数字だけで切り捨て" size={38} color={C.ink} />
                 </>
               );
             })()}
