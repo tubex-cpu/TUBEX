@@ -1,4 +1,4 @@
-// 恋と欲の化学 rikutsu-010「40代が勝てるアプリは2つだけ」パートD（第7章「1通目で、第一印象はひっくり返せない」・結び・エンドカード）。
+// 恋と欲の化学 rikutsu-010「好条件でも選ばれない 40代・50代のマチアプ」パートD（第7章「1通目で、第一印象はひっくり返せない」・結び・エンドカード）。
 // 文ごとの時間は episodes/rikutsu-010-app-long-message/video/partD_timeline.json。台本は 03_script_narration.txt（第7章・結び）。
 // 010 の工夫（このパート）：
 //   ①トーク画面そのものを主役にする（定型文がゴミ箱へ飛ぶ・長文の吹き出しが伸び続ける・何十往復の吹き出しが色あせる）
@@ -794,7 +794,7 @@ export const Body10D: React.FC<Body10DProps> = ({lines, subs, duration}) => {
                     })}
                   </div>
                   <BigPhone x={1380} y={500} s={0.92} glow={0.3 + 0.4 * hob}>
-                    <AppBar title={t < ats[0] + 0.3 ? 'マッチングアプリ' : '40代が勝てるアプリ'} color={t < ats[0] + 0.3 ? APP : C.goldHi} />
+                    <AppBar title={t < ats[0] + 0.3 ? 'マッチングアプリ' : '40代・50代が勝てるアプリ'} color={t < ats[0] + 0.3 ? APP : C.goldHi} />
                     <div style={{position: 'absolute', inset: 0, opacity: 1 - ph}}>
                       <ProfileCard t={t} age="44歳" mood="selfie" lines={hob > 0.5 ? [] : ['趣味：特になし']} />
                     </div>

@@ -1,4 +1,4 @@
-// 恋と欲の化学 rikutsu-010「40代が勝てるアプリは2つだけ」パートA（冒頭・タイトル・通説の否定・第1章・第2章）。
+// 恋と欲の化学 rikutsu-010「好条件でも選ばれない 40代・50代のマチアプ」パートA（冒頭・タイトル・通説の否定・第1章・第2章）。
 // 社長 2026-12-09「この台本で動画制作して」（台本 v1.4：冒頭は o01〜o15。罠の名前・データの数字・3つのポイントの中身は冒頭で伏せる）。文ごとの時間は episodes/rikutsu-010-app-long-message/video/partA_timeline.json。
 // 010 の新しい工夫：スマホのアプリ画面そのものを主役にする（「44歳」のカードが読まれる前にスワイプで消える、伏せた2枚の罠の札、
 // 恋愛対象外フォルダに吸い込まれる、2つの罠を大きな札→右上の罠トラッカーで常に見せる、減点のドミノ倒し）。
@@ -503,7 +503,7 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== タイトル：スマホとハート。「40代・50代が勝てる」「アプリは2つだけ」 ===== */}
+          {/* ===== タイトル：スマホとハート。「40代・50代のマチアプ」「好条件でも選ばれない」 ===== */}
           <Shot t={t} w={[tA, tB]} enter="fade" exit="fade" cam={[1.05, 1.0]}>
             {(() => {
               const p1 = ramp(t, tA + 0.2, tA + 1.0), p2 = ramp(t, tA + 0.8, tA + 1.6), p3 = ramp(t, tA + 1.5, tA + 2.3), p4 = ramp(t, tA + 2.2, tA + 3.2);
@@ -526,11 +526,11 @@ export const Body10A: React.FC<Body10AProps> = ({lines, subs, duration}) => {
                   <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
                     <div style={{textAlign: 'center', marginTop: -130}}>
                       <div style={{fontFamily: SANS, fontSize: 34, letterSpacing: 16, color: C.gold, marginBottom: 36, opacity: p1}}>恋と欲の化学</div>
-                      <div style={{fontFamily: SERIF, fontSize: 120, color: C.ink, letterSpacing: 10, opacity: p2, transform: `translateX(${(1 - p2) * -40}px)`, whiteSpace: 'nowrap'}}>
-                        <span style={{color: C.goldHi}}>40代・50代</span>が勝てる
+                      <div style={{fontFamily: SERIF, fontSize: 100, color: C.ink, letterSpacing: 6, opacity: p2, transform: `translateX(${(1 - p2) * -40}px)`, whiteSpace: 'nowrap'}}>
+                        <span style={{color: C.goldHi}}>40代・50代</span>のマチアプ
                       </div>
-                      <div style={{fontFamily: SERIF, fontSize: 140, letterSpacing: 10, marginTop: 14, opacity: p3, transform: `scale(${1.25 - 0.25 * out3(p3)})`, whiteSpace: 'nowrap',
-                        background: `linear-gradient(100deg, ${APP2} 0%, ${APP} 40%, ${C.key} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 30px rgba(255,90,122,0.55))'}}>アプリは2つだけ</div>
+                      <div style={{fontFamily: SERIF, fontSize: 118, letterSpacing: 4, marginTop: 14, opacity: p3, transform: `scale(${1.25 - 0.25 * out3(p3)})`, whiteSpace: 'nowrap',
+                        background: `linear-gradient(100deg, ${APP2} 0%, ${APP} 40%, ${C.key} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 30px rgba(255,90,122,0.55))'}}>好条件でも選ばれない</div>
                     </div>
                   </AbsoluteFill>
                 </AbsoluteFill>

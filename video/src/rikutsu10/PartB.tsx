@@ -1,4 +1,4 @@
-// 恋と欲の化学 rikutsu-010「40代が勝てるアプリは2つだけ」パートB（第3章・第4章）。
+// 恋と欲の化学 rikutsu-010「好条件でも選ばれない 40代・50代のマチアプ」パートB（第3章・第4章）。
 // 文ごとの時間は episodes/rikutsu-010-app-long-message/video/partB_timeline.json。
 // 010 の工夫：スマホのアプリ画面そのものを主役にする（年齢フィルターのつまみで画面から消える、スワイプ、恋愛対象外フォルダ、右上の罠トラッカー）。
 // パートBの工夫：「先制パンチ」をグローブの絵で通しの記号にする（リアルでは決まる → アプリでは封鎖 → 数字に止められる → Tinder の画面から飛び出す）。
@@ -275,7 +275,7 @@ const Body10B: React.FC<Body10BProps> = ({lines, subs, duration}) => {
           <LabBackground t={t + 1300} warm={0.45 + 0.2 * Math.sin(t * 0.05)} />
 
           <ChapterCard t={t} a={0} b={E('c3') + 0.3} num="3" no="第3章" title={['先制パンチの封鎖。', '年上の男の武器は、会ってからしか発動しない']} size={62} color={APP} />
-          <ChapterCard t={t} a={S('c4') - 0.4} b={E('c4') + 0.3} num="4" no="第4章" title={['40代が勝てるアプリは、2つだけ']} size={78} color={C.goldHi} />
+          <ChapterCard t={t} a={S('c4') - 0.4} b={E('c4') + 0.3} num="4" no="第4章" title={['40代・50代が勝てるアプリは、2つだけ']} size={78} color={C.goldHi} />
 
           {/* ===== 301：2つ目の罠＝先制パンチが封じられる（グローブに鎖と錠） ===== */}
           <Shot t={t} w={win('301', '301', 0.2, 0.35)} enter="zoom" exit="blur" cam={[1.0, 1.06, 0, 0, 10, -10]}>
