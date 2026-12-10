@@ -509,8 +509,8 @@ export const Body11D: React.FC<Body11DProps> = ({lines, subs, duration}) => {
                     <ellipse cx={1260} cy={680} rx={190} ry={230} fill={C.goldHi} opacity={0.16 * calm} style={{filter: 'blur(30px)'}} />
                     {calm > 0 && [0, 1, 2].map((i) => <Heart key={i} x={1220 + i * 40} y={420 - ((t * 50 + i * 40) % 120)} s={0.55} color={WOMAN} o={calm * (1 - ((t * 50 + i * 40) % 120) / 120)} />)}
                   </Svg>
-                  <Say x={640} y={250} p={r(a + 0.1, 0.4) * (1 - r(b - 0.2, 0.3))} lines={['自分から誘う']} size={40} tail="r" />
-                  <Say x={1330} y={260} p={no * (1 - r(b - 0.2, 0.3))} lines={['断られても、根に持たない']} size={40} tail="l" />
+                  <Say x={640} y={250} p={r(a + 0.1, 0.4) * (1 - r(b - 0.2, 0.3))} lines={['次、いつ空いてる？']} size={40} tail="r" />
+                  <Say x={1330} y={260} p={no * (1 - r(b - 0.2, 0.3))} lines={['……']} size={40} tail="l" />
                   <Tag x={700} y={120} o={r(a + 1.3) * (1 - r(b - 0.2, 0.3))} text="断られても、根に持たない" color={C.goldHi} size={44} w={760} />
                   <Label o={calm} x={960} y={150} text={<>女性にとって、これほど<span style={{color: C.goldHi}}>安心できる男</span>はいない</>} size={56} />
                 </>
