@@ -33,6 +33,13 @@
 | F27 | 誇らしげな表情（pride）は、見た人に無意識に「地位が高い」と結びつけられる。好ましさや腕を広げて大きく見える効果では説明できない | Shariff AF & Tracy JL (2009) Emotion 9(5):631-639 https://pubmed.ncbi.nlm.nih.gov/19803585/ | 要旨確認（2026-12-11） | 第2章 |
 | F28 | 45か国調査：女性は男より、年上で経済的な将来性のある相手を好む（F01 と同じ論文） | Walter KV ほか (2020) Psychological Science 31(4):408-423 https://pubmed.ncbi.nlm.nih.gov/32196435/ | 要旨確認（2026-12-11） | 第1章 |
 | F29 | 144回のスピードデートで体を開いた姿勢が魅力を最も予測。媒介分析で「体を開くと支配的（主導権を握れる人）に見える」（F07 と同じ論文） | Vacharkulksemsuk T ほか (2016) PNAS https://pubmed.ncbi.nlm.nih.gov/27035937/ | 要旨確認（2026-12-11） | 第2章 |
+| F30 | 試食売り場でジャム24種類と6種類を比較。立ち寄った客のうち購入は24種類3パーセント、6種類30パーセント。少ない候補から選んだ人のほうが選んだあとの満足度も高い（チョコレートの実験） | Iyengar & Lepper 2000, JPSP 79(6):995-1006, PMID 11138768（要旨）／数値は https://faculty.washington.edu/jdb/345/345%20Articles/Iyengar%20&%20Lepper%20(2000).pdf と https://www.strategy-business.com/article/00046 | 足を止めた客の割合は未確認のため「24種類の日のほうが多い」とだけ言う。後のメタ分析では選択過多の効果は一定しない（台本は「この実験で」の範囲で言う） |
+| F31 | NICUの延命中止の決断：米国は親が決め、仏国は医師が決める。実験室研究でも、自分で決めた人は自信は強いが、決めてもらった人より否定的な感情が強い | Botti, Orfali & Iyengar 2009, Journal of Consumer Research 36(3)／https://www.london.edu/faculty-and-research/academic-research/t/tragic-choices-autonomy-and-emotional-responses-to-medical-decisio ・https://www.sciencedaily.com/releases/2009/04/090420151238.htm | 命に関わる選択の研究。台本ではデートへの当てはめを研究と言わず、「だから〜安心します」は社長の経験則（守ってくれる男）として語る |
+| F32 | 支配的な性格の人は、本当の能力を統制しても、仲間・外部観察者・実験スタッフから有能と評価された。有能に見えるふるまいが多いため | Anderson & Kilduff 2009, JPSP 96(2):491-503, PMID 19159145（要旨） | カリフォルニア大学バークレー校（Haas） |
+| F33 | 7研究・4,508人。デート相手が守ろうとする意志は、腕力と独立に魅力を大きく上げた。力だけの効果は弱い。守ろうとして失敗しても、成功した場合より魅力は下がらなかった | Barlev, Arai, Tooby & Cosmides 2025, Evolution and Human Behavior／https://www.psypost.org/new-psychology-research-identifies-a-simple-trait-that-has-a-huge-impact-on-attractiveness/ ・https://scienceblog.com/t-willingness-protect-attraction-strength-2025-study/ | 原文未確認（要旨と報道で確認）。架空の場面を使った評価の研究 |
+| F34 | 仮想のボール回し（サイバーボール）で仲間外れにされると前帯状皮質が強く働き、主観的な苦痛と相関。体の痛みの研究と同じ領域 | Eisenberger, Lieberman & Williams 2003, Science 302:290-2, PMID 14551436（要旨） | UCLA |
+| F35 | 行動の後悔は短期で強く、しなかったことの後悔は長期で強く残る | Gilovich & Medvec 1995, Psychological Review 102(2):379-95, PMID 7740094（要旨） | コーネル大学 |
+| F36 | 14社・21年分の年次報告書の分析。悪い結果を内的で統制可能な原因に帰属した企業は、1年後の株価が高い。責任を認めると状況を統制できているように見える | Lee, Peterson & Tiedens 2004, PSPB 30(12):1636-49／https://news.umich.edu/companies-benefit-by-accepting-blame-for-poor-performance ・https://www.cfo.com/news/in-the-journals-blame-game-or-mea-culpa/679315/ | 相関の研究。差の大きさ（14〜19パーセント）は二次資料のみのため台本では使わない |
 ## 経験則（社長の回答 2026-12-11。社長の言葉のまま。台本ではチャンネルの見立てとして言い切る）
 - 質問「20代の女性が言う『おじさんは無理』をどう見ているか」→ 社長「半分は本音」（第1章：本音の半分は見た目で本当に切られている。残りの半分は会って話すとひっくり返る）
 - 質問「20代の女性が年上の男に惚れる決め手」→ 社長「決断の速さ」「話を聞く余裕」（第2章）
@@ -59,3 +66,10 @@
 - Guéguen の「腕に触れると電話番号をもらえる」実験：未確認。年下女性への接触を勧める内容にもなるため使わない
 - Buss 1989 の「37文化」「3.42歳」（二次資料のみ）
 - 「20代の女性が40代・50代を選ぶ」こと自体を研究で言うこと（研究が示すのは「少し年上」まで。台本では見立てとして語る）
+
+- 2026-12-11 追加の質問（台本 v7・決断の深掘り）。社長の回答をそのまま記録
+  - 決断できる年上の男がモテる理由：「研究にない？」「守ってくれる男に見える」（研究は F30〜F33 を確認。決断そのものを操作して魅力を測った実験は見つからなかった）
+  - 多くの男が決断できない理由：「他責思考」「断られて傷つくのが怖い」「合わせるのが優しさだと思っている」
+  - 決断できる男に変わる方法：「他責をやめる」
+  - 入れる場所：「第2章の決断の部分を深掘り」
+- 使わなかったもの（決断）：Vohs ら 2008 の「選ぶと自制心が減る」（自我消耗は再現性に議論があるため）、Fast & Tiedens 2010 の「人のせいにする話は伝染する」（原文未確認）
