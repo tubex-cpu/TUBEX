@@ -289,8 +289,8 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
   // ---- 強調テロップ（9個＋123 の「5つの共通点」。型を変える：落ちる文字・叩きつける文字・ひび割れ・2段・明朝の1行） ----
   const SL_O5: SW[][] = [[['心も老け込んだ', false]], [['ただのおじさん', true]]];
   const SL_002: SW[][] = [[['どちらも、', false], ['外れ', true]]];
-  const SL_112: SW[][] = [[['年を取ってからでも、', false]], [['性格は', false], ['動く', true]]];
-  const SL_121: SW[][] = [[['上がるのは、', false]], [['内面が育った男', true], ['だけ', false]]];
+  const SL_112: SW[][] = [[['長年染み付いた性格や思考は', false]], [['変えられる', true]]];
+  const SL_121: SW[][] = [[['求められ続けるのは', false]], [['内面が育った男', true], ['だけ', false]]];
   const SL_221: SW[][] = [[['昔モテなかった男ほど、', false]], [['ズルいくらい', true], ['イケおじになる', false]]];
   type TW = {a: number; b: number; text: string; kind: 'slam' | 'serif' | 'two' | 'rogai'; rows?: SW[][]; mode?: 'drop' | 'zoom'; parts?: [string, boolean][]; r1?: string; size?: number};
   const rogaiA = kw('003', '「老害」', false) - 0.5;
@@ -298,8 +298,8 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
     {a: kw('o05', '見た目だけ', false) - 0.1, b: kw('o05', '決定づける', false) + 0.1, kind: 'slam', rows: SL_O5, mode: 'drop', text: '心も老け込んだただのおじさん'},
     {a: S('002') + 0.02, b: E('002') + 0.75, kind: 'slam', rows: SL_002, mode: 'zoom', text: 'どちらも外れです'},
     {a: rogaiA, b: E('003') + 0.45, kind: 'rogai', text: 'イケてないおじさんどころか老害と見られること'},
-    {a: S('112') + 0.05, b: E('112') + 0.45, kind: 'slam', rows: SL_112, mode: 'drop', text: '年を取ってからでも性格は動く'},
-    {a: S('121') + 0.05, b: E('121') + 0.4, kind: 'slam', rows: SL_121, mode: 'zoom', text: '上がるのは内面が育った男だけ'},
+    {a: S('112') + 0.05, b: E('112') + 0.45, kind: 'slam', rows: SL_112, mode: 'drop', text: '長年染み付いた性格や思考は変えられる'},
+    {a: S('121') + 0.05, b: E('121') + 0.4, kind: 'slam', rows: SL_121, mode: 'zoom', text: '求められ続けるのは内面が育った男だけ'},
     {a: kw('211', '手元に', false) - 0.1, b: E('211') + 0.4, kind: 'serif', size: 112, parts: [['手元に、', false], ['何も残っていない', true]], text: '手元に何も残っていない'},
     {a: kw('218', '若い男', false) - 0.1, b: E('218') + 0.4, kind: 'two', r1: '若い男には絶対に', parts: [['真似できない', true], ['武器', false]], size: 124, text: '若い男には絶対に真似できない武器'},
     {a: kw('221', 'ズルいくらい', false) - 1.0, b: E('221') + 0.35, kind: 'slam', rows: SL_221, mode: 'drop', text: '昔モテなかった男ほどズルいくらいイケおじになる'},
@@ -928,7 +928,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 119〜121：男の人気は50歳前後まで上がる（出会い系の記録）→ 全員ではない → 上がるのは中身が育った男だけ ===== */}
+          {/* ===== 119〜121：男が女性から求められる度合いは50歳前後まで上がる（出会い系の記録）→ 全員ではない → 求められ続けるのは内面が育った男だけ ===== */}
           <Shot t={t} w={win('119', '121', 0.3, 0.4)} enter="iris" exit="blur" cam={[1.0, 1.04, 0, 0, 0, -10]}>
             {(() => {
               const X = (v: number) => 260 + (v - 20) * 32;  // 20→260、50→1220、60→1540
@@ -943,7 +943,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <line x1={240} y1={800} x2={1640} y2={800} stroke="rgba(255,245,230,0.5)" strokeWidth={3} />
                     <line x1={240} y1={800} x2={240} y2={280} stroke="rgba(255,245,230,0.5)" strokeWidth={3} />
-                    <text x={256} y={300} fontFamily={SANS} fontSize={30} fill={C.dim}>男の人気</text>
+                    <text x={256} y={300} fontFamily={SANS} fontSize={30} fill={C.dim}>女性から求められる度合い</text>
                     <text x={1640} y={850} textAnchor="end" fontFamily={SANS} fontSize={30} fill={C.dim}>年齢</text>
                     <path d={path} fill="none" stroke={C.goldHi} strokeWidth={10} strokeLinecap="round" strokeDasharray={2000} strokeDashoffset={2000 * (1 - pl)} style={{filter: `drop-shadow(0 0 12px ${C.gold})`}} />
                     {pk > 0 && <circle cx={X(50)} cy={360} r={18 + 5 * Math.sin(t * 6)} fill={C.goldHi} opacity={pk} />}

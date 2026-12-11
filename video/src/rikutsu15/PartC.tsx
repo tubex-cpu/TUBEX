@@ -361,6 +361,11 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
   const L = (id: string) => lines.find((l) => l.id === id)!;
   const S = (id: string) => L(id).start, E = (id: string) => L(id).end;
   const P = (id: string, off = 0, d = 0.45) => ramp(t, S(id) + off, S(id) + off + d);
+  const kw = (id: string, k: string, endOf = true) => {
+    const l = L(id), j = Math.max(0, l.text.indexOf(k));
+    return l.start + ((l.end - l.start) * (j + (endOf ? k.length : 0))) / l.text.length;
+  };
+  const K = (id: string, k: string, pre = 0.35, d = 0.4) => ramp(t, kw(id, k, false) - pre, kw(id, k, false) - pre + d);
   const num = (a: number, to: number, dur = 1.2, style: 'plain' | 'comma' | 'man' = 'plain') => {
     const v = to * out3(cl((t - a) / dur));
     return fmtNum(to >= 100000 ? Math.round(v / 10000) * 10000 : v, style);
@@ -369,27 +374,27 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
 
   const TEL: TT[] = [
     {a: S('407') - 0.05, b: E('407') + 0.35, kind: 'slamA', size: 96, rows: [[['コンフォートゾーンに', false], ['10年', true], ['いると', false]], [['男は', false], ['停滞します', true]]], text: 'コンフォートゾーンに10年いると、男は停滞します'},
-    {a: S('414') - 0.05, b: E('414') + 0.35, kind: 'line', size: 92, rows: [[['頭を鍛えたのは', false]], [['楽しい時間ではなく', false], ['新しい挑戦', true]]], text: '頭を鍛えたのは、楽しい時間ではなく、新しい挑戦'},
-    {a: S('426') - 0.05, b: E('426') + 0.35, kind: 'plain', size: 92, rows: [[['新しいことを一緒に体験すると', false]], [['2人の関係そのものが', false], ['良くなる', true]]], text: '新しいことを一緒に体験すると、2人の関係そのものが良くなる'},
-    {a: S('429') - 0.05, b: E('429') + 0.35, kind: 'stamp', size: 86, rows: [[['新しいことを始めない男には', false]], [['話せる', false], ['「今」がない', true]]], text: '新しいことを始めない男には、話せる「今」がない'},
-    {a: S('436') - 0.05, b: E('436') + 0.35, kind: 'title', size: 86, rows: [[['年下に素直に「教えて」と言える', false]], [['50代の男は', false], ['女性から見て', false], ['最強', true]]], text: '年下に素直に「教えて」と言える50代の男は、女性から見て最強'},
-    {a: S('443') - 0.05, b: E('443') + 0.6, kind: 'reveal', size: 108, rows: [], flipAt: S('443') + 1.15, text: '年下に「教えて」と言える素直な男性ほど、確定で女を虜にするイケおじ'},
+    {a: S('417') - 0.05, b: E('417') + 0.35, kind: 'line', size: 92, rows: [[['頭を鍛えたのは', false]], [['楽しい時間ではなく', false], ['新しい挑戦', true]]], text: '頭を鍛えたのは、楽しい時間ではなく、新しい挑戦'},
+    {a: S('433') - 0.05, b: E('433') + 0.35, kind: 'plain', size: 92, rows: [[['新しいことを一緒に体験すると', false]], [['2人の関係そのものが', false], ['良くなる', true]]], text: '新しいことを一緒に体験すると、2人の関係そのものが良くなる'},
+    {a: S('436') - 0.05, b: E('436') + 0.35, kind: 'stamp', size: 86, rows: [[['新しいことを始めない男には', false]], [['話せる', false], ['「今」がない', true]]], text: '新しいことを始めない男には、話せる「今」がない'},
+    {a: S('443') - 0.05, b: E('443') + 0.35, kind: 'title', size: 86, rows: [[['年下に素直に「教えて」と言える', false]], [['50代の男は', false], ['女性から見て', false], ['最強', true]]], text: '年下に素直に「教えて」と言える50代の男は、女性から見て最強'},
+    {a: S('450') - 0.05, b: E('450') + 0.6, kind: 'reveal', size: 108, rows: [], flipAt: S('450') + 1.15, text: '年下に「教えて」と言える素直な男性ほど、確定で女を虜にするイケおじ'},
     {a: S('507') - 0.05, b: E('507') + 0.35, kind: 'line', size: 96, rows: [[['運動の習慣は', false]], [['友人から友人へ', false], ['うつっていく', true]]], text: '運動の習慣は、友人から友人へうつっていく'},
     {a: S('516') - 0.05, b: E('516') + 0.35, kind: 'stamp', size: 88, rows: [[['モテる男の横に立つだけでは', false]], [['比べられて', false], ['損をする', true]]], text: 'モテる男の横に立つだけでは、比べられて損をする'},
     {a: S('518') - 0.05, b: E('518') + 0.4, kind: 'title', size: 96, rows: [[['モテる男の', false], ['習慣', true], ['を', false]], [['自分のものにする', false]]], text: 'モテる男の習慣を、自分のものにする'},
     {a: S('528') - 0.05, b: E('528') + 0.45, kind: 'slamA', size: 106, rows: [[['毎週会う人たちの', false], ['平均', true], ['が', false]], [['10年後のあなた', true], ['です', false]]], text: '毎週会う人たちの平均が、10年後のあなたです'},
   ];
   const dim = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
-  const BEATS = [...TEL.filter((x) => x.kind === 'slamA').flatMap(slamLands), S('443') + 1.4];
+  const BEATS = [...TEL.filter((x) => x.kind === 'slamA').flatMap(slamLands), S('450') + 1.4];
   const shake = BEATS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 9) * 0.7 : 0), 0);
   const shx = Math.sin(t * 90) * 12 * shake, shy = Math.cos(t * 77) * 9 * shake;
   const endFade = 1 - ramp(t, duration - 0.6, duration);
 
   // 015 の分かれ道マップ（章カードと強調テロップの間は隠す）
-  const mapO = Math.max(fadeWin(t, S('401') - 0.2, E('443') + 0.2, 0.4), fadeWin(t, S('501') - 0.2, duration - 0.6, 0.4)) * (1 - dim);
+  const mapO = Math.max(fadeWin(t, S('401') - 0.2, E('450') + 0.2, 0.4), fadeWin(t, S('501') - 0.2, duration - 0.6, 0.4)) * (1 - dim);
   const ch5 = t >= S('c5') - 0.5;
   // 朝〜夕方の暖色（イケおじ側の場面で強く、止まる男の場面で弱く）
-  const wv = keyed(t, [[0, 0.3], [S('405'), 0.12], [S('408'), 0.25], [S('412'), 0.45], [S('421'), 0.1], [S('422'), 0.45], [S('427'), 0.15], [S('431'), 0.05], [S('432'), 0.6], [E('443'), 0.85],
+  const wv = keyed(t, [[0, 0.3], [S('405'), 0.12], [S('411'), 0.25], [S('415'), 0.45], [S('424'), 0.1], [S('429'), 0.45], [S('434'), 0.15], [S('438'), 0.05], [S('439'), 0.6], [E('450'), 0.85],
     [S('501'), 0.35], [S('514'), 0.2], [S('519'), 0.08], [S('523'), 0.05], [S('524'), 0.7], [E('527'), 0.8], [S('529'), 0.15]]);
 
   // 第4章・第5章の 10年後ミラー（524・528）の両側の仲間
@@ -565,10 +570,55 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 408：60歳〜90歳・3か月・2つのグループ ===== */}
-          <Shot t={t} w={[S('408') - 0.3, S('409') - 0.15]} enter="whipR" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+          {/* ===== 408〜410（v3.9 追加）：停滞。去年と今年で何も変わらない／店も服も話も10年前のまま／女性の目には「もう止まっている」 ===== */}
+          <Shot t={t} w={[S('408') - 0.3, E('410') + 0.35]} enter="fade" exit="whipL" cam={[1.0, 1.06, 0, -10]}>
             {(() => {
-              const sp = S('408');
+              const cards = P('408', 0.1, 0.5), same = P('408', 0.9, 0.4) * (1 - P('409', 0, 0.3));
+              const items: [string, number][] = [['行く店', P('409', 0.2)], ['着る服', P('409', 0.8)], ['話すこと', P('409', 1.5)]];
+              const stamp = P('409', 2.3, 0.3) * (1 - P('410', 0, 0.3));
+              const she = P('410', 0, 0.5), freeze = ramp(t, kw('410', 'もう止まっている', false) - 0.2, kw('410', 'もう止まっている', false) + 0.6);
+              const tt = S('410') + (t - S('410')) * (1 - freeze);
+              return (
+                <>
+                  <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+                    {/* 408：去年と今年。同じ男、同じ姿 */}
+                    <g opacity={cards * (1 - P('409', 0, 0.3))}>
+                      {[0, 1].map((i) => (
+                        <g key={i} transform={`translate(${620 + i * 680},0)`}>
+                          <rect x={-230} y={250} width={460} height={560} rx={18} fill="rgba(20,22,34,0.85)" stroke={i ? C.goldHi : 'rgba(243,236,224,0.4)'} strokeWidth={3} />
+                          <Fig t={t * 0.3} x={0} y={720} s={1.5} color={mixc('#cfd8ea', ASH, 0.5)} droop={0.4} ph={0.3} />
+                        </g>
+                      ))}
+                      <text x={960} y={560} textAnchor="middle" fontFamily={SERIF} fontSize={110} fill={C.goldHi} opacity={same}>＝</text>
+                    </g>
+                    {/* 410：女性の目に映る、止まった男 */}
+                    <g opacity={she}>
+                      <Dome x={760} y={830} rx={400} ry={380} t={tt} gray={0.4 + 0.6 * freeze} />
+                      <Fig t={tt} x={760} y={830} s={2.0} color={mixc('#cfd8ea', ASH, 0.4 + 0.6 * freeze)} droop={0.5 + 0.4 * freeze} lean={0.2} ph={0.6} />
+                      <Fig t={t} x={1460} y={830} s={1.9} color={WOMAN} female dir={-1} ph={1.2} />
+                    </g>
+                  </svg>
+                  <div style={{position: 'absolute', left: 390, top: 180, width: 460, textAlign: 'center', fontFamily: SERIFB, fontSize: 52, color: C.dim, opacity: cards * (1 - P('409', 0, 0.3))}}>去年</div>
+                  <div style={{position: 'absolute', left: 1070, top: 180, width: 460, textAlign: 'center', fontFamily: SERIFB, fontSize: 52, color: C.goldHi, opacity: cards * (1 - P('409', 0, 0.3))}}>今年</div>
+                  {/* 409：行く店・着る服・話すこと → 10年前のまま */}
+                  {items.map(([s2, p], i) => (
+                    <div key={i} style={{position: 'absolute', left: 300 + i * 460, top: 400, width: 400, textAlign: 'center', opacity: p * (1 - P('410', 0, 0.3)), transform: `translateY(${(1 - out3(p)) * 30}px)`}}>
+                      <span style={{display: 'inline-block', fontFamily: SERIFB, fontSize: 64, color: C.ink, padding: '24px 40px', border: `2px solid ${ASH}`, borderRadius: 10, background: 'rgba(8,10,20,0.75)'}}>{s2}</span>
+                    </div>
+                  ))}
+                  <div style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', opacity: stamp, transform: `scale(${1.4 - 0.4 * out3(stamp)}) rotate(-4deg)`}}>
+                    <span style={{display: 'inline-block', fontFamily: SERIFB, fontSize: 84, color: C.crimsonHi, padding: '10px 40px', border: `5px solid ${C.crimsonHi}`, borderRadius: 10}}>10年前のまま</span>
+                  </div>
+                  <Tag x={1460} y={300} o={P('410', 2.6)} text="もう止まっている" color={WOMAN} size={44} w={520} />
+                </>
+              );
+            })()}
+          </Shot>
+
+          {/* ===== 408：60歳〜90歳・3か月・2つのグループ ===== */}
+          <Shot t={t} w={[S('411') - 0.3, S('412') - 0.15]} enter="whipR" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+            {(() => {
+              const sp = S('411');
               const split = ramp(t, sp + 2.9, sp + 3.9);
               return (
                 <>
@@ -578,11 +628,11 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                       const col = i % 6, row = Math.floor(i / 6);
                       const left = col < 3;
                       const x = 660 + col * 120 + (row ? 60 : 0) + split * (left ? -230 : 230);
-                      return <Fig key={i} t={t} x={x} y={780 + row * 80} s={0.95} color={PERSON} ph={i * 0.9} droop={0.25} o={P('408', 0.1 + i * 0.05, 0.4)} />;
+                      return <Fig key={i} t={t} x={x} y={780 + row * 80} s={0.95} color={PERSON} ph={i * 0.9} droop={0.25} o={P('411', 0.1 + i * 0.05, 0.4)} />;
                     })}
                   </svg>
-                  <NumBox x={620} y={130} w={760} o={P('408', 0.1)} num={`${num(sp + 0.2, 60, 0.9)}〜${num(sp + 0.8, 90, 0.9)}`} unit="歳" label="60歳から90歳の人たち" size={130} />
-                  <NumBox x={1330} y={130} w={420} o={P('408', 1.6)} num={num(sp + 1.7, 3, 0.7)} unit="か月間" label="期間" size={130} />
+                  <NumBox x={620} y={130} w={760} o={P('411', 0.1)} num={`${num(sp + 0.2, 60, 0.9)}〜${num(sp + 0.8, 90, 0.9)}`} unit="歳" label="60歳から90歳の人たち" size={130} />
+                  <NumBox x={1330} y={130} w={420} o={P('411', 1.6)} num={num(sp + 1.7, 3, 0.7)} unit="か月間" label="期間" size={130} />
                   <Tag x={960} y={430} o={split} text="2つのグループ" color={C.goldHi} size={42} w={460} />
                 </>
               );
@@ -590,11 +640,11 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== 409〜410：片方は、キルトとデジタルカメラを一から習う。週に平均16時間以上 ===== */}
-          <Shot t={t} w={[S('409') - 0.3, E('410') + 0.35]} enter="whipR" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+          <Shot t={t} w={[S('412') - 0.3, E('413') + 0.35]} enter="whipR" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
             {(() => {
-              const q = ramp(t, S('409') + 0.6, E('410'));
-              const hrs = P('410', 0, 0.5);
-              const hand = (t - S('410')) * 90;
+              const q = ramp(t, S('412') + 0.6, E('413'));
+              const hrs = P('413', 0, 0.5);
+              const hand = (t - S('413')) * 90;
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -613,11 +663,11 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                       <circle cx={Math.sin((hand * Math.PI) / 180) * 190} cy={-Math.cos((hand * Math.PI) / 180) * 190} r={10} fill={C.goldHi} style={{filter: `drop-shadow(0 0 10px ${C.goldHi})`}} />
                     </g>
                   </svg>
-                  <Tag x={960} y={40} o={P('409', 0.1)} text="片方は、一から習う" color={C.goldHi} size={42} w={520} />
-                  <Tag x={480} y={170} o={P('409', 0.8)} text="キルト" color={WARM} size={40} w={300} />
-                  <Tag x={1360} y={180} o={P('409', 1.8)} text="デジタルカメラの撮影" color={WARM} size={34} w={460} />
+                  <Tag x={960} y={40} o={P('412', 0.1)} text="片方は、一から習う" color={C.goldHi} size={42} w={520} />
+                  <Tag x={480} y={170} o={P('412', 0.8)} text="キルト" color={WARM} size={40} w={300} />
+                  <Tag x={1360} y={180} o={P('412', 1.8)} text="デジタルカメラの撮影" color={WARM} size={34} w={460} />
                   <div style={{position: 'absolute', left: 710, top: 440, width: 500, opacity: hrs}}>
-                    <CountUp t={t} a={S('410') + 0.3} to={16} unit="時間以上" label="週に平均" size={140} dur={1.2} />
+                    <CountUp t={t} a={S('413') + 0.3} to={16} unit="時間以上" label="週に平均" size={140} dur={1.2} />
                   </div>
                 </>
               );
@@ -625,9 +675,9 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== 411：もう片方は、仲間と集まって頭を使わない活動／1人で簡単なパズル ===== */}
-          <Shot t={t} w={[S('411') - 0.3, E('411') + 0.35]} enter="whipR" exit="fade" cam={[1.0, 1.05, 0, -10]}>
+          <Shot t={t} w={[S('414') - 0.3, E('414') + 0.35]} enter="whipR" exit="fade" cam={[1.0, 1.05, 0, -10]}>
             {(() => {
-              const pz = ramp(t, S('411') + 2.4, E('411'));
+              const pz = ramp(t, S('414') + 2.4, E('414'));
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', filter: 'saturate(0.55)'}}>
@@ -650,18 +700,18 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                       return <rect key={i} x={sx} y={sy} width={66} height={44} rx={6} fill={['#7fa6d8', '#e9dcc0', '#c45a72', C.gold][i]} opacity={0.9} stroke="rgba(255,255,255,0.4)" strokeWidth={2} />;
                     })}
                   </svg>
-                  <Tag x={960} y={40} o={P('411', 0)} text="もう片方は" color={ASH} fg={C.ink} size={42} w={360} />
-                  <Tag x={520} y={190} o={P('411', 0.8)} text="頭を使わない活動" color={ASH} fg={C.ink} size={38} w={440} />
-                  <Tag x={1440} y={190} o={P('411', 2.4)} text="1人で簡単なパズル" color={ASH} fg={C.ink} size={38} w={440} />
+                  <Tag x={960} y={40} o={P('414', 0)} text="もう片方は" color={ASH} fg={C.ink} size={42} w={360} />
+                  <Tag x={520} y={190} o={P('414', 0.8)} text="頭を使わない活動" color={ASH} fg={C.ink} size={38} w={440} />
+                  <Tag x={1440} y={190} o={P('414', 2.4)} text="1人で簡単なパズル" color={ASH} fg={C.ink} size={38} w={440} />
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== 412〜414：3か月後、記憶力が伸びたのは新しいことを習ったグループ ===== */}
-          <Shot t={t} w={[S('412') - 0.3, E('414') + 0.4]} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+          {/* ===== 415〜417：3か月後、物覚えが良くなったのは新しいことを習ったグループだけ ===== */}
+          <Shot t={t} w={[S('415') - 0.3, E('417') + 0.4]} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
             {(() => {
-              const ga = ramp(t, S('412') + 1.4, S('412') + 3.4), gb = ramp(t, S('413') + 0.6, S('413') + 2.0);
+              const ga = ramp(t, S('415') + 1.4, S('415') + 3.4), gb = ramp(t, S('416') + 0.6, S('416') + 2.0);
               const BASE = 760, H = 460;
               const ha = 40 + (H - 40) * out3(ga) * 0.92, hb = 40 + 22 * gb;
               return (
@@ -672,23 +722,23 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     <Aura x={720} y={BASE - ha / 2} r={160} color={C.goldHi} t={t} o={ga} />
                     <rect x={640} y={BASE - ha} width={160} height={ha} rx={12} fill={C.goldHi} opacity={0.9} style={{filter: `drop-shadow(0 0 18px ${C.gold})`}} />
                     {ga > 0.6 && <path d={`M720,${BASE - ha - 90} l-40,46 h26 v40 h28 v-40 h26 Z`} fill={C.goldHi} opacity={cl((ga - 0.6) * 3)} transform={`translate(0,${Math.sin(t * 4) * 6})`} />}
-                    <rect x={1160} y={BASE - hb} width={160} height={hb} rx={12} fill={ASH} opacity={0.3 + 0.6 * P('413', 0, 0.4)} />
+                    <rect x={1160} y={BASE - hb} width={160} height={hb} rx={12} fill={ASH} opacity={0.3 + 0.6 * P('416', 0, 0.4)} />
                   </svg>
-                  <div style={{position: 'absolute', left: 476, top: 210, fontFamily: SANS, fontSize: 34, color: C.dim, letterSpacing: 4}}>記憶力の伸び</div>
-                  <Tag x={960} y={40} o={P('412', 0, 0.5)} text="3か月後" color={C.goldHi} size={48} w={360} />
-                  <Tag x={720} y={790} o={P('412', 1.0)} text="新しいことを習った" color={C.goldHi} size={36} w={460} />
-                  <Tag x={1240} y={790} o={P('413', 0)} text="仲間と楽しく過ごしただけ" color={ASH} fg={C.ink} size={34} w={520} />
-                  <Tag x={1240} y={520} o={P('413', 2.0)} text="ほとんど伸びない" color={ASH} fg={C.ink} size={34} w={420} />
+                  <div style={{position: 'absolute', left: 476, top: 210, fontFamily: SANS, fontSize: 34, color: C.dim, letterSpacing: 4}}>物覚えの伸び</div>
+                  <Tag x={960} y={40} o={P('415', 0, 0.5)} text="3か月後" color={C.goldHi} size={48} w={360} />
+                  <Tag x={720} y={790} o={P('415', 1.0)} text="新しいことを習った" color={C.goldHi} size={36} w={460} />
+                  <Tag x={1240} y={790} o={P('416', 0)} text="仲間と楽しく過ごしただけ" color={ASH} fg={C.ink} size={34} w={520} />
+                  <Tag x={1240} y={520} o={P('416', 2.0)} text="ほとんど変わらない" color={ASH} fg={C.ink} size={34} w={420} />
                 </>
               );
             })()}
           </Shot>
 
           {/* ===== 415〜417：脳の奥の、ドーパミンを作る領域 ===== */}
-          <Shot t={t} w={[S('415') - 0.3, E('417') + 0.35]} enter="iris" exit="whipL" cam={[1.0, 1.08, 0, -20]}>
+          <Shot t={t} w={[S('418') - 0.3, E('420') + 0.35]} enter="iris" exit="whipL" cam={[1.0, 1.08, 0, -20]}>
             {(() => {
-              const draw = P('415', 0.3, 1.6), spot = P('416', 0.8, 0.5), dop = P('417', 0.1, 0.6);
-              const qm = P('415', 0, 0.3) * (1 - P('416', 0, 0.5));
+              const draw = P('418', 0.3, 1.6), spot = P('419', 0.8, 0.5), dop = P('420', 0.1, 0.6);
+              const qm = P('418', 0, 0.3) * (1 - P('419', 0, 0.5));
               const BX = 900, BY = 460, BS = 1.25;
               const sx = BX + 10 * BS, sy = BY + 100 * BS;
               return (
@@ -696,7 +746,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     <Brain t={t} x={BX} y={BY} s={BS} draw={draw} spot={spot} />
                     {dop > 0 && Array.from({length: 14}, (_, i) => {
-                      const q = ((t - S('417')) * 0.5 + i / 14) % 1;
+                      const q = ((t - S('420')) * 0.5 + i / 14) % 1;
                       const an = (i / 14) * Math.PI * 2 + i;
                       const r = 30 + q * 300;
                       return <circle key={i} cx={sx + Math.cos(an) * r} cy={sy + Math.sin(an) * r * 0.7 - q * 80} r={7 * (1 - q) + 3} fill={C.goldHi} opacity={dop * (1 - q)} style={{filter: `drop-shadow(0 0 8px ${C.goldHi})`}} />;
@@ -706,23 +756,23 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                   <div style={{position: 'absolute', left: 260, top: 160, fontFamily: SERIF, fontSize: 260, color: C.goldHi, opacity: qm, textShadow: `0 0 40px ${C.gold}`, transform: `rotate(${Math.sin(t * 2) * 6}deg)`}}>？</div>
                   <Tag x={1450} y={680} o={spot} text="ドーパミンを作る領域" color={C.goldHi} size={38} w={500} />
                   <Tag x={420} y={420} o={dop} text="やる気" color={C.key} size={48} w={300} />
-                  <Tag x={420} y={540} o={P('417', 1.2, 0.5)} text="快感" color={C.key} size={48} w={300} />
+                  <Tag x={420} y={540} o={P('420', 1.2, 0.5)} text="快感" color={C.key} size={48} w={300} />
                 </>
               );
             })()}
           </Shot>
 
           {/* ===== 418〜419：珍しいもの・怖いものより「初めて見るもの」に強く反応／ほかのものまで覚えやすく ===== */}
-          <Shot t={t} w={[S('418') - 0.3, E('419') + 0.4]} enter="whipR" exit="fade" cam={[1.0, 1.05, 0, -10]}>
+          <Shot t={t} w={[S('421') - 0.3, E('422') + 0.4]} enter="whipR" exit="fade" cam={[1.0, 1.05, 0, -10]}>
             {(() => {
-              const sp = S('418');
+              const sp = S('421');
               const a0 = sp + 2.2, a1 = sp + 2.9, a2 = sp + 3.7;
               const k2 = ramp(t, a2 + 0.3, a2 + 0.9);
               const hit = (a: number) => (t > a + 0.4 ? Math.exp(-(t - a - 0.4) * 2.2) : 0);
               const spot = 0.25 + 0.3 * Math.max(hit(a0), hit(a1)) + 0.75 * k2;
-              const sh = P('419', 0, 0.5);
+              const sh = P('422', 0, 0.5);
               const BX = 540, BY = 470, BS = 0.95, sx = BX + 10 * BS, sy = BY + 100 * BS;
-              const lit = (i: number) => ramp(t, S('419') + 1.6 + i * 0.4, S('419') + 2.0 + i * 0.4);
+              const lit = (i: number) => ramp(t, S('422') + 1.6 + i * 0.4, S('422') + 2.0 + i * 0.4);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -767,11 +817,11 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== 420〜421：初めての体験 → ドーパミン → 頭が動く／居心地のいい場所の男には出番がない ===== */}
-          <Shot t={t} w={[S('420') - 0.3, E('421') + 0.4]} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+          <Shot t={t} w={[S('423') - 0.3, E('424') + 0.4]} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
             {(() => {
-              const chain = 1 - P('421', -0.2, 0.5), dome = P('421', 0, 0.6);
-              const nodes: [number, string, number][] = [[420, '初めての体験', P('420', 0.2)], [960, 'ドーパミン', P('420', 1.5)], [1500, '頭が動く', P('420', 2.7)]];
-              const g = ramp(t, S('421') + 0.6, E('421'));
+              const chain = 1 - P('424', -0.2, 0.5), dome = P('424', 0, 0.6);
+              const nodes: [number, string, number][] = [[420, '初めての体験', P('423', 0.2)], [960, 'ドーパミン', P('423', 1.5)], [1500, '頭が動く', P('423', 2.7)]];
+              const g = ramp(t, S('424') + 0.6, E('424'));
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -799,19 +849,67 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 422〜424：カップルの実験。初めてやる少し刺激的な課題を、たった7分 ===== */}
-          <Shot t={t} w={[S('422') - 0.3, E('424') + 0.3]} enter="whipR" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+          {/* ===== 425〜428（v3.9 追加）：停滞した男は顔で分かる（目に力がない・表情が動かない）／イケおじは何かを一から習い、目が生きている／女性は「止まっていない感じ」に惹かれる ===== */}
+          <Shot t={t} w={[S('425') - 0.3, E('428') + 0.35]} enter="whipR" exit="whipL" cam={[1.0, 1.06, 0, -10]}>
             {(() => {
-              const go = ramp(t, S('423') + 0.4, E('424') + 0.3);
+              const left = P('425', 0, 0.5), dull = P('426', 0, 0.6);
+              const right = P('427', 0, 0.5), learn = P('427', 1.6, 0.5), alive = K('427', '目が生きている', 0.2, 0.5);
+              const pull = P('428', 0.2, 1.4);
+              const blink = (ph: number) => (Math.sin(t * 2.2 + ph) > 0.97 ? 0.15 : 1);
+              return (
+                <>
+                  <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+                    {/* 左：停滞した男の顔 */}
+                    <g opacity={left}>
+                      <circle cx={560} cy={480} r={210} fill={mixc('#8a8f9e', '#5c6170', dull)} />
+                      <ellipse cx={490} cy={470} rx={22} ry={8 + 4 * (1 - dull)} fill="#2a2c36" />
+                      <ellipse cx={630} cy={470} rx={22} ry={8 + 4 * (1 - dull)} fill="#2a2c36" />
+                      <line x1={500} y1={580} x2={620} y2={580} stroke="#2a2c36" strokeWidth={8} strokeLinecap="round" />
+                      <rect x={300} y={700} width={520} height={170} rx={30} fill={mixc('#6d7282', ASH, dull)} />
+                    </g>
+                    {/* 右：イケおじの顔。まばたき・目の光・学びのしるし */}
+                    <g opacity={right}>
+                      <circle cx={1360} cy={480} r={210} fill="#d8a77c" />
+                      <Aura x={1360} y={480} r={260} color={WARM2} t={t} o={0.3 + 0.5 * alive} />
+                      <ellipse cx={1290} cy={465} rx={24} ry={18 * blink(0)} fill="#2a1a16" />
+                      <ellipse cx={1430} cy={465} rx={24} ry={18 * blink(0)} fill="#2a1a16" />
+                      <circle cx={1298} cy={458} r={6} fill="#fff" opacity={alive} />
+                      <circle cx={1438} cy={458} r={6} fill="#fff" opacity={alive} />
+                      <path d={`M1300,570 Q1360,${600 + 10 * Math.sin(t * 2)} 1420,570`} fill="none" stroke="#2a1a16" strokeWidth={8} strokeLinecap="round" />
+                      <rect x={1100} y={700} width={520} height={170} rx={30} fill={MAN} />
+                      <g opacity={learn} transform={`translate(1640,${300 + Math.sin(t * 2) * 8})`}>
+                        <rect x={-70} y={-50} width={140} height={100} rx={14} fill="none" stroke={C.goldHi} strokeWidth={6} />
+                        <circle r={30} fill="none" stroke={C.goldHi} strokeWidth={6} />
+                      </g>
+                    </g>
+                    {/* 428：女性たちが右へ惹かれる */}
+                    {[0, 1, 2].map((i) => (
+                      <Fig key={i} t={t} x={760 + i * 140 + 260 * pull} y={980} s={1.05} color={WOMAN} female walk={pull > 0 && pull < 1 ? 0.8 : 0} ph={i * 1.3} o={P('428', 0, 0.4)} />
+                    ))}
+                    {[0, 1, 2].map((i) => { const q = ((t * 0.5 + i / 3) % 1); return <Heart key={i} x={1250 + i * 80} y={300 - q * 120} s={0.6} o={pull * (1 - q)} color={C.crimsonHi} />; })}
+                  </svg>
+                  <Tag x={560} y={120} o={left} text="停滞した男" color={ASH} fg={C.ink} size={44} w={420} />
+                  <Tag x={560} y={900} o={dull * (1 - P('428', 0, 0.4))} text="目に力がない・表情が動かない" color={ASH} fg={C.ink} size={34} w={600} />
+                  <Tag x={1360} y={120} o={right} text="イケおじ" color={C.goldHi} size={44} w={360} />
+                  <Tag x={1360} y={900} o={learn * (1 - P('428', 0, 0.4))} text="50代でも一から習う" color={C.goldHi} size={34} w={480} />
+                </>
+              );
+            })()}
+          </Shot>
+
+          {/* ===== 422〜424：カップルの実験。初めてやる少し刺激的な課題を、たった7分 ===== */}
+          <Shot t={t} w={[S('429') - 0.3, E('431') + 0.3]} enter="whipR" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+            {(() => {
+              const go = ramp(t, S('430') + 0.4, E('431') + 0.3);
               const cx = 420 + 640 * go;
-              const tm = P('424', -0.2, 0.4);
-              const ring = ramp(t, S('424'), S('424') + 1.0);
+              const tm = P('431', -0.2, 0.4);
+              const ring = ramp(t, S('431'), S('431') + 1.0);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     <line x1={120} y1={830} x2={1800} y2={830} stroke="rgba(243,236,224,0.25)" strokeWidth={2} />
                     {[700, 960, 1220].map((x, i) => {
-                      const on = P('423', 0.3 + i * 0.3);
+                      const on = P('430', 0.3 + i * 0.3);
                       return (
                         <g key={i} opacity={on}>
                           <path d={`M${x - 90},830 L${x - 90},640 Q${x},560 ${x + 90},640 L${x + 90},830`} fill="none" stroke={WARM2} strokeWidth={8} style={{filter: `drop-shadow(0 0 ${10 + 6 * Math.sin(t * 3 + i)}px ${WARM2})`}} />
@@ -819,7 +917,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                         </g>
                       );
                     })}
-                    <Aura x={cx + 50} y={600} r={200} color={WARM2} t={t} o={0.4 + 0.6 * P('422', 0.5)} />
+                    <Aura x={cx + 50} y={600} r={200} color={WARM2} t={t} o={0.4 + 0.6 * P('429', 0.5)} />
                     <Fig t={t} x={cx} y={830} s={1.7} color={MAN} walk={go > 0 && go < 1 ? 1 : 0.15} ph={0.3} />
                     <Fig t={t} x={cx + 110} y={830} s={1.6} color={WOMAN} female walk={go > 0 && go < 1 ? 1 : 0.15} ph={0.5} />
                     <g opacity={tm} transform="translate(1460,400)">
@@ -828,20 +926,20 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     </g>
                   </svg>
                   <div style={{position: 'absolute', left: 1460 - 140, top: 330, width: 280, textAlign: 'center', opacity: tm, fontFamily: SERIF, color: C.ink}}>
-                    <span style={{fontSize: 120, color: C.goldHi}}>{num(S('424'), 7, 0.9)}</span><span style={{fontSize: 50}}>分</span>
+                    <span style={{fontSize: 120, color: C.goldHi}}>{num(S('431'), 7, 0.9)}</span><span style={{fontSize: 50}}>分</span>
                   </div>
                   <Tag x={1460} y={190} o={tm} text="たった" color={C.goldHi} size={36} w={240} />
-                  <Tag x={760} y={40} o={P('422', 0) * (1 - P('423', 0, 0.3))} text="女性との関係にも" color={WOMAN} size={44} w={500} />
-                  <Tag x={760} y={40} o={P('423', 0.1)} text="初めてやる、少し刺激的な課題" color={WARM} size={40} w={680} />
+                  <Tag x={760} y={40} o={P('429', 0) * (1 - P('430', 0, 0.3))} text="女性との関係にも" color={WOMAN} size={44} w={500} />
+                  <Tag x={760} y={40} o={P('430', 0.1)} text="初めてやる、少し刺激的な課題" color={WARM} size={40} w={680} />
                 </>
               );
             })()}
           </Shot>
 
           {/* ===== 425〜426：いつもどおりの簡単な課題より、2人の関係の満足度が上がる ===== */}
-          <Shot t={t} w={[S('425') - 0.3, E('426') + 0.4]} enter="whipR" exit="blur" cam={[1.0, 1.05, 0, -10]}>
+          <Shot t={t} w={[S('432') - 0.3, E('433') + 0.4]} enter="whipR" exit="blur" cam={[1.0, 1.05, 0, -10]}>
             {(() => {
-              const up = ramp(t, S('425') + 2.0, S('425') + 3.6);
+              const up = ramp(t, S('432') + 2.0, S('432') + 3.6);
               const blk = (t * 0.8) % 1;
               return (
                 <>
@@ -865,20 +963,20 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     {up > 0.7 && <path d={`M1070,${300 - Math.sin(t * 4) * 6} l-30,36 h20 v30 h20 v-30 h20 Z`} fill={C.goldHi} opacity={cl((up - 0.7) * 3)} />}
                   </svg>
                   <div style={{position: 'absolute', left: 760, top: 740, width: 400, textAlign: 'center', fontFamily: SANS, fontSize: 30, color: C.dim, letterSpacing: 4}}>関係の満足度</div>
-                  <Tag x={480} y={150} o={P('425', 0.4)} text="いつもどおりの簡単な課題" color={ASH} fg={C.ink} size={34} w={520} />
-                  <Tag x={1420} y={150} o={P('425', 0)} text="初めての課題" color={WARM} size={38} w={400} />
+                  <Tag x={480} y={150} o={P('432', 0.4)} text="いつもどおりの簡単な課題" color={ASH} fg={C.ink} size={34} w={520} />
+                  <Tag x={1420} y={150} o={P('432', 0)} text="初めての課題" color={WARM} size={38} w={400} />
                 </>
               );
             })()}
           </Shot>
 
           {/* ===== 427〜429：数字では測れない話。居心地のいい場所の男は、昔の話だけになる ===== */}
-          <Shot t={t} w={[S('427') - 0.3, E('429') + 0.4]} enter="blur" exit="whipL" cam={[1.0, 1.06, 0, -10]}>
+          <Shot t={t} w={[S('434') - 0.3, E('436') + 0.4]} enter="blur" exit="whipL" cam={[1.0, 1.06, 0, -10]}>
             {(() => {
-              const nf = 1 - P('428', -0.4, 0.5);
-              const blow = ramp(t, S('427') + 0.8, E('427'));
-              const bar = P('428', -0.2, 0.6);
-              const g = ramp(t, S('428'), E('428') + 1);
+              const nf = 1 - P('435', -0.4, 0.5);
+              const blow = ramp(t, S('434') + 0.8, E('434'));
+              const bar = P('435', -0.2, 0.6);
+              const g = ramp(t, S('435'), E('435') + 1);
               const NUMS: [string, number, number][] = [['60', 420, 300], ['90', 700, 220], ['3', 1000, 320], ['16', 1260, 240], ['7', 1500, 360]];
               return (
                 <>
@@ -886,7 +984,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     {NUMS.map(([n, x, y], i) => (
                       <div key={i} style={{position: 'absolute', left: x - 100 + blow * (i - 2) * 60, top: y - blow * 140 - i * 10 * blow, width: 200, textAlign: 'center', fontFamily: SERIF, fontSize: 160, color: C.goldHi, opacity: 0.5 * (1 - blow), filter: `blur(${blow * 14}px)`}}>{n}</div>
                     ))}
-                    <Tag x={960} y={560} o={P('427', 0.3) * nf} text="数字では測れない話" color={C.goldHi} size={52} w={600} />
+                    <Tag x={960} y={560} o={P('434', 0.3) * nf} text="数字では測れない話" color={C.goldHi} size={52} w={600} />
                   </div>
                   <svg width={1920} height={1080} style={{position: 'absolute', opacity: bar}}>
                     <Dome x={720} y={840} rx={480} ry={460} t={t} gray={0.5 + 0.4 * g} />
@@ -895,23 +993,23 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     <Bust t={t * 0.6} x={700} y={660} s={1.7} color={mixc('#cfd8ea', ASH, g)} bow={0.3} />
                     <Glass x={880} y={760} s={1.1} />
                   </svg>
-                  <Say x={1270} y={170} p={P('428', 1.0, 0.4) * bar} lines={['……']} size={46} tail="l" />
-                  <Say x={1380} y={350} p={P('428', 2.0, 0.4) * bar} lines={['……']} size={46} tail="l" />
-                  <Say x={1260} y={530} p={P('428', 3.0, 0.4) * bar} lines={['……']} size={46} tail="l" />
+                  <Say x={1270} y={170} p={P('435', 1.0, 0.4) * bar} lines={['……']} size={46} tail="l" />
+                  <Say x={1380} y={350} p={P('435', 2.0, 0.4) * bar} lines={['……']} size={46} tail="l" />
+                  <Say x={1260} y={530} p={P('435', 3.0, 0.4) * bar} lines={['……']} size={46} tail="l" />
                 </>
               );
             })()}
           </Shot>
 
           {/* ===== 430〜431：デートでも毎回同じ店・同じコース・同じ話。女性は離れていく ===== */}
-          <Shot t={t} w={[S('430') - 0.3, E('431') + 0.4]} enter="whipR" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+          <Shot t={t} w={[S('437') - 0.3, E('438') + 0.4]} enter="whipR" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
             {(() => {
-              const away = ramp(t, S('431') + 1.0, E('431') + 0.4);
-              const turn = t > S('431') + 0.8;
+              const away = ramp(t, S('438') + 1.0, E('438') + 0.4);
+              const turn = t > S('438') + 0.8;
               return (
                 <>
                   {[440, 900, 1360].map((x, i) => {
-                    const p = P('430', 0.1 + i * 0.7, 0.4);
+                    const p = P('437', 0.1 + i * 0.7, 0.4);
                     return p <= 0 ? null : (
                       <div key={i} style={{position: 'absolute', left: x - 190, top: 120, width: 380, height: 300, opacity: cl(p * 1.5), transform: `translateY(${(1 - out3(p)) * -40}px) rotate(${(i - 1) * 2}deg)`, borderRadius: 16,
                         background: 'linear-gradient(160deg, rgba(34,32,48,0.94), rgba(10,10,18,0.94))', border: '2px solid rgba(125,132,153,0.7)', filter: `saturate(${0.5})`}}>
@@ -930,25 +1028,25 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     <Fig t={t * 0.6} x={800} y={860} s={1.6} color={mixc('#cfd8ea', ASH, away)} droop={0.5 * away} ph={0.3} />
                     <g opacity={1 - 0.8 * away}>
                       <Fig t={t} x={1060 + 620 * away} y={860} s={1.55} color={WOMAN} female dir={turn ? 1 : -1} walk={turn ? 1 : 0} ph={1.2} />
-                      <Heart x={1060 + 620 * away} y={500} s={1.3} color={WOMAN} outline o={P('431', 0, 0.4) * (0.5 + 0.5 * Math.sin(t * 5))} />
+                      <Heart x={1060 + 620 * away} y={500} s={1.3} color={WOMAN} outline o={P('438', 0, 0.4) * (0.5 + 0.5 * Math.sin(t * 5))} />
                     </g>
                   </svg>
-                  <Tag x={960} y={480} o={P('431', 0.4)} text="何も新しいことが起きない" color={ASH} fg={C.ink} size={40} w={580} />
+                  <Tag x={960} y={480} o={P('438', 0.4)} text="何も新しいことが起きない" color={ASH} fg={C.ink} size={40} w={580} />
                 </>
               );
             })()}
           </Shot>
 
           {/* ===== 432〜435：50代で初心者になれる男は強い（料理教室・ジムで20代のトレーナー・キャンプや写真） ===== */}
-          <Shot t={t} w={[S('432') - 0.3, E('435') + 0.35]} enter="iris" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+          <Shot t={t} w={[S('439') - 0.3, E('442') + 0.35]} enter="iris" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
             {(() => {
-              const panels = [S('433'), S('434'), S('435')];
+              const panels = [S('440'), S('441'), S('442')];
               const cur = panels.reduce((k, a, i) => (t >= a - 0.15 ? i : k), -1);
               const pnl = (i: number, label: string, sub: string, body: React.ReactNode) => {
                 const p = ramp(t, panels[i] - 0.3, panels[i] + 0.2), on = cur === i ? 1 : 0;
                 const x = 800 + i * 330;
                 if (p <= 0) {
-                  const ph0 = P('432', 0.5 + i * 0.25, 0.4);
+                  const ph0 = P('439', 0.5 + i * 0.25, 0.4);
                   return ph0 <= 0 ? null : (
                     <div key={i} style={{position: 'absolute', left: x - 150, top: 300, width: 300, height: 440, opacity: ph0 * 0.7, borderRadius: 18, border: '2px dashed rgba(255,207,154,0.5)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontSize: 120, color: 'rgba(255,207,154,0.45)'}}>？</div>
@@ -968,9 +1066,9 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
                     <Aura x={340} y={600} r={240} color={WARM2} t={t} />
                     <Fig t={t} x={340} y={840} s={2.0} color={mixc('#cfd8ea', WARM, 0.5)} ph={0.6} lean={-0.08} />
-                    <Wakaba x={346} y={840 - 112 * 2} s={0.9 + 0.1 * P('432', 0.6, 0.3)} o={P('432', 0.6, 0.4)} />
+                    <Wakaba x={346} y={840 - 112 * 2} s={0.9 + 0.1 * P('439', 0.6, 0.3)} o={P('439', 0.6, 0.4)} />
                   </svg>
-                  <Tag x={360} y={150} o={P('432', 0.2)} text="50代で、初心者になれる男" color={WARM} size={38} w={560} />
+                  <Tag x={360} y={150} o={P('439', 0.2)} text="50代で、初心者になれる男" color={WARM} size={38} w={560} />
                   {pnl(0, '料理教室', '通い始める', (
                     <g>
                       <rect x={20} y={236} width={260} height={18} rx={4} fill="#5a4030" />
@@ -1004,9 +1102,9 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== 436〜438：年下に「教えて」と言える。経験の厚みがあるのに、偉そうにしない ===== */}
-          <Shot t={t} w={[S('436') - 0.3, E('438') + 0.4]} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
+          <Shot t={t} w={[S('443') - 0.3, E('445') + 0.4]} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -10]}>
             {(() => {
-              const rings = P('437', 0, 0.8);
+              const rings = P('444', 0, 0.8);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -1015,24 +1113,24 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     ))}
                     <Aura x={640} y={600} r={220} color={WARM2} t={t} />
                     <Fig t={t} x={640} y={850} s={2.1} color={mixc('#cfd8ea', WARM, 0.6)} ph={0.3} lean={0.12} />
-                    <Fig t={t} x={1120} y={850} s={2.0} color={YOUNG} dir={-1} ph={1.4} reach={0.5 * P('438', 0.6)} />
+                    <Fig t={t} x={1120} y={850} s={2.0} color={YOUNG} dir={-1} ph={1.4} reach={0.5 * P('445', 0.6)} />
                     <Fig t={t} x={1530} y={850} s={1.6} color={WOMAN} female dir={-1} ph={2.2} />
-                    <Heart x={1530} y={470} s={1.1 + 0.1 * Math.sin(t * 4)} color={C.crimsonHi} o={0.4 + 0.6 * P('437', 0.4)} />
+                    <Heart x={1530} y={470} s={1.1 + 0.1 * Math.sin(t * 4)} color={C.crimsonHi} o={0.4 + 0.6 * P('444', 0.4)} />
                   </svg>
-                  <Tag x={640} y={110} o={P('437', 0)} text="経験の厚み" color={C.goldHi} size={42} w={380} />
-                  <Tag x={1120} y={110} o={P('437', 0.9)} text="偉そうにしない" color={WARM} size={42} w={420} />
-                  <Say x={880} y={240} p={P('438', 0.2, 0.4)} lines={['「教えて」']} size={42} tail="l" gold />
+                  <Tag x={640} y={110} o={P('444', 0)} text="経験の厚み" color={C.goldHi} size={42} w={380} />
+                  <Tag x={1120} y={110} o={P('444', 0.9)} text="偉そうにしない" color={WARM} size={42} w={420} />
+                  <Say x={880} y={240} p={P('445', 0.2, 0.4)} lines={['「教えて」']} size={42} tail="l" gold />
                 </>
               );
             })()}
           </Shot>
 
           {/* ===== 439〜441：その男と一緒だと、女性にも新しい体験が起きる（初めて行く店・初めて見る景色） ===== */}
-          <Shot t={t} w={[S('439') - 0.3, E('441') + 0.35]} enter="whipR" exit="fade" cam={[1.0, 1.04]}>
+          <Shot t={t} w={[S('446') - 0.3, E('448') + 0.35]} enter="whipR" exit="fade" cam={[1.0, 1.04]}>
             {(() => {
-              const pan = 1400 * ramp(t, S('439') + 0.3, E('441'));
-              const heart = P('441', 0.5, 0.6);
-              const sun = ramp(t, S('440') + 0.8, E('441'));
+              const pan = 1400 * ramp(t, S('446') + 0.3, E('448'));
+              const heart = P('448', 0.5, 0.6);
+              const sun = ramp(t, S('447') + 0.8, E('448'));
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -1062,19 +1160,19 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                       return <Heart key={i} x={850 + i * 24} y={480 - q * 160} s={0.7 + 0.4 * heart} o={heart * (1 - q)} />;
                     })}
                   </svg>
-                  <Tag x={960} y={40} o={P('439', 0.2) * (1 - P('440', -0.2, 0.3))} text="女性にも新しい体験" color={WOMAN} size={42} w={520} />
-                  <Tag x={1300} y={160} o={P('440', 0) * (1 - P('440', 1.0, 0.3))} text="初めて行く店" color={WARM} size={44} w={420} />
-                  <Tag x={1300} y={160} o={P('440', 1.1) * (1 - P('441', 0.2, 0.3))} text="初めて見る景色" color={WARM} size={44} w={460} />
-                  <Tag x={960} y={40} o={P('441', 0.4)} text="新しい場所に連れ出してくれる男" color={WARM} size={40} w={700} />
+                  <Tag x={960} y={40} o={P('446', 0.2) * (1 - P('447', -0.2, 0.3))} text="女性にも新しい体験" color={WOMAN} size={42} w={520} />
+                  <Tag x={1300} y={160} o={P('447', 0) * (1 - P('447', 1.0, 0.3))} text="初めて行く店" color={WARM} size={44} w={420} />
+                  <Tag x={1300} y={160} o={P('447', 1.1) * (1 - P('448', 0.2, 0.3))} text="初めて見る景色" color={WARM} size={44} w={460} />
+                  <Tag x={960} y={40} o={P('448', 0.4)} text="新しい場所に連れ出してくれる男" color={WARM} size={40} w={700} />
                 </>
               );
             })()}
           </Shot>
 
           {/* ===== 442〜443：居心地のいい場所から一歩出た男だけが（10年後ミラー k=0.65） ===== */}
-          <Shot t={t} w={[S('442') - 0.3, E('443') + 0.7]} enter="fade" exit="fade" cam={[1.0, 1.06, 0, -20]}>
+          <Shot t={t} w={[S('449') - 0.3, E('450') + 0.7]} enter="fade" exit="fade" cam={[1.0, 1.06, 0, -20]}>
             {(() => {
-              const k = keyed(t, [[S('442'), 0.4], [E('442'), 0.65]]);
+              const k = keyed(t, [[S('449'), 0.4], [E('449'), 0.65]]);
               const gap = 120 + 260 * k, lx = 960 - gap * 0.62, rx = 960 + gap * 0.62;
               return (
                 <>
@@ -1086,7 +1184,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={lx - 140} y={790} s={1.45} color={WOMAN} female walk={0.6} ph={0.8} />
                     <Heart x={lx - 140} y={480} s={0.9} o={0.5 + 0.3 * Math.sin(t * 4)} />
                   </svg>
-                  <Tag x={960} y={40} o={P('442', 0.2)} text="一歩出た男だけが" color={C.goldHi} size={44} w={460} />
+                  <Tag x={960} y={40} o={P('449', 0.2)} text="一歩出た男だけが" color={C.goldHi} size={44} w={460} />
                 </>
               );
             })()}

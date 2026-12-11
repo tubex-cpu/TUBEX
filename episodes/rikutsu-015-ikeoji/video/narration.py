@@ -22,7 +22,7 @@ SPEAKER, SPEED, SR = 52, 1.34, 48000
 SCRIPT = (HERE.parent / '03_script_narration.txt').read_text(encoding='utf-8').split('\n')
 CACHE = Path('/tmp/claude-0/rikutsu015_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
-RANGES = {'A': (3, 64), 'B': (65, 125), 'C': (126, 200), 'D': (201, 249)}  # 台本 v3.7
+RANGES = {'A': (3, 64), 'B': (65, 125), 'C': (126, 207), 'D': (208, 256)}  # 台本 v3.9
 CARD = {'通説の否定': 'c0', '第1章': 'c1', '第2章': 'c2', '第3章': 'c3', '第4章': 'c4', '第5章': 'c5', '第6章': 'c6', '第7章': 'c7', '結び': 'c9'}
 a0, b0 = RANGES[PART]
 LINES, cur, n = [], 'o', 0
@@ -48,7 +48,7 @@ if PART == 'D':
 else:
     LINES[-1] = (LINES[-1][0], LINES[-1][1], 2.0)
 
-READ = [('他の男', 'ほかのおとこ'), ('「', ''), ('」', ''), ('比べ癖', 'くらべぐせ'), ('同じ男', 'おなじおとこ'), ('並べて', 'ならべて'), ('平均16時間', 'へいきん、じゅうろくじかん'), ('たいてい40代', 'たいてい、よんじゅうだい'), ('6週間、1日3皿', 'ろくしゅうかん、いちにち、さんさら'), ('1万2,067人', 'いちまん、にせんろくじゅうななにん'),
+READ = [('他の男', 'ほかのおとこ'), ('ビール腹', 'ビールばら'), ('物覚え', 'ものおぼえ'), ('「', ''), ('」', ''), ('比べ癖', 'くらべぐせ'), ('同じ男', 'おなじおとこ'), ('並べて', 'ならべて'), ('平均16時間', 'へいきん、じゅうろくじかん'), ('たいてい40代', 'たいてい、よんじゅうだい'), ('6週間、1日3皿', 'ろくしゅうかん、いちにち、さんさら'), ('1万2,067人', 'いちまん、にせんろくじゅうななにん'),
         ('1万2,067人', 'いちまんにせんろくじゅうななにん'), ('110万人', 'ひゃくじゅうまんにん'), ('57パーセント', 'ごじゅうななパーセント'),
         ('約3.3皿分', 'やくさんてんさんさらぶん'), ('約3皿分', 'やくさんさらぶん'), ('1日7皿', 'いちにちななさら'), ('1日3皿', 'いちにちさんさら'),
         ('453人', 'よんひゃくごじゅうさんにん'), ('890人', 'はっぴゃくきゅうじゅうにん'), ('30人', 'さんじゅうにん'), ('35人', 'さんじゅうごにん'),
@@ -354,6 +354,16 @@ with wave.open(str(raw), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), '-c:a', 'aac', '-b:a', '192k', str(OUT / f'part{PART}.m4a')], check=True)
 raw.unlink()
+if PART == 'A':  # 社長 2026-12-11「非常に大切な話をするので最後まで見てください。と字幕表示」：強調テロップと重ならないよう、この1文を字幕1枚に分け直す
+    for k in range(len(sb) - 1):
+        if sb[k]['text'].endswith('非常に大切な話を') and sb[k + 1]['text'] == 'するので最後まで見てください':
+            a, b, txt = sb[k]['start'], sb[k]['end'], sb[k]['text']
+            cut = round(a + (b - a) * txt.index('非常に') / len(txt), 3)
+            sb[k] = {'text': txt[:txt.index('非常に')], 'start': a, 'end': cut}
+            sb[k + 1] = {'text': '非常に大切な話をするので最後まで見てください', 'start': cut, 'end': sb[k + 1]['end']}
+            break
+    else:
+        raise SystemExit('o05 の字幕が見つからない')
 json.dump({'duration': round(dur, 3), 'lines': tl, 'subs': sb}, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)
 print('part' + PART, round(dur, 2)); print('fx', fx_used)
 for l in tl:
