@@ -290,7 +290,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
   const SL_O5: SW[][] = [[['心も老け込んだ', false]], [['ただのおじさん', true]]];
   const SL_002: SW[][] = [[['どちらも、', false], ['外れ', true]]];
   const SL_112: SW[][] = [[['年を取ってからでも、', false]], [['性格は', false], ['動く', true]]];
-  const SL_121: SW[][] = [[['上がるのは、', false]], [['中身が育った男', true], ['だけ', false]]];
+  const SL_121: SW[][] = [[['上がるのは、', false]], [['内面が育った男', true], ['だけ', false]]];
   const SL_221: SW[][] = [[['昔モテなかった男ほど、', false]], [['ズルいくらい', true], ['イケおじになる', false]]];
   type TW = {a: number; b: number; text: string; kind: 'slam' | 'serif' | 'two' | 'rogai'; rows?: SW[][]; mode?: 'drop' | 'zoom'; parts?: [string, boolean][]; r1?: string; size?: number};
   const rogaiA = kw('003', '「老害」', false) - 0.5;
@@ -299,7 +299,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
     {a: S('002') + 0.02, b: E('002') + 0.75, kind: 'slam', rows: SL_002, mode: 'zoom', text: 'どちらも外れです'},
     {a: rogaiA, b: E('003') + 0.45, kind: 'rogai', text: 'イケてないおじさんどころか老害と見られること'},
     {a: S('112') + 0.05, b: E('112') + 0.45, kind: 'slam', rows: SL_112, mode: 'drop', text: '年を取ってからでも性格は動く'},
-    {a: S('121') + 0.05, b: E('121') + 0.4, kind: 'slam', rows: SL_121, mode: 'zoom', text: '上がるのは中身が育った男だけ'},
+    {a: S('121') + 0.05, b: E('121') + 0.4, kind: 'slam', rows: SL_121, mode: 'zoom', text: '上がるのは内面が育った男だけ'},
     {a: kw('211', '手元に', false) - 0.1, b: E('211') + 0.4, kind: 'serif', size: 112, parts: [['手元に、', false], ['何も残っていない', true]], text: '手元に何も残っていない'},
     {a: kw('218', '若い男', false) - 0.1, b: E('218') + 0.4, kind: 'two', r1: '若い男には絶対に', parts: [['真似できない', true], ['武器', false]], size: 124, text: '若い男には絶対に真似できない武器'},
     {a: kw('221', 'ズルいくらい', false) - 1.0, b: E('221') + 0.35, kind: 'slam', rows: SL_221, mode: 'drop', text: '昔モテなかった男ほどズルいくらいイケおじになる'},
@@ -983,7 +983,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
                       <g opacity={stn}>{[0, 1, 2, 3, 4].map((i) => <path key={i} d={kakuPath(26 + (i % 3) * 8, 6, 0.25, i + 2, 0)} transform={`translate(${1290 + (i % 3) * 34},${560 + i * 50})`} fill="#4a4e5e" stroke="#9aa0b0" strokeWidth={2} />)}</g>
                       <text x={960} y={640} textAnchor="middle" fontFamily={SERIF} fontSize={200} fill={C.goldHi} opacity={0.5 + 0.3 * Math.sin(t * 4)}>？</text>
                     </svg>
-                    <Tag x={600} y={180} o={sp} text="中身を育てる" color={WARM} size={48} w={420} fg={C.goldHi} />
+                    <Tag x={600} y={180} o={sp} text="内面を育てる" color={WARM} size={48} w={420} fg={C.goldHi} />
                     <Tag x={1320} y={180} o={stn} text="固めてしまう" color={ASH} size={48} w={420} />
                   </div>
                   <div style={{opacity: b2}}>

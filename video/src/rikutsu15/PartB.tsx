@@ -264,8 +264,8 @@ export const Body15B: React.FC<Body15BProps> = ({lines, subs, duration}) => {
   // ---- 強調テロップ（約3分50秒で9個。型を続けて同じにしない） ----
   const TT: TTx[] = [
     {id: '316', a: S('316') - 0.05, b: E('316') + 0.4, parts: [['食べた色が、', false], ['そのまま肌の色', true], ['になる', false]], type: 'title', size: 88},
-    {id: '341', a: S('341') - 0.05, b: E('341') + 0.4, parts: [['皿の上で', true], ['取り戻せる', false]], type: 'serif', size: 112},
-    {id: '359', a: S('359') - 0.05, b: E('359') + 0.3, parts: [['50代の顔は、', false], ['40代の皿の上', true], ['で作られる', false]], type: 'serif', size: 92},
+    {id: '341', a: S('341') - 0.05, b: E('341') + 0.4, parts: [['食事で', true], ['取り戻せる', false]], type: 'serif', size: 112},
+    {id: '359', a: S('359') - 0.05, b: E('359') + 0.3, parts: [['50代の顔は、', false], ['40代の食卓', true], ['で作られる', false]], type: 'serif', size: 92},
   ];
   const FT = [{id: '336', a: S('336') - 0.05, b: E('336') + 0.35, label: 'アメリカ・890人の研究', parts: [['太っている男ほど、', false], ['テストステロンは低い', true]] as [string, boolean][], size: 84}];
   const SL: SlamT[] = [
@@ -273,7 +273,7 @@ export const Body15B: React.FC<Body15BProps> = ({lines, subs, duration}) => {
     {id: '323', a: S('323') - 0.05, b: E('323') + 0.35, rows: [[['6週間', false], ['1日', false], ['3皿', true]]], size: 140, mode: 'zoom'},
     {id: '338', a: S('338') - 0.05, b: E('338') + 0.45, rows: [[['でも、これは', false]], [['取り戻せます', true]]], size: 116},
     {id: '349', a: S('349') + 0.0, b: E('349') + 0.4, rows: [[['どれだけいい服を着ても', false]], [['顔だけが', false], ['「疲れたおじさん」', true]]], size: 96},
-    {id: '360', a: S('360') - 0.05, b: duration - 0.2, rows: [[['50代で急にモテる男の', false], ['正体', true], ['は', false]], [['40代で変えた', false], ['毎日の皿', true]]], size: 92, y: 90, dimK: 0.2},
+    {id: '360', a: S('360') - 0.05, b: duration - 0.2, rows: [[['50代で急にモテる男の', false], ['正体', true], ['は', false]], [['40代で変えた', false], ['毎日の食事', true]]], size: 92, y: 90, dimK: 0.2},
   ];
   const winAll = [...TT.map((x) => ({a: x.a, b: x.b, k: 1})), ...FT.map((x) => ({a: x.a, b: x.b, k: 1})), ...SL.map((x) => ({a: x.a, b: x.b, k: x.dimK ?? 1}))];
   const dim = Math.max(0, ...winAll.map((x) => x.k * fadeWin(t, x.a, x.b, 0.3)));
@@ -353,7 +353,7 @@ export const Body15B: React.FC<Body15BProps> = ({lines, subs, duration}) => {
                     <Plate x={960} y={650} s={1.5} glow={0.6 + 0.3 * Math.sin(t * 3)} o={r(a + 0.3, 0.6)}><VegHeap /></Plate>
                   </Svg>
                   <Label o={r(a + 0.1)} x={960} y={150} text={<>2つ目の<K c={C.goldHi}>分かれ道</K></>} size={66} />
-                  <Label o={r(a + 1.0)} x={960} y={260} text={<><K c={WARM2}>毎日の皿</K>の上にある</>} size={58} />
+                  <Label o={r(a + 1.0)} x={960} y={260} text={<><K c={WARM2}>毎日の食事</K>にある</>} size={58} />
                 </>
               );
             })()}
@@ -768,7 +768,7 @@ export const Body15B: React.FC<Body15BProps> = ({lines, subs, duration}) => {
                       })}
                     </g>
                   </Svg>
-                  <Label o={r(a + 0.1) * (1 - r(b - 0.1))} x={960} y={160} text={<>もう1つ、<K c={WARM2}>皿の上で変わるもの</K></>} size={60} />
+                  <Label o={r(a + 0.1) * (1 - r(b - 0.1))} x={960} y={160} text={<>もう1つ、<K c={WARM2}>食べるもので変わるもの</K></>} size={60} />
                   <Label o={r(b) * (1 - r(c - 0.1))} x={960} y={140} text="男性ホルモンの代表" size={42} color={C.dim} />
                   <Label o={r(b + 0.2) * (1 - r(c - 0.1))} x={960} y={210} text={<K c={C.goldHi}>テストステロン</K>} size={100} />
                   <Label o={r(c)} x={640} y={170} text="アメリカ" size={50} />

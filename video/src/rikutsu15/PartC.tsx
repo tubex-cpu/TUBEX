@@ -368,7 +368,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
   const bokeh = useBokeh(1504, 22);
 
   const TEL: TT[] = [
-    {a: S('407') - 0.05, b: E('407') + 0.35, kind: 'slamA', size: 96, rows: [[['「居心地のいい場所」に', false], ['10年', true], ['いると', false]], [['男は', false], ['止まります', true]]], text: '「居心地のいい場所」に10年いると、男は止まります'},
+    {a: S('407') - 0.05, b: E('407') + 0.35, kind: 'slamA', size: 96, rows: [[['コンフォートゾーンに', false], ['10年', true], ['いると', false]], [['男は', false], ['停滞します', true]]], text: 'コンフォートゾーンに10年いると、男は停滞します'},
     {a: S('414') - 0.05, b: E('414') + 0.35, kind: 'line', size: 92, rows: [[['頭を鍛えたのは', false]], [['楽しい時間ではなく', false], ['新しい挑戦', true]]], text: '頭を鍛えたのは、楽しい時間ではなく、新しい挑戦'},
     {a: S('426') - 0.05, b: E('426') + 0.35, kind: 'plain', size: 92, rows: [[['新しいことを一緒に体験すると', false]], [['2人の関係そのものが', false], ['良くなる', true]]], text: '新しいことを一緒に体験すると、2人の関係そのものが良くなる'},
     {a: S('429') - 0.05, b: E('429') + 0.35, kind: 'stamp', size: 86, rows: [[['新しいことを始めない男には', false]], [['話せる', false], ['「今」がない', true]]], text: '新しいことを始めない男には、話せる「今」がない'},

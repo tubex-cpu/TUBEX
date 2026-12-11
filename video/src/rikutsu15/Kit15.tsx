@@ -7,7 +7,7 @@
 import React from 'react';
 import {C, SERIFB, SANS, cl, Fig} from '../rikutsu10/Kit10';
 
-export const FORKS = ['経験', '皿', '挑戦', '仲間', '言葉'] as const;
+export const FORKS = ['経験', '食事', '挑戦', '仲間', '言葉'] as const;
 export const WARM = '#ffcf9a', WARM2 = '#ffb070', ASH = '#7d8499', ASH2 = '#5d6273';
 
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
