@@ -753,6 +753,39 @@ export const Body11A: React.FC<Body11AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
+          {/* ===== 016：最後まで見る案内。鍵のかかった箱「色気を持つ男の本質」（中身は伏せる） ===== */}
+          <Shot t={t} w={win('016', '016', 0.3, 0.35)} enter="zoom" exit="iris" cam={[1.0, 1.08, 0, -20]}>
+            {(() => {
+              const a1 = ramp(t, kw('016', '最後には', false) - 0.2, kw('016', '最後には', false) + 0.4);
+              const a2 = ramp(t, kw('016', '他のチャンネル', false) - 0.2, kw('016', '他のチャンネル', false) + 0.4);
+              const a3 = ramp(t, kw('016', '色気を持つ', false) - 0.3, kw('016', '色気を持つ', false) + 0.5);
+              const a4 = ramp(t, kw('016', 'ぜひ', false) - 0.2, kw('016', 'ぜひ', false) + 0.4);
+              const glow = 0.5 + 0.5 * Math.sin(t * 2.4);
+              return (
+                <>
+                  <svg width={1920} height={1080} style={{position: 'absolute'}}>
+                    <ellipse cx={960} cy={650} rx={420 + 30 * glow} ry={260 + 20 * glow} fill={AMBER} opacity={0.10 + 0.12 * a3} style={{filter: 'blur(40px)'}} />
+                    <g transform={`translate(960,${650 + Math.sin(t * 1.3) * 8}) scale(0.72)`}>
+                      <rect x={-260} y={-150} width={520} height={300} rx={18} fill="#1d1410" stroke={C.goldHi} strokeWidth={6} />
+                      <rect x={-260} y={-150} width={520} height={70} rx={18} fill="#2a1d14" stroke={C.goldHi} strokeWidth={6} />
+                      <g transform="translate(0,40)">
+                        <rect x={-46} y={-20} width={92} height={80} rx={12} fill={C.goldHi} opacity={0.95} />
+                        <path d="M-30,-20 L-30,-50 A30,30 0 0 1 30,-50 L30,-20" fill="none" stroke={C.goldHi} strokeWidth={12} />
+                        <circle cx={0} cy={14} r={10} fill="#1d1410" />
+                        <rect x={-4} y={14} width={8} height={26} fill="#1d1410" />
+                      </g>
+                      {[0, 1, 2, 3, 4, 5].map((i) => { const q = (t * 0.5 + i / 6) % 1; return <circle key={i} cx={-200 + i * 80} cy={-170 - q * 160} r={6} fill={C.goldHi} opacity={(1 - q) * a3} />; })}
+                    </g>
+                  </svg>
+                  <Tag x={960} y={170} o={a1} text="この動画の最後に" color={C.gold} size={44} w={520} />
+                  <Tag x={960} y={265} o={a2} text="他のチャンネルでは話していない" color={DULL} size={38} w={640} />
+                  <Tag x={960} y={360} o={a3} text="色気を持つ男の本質" color={AMBER} size={60} w={640} />
+                  <Tag x={960} y={850} o={a4} text="最後まで見てください" color={C.goldHi} size={40} w={520} />
+                </>
+              );
+            })()}
+          </Shot>
+
           <ChapterCard t={t} a={S('c1')} b={E('c1') + 0.2} no="第1章" num="01" title={['女性は男を', '2つのポイントで採点する']} size={74} color={AMBER} />
 
           {/* ===== 101〜102：天秤「強さ」と「優しさ」。進化心理学の呼び名（1回だけ紹介） ===== */}
