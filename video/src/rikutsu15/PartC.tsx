@@ -920,7 +920,7 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                           <text x={240} y={90} textAnchor="middle" fontFamily={SERIFB} fontSize={34} fill={C.ink}>いつもの店</text>
                           <text x={240} y={146} textAnchor="middle" fontFamily={SERIFB} fontSize={30} fill={C.dim}>同じコース</text>
                           <rect x={60} y={200} width={260} height={66} rx={30} fill="rgba(243,236,224,0.1)" stroke="rgba(243,236,224,0.5)" strokeWidth={2} />
-                          <text x={190} y={244} textAnchor="middle" fontFamily={SERIFB} fontSize={30} fill={C.ink}>昔はさ…</text>
+                          <text x={190} y={244} textAnchor="middle" fontFamily={SERIFB} fontSize={30} fill={C.ink}>……</text>
                         </svg>
                       </div>
                     );
