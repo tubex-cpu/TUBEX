@@ -201,6 +201,24 @@ def pad(bpm, prog, bell):
     return f
 
 
+def calm(bpm, prog):
+    """第4章用（2026-12-11 社長「第4章で使用されているBGMがうるさいので曲を新しく作って欲しい」）：
+    ずっと鳴り続ける弦と毎拍のベルをやめ、ナイロンギターの静かな分散和音を2拍ごとに置く。
+    パッドはごく薄く、ベースは小節の頭だけ。4小節ごとに1歩前へ進むような上行の2音を足す"""
+    def f(sec):
+        s = B.Song(bpm); s.prog(0, NYLON); s.prog(1, B.SYNTHPAD); s.prog(2, B.FINGBASS); s.prog(3, B.EPIANO)
+        beats = sec * bpm / 60; bar = 0
+        while bar * 4 < beats:
+            at = bar * 4; r, k = prog[bar % len(prog)]; c = B.chord(r, k, 4)
+            for j, p in enumerate([c[0], c[1], c[2], c[1]]): s.note(0, p, at + j, 0.9, 20 if j else 24)
+            for p in c[:3]: s.note(1, p - 12, at, 4, 12)
+            s.note(2, 12 * 2 + B.N[r], at, 1.6, 36)
+            if bar % 4 == 3: s.note(3, c[2] + 12, at + 2.5, 0.6, 18); s.note(3, c[0] + 24, at + 3, 0.9, 18)
+            bar += 1
+        return s
+    return f
+
+
 def opening(sec, title_s):
     """冒頭：夜のバー（Bm 系の低いパルスとエレピ）。タイトルで和音が開き、タイトルの中で消える"""
     s = B.Song(84); s.prog(0, B.EPIANO); s.prog(1, B.SYNTHPAD); s.prog(2, B.SYNBASS); s.prog(3, B.CELESTA); s.prog(4, B.SLOWSTR)
@@ -249,7 +267,7 @@ MUSIC = {  # 015：人生後半の明るさ（ビブラフォン・ナイロン�
     'c1': arp(92, [('D', 'M7'), ('B', 'm7'), ('G', 'M7'), ('A', 'sus')], B.HARP, 5, 30, [(0, 56), (1, 40), (2, 52), (3, 40)], 93),
     'c2': arp(84, [('E', 'm7'), ('C', 'M7'), ('G', 'M'), ('D', 'sus')], NYLON, 5, 34, [(0, 54), (2, 48)], 91),
     'c3': arp(100, [('F', 'M7'), ('D', 'm7'), ('Bb', 'M7'), ('C', 'sus')], B.EPIANO, 5, 28, [(0, 56), (1.5, 42), (2, 52), (3.5, 40)], 96),
-    'c4': pad(66, [('C', 'M7'), ('A', 'm'), ('F', 'M'), ('G', 'sus')], [91, 88, 84]),
+    'c4': calm(72, [('C', 'M7'), ('A', 'm7'), ('F', 'M7'), ('G', 'sus')]),  # 2026-12-11 社長「第4章…うるさい」で pad（弦＋毎拍のベル）から差し替え
     'c5': arp(96, [('G', 'M7'), ('E', 'm7'), ('C', 'M7'), ('D', 'sus')], VIBES, 5, 28, [(0, 54), (1, 40), (2, 50)], 95),
     'c6': arp(86, [('B', 'm7'), ('G', 'M7'), ('E', 'm7'), ('Gb', 'sus')], B.HARP, 5, 30, [(0, 56), (1.5, 42), (2, 52)], 93),
 }
