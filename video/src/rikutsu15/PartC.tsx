@@ -877,16 +877,16 @@ const Body15C: React.FC<Body15CProps> = ({lines, subs, duration}) => {
                       <circle cx={1438} cy={458} r={6} fill="#fff" opacity={alive} />
                       <path d={`M1300,570 Q1360,${600 + 10 * Math.sin(t * 2)} 1420,570`} fill="none" stroke="#2a1a16" strokeWidth={8} strokeLinecap="round" />
                       <rect x={1100} y={700} width={520} height={170} rx={30} fill={MAN} />
-                      <g opacity={learn} transform={`translate(1640,${300 + Math.sin(t * 2) * 8})`}>
+                      <g opacity={learn} transform={`translate(1700,${560 + Math.sin(t * 2) * 8})`}>
                         <rect x={-70} y={-50} width={140} height={100} rx={14} fill="none" stroke={C.goldHi} strokeWidth={6} />
                         <circle r={30} fill="none" stroke={C.goldHi} strokeWidth={6} />
                       </g>
                     </g>
                     {/* 428：女性たちが右へ惹かれる */}
                     {[0, 1, 2].map((i) => (
-                      <Fig key={i} t={t} x={760 + i * 140 + 260 * pull} y={980} s={1.05} color={WOMAN} female walk={pull > 0 && pull < 1 ? 0.8 : 0} ph={i * 1.3} o={P('428', 0, 0.4)} />
+                      <Fig key={i} t={t} x={620 + i * 90 + 250 * pull} y={1000} s={0.95} color={WOMAN} female walk={pull > 0 && pull < 1 ? 0.8 : 0} ph={i * 1.3} o={P('428', 0, 0.4)} />
                     ))}
-                    {[0, 1, 2].map((i) => { const q = ((t * 0.5 + i / 3) % 1); return <Heart key={i} x={1250 + i * 80} y={300 - q * 120} s={0.6} o={pull * (1 - q)} color={C.crimsonHi} />; })}
+                    {[0, 1, 2].map((i) => { const q = ((t * 0.5 + i / 3) % 1); return <Heart key={i} x={900 + i * 80} y={760 - q * 140} s={0.6} o={pull * (1 - q)} color={C.crimsonHi} />; })}
                   </svg>
                   <Tag x={560} y={120} o={left} text="停滞した男" color={ASH} fg={C.ink} size={44} w={420} />
                   <Tag x={560} y={900} o={dull * (1 - P('428', 0, 0.4))} text="目に力がない・表情が動かない" color={ASH} fg={C.ink} size={34} w={600} />

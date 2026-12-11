@@ -295,7 +295,7 @@ export const Body15A: React.FC<Body15AProps> = ({lines, subs, duration}) => {
   type TW = {a: number; b: number; text: string; kind: 'slam' | 'serif' | 'two' | 'rogai'; rows?: SW[][]; mode?: 'drop' | 'zoom'; parts?: [string, boolean][]; r1?: string; size?: number};
   const rogaiA = kw('003', '「老害」', false) - 0.5;
   const TEL: TW[] = [
-    {a: kw('o05', '見た目だけ', false) - 0.1, b: kw('o05', '決定づける', false) + 0.1, kind: 'slam', rows: SL_O5, mode: 'drop', text: '心も老け込んだただのおじさん'},
+    {a: kw('o05', '見た目だけ', false) - 0.1, b: kw('o05', '決定づける', false) - 0.3, kind: 'slam', rows: SL_O5, mode: 'drop', text: '心も老け込んだただのおじさん'},
     {a: S('002') + 0.02, b: E('002') + 0.75, kind: 'slam', rows: SL_002, mode: 'zoom', text: 'どちらも外れです'},
     {a: rogaiA, b: E('003') + 0.45, kind: 'rogai', text: 'イケてないおじさんどころか老害と見られること'},
     {a: S('112') + 0.05, b: E('112') + 0.45, kind: 'slam', rows: SL_112, mode: 'drop', text: '長年染み付いた性格や思考は変えられる'},
