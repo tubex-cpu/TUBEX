@@ -302,7 +302,7 @@ music = music[:len(voice)]
 board = B.Pedalboard([B.HighpassFilter(40), B.Reverb(room_size=0.6, wet_level=0.18, dry_level=0.9), B.Compressor(threshold_db=-18, ratio=2.0)])
 music = board(music.T.astype(np.float32), SR).T.astype(np.float64)
 music = music / max(np.abs(music).max(), 1e-9)
-BGM_GAIN = 0.3  # 2026-12-11 社長「BGMの音量は全体的に下げてください」→「もっと下げてみて」「音が大きすぎます」：全体を約 -10.5dB
+BGM_GAIN = 0.45  # 2026-12-11 社長「BGMの音量は全体的に下げてください」→「もっと下げてみて」「音が大きすぎます」→ 第4章の新曲のあと「0.45倍に設定して」：全体を約 -6.9dB
 music = music * BGM_GAIN
 if PART != 'D':  # 次のパートへつなぐ：最後の語りのあとで無音まで消す
     last = [l for l in tl if l['text']][-1]
