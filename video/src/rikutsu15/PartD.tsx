@@ -286,7 +286,7 @@ export const Body15D: React.FC<Body15DProps> = ({lines, subs, duration}) => {
   const SL: SlamT[] = [
     {id: '611', a: S('611') - 0.05, b: E('611') + 0.35, rows: [[['女性は、男の自慢話に', false]], [['1ミリも', true], ['興味がありません', false]]], size: 104},
     {id: '630', a: S('630') - 0.05, b: E('630') + 0.4, rows: [[['昔の自慢をやめた男だけが、', false]], [['人生後半も', false], ['女性に選ばれ続けます', true]]], size: 96, mode: 'zoom', dimK: 0.75},
-    {id: '915', a: S('915') - 0.05, b: E('915') + 0.35, rows: [[['その小さな分かれ道が、', false]], [['10年後のあなたの顔', true], ['を決めます', false]]], size: 100, y: 600, dimK: 0.25},
+    {id: '915', a: S('915') - 0.05, b: E('915') + 0.35, rows: [[['その小さな分かれ道が、', false]], [['今後イケおじになれるか', true], ['を決めます', false]]], size: 100, y: 600, dimK: 0.25},
   ];
   const dim = Math.max(0, ...TT.map((x) => fadeWin(t, x.a, x.b, 0.3)), ...SL.map((x) => fadeWin(t, x.a, x.b, 0.3) * (x.dimK ?? 1)));
   const hideHud = Math.max(0, ...TT.map((x) => fadeWin(t, x.a, x.b, 0.3)), ...SL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
@@ -947,7 +947,7 @@ export const Body15D: React.FC<Body15DProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 915：（強調テロップ）その小さな分かれ道が、10年後のあなたの顔を決めます。朝日の道の先に10年後の自分が立つ ===== */}
+          {/* ===== 915：（強調テロップ）その小さな分かれ道が、今後イケおじになれるかどうかを決めます。朝日の道の先に10年後の自分が立つ ===== */}
           <Shot t={t} w={g.Z5} enter="fade" exit="fade" cam={[1.0, 1.06, 0, 0, 0, 10]}>
             {(() => {
               const a = S('915');
