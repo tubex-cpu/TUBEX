@@ -43,6 +43,26 @@
 - 台本で使う範囲：①深い自己開示をする人はそうでない人より好かれる（第1章：武勇伝ではなく気持ちを一言打ち明ける）③人は自分が開示した相手を好きになる（第5章：問い返しで打ち明けさせる）
 - 範囲の注意：効果は研究の形・開示の種類・開示者の性別などで変わる（要旨）。「武勇伝は打ち明け話ではない」「問い返しが打ち明けさせる道具」は見立て
 
+### F07 初対面でも、深い話は予想より気まずくなく、浅い話よりつながりを感じる（第1章・台本 v2）
+- Kardas M, Kumar A, Epley N. Overly shallow?: Miscalibrated expectations create a barrier to deeper conversation. *J Pers Soc Psychol* 2022;122(3):367-98. https://pubmed.ncbi.nlm.nih.gov/34591541/ （要旨、2026-12-12）
+- 台本で使う範囲：初対面の会話は予想より気まずくなく、つながりと幸福感が大きかった。特に深い会話の気まずさを過大に予想していた。両方を経験した人は深い会話の相手により強いつながりを感じた。相手が自分の打ち明け話に関心を持つ度合いを低く見積もっていた
+- 範囲の注意：恋愛・男女を分けた結果ではない。「連想ゲーム」は社長の経験則（2026-12-12）。所属はシカゴ大学ほか → 台本は「シカゴ大学などの研究チーム」
+
+### F08 45分間、だんだん深くなる打ち明け話をした2人は、雑談をした2人より親密になった（第5章・台本 v2）
+- Aron A, Melinat E, Aron EN, Vallone RD, Bator RJ. The experimental generation of interpersonal closeness: A procedure and some preliminary findings. *Pers Soc Psychol Bull* 1997;23(4):363-77. https://doi.org/10.1177/0146167297234003 （要旨の確認は二次情報経由、2026-12-12）
+- 台本で使う範囲：研究1で、だんだん深くなる自己開示の課題は、同程度の雑談課題より会話後の親密さが高かった
+- 範囲の注意：「印象深い人の話を聞く」こと自体を測った研究ではない。「印象深い人の話で感情が動き、恋愛感情につながる」は社長の経験則。当時の所属はニューヨーク州立大学ストーニーブルック校
+
+### F09 女性はストレス時に、人に話して気持ちの支えを求める対処が多い。問題解決の対処は男女で差が小さい（第3章・第4章・台本 v2）
+- Tamres LK, Janicki D, Helgeson VS. Sex differences in coping behavior: A meta-analytic review and an examination of relative coping. *Pers Soc Psychol Rev* 2002;6(1):2-30. https://doi.org/10.1207/s15327957pspr0601_1 （二次情報で確認、2026-12-12）
+- 台本で使う範囲：1990〜2000年の研究のメタ分析。女性は気持ちの支えを求める・反すう・自分への声かけといった言葉を使う対処が多く、研究をまたいで一貫。問題解決の対処は男女で同程度
+- 範囲の注意：効果量は未確認のため数字は使わない。「解決はとっくに自分でしている」は研究からの推論を含む見立て
+
+### F10 女性は気持ちや人間関係の言葉、男性は物や事実の言葉を多く使う（第3章・台本 v2）
+- Newman ML, Groom CJ, Handelman LD, Pennebaker JW. Gender differences in language use: An analysis of 14,000 text samples. *Discourse Processes* 2008;45(3):211-36.（二次情報で確認、2026-12-12）
+- 台本で使う範囲：70研究・1万4,000超の文章。女性は心理的・社会的な過程の言葉が多く、男性は物の性質や非個人的な話題が多い。制約の少ない課題ほど差が大きい
+- 範囲の注意：「物や事実を表す言葉」は object properties・impersonal topics の言い換え
+
 ### 005 の研究への一言の参照（重複を避けるため詳細は言わない）
 - Tamir & Mitchell 2012（https://pubmed.ncbi.nlm.nih.gov/22566617/ ）：第1章「人は自分のことを話すだけで快感を覚える。以前の動画でお話しした」のみ
 - Huang ら 2017（https://pubmed.ncbi.nlm.nih.gov/28447835/ ）：第3章「質問を重ねる男が好かれる研究は以前の動画でお話しした」のみ
