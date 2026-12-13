@@ -418,8 +418,8 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Label o={chainP} x={960} y={900} text={<>土台は<span style={{color: C.goldHi}}>連想ゲーム</span></>} size={42} font={SERIFB} />
                   <Label o={r(a, 0.5) * (1 - r(S('602') + 0.4))} x={960} y={300} text={<span style={{color: HOT2}}>中上級編</span>} size={110} />
-                  <Label o={r(S('602') + 0.8)} x={1340} y={180} text={<>次の<span style={{color: HOT2}}>返し方</span></>} size={58} />
-                  {t > S('604') && <div style={{position: 'absolute', left: 1600, top: 330, opacity: r(S('604'))}}><CountUp t={t} a={S('604')} to={3} unit="つ" size={170} dur={0.9} color={HOT2} /></div>}
+                  <Label o={r(S('602') + 0.8)} x={1640} y={250} text={<>次の<span style={{color: HOT2}}>返し方</span></>} size={58} />
+                  {t > S('604') + 0.4 && <div style={{position: 'absolute', left: 1540, top: 360, opacity: r(S('604') + 0.4)}}><CountUp t={t} a={S('604') + 0.4} to={3} unit="つ" size={170} dur={0.9} color={HOT2} /></div>}
                 </>
               );
             })()}
@@ -745,7 +745,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                     </g>
                   </Svg>
                   <Label o={r(a, 0.4)} x={620} y={420} text="ジャッジしない" size={40} font={SERIFB} color={C.dim} />
-                  <Label o={core} x={1340} y={170} text={<span style={{color: C.goldHi}}>自分の本音</span>} size={50} font={SERIFB} />
+                  <Label o={core} x={1340} y={260} text={<span style={{color: C.goldHi}}>自分の本音</span>} size={50} font={SERIFB} />
                 </>
               );
             })()}
@@ -784,7 +784,8 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Label o={r(a - 0.1)} x={1090} y={110} text={<>多くの男が<span style={{color: NG12}}>やりがち</span>なのは…</>} size={58} />
-                  <ChatChain t={t} items={kyotoBad} x={CB.x} y={CB.y + 40} w={CB.w} size={36} broken={broken} />
+                  <Svg><g opacity={0.55}><Cafe t={t} x={980} y={1010} s={0.6} manBig={r(S('625'), 0.6)} /></g></Svg>
+                  <ChatChain t={t} items={kyotoBad} x={CB.x} y={CB.y + 70} w={CB.w} size={36} broken={broken} />
                 </>
               );
             })()}
@@ -801,14 +802,14 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <g opacity={1 - r(S('627') - 0.2, 0.4)}>
-                      <Mine t={t} x={960 - 330 * (1 - fuse)} y={500} s={1.6} shake={fuse} />
-                      <Mine t={t} x={960 + 330 * (1 - fuse)} y={500} s={1.6} shake={fuse} />
-                      <circle cx={960} cy={500} r={60 + 260 * (1 - boom)} fill="none" stroke={NG12} strokeWidth={8} opacity={boom} />
+                      <Mine t={t} x={960 - 330 * (1 - fuse)} y={520} s={2.2} shake={fuse} />
+                      <Mine t={t} x={960 + 330 * (1 - fuse)} y={520} s={2.2} shake={fuse} />
+                      <circle cx={960} cy={520} r={60 + 260 * (1 - boom)} fill="none" stroke={NG12} strokeWidth={8} opacity={boom} />
                     </g>
                   </Svg>
-                  <Chip o={r(a) * (1 - fuse)} x={630} y={650} text={MINES[1]} col={NG12} size={46} />
-                  <Chip o={r(a + 0.2) * (1 - fuse)} x={1290} y={650} text={MINES[3]} col={NG12} size={46} />
-                  <Label o={fuse * (1 - r(S('627') - 0.2, 0.4))} x={960} y={660} text={<>{MINES[1]}<span style={{color: C.dim}}>＋</span>{MINES[3]}の<span style={{color: NG12}}>合わせ技</span></>} size={58} font={SERIFB} />
+                  <Chip o={r(a) * (1 - fuse)} x={630} y={360} text={MINES[1]} col={NG12} size={46} />
+                  <Chip o={r(a + 0.2) * (1 - fuse)} x={1290} y={360} text={MINES[3]} col={NG12} size={46} />
+                  <Label o={fuse * (1 - r(S('627') - 0.2, 0.4))} x={960} y={700} text={<>{MINES[1]}<span style={{color: C.dim}}>＋</span>{MINES[3]}の<span style={{color: NG12}}>合わせ技</span></>} size={58} font={SERIFB} />
                   {/* 彼女の旅の写真カードの上に、男の京都自慢のカードがかぶさる */}
                   {t > S('627') - 0.3 && (
                     <>
@@ -862,18 +863,18 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                     {/* 1：盛らない（台座が沈む） */}
                     <g opacity={0.3 + 0.7 * P[0]}>
                       <rect x={360} y={800 - 160 * (1 - P[0])} width={200} height={160 * (1 - P[0]) + 10} fill="#3a3044" stroke="rgba(217,179,106,0.5)" strokeWidth={2} />
-                      <Fig t={t} x={460} y={800 - 160 * (1 - P[0])} s={1.3} color={MAN} ph={1} />
+                      <Fig t={t} x={460} y={800 - 160 * (1 - P[0])} s={1.7} color={MAN} ph={1} />
                     </g>
                     {/* 2：内面を認める（彼女の胸にやわらかい光） */}
                     <g opacity={0.3 + 0.7 * P[1]}>
                       <path d={`M960,240 L860,800 L1060,800 Z`} fill="#ffe2b0" opacity={0.12 * P[1]} />
-                      <Fig t={t} x={960} y={800} s={1.3} color={WOMAN} female ph={2} />
-                      <circle cx={962} cy={640} r={18 + 4 * Math.sin(t * 4)} fill={HOT2} opacity={0.8 * P[1]} style={{filter: `drop-shadow(0 0 16px ${HOT})`}} />
+                      <Fig t={t} x={960} y={800} s={1.7} color={WOMAN} female ph={2} />
+                      <circle cx={963} cy={600} r={18 + 4 * Math.sin(t * 4)} fill={HOT2} opacity={0.8 * P[1]} style={{filter: `drop-shadow(0 0 16px ${HOT})`}} />
                     </g>
                     {/* 3：本音を言う（胸のハート） */}
                     <g opacity={0.3 + 0.7 * P[2]}>
-                      <Fig t={t} x={1460} y={800} s={1.3} color={mix12(MAN, '#ffe2b8', P[2])} dir={-1} ph={3} />
-                      <Heart x={1460} y={630} s={0.7 * P[2]} color={HOT} o={P[2]} />
+                      <Fig t={t} x={1460} y={800} s={1.7} color={mix12(MAN, '#ffe2b8', P[2])} dir={-1} ph={3} />
+                      <Heart x={1460} y={590} s={0.8 * P[2]} color={HOT} o={P[2]} />
                     </g>
                   </Svg>
                   <Label o={P[0]} x={460} y={880} text="すごさを盛らない" size={40} font={SERIFB} />
@@ -898,9 +899,9 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={1000} y={820} s={1.9} color={WOMAN} female ph={2} o={0.4 + 0.6 * spot} />
                     <Fig t={t} x={1470} y={820} s={1.4} color="#7b8299" dir={-1} ph={1} o={0.4 + 0.6 * spot} />
                   </Svg>
-                  <Label o={spot} x={1000} y={120} text={<>話の主役は、最後まで<span style={{color: HOT2}}>彼女</span></>} size={56} />
+                  <Label o={r(a, 0.5) * (1 - r(b - 0.3, 0.4))} x={1000} y={120} text={<>話の主役は、最後まで<span style={{color: HOT2}}>彼女</span></>} size={56} />
                   {bars > 0 && (
-                    <div style={{position: 'absolute', left: 520, top: 380, width: 1000, opacity: r(b, 0.4)}}>
+                    <div style={{position: 'absolute', left: 500, top: 200, width: 1000, opacity: r(b, 0.4)}}>
                       {[['彼女', 0.95, HOT], ['あなた', 0.42, C.goldHi]].map(([nm, k, col], i) => (
                         <div key={i} style={{display: 'flex', alignItems: 'center', gap: 26, marginBottom: 46}}>
                           <div style={{width: 150, fontFamily: SERIFB, fontSize: 48, color: col as string, textAlign: 'right'}}>{nm}</div>
@@ -927,13 +928,13 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                     const p = r(a + i * 0.7, 0.4);
                     const col = i === 0 ? HOT : i === 1 ? C.goldHi : '#ffb070';
                     return (
-                      <div key={i} style={{position: 'absolute', left: 300 + i * 460, top: 360, width: 400, height: 260, borderRadius: 26, opacity: p, transform: `translateY(${(1 - out3(p)) * 40 + Math.sin(t * 1.4 + i) * 5}px)`,
+                      <div key={i} style={{position: 'absolute', left: 300 + i * 460, top: 380, width: 400, height: 240, borderRadius: 26, opacity: p, transform: `translateY(${(1 - out3(p)) * 40 + Math.sin(t * 1.4 + i) * 5}px)`,
                         border: `3px solid ${col}`, background: 'rgba(10,12,24,0.8)', boxShadow: `0 0 30px ${col}44`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
                         <div style={{fontFamily: SERIFB, fontSize: 58, color: '#fff', letterSpacing: 3, whiteSpace: 'nowrap'}}>{s}</div>
                       </div>
                     );
                   })}
-                  {items.map((_, i) => <Stamp key={i} x={500 + i * 460} y={640} p={r(subAt('636', 1) + 0.1 + i * 0.25, 0.3)} text="一言で" color={C.key} size={50} rot={-8} />)}
+                  {items.map((_, i) => <Stamp key={i} x={500 + i * 460} y={660} p={r(subAt('636', 1) + 0.1 + i * 0.25, 0.3)} text="一言で" color={C.key} size={50} rot={-8} />)}
                   <Label o={st} x={960} y={160} text={<>すべて<span style={{color: C.key}}>一言</span>で終わらせる</>} size={60} />
                 </>
               );
@@ -954,11 +955,10 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                       const q = ((t - JITSU) * 0.35 + i / 8) % 1;
                       return <Heart key={i} x={1170 + Math.sin(i * 2.3 + t) * 90} y={520 - q * 380} s={0.5 + 0.2 * (i % 3)} color={i % 2 ? HOT : C.goldHi} o={jit * Math.sin(Math.PI * q)} />;
                     })}
-                    <Stairs t={t} x={250} y={330} s={0.3} compact lit={[1, 1, 1]} o={r(a, 0.5) * (1 - jit)} />
                   </Svg>
                   <Label o={r(a) * (1 - jit)} x={960} y={130} text="3段返しを続けると…" size={56} />
                   <Say x={1180} y={150} p={jit} lines={['「実はね…」']} size={78} gold tail="r" />
-                  <Stamp x={700} y={260} p={ans} text="答え合わせ" color={C.goldHi} size={64} rot={-8} />
+                  <Stamp x={470} y={470} p={ans} text="答え合わせ" color={C.goldHi} size={64} rot={-8} />
                 </>
               );
             })()}

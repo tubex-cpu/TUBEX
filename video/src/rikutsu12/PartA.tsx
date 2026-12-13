@@ -88,9 +88,10 @@ const BarCounter: React.FC<{cold?: number}> = ({cold = 0}) => (
         <stop offset="1" stopColor={mix12('#3a2212', '#1a2230', cold)} />
       </linearGradient>
     </defs>
-    <rect x={-400} y={720} width={2720} height={44} fill="url(#bar12top)" />
-    <rect x={-400} y={720} width={2720} height={4} fill={mix12('#ffd29a', ICE, cold)} opacity={0.5} />
-    <rect x={-400} y={764} width={2720} height={500} fill={mix12('#140c10', '#0a0e18', cold)} />
+    <rect x={-400} y={800} width={2720} height={44} fill="url(#bar12top)" />
+    <rect x={-400} y={800} width={2720} height={4} fill={mix12('#ffd29a', ICE, cold)} opacity={0.5} />
+    <rect x={-400} y={844} width={2720} height={500} fill={mix12('#140c10', '#0a0e18', cold)} />
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => <rect key={i} x={-100 + i * 320} y={860} width={6} height={300} fill="#000" opacity={0.25} />)}
   </g>
 );
 
@@ -121,6 +122,19 @@ const Cafe: React.FC<{t: number; day?: number; cold?: number; seed?: number}> = 
     </g>
   );
 };
+/** 人影の胸から下を隠す前景の帯（上端をぼかす） */
+const Front: React.FC<{y: number; col?: string}> = ({y, col = '#140c10'}) => (
+  <g>
+    <defs>
+      <linearGradient id={`fr12${col.slice(1)}`} x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor={col} stopOpacity={0} />
+        <stop offset="0.12" stopColor={col} stopOpacity={1} />
+        <stop offset="1" stopColor={col} stopOpacity={1} />
+      </linearGradient>
+    </defs>
+    <rect x={-400} y={y - 30} width={2720} height={800} fill={`url(#fr12${col.slice(1)})`} />
+  </g>
+);
 /** 丸テーブル（人影の前に描く） */
 const Table: React.FC<{x: number; y: number; w?: number; cold?: number}> = ({x, y, w = 520, cold = 0}) => (
   <g>
@@ -247,6 +261,7 @@ const ManCard: React.FC<{x: number; y: number; cold: number; t: number}> = ({x, 
     <div style={{position: 'absolute', left: x - 120, top: y - 140, width: 240, height: 280, transform: `perspective(1200px) rotateY(${flip * 180}deg) translateY(${Math.sin(t * 1.5) * 6}px)`,
       borderRadius: 20, border: `5px solid ${col}`, background: flip > 0.5 ? 'rgba(40,44,58,0.9)' : `radial-gradient(circle at 50% 40%, ${col}55, rgba(20,10,20,0.9))`,
       boxShadow: `0 0 ${50 * (1 - cold)}px ${HOT}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      {flip > 0.5 && <span style={{fontFamily: SERIF, fontSize: 84, color: '#a0a6b6', transform: 'scaleX(-1)', whiteSpace: 'nowrap'}}>いい人</span>}
       {flip <= 0.5 && <span style={{fontFamily: SERIF, fontSize: 160, color: mix12('#fff0f3', '#a0a6b6', cold), textShadow: `0 0 ${40 * (1 - cold)}px ${HOT}`}}>男</span>}
     </div>
   );
@@ -353,6 +368,8 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
     {a: kw('125', 'あなたが', false) - 0.2, b: E('125') + 0.35, kind: 'serif', parts: [['あなたが思うより', false], ['ずっと少ない', true]], size: 108, text: 'あなたが思うよりずっと少ない'},
   ];
   const dim = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
+  const mineAt0 = kw('o09', '4つの地雷', false);
+  const bgDim = Math.max(dim, 0.85 * fw(t, mineAt0 - 0.35, S('o10') + 1.1, 0.4));
 
   // ---- 揺れ・閃光 ----
   const LANDS = TEL.filter((x) => x.kind === 'slam').flatMap((x) => slamLands(x.a, x.rows!));
@@ -399,7 +416,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <AbsoluteFill style={{opacity: endFade}}>
-        <AbsoluteFill style={{opacity: 1 - 0.72 * dim, filter: dim > 0.01 ? `blur(${dim * 7}px)` : undefined, transform: `translate(${shx}px,${shy}px)`}}>
+        <AbsoluteFill style={{opacity: 1 - 0.72 * bgDim, filter: bgDim > 0.01 ? `blur(${bgDim * 7}px)` : undefined, transform: `translate(${shx}px,${shy}px)`}}>
           <LabBackground t={t + 1200} warm={0.35} />
 
           {/* ===== o01：女性と2人きり。途中で言葉が出てこない（夜のバーのカウンター） ===== */}
@@ -411,20 +428,20 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <BarBack t={t} cold={0.25 * stuck} />
-                    <Bust t={t} x={760} y={600} s={1.6} color={WOMAN} female ph={1.2} bow={0.15 * stuck} />
-                    <Bust t={t} x={1180} y={600} s={1.7} color={mix12(MAN, '#9aa3b8', stuck)} ph={0.2} bow={0.5 * stuck} />
+                    <Bust t={t} x={760} y={680} s={1.6} color={WOMAN} female ph={1.2} bow={0.15 * stuck} />
+                    <Bust t={t} x={1180} y={680} s={1.7} color={mix12(MAN, '#9aa3b8', stuck)} ph={0.2} bow={0.5 * stuck} />
                     <BarCounter cold={0.25 * stuck} />
-                    <Glass x={700} y={720} s={1.1} />
-                    <Glass x={1250} y={720} s={1.1} tilt={4} />
-                    <Candle x={960} y={712} t={t} s={1.0} />
-                    {stuck > 0 && <Sweat x={1240} y={430} t={t} o={stuck} />}
+                    <Glass x={700} y={800} s={1.1} />
+                    <Glass x={1250} y={800} s={1.1} tilt={4} />
+                    <Candle x={960} y={792} t={t} s={1.0} />
+                    {stuck > 0 && <Sweat x={1240} y={510} t={t} o={stuck} />}
                     {/* 出てこない言葉のかけらが消えていく */}
                     {stuck > 0 && ['あ', 'の', '…', 'え', 'っ'].map((ch, i) => {
                       const q = ((t - kw('o01', '言葉', false) + i * 0.45) % 2.2) / 2.2;
-                      return <text key={i} x={1180 + (i - 2) * 60 + Math.sin(t + i) * 20} y={300 - q * 160} textAnchor="middle" fontFamily={SERIFB} fontSize={54} fill={C.ink} opacity={stuck * (1 - q) * 0.7 * (q > 0 ? 1 : 0)} style={{filter: `blur(${q * 6}px)`}}>{ch}</text>;
+                      return <text key={i} x={1180 + (i - 2) * 60 + Math.sin(t + i) * 20} y={380 - q * 160} textAnchor="middle" fontFamily={SERIFB} fontSize={54} fill={C.ink} opacity={stuck * (1 - q) * 0.7 * (q > 0 ? 1 : 0)} style={{filter: `blur(${q * 6}px)`}}>{ch}</text>;
                     })}
                   </svg>
-                  <Say x={1200} y={150} p={stuck} lines={['……']} size={64} tail="b" think />
+                  <Say x={1200} y={210} p={stuck} lines={['……']} size={64} tail="b" think />
                   <Tag x={960} y={70} o={two} text="2人きり" color={C.gold} size={50} w={360} />
                 </>
               );
@@ -444,6 +461,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <Clock x={520} y={300} r={130} t={t * (1 + beat)} o={hunt} />
                     <Bust t={t * (1 + beat)} x={1180} y={560} s={2.6} color={MAN} ph={0.4} bow={0.25 * sil} />
+                    <Front y={780} col="#0a0710" />
                     <Sweat x={1270} y={360} t={t} o={sil} />
                     <Sweat x={1100} y={380} t={t} o={beat} ph={0.5} />
                     {/* 頭のまわりを回る話題の候補 */}
@@ -480,6 +498,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     <Cafe t={t} day={0.2} cold={0.3 * away} seed={31} />
                     <Bust t={t} x={600} y={600} s={1.7} color={mix12(WOMAN, '#a8a2b0', away)} female ph={2} bow={0.6 * away} />
                     <Bust t={t} x={1340} y={600} s={1.75} color={MAN} ph={0.3} bow={-0.25 * old} />
+                    <Front y={760} col="#1a1012" />
                     <Table x={960} y={740} w={760} cold={0.3 * away} />
                     <Cup x={820} y={730} t={t} steam={1 - away} />
                     <Cup x={1110} y={730} t={t} />
@@ -528,20 +547,20 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                   <Bleed bg={`radial-gradient(ellipse 60% 60% at 50% 50%, rgba(127,216,255,${0.18 * after}) 0%, transparent 70%)`} />
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <BarBack t={t} cold={0.3 + 0.6 * after} />
-                    <Bust t={t} x={620} y={600} s={1.7} color={mix12(WOMAN, '#9aa3b8', after)} female ph={1} bow={0.5 * after} />
-                    <Bust t={t} x={1320} y={600} s={1.75} color={MAN} ph={0.5} />
+                    <Bust t={t} x={620} y={680} s={1.7} color={mix12(WOMAN, '#9aa3b8', after)} female ph={1} bow={0.5 * after} />
+                    <Bust t={t} x={1320} y={680} s={1.75} color={MAN} ph={0.5} />
                     <BarCounter cold={0.3 + 0.6 * after} />
                     {/* 雨雲（愚痴） */}
                     <g opacity={g * (1 - crush)} transform={`translate(0,${crush * 60})`}>
-                      <Cloud x={640} y={210} s={0.9} col="#4a5068" />
+                      <Cloud x={640} y={250} s={0.9} col="#4a5068" />
                       {[0, 1, 2, 3, 4].map((i) => {
                         const q = ((t * 1.6 + i * 0.2) % 1);
-                        return <line key={i} x1={560 + i * 40} y1={260 + q * 100} x2={552 + i * 40} y2={284 + q * 100} stroke="#9fc8e8" strokeWidth={4} opacity={1 - q} />;
+                        return <line key={i} x1={560 + i * 40} y1={300 + q * 100} x2={552 + i * 40} y2={324 + q * 100} stroke="#9fc8e8" strokeWidth={4} opacity={1 - q} />;
                       })}
                     </g>
                     {/* 石の板 */}
                     {fall > 0 && (
-                      <g transform={`translate(960,${-300 + 760 * (fall * fall)}) rotate(${(1 - fall) * -8})`}>
+                      <g transform={`translate(960,${-300 + 820 * (fall * fall)}) rotate(${(1 - fall) * -8})`}>
                         <rect x={-240} y={-130} width={480} height={260} rx={12} fill="#3e404c" stroke="#8a8ea0" strokeWidth={5} />
                         <rect x={-220} y={-110} width={440} height={220} rx={8} fill="none" stroke="rgba(200,204,220,0.3)" strokeWidth={2} />
                         <text y={46} textAnchor="middle" fontFamily={SERIF} fontSize={140} fill="#d6d8e2" style={{filter: 'drop-shadow(0 4px 0 rgba(0,0,0,0.6))'}}>正論</text>
@@ -549,10 +568,10 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     )}
                     {after > 0 && Array.from({length: 10}, (_, i) => {
                       const a = (i / 10) * Math.PI + Math.PI;
-                      return <circle key={i} cx={960 + Math.cos(a) * (260 + 160 * after)} cy={590 + Math.sin(a) * -60 * after + 40} r={10 * (1 - after) + 2} fill="#8a8ea0" opacity={1 - after} />;
+                      return <circle key={i} cx={960 + Math.cos(a) * (260 + 160 * after)} cy={650 + Math.sin(a) * -60 * after + 40} r={10 * (1 - after) + 2} fill="#8a8ea0" opacity={1 - after} />;
                     })}
                   </svg>
-                  <div style={{position: 'absolute', left: 300, top: 300, width: 640, textAlign: 'center', opacity: g * (1 - crush), transform: `scale(${1 - 0.6 * crush},${1 - 0.9 * crush})`, transformOrigin: '50% 100%'}}>
+                  <div style={{position: 'absolute', left: 300, top: 360, width: 640, textAlign: 'center', opacity: g * (1 - crush), transform: `scale(${1 - 0.6 * crush},${1 - 0.9 * crush})`, transformOrigin: '50% 100%'}}>
                     <span style={{display: 'inline-block', fontFamily: SERIFB, fontSize: 44, color: C.ink, padding: '18px 34px', borderRadius: 26, background: 'rgba(44,52,88,0.95)', whiteSpace: 'nowrap'}}>聞いてよ、今日さ……</span>
                   </div>
                   <Tag x={620} y={90} o={g} text="彼女の愚痴" color="#9fc8e8" size={44} w={340} />
@@ -690,10 +709,10 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                   <Notebook x={260} y={190} p={p} title="話題リスト" items={[['仕事の話', 1], ['趣味の話', 1], ['最近のニュース', 1]]} erase={er} t={t} />
                   {er > 0.5 && <Stamp x={590} y={520} p={ramp(t, kw('o09', '1つも', false) + 0.4, kw('o09', '1つも', false) + 0.75)} text="用意しない" color={C.goldHi} size={64} rot={-8} />}
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
-                    <ECG t={t} x0={1080} x1={1700} y={520} per={360 - 160 * (1 - calm)} amp={90 - 50 * calm} col={mix12(NG12, '#9fe0c0', calm)} shift={t * 260 * (1.8 - calm)} />
+                    <ECG t={t} x0={1080} x1={1700} y={380} per={360 - 160 * (1 - calm)} amp={90 - 50 * calm} col={mix12(NG12, '#9fe0c0', calm)} shift={t * 260 * (1.8 - calm)} />
                     <Fig t={t} x={1390} y={900} s={2.0} color={MAN} ph={0.4} />
                   </svg>
-                  <Tag x={1390} y={330} o={calm} text="沈黙で焦らない" color="#9fe0c0" size={46} w={440} />
+                  <Tag x={1390} y={190} o={calm} text="沈黙で焦らない" color="#9fe0c0" size={46} w={440} />
                 </>
               );
             })()}
@@ -702,7 +721,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
           {/* ===== o10：いい人止まりを抜け出して、女性の感情を動かす（灰色の枠を破って出る・鍵のかかった返し方） ===== */}
           <Shot t={t} w={[S('o10') - 0.4, tA + 0.3]} enter="fade" exit="fade" cam={[1.04, 1.0]}>
             {(() => {
-              const fr = P('o10', 0.0, 0.6), brk = ramp(t, S('o10') + 0.9, S('o10') + 1.3), out = K('o10', '抜け出して', 0.3, 1.0), moved = K('o10', '感情を動かす', 0.3, 0.8), lock = K('o10', '具体的な', 0.3, 0.5);
+              const fr = P('o10', -0.3, 0.5), brk = ramp(t, kw('o10', '抜け出して', false) - 0.1, kw('o10', '抜け出して', false) + 0.3), out = ramp(t, kw('o10', '抜け出して', false) + 0.1, kw('o10', '抜け出して', false) + 1.3), moved = K('o10', '感情を動かす', 0.3, 0.8), lock = K('o10', '具体的な', 0.3, 0.5);
               return (
                 <>
                   <Bleed bg={`radial-gradient(ellipse 45% 55% at 46% 55%, rgba(255,122,154,${0.06 + 0.2 * moved}) 0%, transparent 70%)`} />
@@ -710,9 +729,9 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     {/* いい人止まりの枠 */}
                     {[[-1, 0], [1, 0], [0, -1], [0, 1]].map(([dx, dy], i) => (
                       <rect key={i} x={dx === 0 ? 470 : dx < 0 ? 470 : 790} y={dy === 0 ? 300 : dy < 0 ? 300 : 900} width={dx === 0 ? 330 : 10} height={dy === 0 ? 610 : 10}
-                        fill={GRAYM} opacity={fr * (1 - brk * 0.85)} transform={`translate(${dx * brk * 160},${dy * brk * 120 + (dy === 0 ? brk * brk * 200 : 0)}) rotate(${brk * (i % 2 ? 20 : -16)},635,600)`} />
+                        fill="#a0a6b6" opacity={fr * (1 - brk * 0.85)} transform={`translate(${dx * brk * 160},${dy * brk * 120 + (dy === 0 ? brk * brk * 200 : 0)}) rotate(${brk * (i % 2 ? 20 : -16)},635,600)`} />
                     ))}
-                    <text x={635} y={280} textAnchor="middle" fontFamily={SERIFB} fontSize={44} fill={GRAYM} opacity={fr * (1 - brk)}>いい人止まり</text>
+                    <text x={635} y={276} textAnchor="middle" fontFamily={SERIFB} fontSize={50} fill="#c0c6d6" opacity={fr * (1 - brk)}>いい人止まり</text>
                     <Fig t={t} x={635 + 240 * out} y={900} s={2.4} color={mix12('#8a90a2', MAN, out)} walk={out > 0.02 && out < 0.98 ? 1 : 0} ph={0.3} />
                     <Fig t={t} x={1180} y={905} s={2.25} color={WOMAN} female dir={-1} ph={1.5} lean={-0.15 * moved} />
                     {moved > 0 && Array.from({length: 6}, (_, i) => {
@@ -811,6 +830,13 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                   <Notebook x={1060} y={150} p={nb} title="盛り上がる話題リスト" items={[['仕事の話', it[0]], ['趣味の話', it[1]], ['最近のニュース', it[2]]]} t={t} />
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <Bust t={t} x={600} y={780} s={1.6} color={MAN} ph={0.4} o={head} />
+                    <g opacity={head}>
+                      <rect x={200} y={880} width={820} height={30} fill="#3a2a1c" />
+                      <rect x={220} y={910} width={780} height={200} fill="#1a1210" />
+                      <Glow cx={380} cy={860} rx={(160) * 1.35} ry={(90) * 1.35} col="#ffd29a" o={0.35} />
+                      <path d="M330,880 L350,800 L420,780" fill="none" stroke="#5a4a3a" strokeWidth={8} />
+                      <path d="M400,770 L460,760 L450,800 Z" fill="#5a4a3a" />
+                    </g>
                     {head > 0 && [0, 1, 2].map((i) => {
                       const qq = ((t * 0.8 + i / 3) % 1);
                       return <rect key={i} x={960 - qq * 330} y={420 + i * 70 - qq * 160} width={90} height={26} rx={5} fill="#e9dcc0" opacity={head * (1 - qq) * 0.8} />;
@@ -912,6 +938,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     </g>
                     {fade > 0 && <ellipse cx={600} cy={560} rx={170} ry={230} fill="none" stroke={C.goldHi} strokeWidth={4} strokeDasharray="14 12" opacity={fade} />}
                     <Bust t={t} x={1340} y={620} s={1.75} color={MAN} ph={0.3} bow={-0.4 * th} />
+                    <Front y={780} col="#1a1012" />
                     <Table x={960} y={760} w={760} />
                     <Cup x={840} y={750} t={t} />
                     <Cup x={1090} y={750} t={t} />
@@ -1213,6 +1240,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     <Cafe t={t} day={0.85} cold={0.4 * br} seed={110} />
                     <Bust t={t} x={560} y={720} s={1.4} color={WOMAN} female ph={1} bow={0.4 * br} />
                     <Bust t={t} x={1500} y={720} s={1.45} color={MAN} ph={0.2} />
+                    <Front y={840} col="#1a1012" />
                     <Table x={1030} y={830} w={900} cold={0.4 * br} />
                     <Cup x={880} y={820} t={t} />
                     <Cup x={1190} y={820} t={t} />
@@ -1330,6 +1358,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                     <Bust t={t} x={640} y={640} s={2.6} color={MAN} ph={0.3} bow={0.3 * w * (1 - file)} />
+                    <Front y={860} col="#07090f" />
                     <Cloud x={1180} y={380} s={1.3 * w * (1 - 0.6 * file)} col="#2e3448" o={0.9 * (1 - file)} />
                     {/* 実験のファイル */}
                     <g transform={`translate(1300,${560 - 40 * out3(file)})`} opacity={file}>

@@ -179,6 +179,18 @@ const IconPot: React.FC<{x: number; y: number; s?: number; t: number; col?: stri
     {[0, 1].map((i) => <path key={i} d={`M${-10 + i * 20},-18 q${6 * Math.sin(t * 4 + i)},-12 0,-24 q${-6 * Math.sin(t * 4 + i)},-12 0,-24`} fill="none" stroke={col} strokeWidth={3} opacity={0.5} />)}
   </g>
 );
+/** 手（指先が下を向いて差し伸べる）。dashed：影の中の目立たない手 */
+const Hand: React.FC<{x: number; y: number; s?: number; rot?: number; dashed?: boolean; o?: number}> = ({x, y, s = 1, rot = 0, dashed, o = 1}) => {
+  const st = dashed ? {fill: 'none', stroke: '#e9dcc0', strokeWidth: 4, strokeDasharray: '8 7'} : {fill: '#e9dcc0'};
+  return (
+    <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+      <rect x={-36} y={-190} width={72} height={140} rx={8} {...(dashed ? st : {fill: '#5a6380'})} />
+      <path d="M-40,-56 Q-46,10 -36,34 L36,34 Q46,10 40,-56 Z" {...st} />
+      {[0, 1, 2, 3].map((k) => <rect key={k} x={-38 + k * 19.5} y={24} width={16} height={[44, 56, 54, 42][k]} rx={8} {...st} />)}
+      <rect x={-12} y={-8} width={16} height={56} rx={8} transform="rotate(48,-40,-10)" {...st} />
+    </g>
+  );
+};
 /** 書類の束（膨大な研究分析） */
 const Paper: React.FC<{x: number; y: number; rot?: number; s?: number; o?: number}> = ({x, y, rot = 0, s = 1, o = 1}) => (
   <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`} opacity={o}>
@@ -289,7 +301,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
     {a: S('410') - 0.05, b: S('410') + 2.85, kind: 'slamA', size: 104, rows: [[['女性は', false], ['正論パンチ', true], ['を', false]], [['求めていません', false]]], text: '女性は正論パンチを求めていません'},
     {a: S('413') - 0.05, b: E('413') + 0.4, kind: 'stamp', size: 92, rows: [[['女性からすれば', false]], [['これは', false], ['裏切り', true], ['と同じです', false]]], text: '女性からすれば、これは裏切りと同じです'},
     {a: S('417') - 0.05, b: E('417') + 0.35, kind: 'line', size: 88, rows: [[['説教とは', false]], [['話の途中で', false], ['「君が悪い」', true], ['とジャッジすること', false]]], text: '説教とは、話の途中で「君が悪い」とジャッジすること'},
-    {a: S('510') - 0.05, b: E('510') + 0.35, kind: 'slamA', size: 92, rows: [[['女が本気で惚れる男は', false]], [['頼まれてもいない', true], ['アドバイスをしてきません', false]]], text: '女が本気で惚れる男は、頼まれてもいないアドバイスをしてきません'},
+    {a: S('510') - 0.05, b: E('510') + 0.35, kind: 'slamA', size: 82, rows: [[['女が本気で惚れる男は', false]], [['頼まれてもいない', true], ['アドバイスをしてきません', false]]], text: '女が本気で惚れる男は、頼まれてもいないアドバイスをしてきません'},
     {a: S('513') - 0.05, b: E('513') + 0.35, kind: 'line', size: 82, rows: [[['手助けが効いたのは', false]], [['相手に気づかれない', false], ['「さりげない形」', true], ['だけ', false]]], text: '手助けが効いたのは、相手に気づかれない「さりげない形」だけでした'},
     {a: S('521') - 0.05, b: E('521') + 0.4, kind: 'slamA', size: 110, rows: [[['審査員', true], ['に', false]], [['本気で惚れる女性は', false], ['いません', false]]], text: '審査員に、本気で惚れる女性はいません'},
   ];
@@ -662,7 +674,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                       <NGFolder x={1060} y={650} s={1.5} fill={lid} lid={lid} />
                     </g>
                     {lid < 0.6 && (
-                      <g transform={`translate(${cx},${cy}) rotate(${fl * 200 - 20}) scale(${1 - 0.4 * fl})`}>
+                      <g transform={`translate(${cx},${cy}) rotate(${fl * 380 - 20}) scale(${1 - 0.4 * fl})`}>
                         <rect x={-110} y={-140} width={220} height={280} rx={16} fill="#1d243d" stroke={C.gold} strokeWidth={4} />
                         <Bust t={t} x={0} y={10} s={0.85} color={MAN} />
                         <text x={0} y={120} textAnchor="middle" fontFamily={SANS} fontSize={30} fill={C.ink}>あなた</text>
@@ -711,8 +723,8 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
               const flip = K('422', '男として', 0.3, 0.6);
               return sides(mx, mv > 0 && mv < 1 ? 1 : 0, mv, (
                 <>
-                  <Tag x={mx} y={300} o={P('422', 0.1)} strike={K('422', '「面倒なおじさん」', 0, 0.6)} text="面倒なおじさん" color={ICE} size={40} w={420} />
-                  <Tag x={mx} y={380} o={flip} text="男として見られる側" color={HOT} size={44} w={500} />
+                  <Tag x={mx - 90} y={290} o={P('422', 0.1)} strike={K('422', '「面倒なおじさん」', 0, 0.6)} text="面倒なおじさん" color={ICE} size={40} w={420} />
+                  <Tag x={mx - 90} y={370} o={flip} text="男として見られる側" color={HOT} size={44} w={500} />
                 </>
               ));
             })()}
@@ -747,8 +759,8 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={mx} y={800} s={1.6} color={MAN} walk={stop ? 0 : 1} ph={0.2} lean={stop ? -0.2 : 0.05} />
                   </svg>
                   {names.map((n, i) => <Tag key={i} x={xs[i]} y={860} o={i < 3 ? P('501', 0.1 * i) : lit4} text={n} color={i < 3 ? C.gold : NG12} size={i < 3 ? 30 : 38} w={300} />)}
-                  <Tag x={1480} y={480} o={lit4} text="地雷④　アドバイス" color={NG12} size={50} w={560} />
-                  <Tag x={820} y={300} o={pass3} text="説教はダメだと分かった男が、次にやりがち" color={C.gold} size={36} w={800} />
+                  <Tag x={1480} y={350} o={lit4} text="地雷④　アドバイス" color={NG12} size={50} w={560} />
+                  <Tag x={820} y={190} o={pass3} text="説教はダメだと分かった男が、次にやりがち" color={C.gold} size={36} w={800} />
                 </>
               );
             })()}
@@ -780,7 +792,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     {/* 頭のまわりを回る用事（仕事・家事） */}
                     {icons.map((i) => {
                       const a = spin + (i / 4) * Math.PI * 2;
-                      const x = 1300 + Math.cos(a) * 210, y = 560 + Math.sin(a) * 90;
+                      const x = 1300 + Math.cos(a) * 240, y = 440 + Math.sin(a) * 60;
                       const o = P('503', 0.6 + i * 0.25);
                       return (
                         <g key={i} opacity={o}>
@@ -831,7 +843,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                           {i === 1 && <IconClock x={95} y={95} s={1.25} t={t} sweep={out3(sw)} col={ICE} />}
                           {i === 2 && <IconWasher x={95} y={95} s={1.1} t={t} col={ICE} />}
                         </svg>
-                        <div style={{fontFamily: SERIFB, fontSize: 38, color: C.ink, whiteSpace: 'nowrap', letterSpacing: 1}}>
+                        <div style={{fontFamily: SERIFB, fontSize: 36, color: C.ink, whiteSpace: 'nowrap', letterSpacing: 1}}>
                           {i === 1 ? (
                             <>「朝<span style={{fontFamily: SERIF, fontSize: 64, color: C.goldHi, textShadow: `0 0 20px ${C.gold}`, margin: '0 4px'}}>{n30}</span>分早く起きるだけで変わるよ」</>
                           ) : c.text}
@@ -921,24 +933,19 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                       {/* 左：はっきり分かる手助け（大きな手とスポットライト） */}
                       <path d="M670,250 L520,840 L820,840 Z" fill="#fff" opacity={0.07} />
                       <Fig t={t} x={670} y={840} s={1.45} color={WOMAN} female ph={0.5} droop={0.4 * worse} />
-                      <g transform={`translate(${780 + Math.sin(t * 2) * 10},${470})`}>
-                        <path d="M-60,-20 Q-60,-50 -30,-50 L40,-50 Q70,-50 70,-20 L70,20 Q70,40 50,40 L-40,40 Q-60,40 -60,20 Z" fill="#e9dcc0" />
-                        {[0, 1, 2, 3].map((k) => <rect key={k} x={-52 + k * 30} y={-80} width={22} height={40} rx={10} fill="#e9dcc0" />)}
-                      </g>
+                      <Hand x={790 + Math.sin(t * 2) * 8} y={430 + Math.sin(t * 1.5) * 6} s={1.15} rot={28} />
                       <Wave x={420} y={330} w={500} amp={10 + 46 * worse} t={t} col={RED} jag />
                       {/* 右：さりげない形（手は影の中） */}
                       <g opacity={right}>
                         <Fig t={t} x={1430} y={840} s={1.45} color={WOMAN} female dir={-1} ph={1.5} />
-                        <g transform="translate(1290,640)" opacity={0.35}>
-                          <path d="M-50,-16 Q-50,-40 -24,-40 L34,-40 Q58,-40 58,-16 L58,16 Q58,32 42,32 L-34,32 Q-50,32 -50,16 Z" fill="none" stroke="#e9dcc0" strokeWidth={4} strokeDasharray="8 8" />
-                        </g>
+                        <Hand x={1250} y={740} s={0.7} rot={-150} dashed o={0.45} />
                         <Wave x={1180} y={330} w={500} amp={8} t={t} col={HOT} />
                       </g>
                     </svg>
                     <Tag x={670} y={190} o={phB} text="「助けていますよ」と分かる手助け" color={RED} size={32} w={660} />
-                    <Tag x={670} y={400} o={worse} text="動揺が、かえって強くなる" color={RED} size={36} w={560} />
+                    <Tag x={670} y={900} o={worse} text="動揺が、かえって強くなる" color={RED} size={36} w={560} />
                     <Tag x={1430} y={190} o={right} text="さりげない形" color={C.goldHi} size={36} w={400} />
-                    <Tag x={1430} y={400} o={right} text="動揺が和らぐ" color={HOT} size={36} w={400} />
+                    <Tag x={1430} y={900} o={right} text="動揺が和らぐ" color={HOT} size={36} w={400} />
                   </div>
                 </>
               );
@@ -952,8 +959,8 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
               const turned = kw('514', '「君は', false);
               const red = ramp(t, turned - 0.2, turned + 0.3);
               const ue = K('514', '上から目線', 0.2);
-              const path = 'M760,300 C1000,260 1120,360 1180,470 C1230,560 1300,560 1360,540';
-              const bx = 760 + (1360 - 760) * go, by = 300 + Math.sin(go * Math.PI) * 120 + (540 - 300) * go * go;
+              const path = 'M840,300 C1000,260 1120,360 1180,470 C1230,560 1300,560 1360,540';
+              const bx = 840 + (1360 - 840) * go, by = 300 + Math.sin(go * Math.PI) * 120 + (540 - 300) * go * go;
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -970,9 +977,9 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     </g>
                     {go > 0 && go < 1 && <circle cx={bx} cy={by} r={18} fill={mix12(C.goldHi, RED, red)} style={{filter: `drop-shadow(0 0 16px ${mix12(C.goldHi, RED, red)})`}} />}
                   </svg>
-                  <Bub x={760} y={170} p={P('514', 0.1)} lines={['「こうすればいいよ」']} size={44} col={C.goldHi} bg="rgba(60,40,20,0.92)" fg={C.goldHi} who="あなた（善意）" o={1 - 0.4 * red} />
-                  <Bub x={1300} y={170} p={red} lines={['「君は、そんなことも', '思いつかないんだね」']} size={42} col={RED} bg="rgba(60,14,22,0.94)" fg="#ffd9d9" who="彼女の耳に届く言葉" tail="r" />
-                  <Tag x={1250} y={620} o={ue} text="上から目線のダメ出し" color={RED} size={40} w={480} />
+                  <Bub x={900} y={110} p={P('514', 0.1)} lines={['「こうすればいいよ」']} size={44} col={C.goldHi} bg="rgba(60,40,20,0.92)" fg={C.goldHi} who="あなた（善意）" o={1 - 0.4 * red} />
+                  <Bub x={1430} y={190} p={red} lines={['「君は、そんなことも', '思いつかないんだね」']} size={42} col={RED} bg="rgba(60,14,22,0.94)" fg="#ffd9d9" who="彼女の耳に届く言葉" tail="r" />
+                  <Tag x={1040} y={660} o={ue} text="上から目線のダメ出し" color={RED} size={40} w={480} />
                 </>
               );
             })()}
@@ -1012,7 +1019,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={460} y={850} s={1.5} color={MAN} ph={0.3} reach={0.5} />
                   </svg>
                   <Tag x={1200} y={150} o={P('515', 0.2)} text="あなたに言われる前に" color={WOMAN} size={38} w={480} />
-                  <Tag x={1200} y={590} o={late} text="彼女自身がとっくに考えている" color={C.goldHi} size={40} w={640} />
+                  <Tag x={1120} y={890} o={late} text="彼女自身がとっくに考えている" color={C.goldHi} size={40} w={640} />
                 </>
               );
             })()}
