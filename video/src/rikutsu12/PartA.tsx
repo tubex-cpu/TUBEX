@@ -1461,16 +1461,16 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                   </svg>
                   <FactLabel o={h} text="ハーバード大学のスピードデート調査" y={60} />
                   {/* 2回目のデート：カレンダーのカード */}
-                  <div style={{position: 'absolute', left: 1370, top: 200, width: 400, height: 330, opacity: cl(ok * 1.5), transform: `perspective(1400px) rotateX(${(1 - out3(ok)) * 70}deg)`, transformOrigin: '50% 0%',
+                  <div style={{position: 'absolute', left: 1370, top: 200, width: 400, height: 370, opacity: cl(ok * 1.5), transform: `perspective(1400px) rotateX(${(1 - out3(ok)) * 70}deg)`, transformOrigin: '50% 0%',
                     background: '#f3ece0', borderRadius: 18, boxShadow: '0 0 50px rgba(255,122,154,0.45)', overflow: 'hidden'}}>
                     <div style={{height: 70, background: `linear-gradient(90deg, ${C.crimson}, ${HOT})`}} />
-                    <div style={{textAlign: 'center', marginTop: 20, fontFamily: SERIF, color: '#1a1426', whiteSpace: 'nowrap'}}>
+                    <div style={{textAlign: 'center', marginTop: 6, lineHeight: 1.1, fontFamily: SERIF, color: '#1a1426', whiteSpace: 'nowrap'}}>
                       <span style={{fontSize: 140}}>{Math.max(1, Math.round(2 * out3(cl((t - kw('124', '2回目', false)) / 0.6))))}</span>
                       <span style={{fontSize: 60}}>回目</span>
                     </div>
                     <div style={{textAlign: 'center', fontFamily: SERIFB, fontSize: 40, color: '#1a1426'}}>のデート</div>
                   </div>
-                  <Stamp x={1700} y={540} p={K('124', 'OK', 0.3, 0.35)} text="OK" color={HOT} size={80} rot={-10} />
+                  <Stamp x={1720} y={650} p={K('124', 'OK', 0.3, 0.35)} text="OK" color={HOT} size={80} rot={-10} />
                   <Tag x={540} y={850} o={qs} text="答えに質問を重ねた人" color={C.goldHi} size={40} w={480} fg={C.goldHi} />
                 </>
               );
