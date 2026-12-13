@@ -3,10 +3,10 @@
 // 冒頭は「痛みの場面」を強く見せる：会話に困る（バー）→ 沈黙で焦る（時計・心電図）→ 女性の相づちが短くなる（吹き出しが縮む）→ 良かれと思った一言で空気が凍る
 // →「また今度」の返信 → 二度と来ない（めくれ続けるカレンダー）。答え（4つの地雷の名前・連想ゲーム・3段返し）は冒頭と通説の否定では出さない。
 // o09 の「4つの地雷」で地雷トラッカーを画面の真ん中に大きく出す（名前は全部「？」）。
-// 012 の工夫：彼女の気持ちメーター（冒頭の痛み・面接・パンの例・結び）、連想の糸（パンの例：悪い例は糸が切れて散る／良い例は金の糸でつながる）。
+// 012 の工夫：女性の気持ちメーター（冒頭の痛み・面接・パンの例・結び）、連想の糸（パンの例：悪い例は糸が切れて散る／良い例は金の糸でつながる）。
 // このパートで初めて入れた工夫：心電図が沈黙で速くなる（o02）／相づちの吹き出しが縮んでいく（o03）／一言が届いた瞬間に店ごと凍る（o04）／
-// 彼女の胸の「男」の札が冷えて裏返る（o07）／噛み合わない歯車（007）／話題の島を跳び移る男（103〜105）／
-// 彼女の言葉の1語から金の根が深く伸びる（109）／パン作りの話を金の枠で囲う（116）。
+// 女性の胸の「男」の札が冷えて裏返る（o07）／噛み合わない歯車（007）／話題の島を跳び移る男（103〜105）／
+// 女性の言葉の1語から金の根が深く伸びる（109）／パン作りの話を金の枠で囲う（116）。
 // 絵はすべて SVG/HTML の自作。人影は顔なし。研究の場面は概念図。数字は台本にある 2人・4つ・1つ・2回目 だけ。
 import React, {useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -590,7 +590,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== o05：次の誘いには「また今度」 ===== */}
+          {/* ===== o05：初めてのデートが終わり、次の誘いには「また今度」 ===== */}
           <Shot t={t} w={[S('o05') - 0.3, E('o05') + 0.3]} enter="blur" exit="zoom" cam={[1.0, 1.1, 0, 0, 0, -20]}>
             {(() => {
               const send = P('o05', 0.05, 0.4), typing = fw(t, S('o05') + 0.5, kw('o05', 'また今度', false) - 0.1, 0.15), rep = K('o05', 'また今度', 0.3, 0.35);
@@ -600,7 +600,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                   <Phone x={1000} y={60} w={560} h={860}>
                     <div style={{position: 'absolute', left: 0, right: 0, top: 50, height: 90, borderBottom: '1px solid rgba(243,236,224,0.2)', display: 'flex', alignItems: 'center', gap: 16, paddingLeft: 30}}>
                       <div style={{width: 52, height: 52, borderRadius: 26, background: WOMAN, opacity: 0.8}} />
-                      <div style={{fontFamily: SANS, fontSize: 30, color: C.ink}}>彼女</div>
+                      <div style={{fontFamily: SANS, fontSize: 30, color: C.ink}}>女性</div>
                     </div>
                     <Bubble x={530} y={250} p={send} text="次、いつなら空いてる？" me size={32} w={500} read={send} />
                     {typing > 0 && (
@@ -614,6 +614,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={520} y={900} s={2.4} color={mix12(MAN, '#8a90a2', rep)} droop={0.7 * rep} lean={0.2 * rep} ph={0.3} />
                     <Glow cx={600} cy={560} rx={(100) * 1.35} ry={(100) * 1.35} col="#cfe8ff" o={0.25} />
                   </svg>
+                  <Tag x={520} y={150} o={K('o05', '初めてのデート', 0.3, 0.5)} text="初めてのデートのあと" color={C.gold} size={44} w={500} />
                 </>
               );
             })()}
@@ -650,7 +651,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== o07：良かれと思って話すほど、彼女の中の「男」の札が冷えて裏返る ===== */}
+          {/* ===== o07：良かれと思って話すほど、女性の中の「男」の札が冷えて裏返る ===== */}
           <Shot t={t} w={win('o07', 'o07', 0.2, 0.3)} enter="fade" exit="blur" cam={[1.0, 1.06, 0, -20]}>
             {(() => {
               const g = P('o07', 0.2, 0.5), cold = ramp(t, kw('o07', '良かれ', false), kw('o07', '見られなく'));
@@ -677,7 +678,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                   </svg>
                   <ManCard x={700} y={720} cold={cold} t={t} />
                   <Tag x={1450} y={170} o={g} text="良かれと思って" color={C.gold} size={48} w={440} />
-                  <Tag x={700} y={60} o={ramp(t, kw('o07', '「男」', false) - 0.3, kw('o07', '「男」', false) + 0.1)} text="彼女の中の「男」" color={mix12(HOT, ICE, cold)} size={46} w={480} />
+                  <Tag x={700} y={60} o={ramp(t, kw('o07', '「男」', false) - 0.3, kw('o07', '「男」', false) + 0.1)} text="女性の中の「男」" color={mix12(HOT, ICE, cold)} size={46} w={480} />
                 </>
               );
             })()}
@@ -731,7 +732,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
           {/* ===== o10：いい人止まりを抜け出して、女性の感情を動かす（灰色の枠を破って出る・鍵のかかった返し方） ===== */}
           <Shot t={t} w={[S('o10') - 0.4, tA + 0.3]} enter="fade" exit="fade" cam={[1.04, 1.0]}>
             {(() => {
-              const fr = P('o10', -0.3, 0.5), brk = ramp(t, kw('o10', '抜け出して', false) - 0.1, kw('o10', '抜け出して', false) + 0.3), out = ramp(t, kw('o10', '抜け出して', false) + 0.1, kw('o10', '抜け出して', false) + 1.3), moved = K('o10', '感情を動かす', 0.3, 0.8), lock = K('o10', '具体的な', 0.3, 0.5);
+              const fr = P('o10', -0.3, 0.5), brk = ramp(t, kw('o10', '抜け出して', false) - 0.1, kw('o10', '抜け出して', false) + 0.3), out = ramp(t, kw('o10', '抜け出して', false) + 0.1, kw('o10', '抜け出して', false) + 1.3), moved = K('o10', '感情を動かし', 0.3, 0.8), lock = K('o10', '具体的な', 0.3, 0.5);
               return (
                 <>
                   <Bleed bg={`radial-gradient(ellipse 45% 55% at 46% 55%, rgba(255,122,154,${0.06 + 0.2 * moved}) 0%, transparent 70%)`} />
@@ -749,7 +750,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                       return <Heart key={i} x={1120 + (i % 3) * 50 + Math.sin(t * 2 + i) * 16} y={560 - q * 260} s={0.65} color={HOT} o={moved * (1 - q) * (q > 0 ? 1 : 0)} />;
                     })}
                   </svg>
-                  <LockCard x={1520} y={260} p={lock} t={t} label="具体的な返し方" />
+                  <LockCard x={1520} y={260} p={lock} t={t} label="具体的な会話の方法" />
                 </>
               );
             })()}
@@ -857,19 +858,20 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 004：他の動画でも「まずは話題を用意しろ」 ===== */}
+          {/* ===== 004：他のチャンネルの動画や恋愛コンサルタントの多くは「まずは話題を用意しろ」 ===== */}
           <Shot t={t} w={win('004', '004', 0.25, 0.3)} enter="blur" exit="whipL" cam={[1.08, 1.0]}>
             <>
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <VidCard key={i} x={420 + (i % 3) * 540} y={180 + Math.floor(i / 3) * 360} p={ramp(t, S('004') + i * 0.25, S('004') + i * 0.25 + 0.4)} text={i % 2 ? '話題を用意しろ' : 'まずは話題を用意しろ'} t={t} ph={i} />
               ))}
+              <Tag x={960} y={70} o={P('004', 0, 0.4)} text="他のチャンネル・恋愛コンサルタント" color={C.gold} size={44} w={760} />
             </>
           </Shot>
 
-          {/* ===== 005：減点されない最低限のネタは、知っておいて悪くない（盾がマイナスをはじく） ===== */}
+          {/* ===== 005：無言にならないための最低限のネタは、知っておいて悪くない（盾が沈黙の「……」をはじく） ===== */}
           <Shot t={t} w={win('005', '005', 0.3, 0.3)} enter="whipL" exit="fade" cam={[1.0, 1.05]}>
             {(() => {
-              const sh = K('005', '減点', 0.3, 0.6), ok = K('005', '悪くありません', 0.4, 0.5);
+              const sh = K('005', '無言', 0.3, 0.6), ok = K('005', '悪くありません', 0.4, 0.5);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
@@ -882,10 +884,10 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                       const side = i % 2 ? 1 : -1;
                       const x = 960 + side * (900 - q * 700), y = 300 + (i % 3) * 160;
                       const bounce = q > 0.75 ? (q - 0.75) * 4 : 0;
-                      return <text key={i} x={x + side * bounce * 300} y={y - bounce * 200} textAnchor="middle" fontFamily={SERIF} fontSize={90} fill={NG12} opacity={sh * (1 - bounce)}>−</text>;
+                      return <text key={i} x={x + side * bounce * 300} y={y - bounce * 200} textAnchor="middle" fontFamily={SERIF} fontSize={80} fill={ICE} opacity={sh * (1 - bounce)}>……</text>;
                     })}
                   </svg>
-                  <Tag x={960} y={90} o={sh} text="減点されない" color={C.gold} size={48} w={440} />
+                  <Tag x={960} y={90} o={sh} text="無言にならない" color={C.gold} size={48} w={440} />
                   <Tag x={960} y={800} o={ok} text="悪くはない" color="#9fe0c0" size={50} w={360} fg="#c8f5dc" />
                 </>
               );
@@ -922,7 +924,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}} opacity={p}>
                     <Gear x={720 + jit} y={500} r={190} n={12} h={36} rot={t * 30 * (1 - grind * 0.85)} col={C.gold} label="頭の中のリスト" />
-                    <Gear x={1180 - jit} y={520} r={150} n={7} h={50} rot={-t * 26 * (1 - grind * 0.85) + 10} col={HOT} label="彼女のツボ" />
+                    <Gear x={1180 - jit} y={520} r={150} n={7} h={50} rot={-t * 26 * (1 - grind * 0.85) + 10} col={HOT} label="女性のツボ" />
                     {grind > 0 && Array.from({length: 6}, (_, i) => {
                       const q = ((t * 3 + i / 6) % 1);
                       return <Spark key={i} x={950 + Math.cos(i * 1.3) * q * 120} y={480 + Math.sin(i * 1.3) * q * 120} s={0.8} o={grind * (1 - q)} col={C.goldHi} />;
@@ -1077,23 +1079,41 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 016：目の前の自分に興味を持ち、1つの話をどこまでも一緒に転がしてくれる男（並んで歩き、光の玉を転がす） ===== */}
+          {/* ===== 016：目の前の自分に興味を持ち、1つの話をどこまでも一緒に深掘りしてくれる男（2人の足もとから金の光が地層の奥へ掘り進む） ===== */}
           <Shot t={t} w={[S('016') - 0.3, S('c1') + 0.3]} enter="whipL" exit="fade" cam={[1.0, 1.06, 20, -20]}>
             {(() => {
-              const q = cl((t - S('016')) / 5);
-              const ballR = 30 + 50 * q;
+              const q = cl((t - S('016') - 0.4) / 4.2);
+              const tipY = 560 + 270 * out3(q);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
-                    <Park t={t} />
-                    <path d={`M200,${880 - ballR} L${700 + q * 500},${880 - ballR}`} stroke={C.goldHi} strokeWidth={6} strokeDasharray="4 18" opacity={0.6} />
-                    <Fig t={t} x={600 + q * 500} y={880} s={2.3} color={MAN} walk={1} ph={0} />
-                    <Fig t={t} x={980 + q * 500} y={882} s={2.2} color={WOMAN} female walk={1} ph={0.6} />
-                    <g transform={`translate(${790 + q * 500},${880 - ballR}) rotate(${t * 200})`}>
-                      <Glow cx={0} cy={0} rx={ballR * 2.2} ry={ballR * 2.2} col={C.goldHi} o={0.35} />
-                      <circle r={ballR} fill={C.goldHi} opacity={0.9} />
-                      <path d={`M${-ballR},0 L${ballR},0 M0,${-ballR} L0,${ballR}`} stroke="#b5741a" strokeWidth={4} opacity={0.5} />
-                    </g>
+                    <rect x={-400} y={-300} width={2720} height={860} fill="#0b1020" />
+                    {Array.from({length: 26}, (_, i) => <circle key={i} cx={(i * 211) % 1920} cy={40 + ((i * 97) % 420)} r={1.5 + (i % 3)} fill="#fff" opacity={0.2 + 0.2 * Math.sin(t * 1.5 + i)} />)}
+                    {/* 地層（掘った深さまで金色に色づく） */}
+                    {[0, 1, 2, 3].map((i) => {
+                      const y0 = 560 + i * 70, lit = cl((tipY - y0) / 70);
+                      return (
+                        <g key={i}>
+                          <rect x={-400} y={y0} width={2720} height={70} fill={mix12(['#1a1622', '#1e1824', '#221a26', '#281c28'][i], '#3a2a14', 0.5 * lit)} />
+                          <line x1={-400} y1={y0} x2={2320} y2={y0} stroke="rgba(243,236,224,0.12)" strokeWidth={2} />
+                        </g>
+                      );
+                    })}
+                    <rect x={-400} y={556} width={2720} height={6} fill="#3e6a46" />
+                    <Fig t={t} x={800} y={560} s={1.8} color={MAN} ph={0.2} lean={0.1} reach={0.3} />
+                    <Fig t={t} x={1120} y={562} s={1.7} color={WOMAN} female dir={-1} ph={0.9} lean={0.1} />
+                    {/* 金の光の柱が下へ伸びる */}
+                    <rect x={948} y={560} width={24} height={tipY - 560} rx={12} fill={C.goldHi} opacity={0.9} style={{filter: `drop-shadow(0 0 16px ${C.gold})`}} />
+                    {[0, 1, 2].map((i) => {
+                      const yy = 600 + i * 80;
+                      return yy < tipY - 10 ? <path key={i} d={`M960,${yy} q${(i % 2 ? 1 : -1) * 70},14 ${(i % 2 ? 1 : -1) * 130},56`} fill="none" stroke={C.goldHi} strokeWidth={5} strokeLinecap="round" opacity={0.7} /> : null;
+                    })}
+                    <Glow cx={960} cy={tipY} rx={90} ry={90} col={C.goldHi} o={0.55 * (q > 0 ? 1 : 0)} />
+                    {q > 0 && <circle cx={960} cy={tipY} r={18 + 4 * Math.sin(t * 6)} fill={C.goldHi} />}
+                    {q > 0 && [0, 1, 2, 3].map((i) => {
+                      const qq = ((t * 1.5 + i / 4) % 1);
+                      return <Spark key={i} x={960 + Math.cos(i * 1.7) * qq * 90} y={tipY + Math.sin(i * 1.7) * qq * 40 - qq * 30} s={0.6} o={1 - qq} col={C.goldHi} />;
+                    })}
                   </svg>
                   <Tag x={960} y={110} o={P('016', 0, 0.5)} text="目の前の自分に興味を持つ男" color={HOT} size={48} w={700} fg={HOT2} />
                 </>
@@ -1130,7 +1150,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 103〜105：仕事 → 趣味 → 出身地。島を跳び移るだけで、表面をなでて終わる ===== */}
+          {/* ===== 103〜105：仕事 → 趣味 → 出身地。島を跳び移るだけで、浅いまま終わる ===== */}
           <Shot t={t} w={win('103', '105', 0.3, 0.3)} enter="whipL" exit="blur" cam={[1.0, 1.04, 40, -40]}>
             {(() => {
               const isl: [number, number, string][] = [[420, 640, '仕事'], [960, 560, '趣味'], [1500, 640, '出身地']];
@@ -1138,7 +1158,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
               const seg = j1 < 1 ? 0 : 1, jp = seg === 0 ? j1 : j2;
               const [ax, ay] = isl[seg], [bx, by] = isl[seg + 1];
               const fx = ax + (bx - ax) * jp, fy = ay + (by - ay) * jp - Math.sin(jp * Math.PI) * 220;
-              const skim = K('105', '表面', 0.3, 0.6);
+              const skim = K('105', '浅いまま', 0.3, 0.6);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
@@ -1147,7 +1167,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={fx} y={fy - 12} s={1.5} color={MAN} ph={0.2} walk={jp > 0.02 && jp < 0.98 ? 0.6 : 0} />
                     {skim > 0 && [0, 1, 2].map((i) => <path key={i} d={`M${isl[i][0] - 120},${isl[i][1] - 30} q120,-24 240,0`} fill="none" stroke={C.goldHi} strokeWidth={3} strokeDasharray="8 8" opacity={skim * 0.8} />)}
                   </svg>
-                  <Tag x={960} y={90} o={skim} text="表面をなでただけ" color={C.goldHi} size={50} w={480} />
+                  <Tag x={960} y={90} o={skim} text="浅いまま終わる" color={C.goldHi} size={50} w={440} />
                 </>
               );
             })()}
@@ -1206,7 +1226,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 109：彼女の言葉の中から1つ拾い、そこから連想して、同じ話を深く掘る（金の根が地層へ伸びる） ===== */}
+          {/* ===== 109：女性の言葉の中から1つ拾い、そこから連想して、同じ話を深く掘る（金の根が地層へ伸びる） ===== */}
           <Shot t={t} w={win('109', '109', 0.3, 0.3)} enter="iris" exit="blur" cam={[1.0, 1.08, 0, 0, 0, -40]}>
             {(() => {
               const p = P('109', 0, 0.4), pick = K('109', '1つ拾って', 0.4, 0.6), dig = K('109', '深く掘って', 1.2, 1.4);
@@ -1224,9 +1244,9 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     ))}
                     {dig > 0.95 && <circle cx={1000} cy={1000} r={20 + 6 * Math.sin(t * 5)} fill={C.goldHi} style={{filter: `drop-shadow(0 0 20px ${C.goldHi})`}} />}
                   </svg>
-                  {/* 彼女の言葉（ぼかした語のつらなり。1つだけが金色に浮く） */}
+                  {/* 女性の言葉（ぼかした語のつらなり。1つだけが金色に浮く） */}
                   <div style={{position: 'absolute', left: 420, top: 150, padding: '26px 40px', borderRadius: 34, background: '#2c3458', opacity: p, display: 'flex', gap: 18, alignItems: 'center', boxShadow: '0 10px 30px rgba(0,0,0,0.45)'}}>
-                    <span style={{fontFamily: SANS, fontSize: 26, color: C.ink, opacity: 0.7, marginRight: 6}}>彼女</span>
+                    <span style={{fontFamily: SANS, fontSize: 26, color: C.ink, opacity: 0.7, marginRight: 6}}>女性</span>
                     {words.map((w, i) => (
                       <div key={i} style={{width: w, height: 34, borderRadius: 17, background: i === 3 ? C.goldHi : 'rgba(243,236,224,0.45)',
                         transform: i === 3 ? `translateY(${-pick * 70}px) scale(${1 + 0.25 * pick})` : undefined, boxShadow: i === 3 ? `0 0 ${30 * pick}px ${C.goldHi}` : undefined}} />
@@ -1325,11 +1345,11 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 118〜119：新しい話題を探す必要はない。彼女の答えが、そのまま次の質問の材料になる（回り続ける輪） ===== */}
+          {/* ===== 118〜119：新しい話題を探す必要はない。女性の答えが、そのまま次の質問の材料になる（回り続ける輪） ===== */}
           <Shot t={t} w={win('118', '119', 0.3, 0.3)} enter="whipL" exit="fade" cam={[1.0, 1.05]}>
             {(() => {
               const p = P('118', 0, 0.6), no = K('118', '必要は', 0.3, 0.5);
-              const nodes: [string, string][] = [['彼女の答え', '#2c3458'], ['拾った言葉', '#5a4420'], ['次の質問', '#e9dcc0']];
+              const nodes: [string, string][] = [['女性の答え', '#2c3458'], ['拾った言葉', '#5a4420'], ['次の質問', '#e9dcc0']];
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}} opacity={p}>
@@ -1415,7 +1435,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 123：人は、相手の関心を低く見積もりすぎている（予想と実際の2本の棒。値は出さない） ===== */}
+          {/* ===== 123：相手は、あなたが思っている以上に、深い話を聞いてほしいと思っている（予想と実際の2本の棒。値は出さない） ===== */}
           <Shot t={t} w={win('123', '123', 0.3, 0.3)} enter="whipL" exit="blur" cam={[1.0, 1.05]}>
             {(() => {
               const e = P('123', 0.2, 0.8), r = P('123', 0.9, 1.0);
@@ -1427,7 +1447,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
               );
               return (
                 <>
-                  <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', fontFamily: SERIFB, fontSize: 50, color: C.ink, opacity: e, whiteSpace: 'nowrap'}}>相手が自分の話にどれだけ関心を持つか</div>
+                  <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', fontFamily: SERIFB, fontSize: 50, color: C.ink, opacity: e, whiteSpace: 'nowrap'}}>相手が深い話を聞いてほしい気持ち</div>
                   {bar(760, 0.3 * e, '#8a90a2', 'あなたの予想', e)}
                   {bar(1160, 0.85 * r, HOT, '実際', r)}
                   <svg width={1920} height={1080} style={{position: 'absolute'}} opacity={r}>
@@ -1504,10 +1524,44 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 126：まずは1つの話を、連想ゲームで転がしてみて（夜の公園のベンチ。光の玉が2人の間を行き来する） ===== */}
-          <Shot t={t} w={[S('126') - 0.3, duration + 1]} enter="fade" exit="fade" cam={[1.06, 1.0, 0, 0, 0, -10]}>
+          {/* ===== 126：深入りするのは申し訳ない。その考えが、一番男として見られない原因（遠慮して浅い質問で引き下がる男 → 女性が冷める） ===== */}
+          <Shot t={t} w={win('126', '126', 0.3, 0.3)} enter="fade" exit="fade" cam={[1.0, 1.06, 0, -10]}>
             {(() => {
-              const p = P('126', 0.2, 0.6);
+              const sorry = P('126', -0.1, 0.5);
+              const back = K('126', '申し訳ない', 0, 0.5);
+              const cold = ramp(t, kw('126', '申し訳ない', false) + 0.2, kw('126', '一番', false));
+              return (
+                <>
+                  <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+                    <Cafe t={t} day={0.3} cold={0.45 * cold} seed={126} />
+                    <Bust t={t} x={600} y={620} s={1.7} color={mix12(WOMAN, '#9aa3b8', cold)} female ph={1.3} bow={0.45 * cold} />
+                    <g transform={`translate(${60 * back},0)`}>
+                      <Bust t={t} x={1340} y={620} s={1.75} color={mix12(MAN, '#9aa3b8', 0.4 * back)} ph={0.3} bow={0.5 * sorry} />
+                    </g>
+                    <Front y={780} col="#1a1012" />
+                    <Table x={960} y={760} w={760} cold={0.45 * cold} />
+                    <Cup x={820} y={750} t={t} steam={1 - cold} />
+                    <Cup x={1110} y={750} t={t} />
+                    {back > 0 && <Sweat x={1420} y={470} t={t} o={back} />}
+                  </svg>
+                  {/* 女性はもっと話したそう（吹き出しの続き「…」が言われないまま消える） */}
+                  <div style={{position: 'absolute', left: 300, top: 250, opacity: P('126', 0, 0.4) * (1 - cold)}}>
+                    <span style={{display: 'inline-block', fontFamily: SERIFB, fontSize: 46, color: '#1a1426', padding: '14px 32px', borderRadius: 26, background: '#ffd6e0', whiteSpace: 'nowrap'}}>実はそのとき……</span>
+                  </div>
+                  <Say x={1340} y={200} p={sorry * (1 - 0.6 * back)} lines={['深入りしたら', '申し訳ない…']} size={46} think />
+                  {/* 引き下がる浅い一言 */}
+                  <div style={{position: 'absolute', left: 1060, top: 400, opacity: back, transform: `translateX(${(1 - back) * 40}px)`}}>
+                    <span style={{display: 'inline-block', fontFamily: SERIFB, fontSize: 40, color: '#2a2016', padding: '12px 28px', borderRadius: 24, background: '#e9dcc0', whiteSpace: 'nowrap'}}>あ、そうなんだ</span>
+                  </div>
+                </>
+              );
+            })()}
+          </Shot>
+
+          {/* ===== 127：まずは1つの話を、連想ゲームで深く掘ってみて（夜の公園のベンチ。光の玉が2人の間を行き来する） ===== */}
+          <Shot t={t} w={[S('127') - 0.3, duration + 1]} enter="fade" exit="fade" cam={[1.06, 1.0, 0, 0, 0, -10]}>
+            {(() => {
+              const p = P('127', 0.2, 0.6);
               const bx = 960 + Math.sin(t * 1.4) * 150, by = 560 - Math.abs(Math.cos(t * 1.4)) * 60;
               return (
                 <>
@@ -1525,7 +1579,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                       })}
                     </g>
                   </svg>
-                  <Tag x={960} y={110} o={K('126', '1つの話', 0.3, 0.5)} text="まずは1つの話を" color={C.goldHi} size={50} w={480} fg={C.goldHi} />
+                  <Tag x={960} y={110} o={K('127', '1つの話', 0.3, 0.5)} text="まずは1つの話を" color={C.goldHi} size={50} w={480} fg={C.goldHi} />
                 </>
               );
             })()}
@@ -1544,7 +1598,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
         )}
         <MineHUD t={t} o={mineO} cur={0} shown={0} x={1555} y={500} s={2.2} />
 
-        {/* 彼女の気持ちメーター（左端） */}
+        {/* 女性の気持ちメーター（左端） */}
         <HeartMeter t={t} o={meterO} v={meterV} />
 
         {flash > 0.01 && <AbsoluteFill style={{background: '#fff', opacity: flash * 0.3, mixBlendMode: 'screen'}} />}

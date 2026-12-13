@@ -993,7 +993,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={680 + 740 * step} y={850} s={2.0} color={mix12('#8a92aa', '#ffe2b8', step)} walk={step > 0.02 && step < 0.98 ? 1 : 0} ph={1} />
                   </Svg>
                   <Label o={r(a - 0.2) * (1 - brk)} x={680} y={180} text={<span style={{color: '#aab2c8'}}>「ただのいい人」</span>} size={60} font={SERIFB} />
-                  <Label o={fold} x={1420} y={290} text={<span style={{color: HOT2}}>恋愛対象</span>} size={58} font={SERIFB} />
+                  <Label o={fold} x={1420} y={220} text={<span style={{color: HOT2}}>恋愛対象</span>} size={58} font={SERIFB} />
                 </>
               );
             })()}
@@ -1117,16 +1117,16 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                   <Svg>
                     <circle cx={1160} cy={560} r={120 + 120 * move} fill={HOT} opacity={0.14 * move} style={{filter: 'blur(30px)'}} />
                     {/* 隣の男に上から金の光（特別な男） */}
-                    <path d="M860,120 L720,850 L1000,850 Z" fill="#ffe2b0" opacity={0.16 * sp} />
-                    <ellipse cx={860} cy={860} rx={170} ry={28} fill="#ffe2b0" opacity={0.28 * sp} />
+                    <path d="M800,120 L660,850 L940,850 Z" fill="#ffe2b0" opacity={0.16 * sp} />
+                    <ellipse cx={800} cy={860} rx={170} ry={28} fill="#ffe2b0" opacity={0.28 * sp} />
                     <Fig t={t} x={1160} y={850} s={2.0} color={WOMAN} female dir={-1} ph={2} />
                     <Heart x={1166} y={600} s={0.6 + 0.3 * move + 0.05 * Math.sin(t * 6)} color={HOT} o={0.4 + 0.6 * move} />
-                    <path d={`M1130,600 Q1010,${540 + Math.sin(t * 3) * 10} 900,600`} fill="none" stroke={C.goldHi} strokeWidth={5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - sp} style={{filter: `drop-shadow(0 0 10px ${C.goldHi})`}} />
-                    <circle cx={860} cy={560} r={100 + 60 * sp} fill={C.goldHi} opacity={0.12 * sp} style={{filter: 'blur(26px)'}} />
-                    <Fig t={t} x={860} y={850} s={2.0} color={mix12(MAN, '#ffe2b8', sp)} ph={1} />
+                    <path d={`M1130,600 Q980,${530 + Math.sin(t * 3) * 10} 840,600`} fill="none" stroke={C.goldHi} strokeWidth={5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - sp} style={{filter: `drop-shadow(0 0 10px ${C.goldHi})`}} />
+                    <circle cx={800} cy={560} r={100 + 60 * sp} fill={C.goldHi} opacity={0.12 * sp} style={{filter: 'blur(26px)'}} />
+                    <Fig t={t} x={800} y={850} s={2.0} color={mix12(MAN, '#ffe2b8', sp)} ph={1} />
                   </Svg>
-                  <Label o={move} x={1160} y={170} text={<>女性の<span style={{color: HOT2}}>感情が動く</span></>} size={48} font={SERIFB} />
-                  <Chip o={sp} x={720} y={260} text={<>その隣が<span style={{color: C.goldHi}}>特別な男</span></>} col={C.goldHi} size={50} glow={0.4 + 0.2 * Math.sin(t * 3)} />
+                  <Label o={move} x={1220} y={170} text={<>女性の<span style={{color: HOT2}}>感情が動く</span></>} size={48} font={SERIFB} />
+                  <Chip o={sp} x={680} y={250} text={<>その隣が<span style={{color: C.goldHi}}>特別な男</span></>} col={C.goldHi} size={50} glow={0.4 + 0.2 * Math.sin(t * 3)} />
                 </>
               );
             })()}
