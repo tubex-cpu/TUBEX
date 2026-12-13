@@ -529,7 +529,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     const old = i < n - 1 ? 0.55 : 1;
                     const col = mix12('#ffd6e0', '#9aa3b8', i / 3);
                     return (
-                      <div key={i} style={{position: 'absolute', left: 250 + i * 40, top: 110 + i * 78, opacity: p * old, transform: `translateY(${(1 - p) * 20}px) scale(${0.8 + 0.2 * p})`, transformOrigin: 'left center'}}>
+                      <div key={i} style={{position: 'absolute', left: 250 + i * 40, top: [96, 222, 324, 404][i], opacity: p * old, transform: `translateY(${(1 - p) * 20}px) scale(${0.8 + 0.2 * p})`, transformOrigin: 'left center'}}>
                         <span style={{display: 'inline-block', fontFamily: SERIFB, fontSize: size, color: '#1a1426', padding: `${size * 0.22}px ${size * 0.5}px`, borderRadius: size * 0.5, background: col, whiteSpace: 'nowrap', boxShadow: '0 8px 22px rgba(0,0,0,0.4)'}}>{s}</span>
                       </div>
                     );
@@ -614,7 +614,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={520} y={900} s={2.4} color={mix12(MAN, '#8a90a2', rep)} droop={0.7 * rep} lean={0.2 * rep} ph={0.3} />
                     <Glow cx={600} cy={560} rx={(100) * 1.35} ry={(100) * 1.35} col="#cfe8ff" o={0.25} />
                   </svg>
-                  <Tag x={520} y={150} o={K('o05', '初めてのデート', 0.3, 0.5)} text="初めてのデートのあと" color={C.gold} size={44} w={500} />
+                  <Tag x={420} y={150} o={K('o05', '初めてのデート', 0.3, 0.5)} text="初めてのデートのあと" color={C.gold} size={40} w={440} />
                 </>
               );
             })()}
@@ -1550,7 +1550,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                   </div>
                   <Say x={1340} y={200} p={sorry * (1 - 0.6 * back)} lines={['深入りしたら', '申し訳ない…']} size={46} think />
                   {/* 引き下がる浅い一言 */}
-                  <div style={{position: 'absolute', left: 1060, top: 400, opacity: back, transform: `translateX(${(1 - back) * 40}px)`}}>
+                  <div style={{position: 'absolute', left: 880, top: 420, opacity: back, transform: `translateX(${(1 - back) * 40}px)`}}>
                     <span style={{display: 'inline-block', fontFamily: SERIFB, fontSize: 40, color: '#2a2016', padding: '12px 28px', borderRadius: 24, background: '#e9dcc0', whiteSpace: 'nowrap'}}>あ、そうなんだ</span>
                   </div>
                 </>
