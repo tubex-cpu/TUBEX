@@ -23,7 +23,7 @@ SPEAKER, SPEED, SR = 52, 1.34, 48000
 SCRIPT = (HERE.parent / '03_script_narration.txt').read_text(encoding='utf-8').split('\n')
 CACHE = Path('/tmp/claude-0/rikutsu012_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
-RANGES = {'A': (3, 56), 'B': (57, 107), 'C': (108, 152), 'D': (153, 207)}  # 台本 v4
+RANGES = {'A': (3, 57), 'B': (58, 108), 'C': (109, 153), 'D': (154, 208)}  # 台本 v5（2026-12-13 社長の修正とコメント15件）
 CARD = {'通説の否定': 'c0', '第1章': 'c1', '第2章': 'c2', '第3章': 'c3', '第4章': 'c4', '第5章': 'c5', '第6章': 'c6', '第7章': 'c7', '結び': 'c9'}
 a0, b0 = RANGES[PART]
 LINES, cur, n = [], 'o', 0
@@ -99,7 +99,7 @@ def vv(text):
 def subs(text, start, end, maxlen=22, pauses=None):
     """字幕：下に1行（22字目安）。かぎ括弧の中で切らない、3字以下の切れ端は前へ寄せる（rikutsu-006 と同じ）"""
     def split(p):
-        if len(p) <= maxlen:
+        if len(p) <= maxlen + 2:
             return [p]
         cands = []
         for i in range(4, len(p) - 3):
@@ -108,15 +108,49 @@ def subs(text, start, end, maxlen=22, pauses=None):
             inside = p[:i].count('「') > p[:i].count('」')
             if ok and not inside:
                 cands.append(i)
-        cut = min(cands, key=lambda i: abs(i - len(p) / 2)) if cands else len(p) // 2
+        cut = min(cands, key=lambda i: abs(i - len(p) / 2)) if cands else len(p) // 2  # 候補なしは稀（下で確認）
         return split(p[:cut]) + split(p[cut:])
-    parts = []
-    for c in [c for c in re.findall(r'[^、。？]*[、。？]?', text) if c]:
-        parts += split(c)
+    # 2026-12-13 社長「「」自体は消さないでください。改行して不自然に切れてしまうのが問題です」：
+    # かぎ括弧の台詞は1つの塊として扱い、1行に収まる長さ（maxlen+4字まで）なら途中で切らない。
+    # 収まらない長い台詞だけ、台詞の中の読点・？・空白の後で切る。語の途中（「時｜短」など）では切らない
+    def clauses(p):
+        return [c for c in re.findall(r'[^、。？ ]*[、。？ ]?', p) if c]
+    units, i = [], 0
+    while i < len(text):
+        if text[i] == '「' and '」' in text[i:]:
+            j = text.index('」', i) + 1
+            q = text[i:j]
+            if len(q) <= maxlen + 4:
+                units.append(q)
+            else:
+                pieces = []
+                for c in clauses(q):
+                    pieces += split(c)
+                units.append('\x00' + pieces[0]); units += pieces[1:]  # 長い台詞は前の文とつなげず、行頭から始める
+            i = j
+        else:
+            j = text.find('「', i)
+            j = len(text) if j < 0 else j
+            for c in clauses(text[i:j]):
+                units += split(c)
+            i = j
+    def tail_at(cur):
+        # 行が溢れるとき、行の中の最後の読点・句点（台詞の外）で切って、残りを次の行へ回す位置
+        depth, k = 0, -1
+        for n, ch in enumerate(cur[:-1]):
+            depth += (ch == '「') - (ch == '」')
+            if depth == 0 and ch in '、。？':
+                k = n + 1
+        return k
     chunks, cur = [], ''
-    for c in parts:
-        if cur and len(cur + c) > maxlen:
-            chunks.append(cur); cur = c
+    for c in units:
+        force = c.startswith('\x00'); c = c.lstrip('\x00')
+        if cur and (force or len(cur + c) > maxlen + (4 if cur.endswith('」') else 0)):
+            k = -1 if force else tail_at(cur)
+            if k > 0 and len(cur[k:] + c) <= maxlen:
+                chunks.append(cur[:k]); cur = cur[k:] + c
+            else:
+                chunks.append(cur); cur = c
         else:
             cur += c
     if cur: chunks.append(cur)
@@ -142,9 +176,15 @@ def subs(text, start, end, maxlen=22, pauses=None):
         grp = merged[i:j + 1]; tot = sum(len(c) for c in grp)
         for c in grp:
             d = (seg_end - t) * len(c) / tot if c is not grp[-1] else seg_end - t
-            # 2026-12-13 社長「字幕で文脈の中で「」が不自然に切れて読みづらい箇所が多いので無くして」：字幕ではかぎ括弧を消す（切れ目の判定には残す）
-            res.append({'text': c.rstrip('。').replace('「', '').replace('」', ''), 'start': round(t, 3), 'end': round(t + d, 3)}); t += d
+            res.append({'text': c.rstrip('。'), 'start': round(t, 3), 'end': round(t + d, 3)}); t += d
         i = j + 1
+    # 台詞が2行にまたがるときは、各行でかぎ括弧を閉じ直す（画面では括弧を消して、中の文字を色で強調する）
+    op = False
+    for x in res:
+        tx = ('「' if op else '') + x['text']
+        d = tx.count('「') - tx.count('」')
+        op = d > 0
+        x['text'] = tx + ('」' if op else '')
     return res
 
 
@@ -352,7 +392,7 @@ def step_chime(freq):
     n = int(0.9 * SR); tt = np.arange(n) / SR
     x = (np.sin(2 * np.pi * freq * tt) + 0.35 * np.sin(4 * np.pi * freq * tt) + 0.12 * np.sin(6 * np.pi * freq * tt)) * np.exp(-tt * 4.2) * np.clip(tt / 0.006, 0, 1)
     return np.stack([x, x], 1)
-STEPS = [('1つ目、「共感」', 659.3), ('2つ目、「俺」', 784.0), ('3つ目、「問い」', 987.8)]
+STEPS = [('1つ目、「共感」', 659.3), ('2つ目、「僕」', 784.0), ('3つ目、「問い」', 987.8)]
 fx_used = []
 for l in tl:
     for k, fq in STEPS:

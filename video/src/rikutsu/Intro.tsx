@@ -312,13 +312,18 @@ const sharesText = (sub: string, tel: string, n = 3) => {
   for (let i = 0; i + n <= b.length; i++) if (a.includes(b.slice(i, i + n))) return true;
   return false;
 };
-export const Subs: React.FC<{t: number; subs: Sub[]; telops?: TelopWin[]}> = ({t, subs, telops = []}) => {
+// 社長 2026-12-13（012）「「」を無くすなら台本上の「」内の文字は字幕の文字の色を強調させて」：
+// quoteColor を渡した動画だけ、字幕のかぎ括弧を消し、括弧の中の文字をその色にする（渡さない過去の動画は今までどおり）
+const quoteSpans = (text: string, col: string) =>
+  text.split(/(「[^「」]*」)/).filter(Boolean).map((p, i) =>
+    p.startsWith('「') && p.endsWith('」') ? <span key={i} style={{color: col, fontWeight: 900}}>{p.slice(1, -1)}</span> : <React.Fragment key={i}>{p}</React.Fragment>);
+export const Subs: React.FC<{t: number; subs: Sub[]; telops?: TelopWin[]; quoteColor?: string}> = ({t, subs, telops = [], quoteColor}) => {
   const s = subs.find((x) => t >= x.start && t < x.end + 0.12);
   if (!s) return null;
   // 社長 2026-12-02「テロップと字幕の内容が重複する箇所は他にもあるのでテロップ優先にして」→ 強調テロップの表示と重なる字幕は、文言に関係なく出さない
   if (telops.some((w) => w.a < s.end && w.b > s.start)) return null;
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 74, textAlign: 'center', fontFamily: SANS, fontSize: 54, color: '#fff', letterSpacing: 3}}>{s.text}</div>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 74, textAlign: 'center', fontFamily: SANS, fontSize: 54, color: '#fff', letterSpacing: 3}}>{quoteColor ? quoteSpans(s.text, quoteColor) : s.text}</div>
   );
 };
 

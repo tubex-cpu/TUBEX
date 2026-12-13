@@ -1555,7 +1555,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
           : <Telop key={i} t={t} a={x.a} b={x.b} parts={x.parts!} size={x.size ?? 104} y={420} />,
         )}
 
-        <Subs t={t} subs={subs} telops={TEL.map((x) => ({a: x.a, b: x.b, text: x.text}) as TelopWin)} />
+        <Subs t={t} subs={subs} telops={TEL.map((x) => ({a: x.a, b: x.b, text: x.text}) as TelopWin)} quoteColor={C.goldHi} />
       </AbsoluteFill>
     </AbsoluteFill>
   );

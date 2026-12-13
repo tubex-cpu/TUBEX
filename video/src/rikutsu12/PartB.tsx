@@ -1216,7 +1216,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
         {SL.map((x) => <Slam key={x.id} t={t} a={x.a} b={x.b} rows={x.rows} size={x.size} mode={x.mode} y={x.y ?? 330} />)}
       </AbsoluteFill>
 
-      <Subs t={t} subs={subs} telops={telops} />
+      <Subs t={t} subs={subs} telops={telops} quoteColor={C.goldHi} />
       {/* パートの頭は黒から、最後は暗転 */}
       <AbsoluteFill style={{background: '#000', opacity: Math.max(1 - ramp(t, 0, 0.4), ramp(t, duration - 0.9, duration))}} />
     </AbsoluteFill>

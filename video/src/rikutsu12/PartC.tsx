@@ -1119,7 +1119,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
         {/* 強調テロップ */}
         {TEL.map((x, i) => <TelopX key={i} t={t} x={x} />)}
 
-        <Subs t={t} subs={subs} telops={TEL.map((x) => ({a: x.a, b: x.b, text: x.text}) as TelopWin)} />
+        <Subs t={t} subs={subs} telops={TEL.map((x) => ({a: x.a, b: x.b, text: x.text}) as TelopWin)} quoteColor={C.goldHi} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
