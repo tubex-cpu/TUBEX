@@ -315,8 +315,8 @@ const sharesText = (sub: string, tel: string, n = 3) => {
 // 社長 2026-12-13（012）「「」を無くすなら台本上の「」内の文字は字幕の文字の色を強調させて」：
 // quoteColor を渡した動画だけ、字幕のかぎ括弧を消し、括弧の中の文字をその色にする（渡さない過去の動画は今までどおり）
 const quoteSpans = (text: string, col: string) =>
-  text.split(/(「[^「」]*」)/).filter(Boolean).map((p, i) =>
-    p.startsWith('「') && p.endsWith('」') ? <span key={i} style={{color: col, fontWeight: 900}}>{p.slice(1, -1)}</span> : <React.Fragment key={i}>{p}</React.Fragment>);
+  text.split(/(「[^「」]*」)/).filter(Boolean).map((p, i, arr) =>
+    p.startsWith('「') && p.endsWith('」') ? <span key={i} style={{color: col, fontWeight: 900, marginLeft: i > 0 && arr[i - 1].endsWith('」') ? '0.6em' : 0}}>{p.slice(1, -1)}</span> : <React.Fragment key={i}>{p}</React.Fragment>);
 export const Subs: React.FC<{t: number; subs: Sub[]; telops?: TelopWin[]; quoteColor?: string}> = ({t, subs, telops = [], quoteColor}) => {
   const s = subs.find((x) => t >= x.start && t < x.end + 0.12);
   if (!s) return null;
