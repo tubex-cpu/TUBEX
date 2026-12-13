@@ -59,9 +59,9 @@ const MineAlarm: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
   const col = on ? mix12('#ff9a9a', NG12, cl((t - hit) / 0.3)) : '#5d6273';
   return (
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: o, overflow: 'visible'}}>
-      {on > 0 && <circle cx={960} cy={196} r={60 + 260 * (1 - d)} fill="none" stroke={NG12} strokeWidth={6 * d} opacity={d} />}
-      {on > 0 && <circle cx={960} cy={196} r={30 + 160 * (1 - Math.exp(-(t - hit) * 6))} fill="none" stroke="#ffb0b0" strokeWidth={3} opacity={Math.exp(-(t - hit) * 4)} />}
-      <MineIcon x={960} y={196} s={1.6 * (1 + 0.18 * d)} col={col} glow={on * (0.4 + 0.6 * pulse)} rot={rot} />
+      {on > 0 && <circle cx={960} cy={170} r={60 + 260 * (1 - d)} fill="none" stroke={NG12} strokeWidth={6 * d} opacity={d} />}
+      {on > 0 && <circle cx={960} cy={170} r={30 + 160 * (1 - Math.exp(-(t - hit) * 6))} fill="none" stroke="#ffb0b0" strokeWidth={3} opacity={Math.exp(-(t - hit) * 4)} />}
+      <MineIcon x={960} y={170} s={1.6 * (1 + 0.18 * d)} col={col} glow={on * (0.4 + 0.6 * pulse)} rot={rot} />
     </svg>
   );
 };
@@ -144,7 +144,7 @@ const LockHeart: React.FC<{t: number; x: number; y: number; s?: number; key1?: n
       <path d="M-11,0 L11,0 L16,60 L-16,60 Z" fill="#151826" />
       {/* 鍵（右から刺さる） */}
       {key1 > 0 && (
-        <g transform={`translate(${lerp(560, 22, out3(key1))},20) rotate(${open * 90})`} opacity={cl(key1 * 3)}>
+        <g transform={`translate(${lerp(560, 22, out3(key1))},20) rotate(${open * -20})`} opacity={cl(key1 * 3)}>
           <rect x={0} y={-9} width={230} height={18} rx={6} fill={C.goldHi} />
           <rect x={20} y={9} width={16} height={22} fill={C.goldHi} /><rect x={52} y={9} width={12} height={16} fill={C.goldHi} />
           <circle cx={278} cy={0} r={52} fill="none" stroke={C.goldHi} strokeWidth={18} />
@@ -229,7 +229,7 @@ const WrapBubble: React.FC<{x: number; y: number; p: number; lines: string[]; wr
         <div style={{position: 'absolute', left: '50%', top: -34, transform: 'translateX(-50%)', fontFamily: SANS, fontWeight: 700, fontSize: 26, color: '#10131f', background: HOT2, padding: '4px 18px', borderRadius: 18, whiteSpace: 'nowrap', letterSpacing: 2}}>{wrap}</div>
         <div style={{position: 'absolute', bottom: -14, left: 44, width: 26, height: 26, background: '#3d3454', borderRight: '2px solid rgba(255,245,230,0.6)', borderBottom: '2px solid rgba(255,245,230,0.6)', transform: 'rotate(45deg)'}} />
         {tear > 0 && (
-          <div style={{position: 'absolute', inset: 0, borderRadius: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `rgba(90,20,24,${0.9 * tear})`, border: `3px solid ${NG12}`, opacity: tear}}>
+          <div style={{position: 'absolute', inset: 0, borderRadius: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `rgba(90,20,24,${tear})`, border: `3px solid ${NG12}`, opacity: tear}}>
             <span style={{fontFamily: SERIF, fontSize: size * 1.5, color: '#ffdede', letterSpacing: 8, transform: `scale(${0.6 + 0.4 * out3(tear)})`}}>中身は<K c={NG12}>自慢</K></span>
           </div>
         )}
@@ -582,7 +582,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
             {(() => {
               const a = S('214');
               const items: ChatItem[] = [
-                {who: 'her', text: '（職場の先輩の愚痴）', hook: '先輩', at: at('214', 0.45)},
+                {who: 'her', text: '（職場の先輩の愚痴）', hook: '先輩', at: at('214', 0.12)},
                 {who: 'me', text: 'その先輩って、普段どんな人なの？', hook: '先輩', at: S('215')},
                 {who: 'me', text: 'ちなみに、職場に味方になってくれる人とかいる？', hook: '味方', at: S('216')},
                 {who: 'me', text: 'へえ、その人のどんなところが好きなの？', hook: 'その人', at: S('217')},
@@ -746,33 +746,33 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                   <Svg>
                     {/* 左：当たり障りのない雑談の2人（距離はそのまま） */}
                     <g opacity={pL}>
-                      <rect x={200} y={210} width={700} height={640} rx={24} fill="rgba(10,14,28,0.7)" stroke="rgba(160,190,220,0.45)" strokeWidth={3} />
-                      <Fig t={t} x={410} y={760} s={1.5} color={MANC} ph={1} />
-                      <Fig t={t} x={690} y={760} s={1.5} color={HER} female ph={3} dir={-1} />
-                      <line x1={440} x2={660} y1={800} y2={800} stroke="rgba(160,190,220,0.6)" strokeWidth={3} />
-                      <path d="M440,790 L440,810 M660,790 L660,810" stroke="rgba(160,190,220,0.6)" strokeWidth={3} />
-                      <TalkBubble t={t} x={550} y={420} p={pL} w={260} rows={2} col="rgba(200,206,222,0.6)" />
+                      <rect x={200} y={210} width={700} height={660} rx={24} fill="rgba(10,14,28,0.7)" stroke="rgba(160,190,220,0.45)" strokeWidth={3} />
+                      <Fig t={t} x={410} y={800} s={1.4} color={MANC} ph={1} />
+                      <Fig t={t} x={690} y={800} s={1.4} color={HER} female ph={3} dir={-1} />
+                      <line x1={440} x2={660} y1={830} y2={830} stroke="rgba(160,190,220,0.6)" strokeWidth={3} />
+                      <path d="M440,820 L440,840 M660,820 L660,840" stroke="rgba(160,190,220,0.6)" strokeWidth={3} />
+                      <TalkBubble t={t} x={550} y={400} p={pL} w={260} rows={2} col="rgba(200,206,222,0.6)" />
                     </g>
                     {/* 右：45分間かけた深い打ち明け話の2人（距離が一気に縮まる） */}
                     <g opacity={pR}>
-                      <rect x={1020} y={210} width={700} height={640} rx={24} fill="rgba(30,14,28,0.7)" stroke={HOT2} strokeWidth={3} />
-                      <Fig t={t} x={lerp(1230, 1320, close)} y={760} s={1.5} color={MANC} ph={1} lean={0.2 * close} />
-                      <Fig t={t} x={lerp(1510, 1420, close)} y={760} s={1.5} color={HER} female ph={3} dir={-1} lean={0.2 * close} />
-                      <circle cx={1370} cy={560} r={60 + 60 * close} fill={HOT} opacity={0.25 * close} style={{filter: 'blur(20px)'}} />
-                      <path d="M0,-6 C-10,-22 -34,-14 -30,4 C-27,18 -8,28 0,38 C8,28 27,18 30,4 C34,-14 10,-22 0,-6 Z" transform={`translate(1370,${500 - 8 * Math.sin(t * 3)}) scale(${1.4 * close})`} fill={HOT} opacity={close} />
+                      <rect x={1020} y={210} width={700} height={660} rx={24} fill="rgba(30,14,28,0.7)" stroke={HOT2} strokeWidth={3} />
+                      <Fig t={t} x={lerp(1230, 1320, close)} y={800} s={1.4} color={MANC} ph={1} lean={0.2 * close} />
+                      <Fig t={t} x={lerp(1510, 1420, close)} y={800} s={1.4} color={HER} female ph={3} dir={-1} lean={0.2 * close} />
+                      <circle cx={1370} cy={600} r={60 + 60 * close} fill={HOT} opacity={0.25 * close} style={{filter: 'blur(20px)'}} />
+                      <path d="M0,-6 C-10,-22 -34,-14 -30,4 C-27,18 -8,28 0,38 C8,28 27,18 30,4 C34,-14 10,-22 0,-6 Z" transform={`translate(1370,${540 - 8 * Math.sin(t * 3)}) scale(${1.1 * close})`} fill={HOT} opacity={close} />
                       {/* 時計の輪 */}
-                      <circle cx={1370} cy={400} r={92} fill="none" stroke="rgba(255,179,193,0.25)" strokeWidth={12} />
-                      <circle cx={1370} cy={400} r={92} fill="none" stroke={HOT2} strokeWidth={12} strokeDasharray={2 * Math.PI * 92} strokeDashoffset={2 * Math.PI * 92 * (1 - clk * 0.75)} transform="rotate(-90,1370,400)" strokeLinecap="round" />
+                      <circle cx={1370} cy={390} r={100} fill="none" stroke="rgba(255,179,193,0.25)" strokeWidth={12} />
+                      <circle cx={1370} cy={390} r={100} fill="none" stroke={HOT2} strokeWidth={12} strokeDasharray={2 * Math.PI * 100} strokeDashoffset={2 * Math.PI * 100 * (1 - clk * 0.75)} transform="rotate(-90,1370,390)" strokeLinecap="round" />
                     </g>
                   </Svg>
-                  <Label o={pL} x={550} y={240} text={<span style={{color: '#c8cede'}}>当たり障りのない雑談</span>} size={40} />
-                  <Label o={pL} x={550} y={810} text={<span style={{color: C.dim}}>2人</span>} size={34} />
-                  <Label o={pR} x={1370} y={240} text={<K c={HOT2}>深い打ち明け話</K>} size={42} />
-                  <div style={{position: 'absolute', left: 1370, top: 345, transform: 'translateX(-50%)', opacity: r(cnt - 0.2), whiteSpace: 'nowrap'}}>
-                    <CountUp t={t} a={cnt} to={45} unit="分間" size={84} dur={2.2} color={C.goldHi} />
+                  <Label o={pL} x={550} y={226} text={<span style={{color: '#c8cede'}}>当たり障りのない雑談</span>} size={40} />
+                  <Label o={pL} x={550} y={812} text={<span style={{color: C.dim}}>2人</span>} size={34} />
+                  <Label o={pR} x={1370} y={226} text={<K c={HOT2}>深い打ち明け話</K>} size={42} />
+                  <div style={{position: 'absolute', left: 1370, top: 342, transform: 'translateX(-50%)', opacity: r(cnt - 0.2), whiteSpace: 'nowrap'}}>
+                    <CountUp t={t} a={cnt} to={45} unit="分間" size={66} dur={2.2} color={C.goldHi} />
                   </div>
-                  <Label o={pR} x={1370} y={810} text={<span style={{color: C.dim}}>2人</span>} size={34} />
-                  <Label o={r(at('222', 0.8))} x={1370} y={600} text={<K c={HOT2}>距離が一気に縮まる</K>} size={40} />
+                  <Label o={pR} x={1370} y={812} text={<span style={{color: C.dim}}>2人</span>} size={34} />
+                  <Label o={r(at('222', 0.8))} x={1370} y={892} text={<K c={HOT2}>距離が一気に縮まる</K>} size={40} />
                   {cntEnd > 0 && null}
                 </>
               );
@@ -789,7 +789,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <StreetLamp t={t} x={1620} y={900} />
-                    <LockHeart t={t} x={960} y={500} s={0.95} key1={1} open={op} warm={0.4 + 0.6 * op} />
+                    <LockHeart t={t} x={960} y={570} s={0.9} key1={1} open={op} warm={0.4 + 0.6 * op} />
                     <Bench x={960} y={1000} s={0.95} />
                     <g transform={`rotate(${4 * change},700,900)`}><Bust t={t} x={700} y={880} s={1.25} color={HER} female ph={3} /></g>
                     <Bust t={t} x={1220} y={880} s={1.25} color={MANC} ph={1} />
@@ -799,7 +799,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                     })}
                   </Svg>
                   <Label o={r(a + 0.2) * (1 - r(b - 0.3))} x={960} y={120} text={<>印象深い人の話 ＝ <K c={HOT2}>打ち明けてもらうこと</K></>} size={50} />
-                  <div style={{position: 'absolute', left: 1220, top: 620, transform: 'translateX(-50%)', opacity: r(b), textAlign: 'center', whiteSpace: 'nowrap'}}>
+                  <div style={{position: 'absolute', left: 1330, top: 680, transform: 'translateX(-50%)', opacity: r(b), textAlign: 'center', whiteSpace: 'nowrap'}}>
                     <div style={{position: 'relative', display: 'inline-block', fontFamily: SERIFB, fontSize: 42, color: `rgba(200,206,222,${1 - 0.5 * change})`, letterSpacing: 3}}>
                       ただのいい人
                       <span style={{position: 'absolute', left: -6, top: '52%', height: 5, width: `${change * 106}%`, background: C.crimsonHi}} />
@@ -1088,7 +1088,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                   <Svg>
                     {Array.from({length: 9}, (_, i) => {
                       const col = i % 3, row = Math.floor(i / 3);
-                      const x0 = 760 + col * 200, y0 = 360 + row * 170;
+                      const x0 = 560 + col * 190, y0 = 360 + row * 170;
                       const x1 = 330 + col * 100, y1 = 330 + row * 120;
                       const k = rank;
                       return (
@@ -1099,14 +1099,14 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                     })}
                     {/* 嫌われる順：包んだ自慢がいちばん上 */}
                     <g opacity={rank}>
-                      <line x1={780} y1={250} x2={780} y2={830} stroke="rgba(243,236,224,0.35)" strokeWidth={3} />
-                      <path d="M770,262 L780,240 L790,262 Z" fill="rgba(243,236,224,0.5)" />
+                      <line x1={960} y1={250} x2={960} y2={830} stroke="rgba(243,236,224,0.35)" strokeWidth={3} />
+                      <path d="M950,262 L960,240 L970,262 Z" fill="rgba(243,236,224,0.5)" />
                     </g>
                   </Svg>
-                  <div style={{position: 'absolute', left: 1090, top: 360, transform: `translateX(-50%) scale(${0.9 + 0.1 * rank})`, opacity: r(cnt - 0.1) * (1 - rank), whiteSpace: 'nowrap'}}>
+                  <div style={{position: 'absolute', left: 1330, top: 380, transform: `translateX(-50%) scale(${0.9 + 0.1 * rank})`, opacity: r(cnt - 0.1) * (1 - rank), whiteSpace: 'nowrap'}}>
                     <CountUp t={t} a={cnt} to={9} unit="つ" size={170} dur={1.6} />
                   </div>
-                  <Label o={rank} x={800} y={185} text={<span style={{color: C.dim, fontSize: 30}}>嫌われる</span>} size={30} />
+                  <Label o={rank} x={960} y={190} text={<span style={{color: C.dim, fontSize: 30}}>嫌われる</span>} size={30} />
                   <div style={{position: 'absolute', left: 1280, top: 250, transform: 'translateX(-50%)', opacity: rank, textAlign: 'center', whiteSpace: 'nowrap'}}>
                     <div style={{fontFamily: SERIFB, fontSize: 52, color: '#fff', padding: '18px 44px', borderRadius: 16, border: `4px solid ${NG12}`, background: 'rgba(80,16,20,0.7)', boxShadow: `0 0 34px ${NG12}66`, transform: `translateY(${(1 - r(at('320', 0.62))) * 40}px)`}}>
                       謙遜や愚痴で包んだ自慢
