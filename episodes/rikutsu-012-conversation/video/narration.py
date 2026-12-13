@@ -142,7 +142,8 @@ def subs(text, start, end, maxlen=22, pauses=None):
         grp = merged[i:j + 1]; tot = sum(len(c) for c in grp)
         for c in grp:
             d = (seg_end - t) * len(c) / tot if c is not grp[-1] else seg_end - t
-            res.append({'text': c.rstrip('。'), 'start': round(t, 3), 'end': round(t + d, 3)}); t += d
+            # 2026-12-13 社長「字幕で文脈の中で「」が不自然に切れて読みづらい箇所が多いので無くして」：字幕ではかぎ括弧を消す（切れ目の判定には残す）
+            res.append({'text': c.rstrip('。').replace('「', '').replace('」', ''), 'start': round(t, 3), 'end': round(t + d, 3)}); t += d
         i = j + 1
     return res
 
