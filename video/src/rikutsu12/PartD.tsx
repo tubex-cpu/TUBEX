@@ -819,7 +819,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                       <div style={{position: 'absolute', left: 560, top: 230, width: 520, height: 400, borderRadius: 18, overflow: 'hidden', opacity: r(S('627') - 0.3) * (1 - 0.5 * take),
                         background: 'linear-gradient(170deg,#ffcf9a,#c46a5a 70%,#5a4a7a)', border: '4px solid #fff1e0', transform: `rotate(-4deg) scale(${1 - 0.15 * take})`, filter: `grayscale(${take})`}}>
                         <svg width={520} height={400}><Pagoda x={240} y={360} s={0.62} col="#3a2a3a" /><Fig t={t} x={380} y={360} s={0.62} color="#3a2a3a" female ph={2} /></svg>
-                        <div style={{position: 'absolute', left: 20, top: 16, fontFamily: SANS, fontSize: 30, color: '#3a2a3a'}}>彼女の旅の話</div>
+                        <div style={{position: 'absolute', left: 20, top: 16, fontFamily: SANS, fontSize: 30, color: '#3a2a3a'}}>女性の旅の話</div>
                       </div>
                       <div style={{position: 'absolute', left: 760 + 500 * (1 - take), top: 300, width: 620, height: 420, borderRadius: 18, overflow: 'hidden', opacity: take,
                         background: 'linear-gradient(170deg,#4a3a2a,#1a1410)', border: `5px solid ${NG12}`, transform: `rotate(${3 - 3 * take}deg)`, boxShadow: `0 0 40px ${NG12}66`}}>
