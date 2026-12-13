@@ -79,7 +79,7 @@ export const HeartMeter: React.FC<{t: number; o: number; v: number; x?: number; 
         {/* 目盛りの線だけ（値は書かない） */}
         {[0.25, 0.5, 0.75].map((k) => <line key={k} x1={W / 2 + 8} x2={W / 2 + 20} y1={H - H * k} y2={H - H * k} stroke="rgba(243,236,224,0.35)" strokeWidth={2} />)}
       </svg>
-      {label && <div style={{textAlign: 'center', fontFamily: SERIFB, fontSize: 26 * s, color: mix12('#bfe9ff', HOT2, vv), letterSpacing: 2, marginTop: 8 * s, whiteSpace: 'nowrap'}}>彼女の気持ち</div>}
+      {label && <div style={{textAlign: 'center', fontFamily: SERIFB, fontSize: 26 * s, color: mix12('#bfe9ff', HOT2, vv), letterSpacing: 2, marginTop: 8 * s, whiteSpace: 'nowrap'}}>女性の気持ち</div>}
     </div>
   );
 };
