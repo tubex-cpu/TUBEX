@@ -5,7 +5,7 @@
 // このパートで足した工夫：夜の公園のベンチの街灯が彼女の気持ちに合わせて青〜暖色に変わる、男の返しが「パンチ」として当たるたびに彼女が遠ざかる、
 // 「先輩の味方」に回る男と、「彼女の味方」に移る男を同じ構図で往復させる、助言のカードが「親切のプレゼント」に包まれて「アウト」で割れる、
 // 「こうすればいいよ」が彼女の耳のフィルターを通ると「ダメ出し」に変わる、審査員席と舞台。
-// 絵はすべて SVG/HTML の自作。数字は台本にあるものだけ（3つ目・4つ目・40代・50代・257人・朝30分）。メーターに数値は出さない。
+// 絵はすべて SVG/HTML の自作。数字は台本にあるものだけ（3つ目・4つ目・257人・朝30分）。メーターに数値は出さない。
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
@@ -299,7 +299,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
 
   const TEL: TT[] = [
     {a: S('410') - 0.05, b: S('410') + 2.85, kind: 'slamA', size: 104, rows: [[['女性は', false], ['正論パンチ', true], ['を', false]], [['求めていません', false]]], text: '女性は正論パンチを求めていません'},
-    {a: S('413') - 0.05, b: E('413') + 0.4, kind: 'stamp', size: 92, rows: [[['女性からすれば', false]], [['これは', false], ['裏切り', true], ['と同じです', false]]], text: '女性からすれば、これは裏切りと同じです'},
+    {a: S('413') - 0.05, b: E('413') + 0.4, kind: 'stamp', size: 92, rows: [[['女性からすれば', false]], [['これは', false], ['最大級の裏切り', true], ['です', false]]], text: '女性からすれば、これは最大級の裏切りです'},
     {a: S('417') - 0.05, b: E('417') + 0.35, kind: 'line', size: 88, rows: [[['説教とは', false]], [['話の途中で', false], ['「君が悪い」', true], ['とジャッジすること', false]]], text: '説教とは、話の途中で「君が悪い」とジャッジすること'},
     {a: S('510') - 0.05, b: E('510') + 0.35, kind: 'slamA', size: 82, rows: [[['女が本気で惚れる男は', false]], [['頼まれてもいない', true], ['アドバイスをしてきません', false]]], text: '女が本気で惚れる男は、頼まれてもいないアドバイスをしてきません'},
     {a: S('513') - 0.05, b: E('513') + 0.35, kind: 'line', size: 82, rows: [[['手助けが効いたのは', false]], [['相手に気づかれない', false], ['「さりげない形」', true], ['だけ', false]]], text: '手助けが効いたのは、相手に気づかれない「さりげない形」だけでした'},
@@ -346,7 +346,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
         <Fig t={t} x={mx} y={830} s={1.7} color={MAN} walk={walk} ph={0.5} dir={mx < 1100 ? -1 : 1} />
       </svg>
       <Tag x={640} y={210} o={1} text="職場の先輩・みんな" color={ICE} size={36} w={480} />
-      <Tag x={1500} y={210} o={1} text="彼女" color={mix12(ICE, HOT, herWarm)} size={36} w={300} />
+      <Tag x={1500} y={210} o={1} text="女性" color={mix12(ICE, HOT, herWarm)} size={36} w={300} />
       {manLabel}
     </>
   );
@@ -394,7 +394,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     </g>
                   </svg>
                   <Tag x={1320} y={170} o={m} text="地雷③　説教" color={NG12} size={54} w={560} />
-                  <Tag x={680} y={380} o={yrs * (1 - fall)} text="経験を積んだ40代・50代の男ほど" color={C.gold} size={38} w={720} />
+                  <Tag x={680} y={380} o={yrs * (1 - fall)} text="経験を積んだ大人の男ほど" color={C.gold} size={38} w={720} />
                   <Tag x={1320} y={290} o={fall} text="深く落ちる" color={RED} size={44} w={400} />
                 </>
               );
@@ -440,7 +440,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     {[0, 1, 2].map((i) => <path key={i} d={`M${1080 + i * 18},${480 - i * 30} l30,-14 l-12,24 l30,-10`} fill="none" stroke={RED} strokeWidth={5} opacity={yell * (0.6 + 0.4 * Math.sin(t * 14 + i))} strokeLinecap="round" />)}
                     <Fig t={t} x={1250} y={840} s={1.35} color={WOMAN} female dir={-1} ph={0.7} droop={0.6 + 0.4 * yell} />
                   </svg>
-                  <Bub x={1050} y={120} p={P('404', 0, 0.4)} lines={['「最近、職場の先輩がほんとにきつくて。', '私のミスでもないのに、みんなの前で怒られたんです」']} size={38} col={WOMAN} who="彼女" tail="r" />
+                  <Bub x={1050} y={120} p={P('404', 0, 0.4)} lines={['「最近、職場の先輩がほんとにきつくて。', '私のミスでもないのに、みんなの前で怒られたんです」']} size={38} col={WOMAN} who="女性" tail="r" />
                   <Tag x={560} y={420} o={yell} text="みんなの前で" color={RED} size={38} w={360} />
                 </>
               );
@@ -468,7 +468,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                   <Tag x={880} y={470} o={P('405', 0.2) * (1 - P('406', 0, 0.3))} text="多くの男がやりがちな返し" color={C.gold} size={40} w={620} />
                   <Bub x={790} y={70} p={P('406', 0, 0.35)} lines={['「でも、先輩にも立場があるからね」']} size={38} col={ICE} who="あなた" check={chk[0]} o={1 - 0.35 * P('407', 0, 0.4)} />
                   <Bub x={890} y={215} p={P('407', 0, 0.35)} lines={['「社会ってそういうものだよ。', '俺も若い頃は理不尽に怒られたけど、それで鍛えられた」']} size={34} col={ICE} who="あなた" check={chk[1]} o={1 - 0.35 * P('408', 0, 0.4)} />
-                  <Bub x={830} y={400} p={P('408', 0, 0.35)} lines={['「まあ、君にも何か原因があったんじゃない？」']} size={36} col={ICE} who="あなた" check={chk[2]} />
+                  <Bub x={830} y={400} p={P('408', 0, 0.35)} lines={['「君にも何か原因があったんじゃない？」']} size={36} col={ICE} who="あなた" check={chk[2]} />
                   <Tag x={1065} y={905} o={P('409', 0.1)} text="どれも、理屈では正しい" color={C.goldHi} size={40} w={560} />
                 </>
               );
@@ -524,7 +524,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     <Bust t={t} x={1260} y={670} s={1.4} color={mix12(WOMAN, ICE, 0.6)} female ph={2} bow={0.5} />
                     <BenchFront x={1010} y={780} w={720} />
                   </svg>
-                  <Bub x={1240} y={150} p={th1} lines={['「うわ、会社のおじさんと同じだ」']} size={40} col={ICE} who="彼女の頭の中" tail="r" />
+                  <Bub x={1240} y={150} p={th1} lines={['「うわ、会社のおじさんと同じだ」']} size={40} col={ICE} who="女性の頭の中" tail="r" />
                   <Bub x={1300} y={330} p={th2} lines={['「この人、全然わかってない」']} size={40} col={ICE} tail="r" />
                   <Tag x={760} y={300} o={K('411', '一気に', 0.1)} text="一気に冷める" color={ICE} size={44} w={420} />
                 </>
@@ -720,11 +720,11 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
             {(() => {
               const mv = ramp(t, S('422') + 0.3, kw('422', '味方に立つ') + 0.4);
               const mx = 860 + 420 * out3(mv);
-              const flip = K('422', '男として', 0.3, 0.6);
+              const flip = K('422', '魅力的', 0.3, 0.6);
               return sides(mx, mv > 0 && mv < 1 ? 1 : 0, mv, (
                 <>
                   <Tag x={mx - 90} y={290} o={P('422', 0.1)} strike={K('422', '「面倒なおじさん」', 0, 0.6)} text="面倒なおじさん" color={ICE} size={40} w={420} />
-                  <Tag x={mx - 90} y={370} o={flip} text="男として見られる側" color={HOT} size={44} w={500} />
+                  <Tag x={mx - 90} y={370} o={flip} text="魅力的な男として見られる側" color={HOT} size={44} w={640} />
                 </>
               ));
             })()}
@@ -804,7 +804,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                       );
                     })}
                   </svg>
-                  <Bub x={1180} y={110} p={P('503', 0.2)} lines={['「最近、仕事も家のこともバタバタで、', '全然自分の時間が取れないんです」']} size={38} col={WOMAN} who="彼女" tail="r" />
+                  <Bub x={1180} y={110} p={P('503', 0.2)} lines={['「最近、仕事も家のこともバタバタで、', '全然自分の時間が取れないんです」']} size={38} col={WOMAN} who="女性" tail="r" />
                 </>
               );
             })()}
@@ -877,8 +877,8 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                       {crack > 0 && <path d="M1000,520 L1040,580 L1010,620 L1070,690 L1040,720" fill="none" stroke="#fff" strokeWidth={6} opacity={crack} strokeLinecap="round" />}
                     </g>
                   </svg>
-                  <Tag x={1060} y={180} o={P('508', 0.1)} text="彼女を責めてはいない" color={C.gold} size={38} w={500} />
-                  <Tag x={1060} y={790} o={kind} text="彼女のためを思った親切な一言" color={HOT2} size={40} w={640} />
+                  <Tag x={1060} y={180} o={P('508', 0.1)} text="女性を責めてはいない" color={C.gold} size={38} w={500} />
+                  <Tag x={1060} y={790} o={kind} text="女性のためを思った親切な一言" color={HOT2} size={40} w={640} />
                   <Stamp x={1160} y={470} p={out} text="アウト" size={110} />
                 </>
               );
@@ -978,7 +978,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     {go > 0 && go < 1 && <circle cx={bx} cy={by} r={18} fill={mix12(C.goldHi, RED, red)} style={{filter: `drop-shadow(0 0 16px ${mix12(C.goldHi, RED, red)})`}} />}
                   </svg>
                   <Bub x={900} y={110} p={P('514', 0.1)} lines={['「こうすればいいよ」']} size={44} col={C.goldHi} bg="rgba(60,40,20,0.92)" fg={C.goldHi} who="あなた（善意）" o={1 - 0.4 * red} />
-                  <Bub x={1430} y={190} p={red} lines={['「君は、そんなことも', '思いつかないんだね」']} size={42} col={RED} bg="rgba(60,14,22,0.94)" fg="#ffd9d9" who="彼女の耳に届く言葉" tail="r" />
+                  <Bub x={1430} y={190} p={red} lines={['「君は、そんなことも', '思いつかないんだね」']} size={42} col={RED} bg="rgba(60,14,22,0.94)" fg="#ffd9d9" who="女性の耳に届く言葉" tail="r" />
                   <Tag x={1040} y={660} o={ue} text="上から目線のダメ出し" color={RED} size={40} w={480} />
                 </>
               );
@@ -1019,7 +1019,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={460} y={850} s={1.5} color={MAN} ph={0.3} reach={0.5} />
                   </svg>
                   <Tag x={1200} y={150} o={P('515', 0.2)} text="あなたに言われる前に" color={WOMAN} size={38} w={480} />
-                  <Tag x={1120} y={890} o={late} text="彼女自身がとっくに考えている" color={C.goldHi} size={40} w={640} />
+                  <Tag x={1120} y={890} o={late} text="女性自身がとっくに考えている" color={C.goldHi} size={40} w={640} />
                 </>
               );
             })()}
@@ -1037,7 +1037,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={720} y={880} s={2.4 + 1.0 * out3(loom)} color={MAN} ph={0.3} lean={0.35 * loom} reach={0.55 * loom} o={0.92} />
                     <Fig t={t} x={1200} y={880} s={1.15} color={mix12(WOMAN, ICE, 0.5)} female dir={-1} ph={1.0} droop={0.8} />
                   </svg>
-                  <Bub x={1430} y={170} p={K('516', '「うわ', 0.1)} lines={['「うわ、子ども扱いされてる」']} size={40} col={ICE} who="彼女の頭の中" tail="r" />
+                  <Bub x={1430} y={170} p={K('516', '「うわ', 0.1)} lines={['「うわ、子ども扱いされてる」']} size={40} col={ICE} who="女性の頭の中" tail="r" />
                   <Bub x={1480} y={370} p={K('516', '「上から', 0.1)} lines={['「上から目線でうざいな」']} size={40} col={ICE} tail="r" />
                 </>
               );
@@ -1103,7 +1103,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
                       <g transform="translate(0,-50)" stroke={RED} strokeWidth={14} strokeLinecap="round"><line x1={-34} y1={-34} x2={34} y2={34} /><line x1={34} y1={-34} x2={-34} y2={34} /></g>
                     </g>
                   </svg>
-                  <Tag x={1380} y={160} o={P('520', 0.3) * (1 - leave)} text="彼女の中で" color={ICE} size={36} w={320} />
+                  <Tag x={1380} y={160} o={P('520', 0.3) * (1 - leave)} text="女性の中で" color={ICE} size={36} w={320} />
                 </>
               );
             })()}
