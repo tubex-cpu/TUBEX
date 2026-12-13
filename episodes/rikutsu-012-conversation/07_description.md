@@ -37,6 +37,10 @@
 ・Itzchakov et al. (2018) Personality and Social Psychology Bulletin https://pubmed.ncbi.nlm.nih.gov/29347879/
 ・Bolger & Amarel (2007) Journal of Personality and Social Psychology 92(3):458-475 https://pubmed.ncbi.nlm.nih.gov/17352603/
 
+■ 応援のお願い
+この動画が役に立ったら、高評価とハイプで応援してください。ハイプしてもらえると、この動画がもっと多くの人に届きます。
+感想や、恋愛で気になっている疑問も、気軽にコメントで教えてください。次の動画のテーマにします。
+
 ■ 音声・音楽
 ナレーション：VOICEVOX:雀松朱司
 BGM・映像：このチャンネルのオリジナル
