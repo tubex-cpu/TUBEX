@@ -260,7 +260,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
     {id: '618', a: subAt('618', 1) - 0.1, b: E('618') + 0.3, rows: [[['彼女の気持ちを、', false]], [['もう一段深く', true], ['掘る', false]]], size: 104, dimK: 0.6},
     {id: '633', a: S('633') - 0.05, b: E('633') + 0.35, rows: [[['これが、', false]], [['40代・50代にしか出せない', false], ['余裕', true]]], size: 96},
     {id: '638', a: subAt('638', 1) - 0.1, b: E('638') + 0.5, rows: [[['あなたはもう', false]], [['「ただのいい人」', true], ['を抜けています', false]]], size: 96, mode: 'zoom', dimK: 0.65},
-    {id: '913', a: S('913') - 0.05, b: E('913') + 0.35, rows: [[['自分の気持ちを', false]], [['動かしてくれる男', true], ['です', false]]], size: 108, y: 330, dimK: 0.55},
+    {id: '913', a: S('913') - 0.05, b: E('913') + 0.35, rows: [[['自分の気持ちを', false]], [['動かしてくれる男', true], ['です', false]]], size: 108, y: 330, dimK: 0.9},
   ];
   const dim = Math.max(0, ...TT.map((x) => fadeWin(t, x.a, x.b, 0.3)), ...SL.map((x) => fadeWin(t, x.a, x.b, 0.3) * (x.dimK ?? 1)));
   const hideHud = Math.max(0, ...TT.map((x) => fadeWin(t, x.a, x.b, 0.3)), ...SL.map((x) => fadeWin(t, x.a, x.b, 0.3)));

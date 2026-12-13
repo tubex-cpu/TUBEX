@@ -12,7 +12,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
   C, SERIF, SANS, SERIFB, cl, ramp, fadeWin, rng, useFonts, LabBackground, Telop, Subs, Line, Sub, TelopWin,
-  Shot, Fig, Bust, Heart, Tag, Stamp, Say, Slam, SW, slamLands, ChapterCard, Telop2, FactTelop, Phone, Bubble, Candle, Glass, useBokeh, MAN, WOMAN, out3,
+  Shot as KShot, Fig, Bust, Heart, Tag, Stamp, Say, Slam, SW, slamLands, ChapterCard, Telop2, FactTelop, Phone, Bubble, Candle, Glass, useBokeh, MAN, WOMAN, out3,
 } from '../rikutsu10/Kit10';
 import {HeartMeter, MineHUD, ChatChain, ChatItem, keyv, win as fw, mix12, HOT, HOT2, ICE, ICE2, NG12} from './Kit12';
 
@@ -336,6 +336,9 @@ const Interview: React.FC<{t: number; plate: number}> = ({t, plate}) => (
     </g>
   </g>
 );
+
+// 場面のつなぎ：前の場面が消えきる前に次の場面を重ねて、切り替わりで画面が空にならないようにする（全編の確認で 0.5〜1.75 秒の空白が出たため）
+const Shot: React.FC<React.ComponentProps<typeof KShot>> = (p) => <KShot {...p} w={[p.w[0] - 0.15, p.w[1] + 0.45] as const} />;
 
 // ---------- 本体 ----------
 export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
@@ -1378,7 +1381,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
           {/* ===== 122：シカゴ大学の実験。初対面でも、浅い雑談より深い話のほうが、ずっと強いつながり（細い糸と太い光の綱） ===== */}
           <Shot t={t} w={win('122', '122', 0.3, 0.3)} enter="iris" exit="whipL" cam={[1.0, 1.04]}>
             {(() => {
-              const h = P('122', 0, 0.5), a = K('122', '浅い雑談', 0.3, 0.6), b = K('122', '深い話', 0.3, 0.6), s = K('122', '強いつながり', 0.4, 1.0);
+              const h = P('122', 0, 0.5), a = P('122', 0.15, 0.6), b = P('122', 0.45, 0.6), s = K('122', '強いつながり', 0.4, 1.0);
               const pair = (cx: number, o: number, col: string, thick: number, glow: number) => (
                 <g opacity={o}>
                   <Fig t={t} x={cx - 170} y={760} s={1.7} color={MAN} ph={cx * 0.01} />
