@@ -987,7 +987,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                     {/* 恋愛対象フォルダ（右）。男が入ると温かく光る */}
                     <g opacity={fold} transform={`translate(1420,560) scale(${0.9 + 0.1 * out3(fold)})`}>
                       <ellipse cx={0} cy={40} rx={330} ry={260} fill={HOT} opacity={0.10 + 0.14 * inF} style={{filter: 'blur(40px)'}} />
-                      <path d="M-280,-230 L-110,-230 L-80,-190 L280,-190 L280,300 L-280,300 Z" fill={mix12('rgba(60,40,52,0.85)', 'rgba(120,50,70,0.85)', inF)} stroke={HOT2} strokeWidth={6}
+                      <path d="M-280,-230 L-110,-230 L-80,-190 L280,-190 L280,300 L-280,300 Z" fill={mix12('#3c2834', '#783246', inF)} fillOpacity={0.85} stroke={HOT2} strokeWidth={6}
                         style={{filter: `drop-shadow(0 0 ${12 + 18 * inF}px ${HOT})`}} />
                     </g>
                     <Fig t={t} x={680 + 740 * step} y={850} s={2.0} color={mix12('#8a92aa', '#ffe2b8', step)} walk={step > 0.02 && step < 0.98 ? 1 : 0} ph={1} />
