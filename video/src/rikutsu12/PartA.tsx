@@ -14,7 +14,7 @@ import {
   C, SERIF, SANS, SERIFB, cl, ramp, fadeWin, rng, useFonts, LabBackground, Telop, Subs, Line, Sub, TelopWin,
   Shot as KShot, Fig, Bust, Heart, Tag, Stamp, Say, Slam, SW, slamLands, ChapterCard, Telop2, FactTelop, Phone, Bubble, Candle, Glass, useBokeh, MAN, WOMAN, out3,
 } from '../rikutsu10/Kit10';
-import {HeartMeter, MineHUD, ChatChain, ChatItem, keyv, win as fw, mix12, HOT, HOT2, ICE, ICE2, NG12} from './Kit12';
+import {HeartMeter, MineHUD, ChatChain, ChatItem, keyv, win as fw, mix12, HOT, HOT2, ICE, ICE2, NG12, Telop12, T12, t12win} from './Kit12';
 
 export type Body12AProps = {duration: number; lines: Line[]; subs: Sub[]};
 
@@ -360,23 +360,25 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
   const SL_O8: SW[][] = [[['なぜか', false], ['「いい人止まり」', true]]];
   const SL_014: SW[][] = [[['これは会話ではなく、', false]], [['面接', true], ['です', false]]];
   type TW = {a: number; b: number; text: string; kind: 'slam' | 'serif' | 'two' | 'title' | 'fact'; rows?: SW[][]; mode?: 'drop' | 'zoom'; parts?: [string, boolean][]; r1?: string; size?: number; label?: string};
-  const TEL: TW[] = [
-    {a: S('o06') - 0.05, b: E('o06') + 0.75, kind: 'slam', rows: SL_O6, mode: 'drop', text: 'その今度は二度と来ません'},
-    {a: kw('o08', 'なぜか', false) - 0.1, b: E('o08') + 0.4, kind: 'slam', rows: SL_O8, mode: 'zoom', text: 'なぜかいい人止まり'},
-    {a: S('014') + 0.02, b: E('014') + 0.4, kind: 'slam', rows: SL_014, mode: 'drop', text: 'これは会話ではなく面接です'},
-    {a: kw('016', '1つの話', false) - 0.25, b: E('016') + 0.4, kind: 'two', r1: '1つの話をどこまでも', parts: [['一緒に', false], ['深掘りしてくれる男', true]], size: 112, text: '1つの話をどこまでも一緒に深掘りしてくれる男'},
-    {a: S('108') - 0.05, b: E('108') + 0.55, kind: 'title', parts: [['「', false], ['連想ゲーム', true], ['」の感覚', false]], size: 112, text: '連想ゲームの感覚'},
-    {a: S('119') + 0.02, b: E('119') + 0.35, kind: 'two', r1: '女性の答えが、そのまま', parts: [['次の質問の', false], ['材料', true], ['になる', false]], size: 108, text: '女性の答えがそのまま次の質問の材料になる'},
-    {a: kw('123', '深い話', false) - 0.5, b: E('123') + 0.35, kind: 'two', r1: 'あなたが思っている以上に', parts: [['深い話を', false], ['聞いてほしい', true]], size: 108, text: 'あなたが思っている以上に深い話を聞いてほしい'},
-    {a: kw('125', 'あなたが', false) - 0.2, b: E('125') + 0.35, kind: 'serif', parts: [['あなたが思うより', false], ['ずっと少ない', true]], size: 108, text: 'あなたが思うよりずっと少ない'},
-    {a: kw('126', '一番', false) - 0.2, b: E('126') + 0.4, kind: 'two', r1: '深入りは申し訳ない', parts: [['その考えが', false], ['一番の原因', true]], size: 108, text: '深入りは申し訳ないその考えが一番の原因'},
+  const TEL: T12[] = [
+    {a: S('o06') - 0.05, b: E('o06') + 0.75, fx: 'type', key: 'glow', size: 112, rows: [[['その「今度」は、', false]], [['二度と来ません', true]]]},
+    {a: kw('o08', 'なぜか', false) - 0.1, b: E('o08') + 0.4, fx: 'focus', key: 'ring', size: 116, rows: [[['なぜか', false], ['「いい人止まり」', true]]]},
+    {a: S('014') + 0.02, b: E('014') + 0.4, fx: 'stack', key: 'pop', size: 116, rows: [[['これは会話ではなく、', false]], [['面接', true], ['です', false]]]},
+    {a: kw('016', '1つの話', false) - 0.25, b: E('016') + 0.4, fx: 'curtain', key: 'under', size: 108, rows: [[['1つの話をどこまでも', false]], [['一緒に', false], ['深掘りしてくれる男', true]]]},
+    {a: S('108') - 0.05, b: E('108') + 0.55, fx: 'scatter', key: 'glow', size: 116, rows: [[['「', false], ['連想ゲーム', true], ['」の感覚', false]]]},
+    {a: S('119') + 0.02, b: E('119') + 0.35, fx: 'split', key: 'marker', size: 104, rows: [[['女性の答えが、そのまま', false]], [['次の質問の', false], ['材料', true], ['になる', false]]]},
+    {a: kw('123', '深い話', false) - 0.5, b: E('123') + 0.35, fx: 'wipe', key: 'glow', size: 104, rows: [[['あなたが思っている以上に', false]], [['深い話を', false], ['聞いてほしい', true]]]},
+    {a: kw('125', 'あなたが', false) - 0.2, b: E('125') + 0.35, fx: 'rise', key: 'under', size: 108, rows: [[['あなたが思うより', false], ['ずっと少ない', true]]]},
+    {a: kw('126', '一番', false) - 0.2, b: E('126') + 0.4, fx: 'scan', key: 'ring', size: 104, rows: [[['深入りは申し訳ない', false]], [['その考えが', false], ['一番の原因', true]]]},
   ];
+  // 画面の吹き出し・カードに同じ言葉が出ている行は字幕を出さない（社長 2026-12-13「字幕と強調テロップの内容が被っているところは強調テロップのみに」）
+  const HIDE: TelopWin[] = ['010', '011', '012'].map((id) => ({a: S(id) + 0.02, b: E(id) - 0.02, text: ''}));
   const dim = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
   const mineAt0 = kw('o09', '4つの地雷', false);
   const bgDim = Math.max(dim, 0.85 * fw(t, mineAt0 - 0.35, S('o10') + 1.1, 0.4));
 
   // ---- 揺れ・閃光 ----
-  const LANDS = TEL.filter((x) => x.kind === 'slam').flatMap((x) => slamLands(x.a, x.rows!));
+  const LANDS: number[] = [];
   const chillAt = kw('o04', '一言', true) + 0.1; // 良かれと思った一言が女性に届く瞬間（静かに凍るので揺らさない）
   const HITS = [S('o10') + 1.0];
   const shake = LANDS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 9) * 0.6 : 0), 0) + HITS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 7) * 0.9 : 0), 0);
@@ -1604,19 +1606,9 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
         {flash > 0.01 && <AbsoluteFill style={{background: '#fff', opacity: flash * 0.3, mixBlendMode: 'screen'}} />}
 
         {/* 強調テロップ */}
-        {TEL.map((x, i) =>
-          x.kind === 'slam' ? <Slam key={i} t={t} a={x.a} b={x.b} rows={x.rows!} mode={x.mode} size={112} y={330} />
-          : x.kind === 'two' ? (
-            <React.Fragment key={i}>
-              <Telop t={t} a={x.a} b={x.b} parts={[[x.r1!, false]]} size={84} y={330} />
-              <Telop t={t} a={x.a} b={x.b} parts={x.parts!} size={x.size} y={460} />
-            </React.Fragment>
-          ) : x.kind === 'title' ? <Telop2 key={i} t={t} a={x.a} b={x.b} parts={x.parts!} type="title" size={x.size} />
-          : x.kind === 'fact' ? <FactTelop key={i} t={t} a={x.a} b={x.b} label={x.label!} parts={x.parts!} size={x.size} y={360} />
-          : <Telop key={i} t={t} a={x.a} b={x.b} parts={x.parts!} size={x.size ?? 104} y={420} />,
-        )}
+        {TEL.map((x, i) => <Telop12 key={i} t={t} x={x} />)}
 
-        <Subs t={t} subs={subs} telops={TEL.map((x) => ({a: x.a, b: x.b, text: x.text}) as TelopWin)} quoteColor={C.goldHi} />
+        <Subs t={t} subs={subs} telops={[...TEL.map(t12win), ...HIDE]} quoteColor={C.goldHi} />
       </AbsoluteFill>
     </AbsoluteFill>
   );

@@ -12,7 +12,7 @@ import {
   C, SERIF, SANS, SERIFB, cl, ramp, fadeWin, useFonts, LabBackground, Subs, Line, Sub, TelopWin,
   MAN, WOMAN, out3, Shot, Fig, Bust, Heart, Tag, Stamp, ChapterCard, useBokeh, fmtNum, NGFolder, GiftBox,
 } from '../rikutsu10/Kit10';
-import {HeartMeter, MineHUD, keyv, win, mix12, HOT, HOT2, ICE, ICE2, NG12} from './Kit12';
+import {HeartMeter, MineHUD, keyv, win, mix12, HOT, HOT2, ICE, ICE2, NG12, Telop12, T12, t12win} from './Kit12';
 
 export type Body12CProps = {duration: number; lines: Line[]; subs: Sub[]};
 
@@ -297,16 +297,18 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
   const K = (id: string, k: string, pre = 0.25, d = 0.4) => ramp(t, kw(id, k, false) - pre, kw(id, k, false) - pre + d);
   const bokeh = useBokeh(1203, 22);
 
-  const TEL: TT[] = [
-    {a: S('410') - 0.05, b: S('410') + 2.85, kind: 'slamA', size: 104, rows: [[['女性は', false], ['正論パンチ', true], ['を', false]], [['求めていません', false]]], text: '女性は正論パンチを求めていません'},
-    {a: S('413') - 0.05, b: E('413') + 0.4, kind: 'stamp', size: 92, rows: [[['女性からすれば', false]], [['これは', false], ['最大級の裏切り', true], ['です', false]]], text: '女性からすれば、これは最大級の裏切りです'},
-    {a: S('417') - 0.05, b: E('417') + 0.35, kind: 'line', size: 88, rows: [[['説教とは', false]], [['話の途中で', false], ['「君が悪い」', true], ['とジャッジすること', false]]], text: '説教とは、話の途中で「君が悪い」とジャッジすること'},
-    {a: S('510') - 0.05, b: E('510') + 0.35, kind: 'slamA', size: 82, rows: [[['女が本気で惚れる男は', false]], [['頼まれてもいない', true], ['アドバイスをしてきません', false]]], text: '女が本気で惚れる男は、頼まれてもいないアドバイスをしてきません'},
-    {a: S('513') - 0.05, b: E('513') + 0.35, kind: 'line', size: 82, rows: [[['手助けが効いたのは', false]], [['相手に気づかれない', false], ['「さりげない形」', true], ['だけ', false]]], text: '手助けが効いたのは、相手に気づかれない「さりげない形」だけでした'},
-    {a: S('521') - 0.05, b: E('521') + 0.4, kind: 'slamA', size: 110, rows: [[['審査員', true], ['に', false]], [['本気で惚れる女性は', false], ['いません', false]]], text: '審査員に、本気で惚れる女性はいません'},
+  const TEL: T12[] = [
+    {a: S('410') - 0.05, b: S('410') + 2.85, fx: 'glitch', key: 'ring', size: 108, rows: [[['女性は', false], ['正論パンチ', true], ['を', false]], [['求めていません', false]]]},
+    {a: S('413') - 0.05, b: E('413') + 0.4, fx: 'wipe', key: 'under', size: 100, rows: [[['女性からすれば', false]], [['これは', false], ['最大級の裏切り', true], ['です', false]]]},
+    {a: S('417') - 0.05, b: E('417') + 0.35, fx: 'bar', key: 'marker', size: 74, rows: [[['説教とは', false]], [['話の途中で', false], ['「君が悪い」', true], ['とジャッジすること', false]]]},
+    {a: S('510') - 0.05, b: E('510') + 0.35, fx: 'focus', key: 'glow', size: 72, rows: [[['女が本気で惚れる男は', false]], [['頼まれてもいない', true], ['アドバイスをしてきません', false]]]},
+    {a: S('513') - 0.05, b: E('513') + 0.35, fx: 'spot', key: 'under', size: 84, rows: [[['手助けが効いたのは', false]], [['相手に気づかれない', false], ['「さりげない形」', true], ['だけ', false]]]},
+    {a: S('521') - 0.05, b: E('521') + 0.4, fx: 'stack', key: 'ring', size: 110, rows: [[['審査員', true], ['に', false]], [['本気で惚れる女性は', false], ['いません', false]]]},
   ];
+  // 画面の吹き出し・カードに同じ言葉が出ている行は字幕を出さない（社長 2026-12-13「字幕と強調テロップの内容が被っているところは強調テロップのみに」）
+  const HIDE: TelopWin[] = ['404', '406', '407', '408', '420', '421', '518', '519'].map((id) => ({a: S(id) + 0.02, b: E(id) - 0.02, text: ''}));
   const dim = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
-  const BEATS = TEL.filter((x) => x.kind === 'slamA').flatMap(slamLands);
+  const BEATS: number[] = [];
   const shake = BEATS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 9) * 0.7 : 0), 0);
   const shx = Math.sin(t * 90) * 12 * shake, shy = Math.cos(t * 77) * 9 * shake;
   const endFade = 1 - ramp(t, duration - 0.6, duration);
@@ -362,7 +364,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
           </svg>
 
           {/* ===== c4：第4章の扉（地雷③が赤く光って揺れる） ===== */}
-          <ChapterCard t={t} a={0.05} b={E('c4') + 0.3} no="第4章　地雷③" num="4" title={['説教。', '女性は「正論パンチ」を求めていない']} size={70} color={RED} />
+          <ChapterCard t={t} a={0.05} b={E('c4') + 0.3} no="第4章　地雷③" num="4" title={['説教', '女性は「正論パンチ」を求めていない']} size={70} color={RED} />
           <MineAlarm t={t} a={0.05} b={E('c4') + 0.3} at={S('c4') + 0.35} n="③" />
 
           {/* ===== 401〜402：3つ目の地雷「説教」／経験を積んだ男ほど、深い穴に落ちる ===== */}
@@ -731,7 +733,7 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== c5：第5章の扉（地雷④が赤く光って揺れる） ===== */}
-          <ChapterCard t={t} a={S('c5') - 0.05} b={E('c5') + 0.3} no="第5章　地雷④" num="5" title={['アドバイス。', '女が本気で惚れる男は、これをしてこない']} size={68} color={RED} />
+          <ChapterCard t={t} a={S('c5') - 0.05} b={E('c5') + 0.3} no="第5章　地雷④" num="5" title={['アドバイス', '女が本気で惚れる男は、これをしてこない']} size={68} color={RED} />
           <MineAlarm t={t} a={S('c5') - 0.05} b={E('c5') + 0.3} at={S('c5') + 0.35} n="④" />
 
           {/* ===== 501〜502：説教の地雷はよけた。その先に4つ目の地雷「アドバイス」 ===== */}
@@ -1117,9 +1119,9 @@ const Body12C: React.FC<Body12CProps> = ({lines, subs, duration}) => {
         <MineHUD t={t} o={mineO} cur={ch5 ? 4 : 3} shown={ch5 ? 4 : 3} />
 
         {/* 強調テロップ */}
-        {TEL.map((x, i) => <TelopX key={i} t={t} x={x} />)}
+        {TEL.map((x, i) => <Telop12 key={i} t={t} x={x} />)}
 
-        <Subs t={t} subs={subs} telops={TEL.map((x) => ({a: x.a, b: x.b, text: x.text}) as TelopWin)} quoteColor={C.goldHi} />
+        <Subs t={t} subs={subs} telops={[...TEL.map(t12win), ...HIDE]} quoteColor={C.goldHi} />
       </AbsoluteFill>
     </AbsoluteFill>
   );

@@ -14,7 +14,7 @@ import {
   C, SERIF, SANS, SERIFB, cl, ramp, fadeWin, out3, useFonts, LabBackground, Subs, Line, Sub, TelopWin,
   Shot, Bust, Fig, Tag, Say, ChapterCard, Slam, slamLands, SW, Telop2, TType, CountUp, useBokeh, MAN, WOMAN,
 } from '../rikutsu10/Kit10';
-import {HeartMeter, MineHUD, ChatChain, ChatItem, keyv, mix12, HOT, HOT2, ICE, ICE2, NG12} from './Kit12';
+import {HeartMeter, MineHUD, ChatChain, ChatItem, keyv, mix12, HOT, HOT2, ICE, ICE2, NG12, Telop12, T12, t12win} from './Kit12';
 
 export type Body12BProps = {duration: number; lines: Line[]; subs: Sub[]};
 
@@ -258,27 +258,22 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
   const at = (id: string, k: number) => S(id) + (E(id) - S(id)) * k;
 
   // ---- 強調テロップ（約3分20秒で8個。台本の言い切りの場面。型を続けて同じにしない） ----
-  const TT: TTx[] = [
-    {id: '220', a: at('220', 0.42), b: E('220') + 0.35, parts: [['女性が本当に心を動かされるのは', false], ['「人の話」', true]], type: 'title', size: 74},
-    {id: '223', a: S('223') - 0.05, b: E('223') + 0.3, parts: [['人は、', false], ['本音を打ち明けた相手', true], ['を好きになる', false]], type: 'serif', size: 86},
-    {id: '313', a: S('313') - 0.05, b: E('313') + 0.35, parts: [['自慢話をするほど、', false], ['あなたは小さく見える', true]], type: 'stamp', size: 80},
-    {id: '324', a: at('324', 0.5), b: duration - 0.6, parts: [['自分の話を', false], ['聞いてほしい', true], ['のです', false]], type: 'title', size: 92},
+  const TEL: T12[] = [
+    {a: S('204') - 0.05, b: E('204') + 0.4, fx: 'vert', key: 'marker', size: 86, rows: [[['うなずくだけの男は', false]], [['いい人止まり', true]]]},
+    {a: S('209') - 0.05, b: E('209') + 0.35, fx: 'bar', key: 'glow', size: 96, rows: [[['ただ受け止めるだけでは', false]], [['男としての魅力', true], ['は上がらない', false]]]},
+    {a: at('220', 0.42), b: E('220') + 0.35, fx: 'spot', key: 'pop', size: 96, rows: [[['女性が本当に心を動かされるのは', false]], [['「人の話」', true]]]},
+    {a: S('223') - 0.05, b: E('223') + 0.3, fx: 'echo', key: 'under', size: 88, rows: [[['人は、', false], ['本音を打ち明けた相手', true], ['を好きになる', false]]]},
+    {a: S('302') - 0.1, b: S('303') - 0.15, fx: 'glitch', key: 'glow', size: 140, rows: [[['それが、', false], ['武勇伝', true], ['です', false]]]},
+    {a: S('313') - 0.05, b: E('313') + 0.35, fx: 'flip', key: 'ring', size: 100, rows: [[['自慢話をするほど、', false]], [['あなたは', false], ['小さく見える', true]]]},
+    {a: S('322') - 0.05, b: E('322') + 0.35, fx: 'neon', key: 'pop', size: 96, rows: [[['謙遜や愚痴で言い方を変えても', false]], [['中身が自慢なら', false], ['即アウト', true]]]},
+    {a: at('324', 0.5), b: duration - 0.6, fx: 'curtain', key: 'marker', size: 100, rows: [[['自分の話を', false], ['聞いてほしい', true], ['のです', false]]]},
   ];
-  const SL: SlamT[] = [
-    {id: '204', a: S('204') - 0.05, b: E('204') + 0.4, rows: [[['うなずくだけの男は', false]], [['いい人止まり', true]]], size: 112},
-    {id: '209', a: S('209') - 0.05, b: E('209') + 0.35, rows: [[['ただ受け止めるだけでは', false]], [['男としての魅力', true], ['は上がらない', false]]], size: 96},
-    {id: '302', a: S('302') - 0.1, b: S('303') - 0.15, rows: [[['それが、', false], ['武勇伝', true], ['です', false]]], size: 140, mode: 'zoom'},
-    {id: '322', a: S('322') - 0.05, b: E('322') + 0.35, rows: [[['謙遜や愚痴で言い方を変えても', false]], [['中身が自慢なら', false], ['即アウト', true]]], size: 96},
-  ];
-  const winAll = [...TT.map((x) => ({a: x.a, b: x.b})), ...SL.map((x) => ({a: x.a, b: x.b}))];
-  const dim = Math.max(0, ...winAll.map((x) => fadeWin(t, x.a, x.b, 0.3)));
-  const telops: TelopWin[] = [
-    ...TT.map((x) => ({a: x.a, b: x.b, text: x.parts.map((p) => p[0]).join('')})),
-    ...SL.map((x) => ({a: x.a, b: x.b, text: x.rows.flat().map((p) => p[0]).join('')})),
-  ];
+  const dim = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
+  const telops: TelopWin[] = [...TEL.map(t12win)];
 
-  // ---- 揺れと光（地雷を踏む・武勇伝・「完全に逆」・即アウト） ----
-  const LANDS = SL.flatMap((x) => slamLands(x.a, x.rows));
+  // 画面の吹き出し・カードに同じ言葉が出ている行は字幕を出さない（社長 2026-12-13「字幕と強調テロップの内容が被っているところは強調テロップのみに」）
+  const HIDE: TelopWin[] = ['309', '310', '311', '312', '317', '318'].map((id) => ({a: S(id) + 0.02, b: E(id) - 0.02, text: ''}));
+  const LANDS: number[] = [];
   const BEATS = [at('202', 0.62), at('301', 0.72), at('319', 0.55), at('321', 0.3)];
   const shake = LANDS.reduce((s, b) => s + (t >= b ? 0.4 * Math.exp(-(t - b) * 9) : 0), 0) + BEATS.reduce((s, b) => s + (t >= b ? 0.75 * Math.exp(-(t - b) * 7) : 0), 0);
   const shx = Math.sin(t * 90) * 11 * shake, shy = Math.cos(t * 77) * 8 * shake;
@@ -346,7 +341,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
           </Svg>
 
           {/* ===== 章カード：第2章 ===== */}
-          <ChapterCard t={t} a={0} b={E('c2') + 0.25} no="第2章" num="02" title={['うなずくだけ、共感だけ。', 'それでは「女友達」と変わらない']} size={74} color={ICE} />
+          <ChapterCard t={t} a={0} b={E('c2') + 0.25} no="第2章" num="02" title={['うなずくだけ、共感だけ', 'それでは「女友達」と変わらない']} size={74} color={ICE} />
           <MineAlarm t={t} a={S('c2')} b={E('c2') + 0.25} />
 
           {/* ===== 201：連想ゲームで質問を重ね、相づちと共感で受け止める（ここまでの武器） ===== */}
@@ -819,7 +814,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== 章カード：第3章 ===== */}
-          <ChapterCard t={t} a={S('c3') - 0.4} b={E('c3') + 0.25} no="第3章" num="03" title={['武勇伝。', '「この人、自信ないのかな」と思われている']} size={70} color={NG12} />
+          <ChapterCard t={t} a={S('c3') - 0.4} b={E('c3') + 0.25} no="第3章" num="03" title={['武勇伝', '「この人、自信ないのかな」と思われている']} size={70} color={NG12} />
           <MineAlarm t={t} a={S('c3')} b={E('c3') + 0.25} />
 
           {/* ===== 301：連想ゲームで会話が続くようになった男が、次に踏む2つ目の地雷 ===== */}
@@ -1223,11 +1218,10 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
         <MineHUD t={t} o={hudO} cur={hudCur} shown={hudCur} s={0.78} />
 
         {/* 強調テロップ */}
-        {TT.map((x) => <Telop2 key={x.id} t={t} a={x.a} b={x.b} parts={x.parts} type={x.type} size={x.size} />)}
-        {SL.map((x) => <Slam key={x.id} t={t} a={x.a} b={x.b} rows={x.rows} size={x.size} mode={x.mode} y={x.y ?? 330} />)}
+        {TEL.map((x, i) => <Telop12 key={i} t={t} x={x} />)}
       </AbsoluteFill>
 
-      <Subs t={t} subs={subs} telops={telops} quoteColor={C.goldHi} />
+      <Subs t={t} subs={subs} telops={[...telops, ...HIDE]} quoteColor={C.goldHi} />
       {/* パートの頭は黒から、最後は暗転 */}
       <AbsoluteFill style={{background: '#000', opacity: Math.max(1 - ramp(t, 0, 0.4), ramp(t, duration - 0.9, duration))}} />
     </AbsoluteFill>

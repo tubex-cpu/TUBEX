@@ -16,7 +16,7 @@ import {
   Shot, Fig, Bust, Heart, Tag, Say, ChapterCard, Slam, slamLands, SW, Telop2, TType, EndCard, useBokeh, Stamp, CountUp,
   MAN, WOMAN, GRAY,
 } from '../rikutsu10/Kit10';
-import {HeartMeter, MineHUD, ChatChain, ChatItem, keyv, mix12, HOT, HOT2, ICE, ICE2, NG12, MINES} from './Kit12';
+import {HeartMeter, MineHUD, ChatChain, ChatItem, keyv, mix12, HOT, HOT2, ICE, ICE2, NG12, MINES, Telop12, T12, t12win} from './Kit12';
 
 export type Body12DProps = {duration: number; lines: Line[]; subs: Sub[]};
 
@@ -254,30 +254,26 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
   const chimeBump = CH.map((c) => (t >= c ? Math.exp(-(t - c) * 3.2) : 0));
 
   // ---- 強調テロップ（約3分半で7個＋結びの言葉。型を続けて同じにしない） ----
-  const TT: TTx[] = [
-    {id: '603', a: S('603') - 0.1, b: E('603') + 0.7, parts: [['「共感」「僕」「問い」の', false], ['3段返し', true]], type: 'title', size: 80},
-    {id: '627', a: subAt('627', 1) - 0.1, b: E('627') + 0.4, parts: [['あなたの', false], ['京都自慢', true], ['に乗っ取られました', false]], type: 'stamp', size: 76},
+  const TEL: (T12 & {dimK?: number})[] = [
+    {a: S('603') - 0.1, b: E('603') + 0.7, fx: 'scatter', key: 'marker', size: 92, rows: [[['「共感」「僕」「問い」の', false], ['3段返し', true]]]},
+    {a: subAt('615', 1) + 0.35, b: E('615') + 0.3, fx: 'echo', key: 'glow', size: 96, rows: [[['「男らしさ」と「安心感」が', false]], [['この一言で', false], ['同時に届く', true]]], dimK: 0.8},
+    {a: subAt('618', 1) - 0.1, b: E('618') + 0.3, fx: 'scan', key: 'under', size: 104, rows: [[['女性の気持ちを、', false]], [['もう一段深く', true], ['掘る', false]]], dimK: 0.6},
+    {a: subAt('627', 1) - 0.1, b: E('627') + 0.4, fx: 'type', key: 'ring', size: 88, rows: [[['あなたの', false], ['京都自慢', true], ['に乗っ取られました', false]]]},
+    {a: S('633') - 0.05, b: E('633') + 0.35, fx: 'rise', key: 'pop', size: 96, rows: [[['これが、', false]], [['モテる男にしか出せない', false], ['余裕', true]]]},
+    {a: subAt('638', 1) - 0.1, b: E('638') + 0.5, fx: 'flip', key: 'marker', size: 96, rows: [[['「ただのいい人」を抜けて', false]], [['恋愛対象フォルダ', true], ['に入る', false]]], dimK: 0.65},
+    {a: S('913') - 0.05, b: E('913') + 0.35, fx: 'neon', key: 'under', size: 108, rows: [[['自分の気持ちを', false]], [['動かしてくれる男', true], ['です', false]]], dimK: 0.9},
   ];
-  const SL: SlamT[] = [
-    {id: '615', a: subAt('615', 1) + 0.35, b: E('615') + 0.3, rows: [[['「男らしさ」と「安心感」が', false]], [['この一言で', false], ['同時に届く', true]]], size: 96, mode: 'zoom', dimK: 0.8},
-    {id: '618', a: subAt('618', 1) - 0.1, b: E('618') + 0.3, rows: [[['女性の気持ちを、', false]], [['もう一段深く', true], ['掘る', false]]], size: 104, dimK: 0.6},
-    {id: '633', a: S('633') - 0.05, b: E('633') + 0.35, rows: [[['これが、', false]], [['モテる男にしか出せない', false], ['余裕', true]]], size: 96},
-    {id: '638', a: subAt('638', 1) - 0.1, b: E('638') + 0.5, rows: [[['「ただのいい人」を抜けて', false]], [['恋愛対象フォルダ', true], ['に入る', false]]], size: 96, mode: 'zoom', dimK: 0.65},
-    {id: '913', a: S('913') - 0.05, b: E('913') + 0.35, rows: [[['自分の気持ちを', false]], [['動かしてくれる男', true], ['です', false]]], size: 108, y: 330, dimK: 0.9},
-  ];
-  const dim = Math.max(0, ...TT.map((x) => fadeWin(t, x.a, x.b, 0.3)), ...SL.map((x) => fadeWin(t, x.a, x.b, 0.3) * (x.dimK ?? 1)));
-  const hideHud = Math.max(0, ...TT.map((x) => fadeWin(t, x.a, x.b, 0.3)), ...SL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
+  const dim = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3) * (x.dimK ?? 1)));
+  const hideHud = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
   const BIG: TelopWin[] = [{a: S('914') - 0.1, b: E('914') + 0.3, text: '恋にも欲にも、理屈があります'}];
-  const telops: TelopWin[] = [
-    ...TT.map((x) => ({a: x.a, b: x.b, text: x.parts.map((p) => p[0]).join('')})),
-    ...SL.map((x) => ({a: x.a, b: x.b, text: x.rows.flat().map((p) => p[0]).join('')})),
-    ...BIG,
-  ];
+  const telops: TelopWin[] = [...TEL.map(t12win), ...BIG];
 
+  // 画面の吹き出し・カードに同じ言葉が出ている行は字幕を出さない（社長 2026-12-13「字幕と強調テロップの内容が被っているところは強調テロップのみに」）
+  const HIDE: TelopWin[] = ['611', '623', '904', '905', '906', '907'].map((id) => ({a: S(id) + 0.02, b: E(id) - 0.02, text: ''}));
   // ---- 山場：「実はね…」（気持ちが最高に）・地雷が4つとも解除される瞬間 ----
   const JITSU = subHas('実はね', S('637') + 2.2) + 0.15;
   const ALLMINE = E('907') - 0.25;
-  const LANDS = SL.flatMap((x) => slamLands(x.a, x.rows));
+  const LANDS: number[] = [];
   const BEATS = [JITSU, ALLMINE];
   const shake = LANDS.reduce((s, b) => s + (t >= b ? 0.45 * Math.exp(-(t - b) * 9) : 0), 0) + BEATS.reduce((s, b) => s + (t >= b ? 0.6 * Math.exp(-(t - b) * 7) : 0), 0)
     + CH.reduce((s, b) => s + (t >= b ? 0.25 * Math.exp(-(t - b) * 9) : 0), 0);
@@ -1193,11 +1189,10 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
         <AbsoluteFill style={{background: 'rgba(255,226,200,1)', opacity: 0.16 * flash, pointerEvents: 'none'}} />
 
         {/* 強調テロップ */}
-        {TT.map((x) => <Telop2 key={x.id} t={t} a={x.a} b={x.b} parts={x.parts} type={x.type} size={x.size} />)}
-        {SL.map((x) => <Slam key={x.id} t={t} a={x.a} b={x.b} rows={x.rows} size={x.size} mode={x.mode} y={x.y} />)}
+        {TEL.map((x, i) => <Telop12 key={i} t={t} x={x} />)}
       </AbsoluteFill>
 
-      <Subs t={t} subs={subs} telops={telops} quoteColor={C.goldHi} />
+      <Subs t={t} subs={subs} telops={[...telops, ...HIDE]} quoteColor={C.goldHi} />
       {/* パートの頭は黒から、最後は暗転 */}
       <AbsoluteFill style={{background: '#000', opacity: Math.max(1 - ramp(t, 0, 0.5), ramp(t, duration - 1.2, duration))}} />
     </AbsoluteFill>

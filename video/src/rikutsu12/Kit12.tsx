@@ -176,3 +176,171 @@ export const ChatChain: React.FC<{t: number; items: ChatItem[]; x?: number; y?: 
 
 /** フェード付きの出し入れ（a〜b の間だけ 1、端は d 秒で） */
 export const win = (t: number, a: number, b: number, d = 0.4) => Math.min(ramp(t, a, a + d), 1 - ramp(t, b - d, b));
+
+// =====================================================================
+// 強調テロップ Telop12（012 の新しい工夫。社長 2026-12-13「拡大の強調テロップが毎動画で被った演出になっている。
+// 動画ごとに変えてほしい。一つの動画内でも被らせないように」）
+//  - 012 では、これまでの動画で使った「枠が大きく縮んで現れる型（stamp・額縁）」「文字が叩きつけられる型（slam）」を使わない。
+//  - 出方（fx）16種 × 要の語の強調（key）5種。1本の中で同じ組み合わせを2回使わず、続くテロップで同じ出方にしない。
+//  - 暗い帯・黒枠なし。要の語は赤〜オレンジ（演出ルール②）。
+// =====================================================================
+export type FX12 = 'type' | 'wipe' | 'rise' | 'focus' | 'split' | 'vert' | 'spot' | 'flip' | 'glitch' | 'neon' | 'scan' | 'scatter' | 'stack' | 'echo' | 'curtain' | 'bar';
+export type KEY12 = 'glow' | 'marker' | 'ring' | 'under' | 'pop';
+export type Row12 = [string, boolean][];
+export type T12 = {a: number; b: number; rows: Row12[]; fx: FX12; key: KEY12; size?: number; text?: string};
+const KEYC = '#ff7a2e';
+const hash12 = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+export const t12win = (x: T12) => ({a: x.a, b: x.b, text: x.text ?? x.rows.flat().map((p) => p[0]).join('')});
+export const Telop12: React.FC<{t: number; x: T12}> = ({t, x}) => {
+  const o = cl(Math.min((t - x.a) / 0.25, (x.b - t) / 0.3));
+  if (t < x.a || t > x.b || o <= 0) return null;
+  const u = t - x.a; // 経過秒
+  const size = x.size ?? 100;
+  const nChars = x.rows.flat().reduce((s, [w]) => s + Array.from(w).length, 0);
+  const CH = Math.min(0.045, 0.9 / Math.max(1, nChars)); // 1文字あたりの出る間隔（全体で約0.9秒以内）
+  const keyIn = x.fx === 'type' ? nChars * CH + 0.1 : 0.55; // 要の語の強調が始まる時刻
+  const kp = ramp(u, keyIn, keyIn + 0.45);
+  const font = x.fx === 'glitch' || x.fx === 'neon' || x.fx === 'stack' ? SANS : SERIFB;
+  const vert = x.fx === 'vert';
+  let g = 0; // 文字の通し番号
+  const keyWrap = (node: React.ReactNode, k: number) => {
+    const base: React.CSSProperties = {position: 'relative', display: 'inline-block', color: KEYC};
+    if (x.key === 'glow') return <span key={k} style={{...base, textShadow: `0 0 ${18 + 26 * kp}px rgba(255,110,40,${0.45 + 0.35 * kp})`}}>{node}</span>;
+    if (x.key === 'pop') return <span key={k} style={{...base, transform: `scale(${1 + 0.18 * Math.sin(Math.PI * kp)})`, textShadow: '0 0 26px rgba(255,110,40,0.55)'}}>{node}</span>;
+    if (x.key === 'marker')
+      return (
+        <span key={k} style={base}>
+          <span style={{position: 'absolute', left: vert ? '8%' : -6, right: vert ? '8%' : undefined, bottom: vert ? undefined : '6%', top: vert ? -6 : undefined, width: vert ? undefined : `calc(${kp * 100}% + 12px)`, height: vert ? `calc(${kp * 100}% + 12px)` : '38%', background: 'rgba(255,90,30,0.35)', borderRadius: 6}} />
+          <span style={{position: 'relative'}}>{node}</span>
+        </span>
+      );
+    if (x.key === 'under')
+      return (
+        <span key={k} style={base}>
+          {node}
+          <span style={{position: 'absolute', left: 0, bottom: -10, height: 7, width: `${kp * 100}%`, borderRadius: 4, background: KEYC, boxShadow: '0 0 16px rgba(255,110,40,0.8)'}} />
+        </span>
+      );
+    // ring：手書き風の楕円で囲む（線が描かれていく）
+    return (
+      <span key={k} style={base}>
+        {node}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{position: 'absolute', left: '-9%', top: '-18%', width: '118%', height: '136%', overflow: 'visible'}}>
+          <path d="M8,52 C10,18 48,8 78,14 C98,20 99,72 70,88 C44,98 4,86 6,50 C7,34 18,22 30,17" fill="none" stroke={KEYC} strokeWidth={2.4} vectorEffect="non-scaling-stroke"
+            pathLength={1} strokeDasharray={1} strokeDashoffset={1 - kp} style={{filter: 'drop-shadow(0 0 6px rgba(255,110,40,0.8))'}} strokeLinecap="round" />
+        </svg>
+      </span>
+    );
+  };
+  const charStyle = (i: number, row: number): React.CSSProperties => {
+    const s0 = i * CH;
+    const p = ramp(u, s0, s0 + 0.32);
+    const e = 1 - Math.pow(1 - p, 3);
+    switch (x.fx) {
+      case 'type': return {opacity: u >= s0 ? 1 : 0};
+      case 'rise': return {opacity: e, transform: `translateY(${(1 - e) * 46}px)`};
+      case 'scatter': {
+        const hx = (hash12(i) - 0.5) * 900, hy = (hash12(i + 50) - 0.5) * 600, q = ramp(u, i * CH * 0.5, i * CH * 0.5 + 0.6), qe = 1 - Math.pow(1 - q, 3);
+        return {opacity: cl(q * 2), transform: `translate(${hx * (1 - qe)}px, ${hy * (1 - qe)}px) rotate(${(hash12(i + 9) - 0.5) * 90 * (1 - qe)}deg)`};
+      }
+      case 'echo': return {opacity: e};
+      case 'neon': {
+        const on = u > s0 + 0.05 ? (u < s0 + 0.35 ? (hash12(Math.floor(u * 30) + i) > 0.45 ? 1 : 0.15) : 1) : 0;
+        return {opacity: on, textShadow: `0 0 10px ${row % 2 ? '#ff9a5a' : '#ffe2b8'}, 0 0 28px rgba(255,150,80,0.7)`};
+      }
+      default: return {};
+    }
+  };
+  const renderRow = (r: Row12, ri: number) =>
+    r.map(([w, k], j) => {
+      const chars = Array.from(w).map((c) => {
+        const i = g++;
+        return <span key={i} style={{display: 'inline-block', ...charStyle(i, ri)}}>{c}</span>;
+      });
+      return k ? keyWrap(chars, j) : <span key={j}>{chars}</span>;
+    });
+  // 行ごとの出方
+  const rowStyle = (ri: number): React.CSSProperties => {
+    const d = ri * 0.22;
+    const p = ramp(u, d, d + 0.5);
+    const e = 1 - Math.pow(1 - p, 3);
+    switch (x.fx) {
+      case 'wipe': return {clipPath: `inset(-20% ${100 - ramp(u, d, d + 0.6) * 100}% -20% 0)`, WebkitMaskImage: undefined};
+      case 'focus': return {opacity: e, filter: `blur(${(1 - e) * 14}px)`, letterSpacing: 6 + (1 - e) * 40};
+      case 'split': return {opacity: cl(p * 2), transform: `translateX(${(ri % 2 ? 1 : -1) * (1 - e) * 520}px)`};
+      case 'flip': return {opacity: cl(p * 2), transform: `perspective(900px) rotateX(${(1 - e) * -92}deg)`, transformOrigin: '50% 100%'};
+      case 'glitch': {
+        const j = u < d + 0.45 ? 1 : 0;
+        const ox = j ? (hash12(Math.floor(u * 24) + ri) - 0.5) * 30 : 0;
+        return {opacity: u > d ? 1 : 0, transform: `translateX(${ox}px)`, textShadow: j ? `${-6 - ox / 3}px 0 rgba(255,60,90,0.8), ${6 + ox / 3}px 0 rgba(90,220,255,0.8)` : '0 0 24px rgba(255,190,120,0.35)'};
+      }
+      case 'scan': return {clipPath: `inset(-20% -5% ${100 - ramp(u, d, d + 0.55) * 120}% -5%)`};
+      case 'curtain': {
+        const q = ramp(u, d, d + 0.55) * 52;
+        return {clipPath: `inset(-20% ${50 - q}% -20% ${50 - q}%)`};
+      }
+      case 'stack': {
+        const q = ramp(u, d, d + 0.28);
+        return {opacity: cl(q * 3), transform: `translateY(${(1 - q) * 70}px) scale(${1 - 0.08 * Math.sin(Math.PI * q)})`};
+      }
+      case 'bar': return {opacity: e, transform: `translateX(${(1 - e) * -80}px)`};
+      case 'spot': return {};
+      default: return {};
+    }
+  };
+  const shadow = '0 0 30px rgba(255,190,120,0.35)';
+  const rowsEl = x.rows.map((r, ri) => (
+    <div key={ri} style={{fontFamily: font, fontSize: ri === 0 && x.rows.length > 1 ? size * 0.8 : size, letterSpacing: 6, color: C.ink, lineHeight: 1.32, whiteSpace: 'nowrap', textShadow: x.fx === 'neon' ? undefined : shadow, ...rowStyle(ri),
+      ...(vert ? {writingMode: 'vertical-rl', lineHeight: 1.15} : {})}}>
+      {renderRow(r, ri)}
+    </div>
+  ));
+  // 包み（ブロック全体）の出方
+  let block: React.ReactNode = <div style={{textAlign: 'center', display: vert ? 'flex' : 'block', flexDirection: 'row-reverse', gap: size * 0.4, alignItems: 'flex-start'}}>{rowsEl}</div>;
+  if (x.fx === 'vert') {
+    const q = ramp(u, 0, 0.7);
+    block = <div style={{display: 'flex', flexDirection: 'row-reverse', gap: size * 0.35, alignItems: 'flex-start', clipPath: `inset(-5% -20% ${100 - q * 105}% -20%)`}}>{rowsEl}</div>;
+  }
+  if (x.fx === 'spot') {
+    const q = ramp(u, 0, 0.75), qe = 1 - Math.pow(1 - q, 3);
+    block = <div style={{textAlign: 'center', clipPath: `circle(${qe * 75}% at 50% 50%)`}}>{rowsEl}</div>;
+  }
+  if (x.fx === 'echo') {
+    const q = ramp(u, 0, 0.7), qe = 1 - Math.pow(1 - q, 3);
+    block = (
+      <div style={{position: 'relative', textAlign: 'center'}}>
+        {[3, 2, 1].map((n) => (
+          <div key={n} style={{position: 'absolute', inset: 0, opacity: (1 - qe) * 0.35, transform: `translateX(${n * 60 * (1 - qe)}px)`, filter: 'blur(2px)'}}>{rowsEl}</div>
+        ))}
+        <div style={{position: 'relative'}}>{rowsEl}</div>
+      </div>
+    );
+  }
+  if (x.fx === 'bar') {
+    const q = ramp(u, 0, 0.45);
+    block = (
+      <div style={{display: 'flex', alignItems: 'stretch', gap: 34}}>
+        <div style={{width: 10, borderRadius: 5, background: KEYC, boxShadow: '0 0 18px rgba(255,110,40,0.8)', transform: `scaleY(${q})`, transformOrigin: '50% 0%'}} />
+        <div style={{textAlign: 'left'}}>{rowsEl}</div>
+      </div>
+    );
+  }
+  if (x.fx === 'type') {
+    const blink = Math.floor(u * 3) % 2 === 0 || u < nChars * CH + 0.2;
+    block = (
+      <div style={{textAlign: 'center'}}>
+        {rowsEl}
+        <div style={{height: 0}}><span style={{display: 'inline-block', width: 6, height: size * 0.9, background: C.ink, opacity: blink && u < x.b - x.a - 0.4 ? 0.8 : 0, transform: `translate(${size * 0.1}px, ${-size * 1.05}px)`}} /></div>
+      </div>
+    );
+  }
+  return (
+    <AbsoluteFill12 o={o}>{block}</AbsoluteFill12>
+  );
+};
+const AbsoluteFill12: React.FC<{o: number; children: React.ReactNode}> = ({o, children}) => (
+  <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom: 110, boxSizing: 'border-box', opacity: o, pointerEvents: 'none'}}>{children}</div>
+);
