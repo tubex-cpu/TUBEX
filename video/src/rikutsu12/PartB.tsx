@@ -725,12 +725,12 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                     <Glass1 x={980} y={818} />
                     <Glass1 x={1140} y={818} />
                     {/* 話している女性の吹き出し（言葉は出さない） */}
-                    <TalkBubble t={t} x={600} y={400} p={r(a + 0.3)} w={300} rows={3} col="rgba(255,179,193,0.85)" speed={1.6} />
+                    <TalkBubble t={t} x={540} y={400} p={r(a + 0.3)} w={300} rows={3} col="rgba(255,179,193,0.85)" speed={1.6} />
                     {/* 受け止める男の胸に光がたまる */}
                     <circle cx={1360} cy={640} r={40 + 50 * spot + 6 * Math.sin(t * 5)} fill={HOT2} opacity={0.35 * spot} style={{filter: 'blur(14px)'}} />
                   </Svg>
-                  <Label o={r(a + 0.2)} x={760} y={200} text={<>感情を<K c={HOT}>動かしながら</K>話す</>} size={50} />
-                  <Label o={spot} x={1360} y={200} text={<>受け止めるのは<K c={C.goldHi}>あなただけ</K></>} size={54} />
+                  <Label o={r(a + 0.2)} x={540} y={200} text={<>感情を<K c={HOT}>動かしながら</K>話す</>} size={50} />
+                  <Label o={spot} x={1400} y={200} text={<>受け止めるのは<K c={C.goldHi}>あなただけ</K></>} size={54} />
                 </>
               );
             })()}
