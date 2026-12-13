@@ -1,10 +1,10 @@
 // 恋と欲の化学 rikutsu-012「女が本気で惚れる男の会話」パートA（冒頭 o01〜o10・タイトル・通説の否定 c0〜016・第1章 c1〜126）。
-// 台本 v4（episodes/rikutsu-012-conversation/03_script_narration.txt）。文ごとの時間は episodes/rikutsu-012-conversation/video/partA_timeline.json。
-// 冒頭は「痛みの場面」を強く見せる：2人きりで言葉が出ない（バー）→ 沈黙で焦る（時計・心電図）→ 昔話（セピアのフィルム）→ 正論（石の板が落ちる）
+// 台本 v5（episodes/rikutsu-012-conversation/03_script_narration.txt）。文ごとの時間は episodes/rikutsu-012-conversation/video/partA_timeline.json。
+// 冒頭は「痛みの場面」を強く見せる：会話に困る（バー）→ 沈黙で焦る（時計・心電図）→ 女性の相づちが短くなる（吹き出しが縮む）→ 良かれと思った一言で空気が凍る
 // →「また今度」の返信 → 二度と来ない（めくれ続けるカレンダー）。答え（4つの地雷の名前・連想ゲーム・3段返し）は冒頭と通説の否定では出さない。
 // o09 の「4つの地雷」で地雷トラッカーを画面の真ん中に大きく出す（名前は全部「？」）。
 // 012 の工夫：彼女の気持ちメーター（冒頭の痛み・面接・パンの例・結び）、連想の糸（パンの例：悪い例は糸が切れて散る／良い例は金の糸でつながる）。
-// このパートで初めて入れた工夫：心電図が沈黙で速くなる（o02）／石の板「正論」が彼女の吹き出しを押しつぶす（o04）／
+// このパートで初めて入れた工夫：心電図が沈黙で速くなる（o02）／相づちの吹き出しが縮んでいく（o03）／一言が届いた瞬間に店ごと凍る（o04）／
 // 彼女の胸の「男」の札が冷えて裏返る（o07）／噛み合わない歯車（007）／話題の島を跳び移る男（103〜105）／
 // 彼女の言葉の1語から金の根が深く伸びる（109）／パン作りの話を金の枠で囲う（116）。
 // 絵はすべて SVG/HTML の自作。人影は顔なし。研究の場面は概念図。数字は台本にある 2人・4つ・1つ・2回目 だけ。
@@ -355,7 +355,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
   };
   const K = (id: string, k: string, pre = 0.35, d = 0.4) => ramp(t, kw(id, k, false) - pre, kw(id, k, false) - pre + d);
 
-  // ---- 強調テロップ（8個。落ちる文字・叩きつける文字・2段・額縁・研究） ----
+  // ---- 強調テロップ（9個。落ちる文字・叩きつける文字・2段・額縁・研究） ----
   const SL_O6: SW[][] = [[['その「今度」は、', false]], [['二度と来ません', true]]];
   const SL_O8: SW[][] = [[['なぜか', false], ['「いい人止まり」', true]]];
   const SL_014: SW[][] = [[['これは会話ではなく、', false]], [['面接', true], ['です', false]]];
@@ -364,11 +364,12 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
     {a: S('o06') - 0.05, b: E('o06') + 0.75, kind: 'slam', rows: SL_O6, mode: 'drop', text: 'その今度は二度と来ません'},
     {a: kw('o08', 'なぜか', false) - 0.1, b: E('o08') + 0.4, kind: 'slam', rows: SL_O8, mode: 'zoom', text: 'なぜかいい人止まり'},
     {a: S('014') + 0.02, b: E('014') + 0.4, kind: 'slam', rows: SL_014, mode: 'drop', text: 'これは会話ではなく面接です'},
-    {a: kw('016', '1つの話', false) - 0.25, b: E('016') + 0.4, kind: 'two', r1: '1つの話をどこまでも', parts: [['一緒に', false], ['転がしてくれる男', true]], size: 112, text: '1つの話をどこまでも一緒に転がしてくれる男'},
+    {a: kw('016', '1つの話', false) - 0.25, b: E('016') + 0.4, kind: 'two', r1: '1つの話をどこまでも', parts: [['一緒に', false], ['深掘りしてくれる男', true]], size: 112, text: '1つの話をどこまでも一緒に深掘りしてくれる男'},
     {a: S('108') - 0.05, b: E('108') + 0.55, kind: 'title', parts: [['「', false], ['連想ゲーム', true], ['」の感覚', false]], size: 112, text: '連想ゲームの感覚'},
-    {a: S('119') + 0.02, b: E('119') + 0.35, kind: 'two', r1: '彼女の答えが、そのまま', parts: [['次の質問の', false], ['材料', true], ['になる', false]], size: 108, text: '彼女の答えがそのまま次の質問の材料になる'},
-    {a: kw('123', '低く', false) - 1.2, b: E('123') + 0.35, kind: 'fact', label: 'シカゴ大学の実験', parts: [['相手の関心を', false], ['低く見積もりすぎ', true]], size: 96, text: '相手の関心を低く見積もりすぎ'},
+    {a: S('119') + 0.02, b: E('119') + 0.35, kind: 'two', r1: '女性の答えが、そのまま', parts: [['次の質問の', false], ['材料', true], ['になる', false]], size: 108, text: '女性の答えがそのまま次の質問の材料になる'},
+    {a: kw('123', '深い話', false) - 0.5, b: E('123') + 0.35, kind: 'two', r1: 'あなたが思っている以上に', parts: [['深い話を', false], ['聞いてほしい', true]], size: 108, text: 'あなたが思っている以上に深い話を聞いてほしい'},
     {a: kw('125', 'あなたが', false) - 0.2, b: E('125') + 0.35, kind: 'serif', parts: [['あなたが思うより', false], ['ずっと少ない', true]], size: 108, text: 'あなたが思うよりずっと少ない'},
+    {a: kw('126', '一番', false) - 0.2, b: E('126') + 0.4, kind: 'two', r1: '深入りは申し訳ない', parts: [['その考えが', false], ['一番の原因', true]], size: 108, text: '深入りは申し訳ないその考えが一番の原因'},
   ];
   const dim = Math.max(0, ...TEL.map((x) => fadeWin(t, x.a, x.b, 0.3)));
   const mineAt0 = kw('o09', '4つの地雷', false);
@@ -376,25 +377,25 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
 
   // ---- 揺れ・閃光 ----
   const LANDS = TEL.filter((x) => x.kind === 'slam').flatMap((x) => slamLands(x.a, x.rows!));
-  const slabHit = kw('o04', '正論', false) + 0.15;
-  const HITS = [slabHit, S('o10') + 1.0];
+  const chillAt = kw('o04', '一言', true) + 0.1; // 良かれと思った一言が女性に届く瞬間（静かに凍るので揺らさない）
+  const HITS = [S('o10') + 1.0];
   const shake = LANDS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 9) * 0.6 : 0), 0) + HITS.reduce((s, b) => s + (t >= b ? Math.exp(-(t - b) * 7) * 0.9 : 0), 0);
   const shx = Math.sin(t * 90) * 9 * shake, shy = Math.cos(t * 77) * 7 * shake;
   const mineAt = kw('o09', '4つの地雷', false);
-  const BEATS = [S('title') + 0.1, slabHit, mineAt + 0.1, S('108') + 0.1];
+  const BEATS = [S('title') + 0.1, chillAt, mineAt + 0.1, S('108') + 0.1];
   const flash = Math.max(0, ...BEATS.map((b) => (t >= b ? Math.exp(-(t - b) * 7) : 0)));
   const endFade = 1 - ramp(t, duration - 0.9, duration - 0.05);
   const bokeh = useBokeh(1212, 26);
 
-  // ---- 彼女の気持ちメーター（冒頭の痛み・o10 の約束・面接・パンの例・結び） ----
+  // ---- 女性の気持ちメーター（冒頭の痛み・o10 の約束・面接・パンの例・結び） ----
   const meterO = Math.max(fw(t, S('o02') - 0.2, S('o07') - 0.1), fw(t, S('o10') + 0.3, S('title') - 0.2), fw(t, S('010') - 0.25, E('014') + 0.3), fw(t, S('110') - 0.2, E('116') + 0.3), fw(t, S('126') - 0.1, duration - 0.3)) * (1 - 0.9 * dim);
   const meterV = keyv(t, [
-    [0, 0.55], [S('o02'), 0.42], [kw('o03', '昔話', false), 0.28], [kw('o04', '正論', false), 0.13], [kw('o05', 'また今度', false), 0.06], [S('o06'), 0.02],
-    [S('o10') + 0.4, 0.18], [kw('o10', '抜け出して', false), 0.5], [kw('o10', '感情を動かす', false), 0.86],
+    [0, 0.55], [S('o02'), 0.42], [kw('o03', 'どんどん', false), 0.28], [chillAt, 0.13], [kw('o05', 'また今度', false), 0.06], [S('o06'), 0.02],
+    [S('o10') + 0.4, 0.18], [kw('o10', '抜け出して', false), 0.5], [kw('o10', '感情を動かし', false), 0.86],
     [S('010') - 1, 0.5], [S('010') + 0.4, 0.42], [S('011') + 0.3, 0.32], [S('012') + 0.3, 0.22], [S('013') + 0.5, 0.14], [S('014') + 0.3, 0.06],
     [S('110') - 1, 0.48], [kw('110', 'パン作り', false), 0.58], [kw('111', 'ところで', false), 0.26], [kw('111', '次のテーマ', false), 0.14],
     [S('112'), 0.44], [S('113') + 0.6, 0.62], [S('114') + 0.6, 0.72], [S('115') + 0.6, 0.84], [kw('115', 'うまく', false), 0.95],
-    [S('126') - 0.6, 0.6], [S('126') + 1.2, 0.85],
+    [S('126') - 0.6, 0.6], [kw('126', '申し訳ない'), 0.42], [kw('126', '男として'), 0.2], [S('127') - 0.1, 0.3], [S('127') + 1.2, 0.85],
   ], 0.7);
 
   // ---- 地雷トラッカー：o09「4つの地雷」で真ん中に大きく（全部「？」）→ すぐ消す ----
@@ -422,11 +423,11 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
         <AbsoluteFill style={{opacity: 1 - 0.72 * bgDim, filter: bgDim > 0.01 ? `blur(${bgDim * 7}px)` : undefined, transform: `translate(${shx}px,${shy}px)`}}>
           <LabBackground t={t + 1200} warm={0.35} />
 
-          {/* ===== o01：女性と2人きり。途中で言葉が出てこない（夜のバーのカウンター） ===== */}
+          {/* ===== o01：女性との会話に困る男性へ（夜のバーのカウンター。言葉が出てこない） ===== */}
           <Shot t={t} w={[0, E('o01') + 0.35]} enter="fade" exit="whipL" cam={[1.12, 1.0, 0, 0, -10, 10]}>
             {(() => {
-              const stuck = K('o01', '言葉が出てこなく', 0.3, 0.8);
-              const two = K('o01', '2人きり', 0.4, 0.5);
+              const stuck = P('o01', 0.2, 0.8);
+              const two = P('o01', -0.1, 0.5);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
@@ -440,12 +441,12 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     {stuck > 0 && <Sweat x={1240} y={510} t={t} o={stuck} />}
                     {/* 出てこない言葉のかけらが消えていく */}
                     {stuck > 0 && ['あ', 'の', '…', 'え', 'っ'].map((ch, i) => {
-                      const q = ((t - kw('o01', '言葉', false) + i * 0.45) % 2.2) / 2.2;
+                      const q = ((t - S('o01') + i * 0.45) % 2.2) / 2.2;
                       return <text key={i} x={1180 + (i - 2) * 60 + Math.sin(t + i) * 20} y={380 - q * 160} textAnchor="middle" fontFamily={SERIFB} fontSize={54} fill={C.ink} opacity={stuck * (1 - q) * 0.7 * (q > 0 ? 1 : 0)} style={{filter: `blur(${q * 6}px)`}}>{ch}</text>;
                     })}
                   </svg>
                   <Say x={1200} y={210} p={stuck} lines={['……']} size={64} tail="b" think />
-                  <Tag x={960} y={70} o={two} text="2人きり" color={C.gold} size={50} w={360} />
+                  <Tag x={960} y={70} o={two} text="女性との会話" color={C.gold} size={50} w={420} />
                 </>
               );
             })()}
@@ -491,93 +492,99 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== o03：やっと続いたと思ったら、自分の昔話ばかり（セピアのフィルムがあふれ、彼女はスマホへ） ===== */}
+          {/* ===== o03：やっと話が続いたと思ったら、女性の相づちがどんどん短くなる（「へえ〜！」→「へえ」→「うん」→「…」と吹き出しが縮む） ===== */}
           <Shot t={t} w={win('o03', 'o03', 0.3, 0.3)} enter="blur" exit="whipL" cam={[1.0, 1.08, 0, -30]}>
             {(() => {
-              const go = P('o03', 0, 0.6), old = K('o03', '昔話', 0.6, 1.4), away = K('o03', 'ばかり', 0.4, 0.8);
+              const go = P('o03', 0, 0.6);
+              const st = S('o03') + 0.5, step = (E('o03') - S('o03') - 0.7) / 4;
+              const REP: [string, number][] = [['へえ〜！', 70], ['へえ', 54], ['うん', 42], ['…', 34]];
+              const n = Math.min(4, Math.max(0, Math.floor((t - st) / step) + 1));
+              const away = cl((t - st - step * 1.5) / (step * 2.5));
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
-                    <Cafe t={t} day={0.2} cold={0.3 * away} seed={31} />
-                    <Bust t={t} x={600} y={600} s={1.7} color={mix12(WOMAN, '#a8a2b0', away)} female ph={2} bow={0.6 * away} />
-                    <Bust t={t} x={1340} y={600} s={1.75} color={MAN} ph={0.3} bow={-0.25 * old} />
-                    <Front y={760} col="#1a1012" />
-                    <Table x={960} y={740} w={760} cold={0.3 * away} />
-                    <Cup x={820} y={730} t={t} steam={1 - away} />
-                    <Cup x={1110} y={730} t={t} />
-                    {/* 彼女の手元のスマホの光 */}
-                    <g opacity={away}>
-                      <rect x={640} y={690} width={46} height={80} rx={8} fill="#1a2140" stroke="#cfe8ff" strokeWidth={2} transform="rotate(-12,663,730)" />
-                      <Glow cx={663} cy={700} rx={(70) * 1.35} ry={(60) * 1.35} col="#cfe8ff" o={0.35} />
-                    </g>
+                    <Cafe t={t} day={0.2} cold={0.35 * away} seed={31} />
+                    <Bust t={t} x={600} y={620} s={1.7} color={mix12(WOMAN, '#a8a2b0', away)} female ph={2} bow={0.55 * away} />
+                    <Bust t={t} x={1340} y={620} s={1.75} color={MAN} ph={0.3} bow={-0.2 * go} />
+                    <Front y={780} col="#1a1012" />
+                    <Table x={960} y={760} w={760} cold={0.35 * away} />
+                    <Cup x={820} y={750} t={t} steam={1 - away} />
+                    <Cup x={1110} y={750} t={t} />
                   </svg>
-                  {/* 昔話の吹き出し（セピアの写真がどんどん増える） */}
-                  <div style={{position: 'absolute', left: 820, top: 70, width: 920, height: 400, opacity: cl(go * 1.4), transform: `scale(${0.85 + 0.15 * go})`, transformOrigin: '80% 100%',
-                    borderRadius: 40, background: 'rgba(60,44,26,0.92)', border: `3px solid ${SEPIA}`, boxShadow: '0 10px 40px rgba(0,0,0,0.5)', overflow: 'hidden'}}>
-                    <div style={{position: 'absolute', left: 30, top: 20, fontFamily: SERIFB, fontSize: 44, color: SEPIA, letterSpacing: 4}}>昔はさ……</div>
-                    {Array.from({length: 9}, (_, i) => {
-                      const q = cl(old * 9 - i);
-                      const x = ((i * 137 + t * 40) % 1100) - 140, y = 100 + (i % 3) * 92;
-                      return (
-                        <div key={i} style={{position: 'absolute', left: x, top: y, width: 150, height: 100, opacity: q, transform: `rotate(${((i * 7) % 11) - 5}deg) scale(${0.6 + 0.4 * q})`, background: '#e8d2b0', padding: 8, boxShadow: '0 6px 14px rgba(0,0,0,0.5)'}}>
-                          <svg width={134} height={84} style={{background: '#8a6a44', filter: 'sepia(1)'}}>
-                            <circle cx={67} cy={34} r={14} fill="#4a3624" />
-                            <rect x={50} y={48} width={34} height={40} rx={10} fill="#4a3624" />
-                            {i % 2 ? <rect x={10} y={60} width={40} height={24} fill="#5a4430" /> : <circle cx={110} cy={20} r={10} fill="#e8d2b0" opacity={0.6} />}
-                          </svg>
-                        </div>
-                      );
+                  {/* 男の吹き出し：話は続いている（中身は出さない。線がどんどん伸びる） */}
+                  <div style={{position: 'absolute', left: 1020, top: 120, width: 660, height: 230, opacity: cl(go * 1.4), transform: `scale(${0.85 + 0.15 * go})`, transformOrigin: '60% 100%',
+                    borderRadius: 40, background: 'rgba(233,220,192,0.95)', boxShadow: '0 10px 40px rgba(0,0,0,0.5)', overflow: 'hidden'}}>
+                    {[0, 1, 2].map((i) => {
+                      const len = cl((t - S('o03') - 0.2 - i * 0.6) / 1.2);
+                      return <div key={i} style={{position: 'absolute', left: 50, top: 50 + i * 54, height: 22, width: (520 - i * 80) * len, borderRadius: 11, background: 'rgba(90,70,40,0.55)'}} />;
                     })}
                   </div>
                   <svg width={1920} height={1080} style={{position: 'absolute'}} opacity={cl(go * 1.4)}>
-                    <path d="M1330,468 L1380,468 L1350,520 Z" fill="rgba(60,44,26,0.92)" stroke={SEPIA} strokeWidth={3} />
+                    <path d="M1300,348 L1360,348 L1330,410 Z" fill="rgba(233,220,192,0.95)" />
                   </svg>
-                  <Tag x={560} y={330} o={away} text="昔話ばかり" color={SEPIA} size={50} w={360} />
+                  {/* 女性の相づち：1つ出るたびに短く、小さく、色が冷える */}
+                  {REP.map(([s, size], i) => {
+                    if (i >= n) return null;
+                    const a0 = st + i * step, p = ramp(t, a0, a0 + 0.25);
+                    const old = i < n - 1 ? 0.55 : 1;
+                    const col = mix12('#ffd6e0', '#9aa3b8', i / 3);
+                    return (
+                      <div key={i} style={{position: 'absolute', left: 250 + i * 40, top: 110 + i * 78, opacity: p * old, transform: `translateY(${(1 - p) * 20}px) scale(${0.8 + 0.2 * p})`, transformOrigin: 'left center'}}>
+                        <span style={{display: 'inline-block', fontFamily: SERIFB, fontSize: size, color: '#1a1426', padding: `${size * 0.22}px ${size * 0.5}px`, borderRadius: size * 0.5, background: col, whiteSpace: 'nowrap', boxShadow: '0 8px 22px rgba(0,0,0,0.4)'}}>{s}</span>
+                      </div>
+                    );
+                  })}
+                  <Tag x={1350} y={430} o={K('o03', '相づち', 0.4, 0.5)} text="相づちがどんどん短く" color={ICE} size={40} w={460} />
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== o04：彼女の愚痴に、つい正論を返す（石の板「正論」が落ちて、吹き出しを押しつぶす） ===== */}
+          {/* ===== o04：良かれと思って返した一言で、その場の空気がすっと冷える（一言が届いた瞬間、店ごと青く凍る） ===== */}
           <Shot t={t} w={[S('o04') - 0.3, E('o04') + 0.25]} enter="whipL" exit="blur" cam={[1.06, 1.0]}>
             {(() => {
               const g = P('o04', 0, 0.4);
-              const fall = ramp(t, slabHit - 0.4, slabHit);
-              const after = cl((t - slabHit) / 0.6);
-              const crush = cl((t - slabHit) / 0.25);
+              const fly = ramp(t, chillAt - 0.9, chillAt);
+              const cold = ramp(t, chillAt, kw('o04', '冷える'));
+              const after = cl((t - chillAt) / 0.6);
+              const snow = Array.from({length: 26}, (_, i) => ({x: (i * 151) % 1920, ph: (i * 0.37) % 1, s: 3 + (i % 4)}));
+              const bx = 1250 - 560 * fly, by = 300 - Math.sin(fly * Math.PI) * 60;
               return (
                 <>
-                  <Bleed bg={`radial-gradient(ellipse 60% 60% at 50% 50%, rgba(127,216,255,${0.18 * after}) 0%, transparent 70%)`} />
+                  <Bleed bg={`radial-gradient(ellipse 60% 60% at 50% 50%, rgba(127,216,255,${0.2 * cold}) 0%, transparent 70%)`} />
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
-                    <BarBack t={t} cold={0.3 + 0.6 * after} />
-                    <Bust t={t} x={620} y={680} s={1.7} color={mix12(WOMAN, '#9aa3b8', after)} female ph={1} bow={0.5 * after} />
-                    <Bust t={t} x={1320} y={680} s={1.75} color={MAN} ph={0.5} />
-                    <BarCounter cold={0.3 + 0.6 * after} />
-                    {/* 雨雲（愚痴） */}
-                    <g opacity={g * (1 - crush)} transform={`translate(0,${crush * 60})`}>
-                      <Cloud x={640} y={250} s={0.9} col="#4a5068" />
-                      {[0, 1, 2, 3, 4].map((i) => {
-                        const q = ((t * 1.6 + i * 0.2) % 1);
-                        return <line key={i} x1={560 + i * 40} y1={300 + q * 100} x2={552 + i * 40} y2={324 + q * 100} stroke="#9fc8e8" strokeWidth={4} opacity={1 - q} />;
-                      })}
-                    </g>
-                    {/* 石の板 */}
-                    {fall > 0 && (
-                      <g transform={`translate(960,${-300 + 820 * (fall * fall)}) rotate(${(1 - fall) * -8})`}>
-                        <rect x={-240} y={-130} width={480} height={260} rx={12} fill="#3e404c" stroke="#8a8ea0" strokeWidth={5} />
-                        <rect x={-220} y={-110} width={440} height={220} rx={8} fill="none" stroke="rgba(200,204,220,0.3)" strokeWidth={2} />
-                        <text y={46} textAnchor="middle" fontFamily={SERIF} fontSize={140} fill="#d6d8e2" style={{filter: 'drop-shadow(0 4px 0 rgba(0,0,0,0.6))'}}>正論</text>
-                      </g>
-                    )}
-                    {after > 0 && Array.from({length: 10}, (_, i) => {
-                      const a = (i / 10) * Math.PI + Math.PI;
-                      return <circle key={i} cx={960 + Math.cos(a) * (260 + 160 * after)} cy={650 + Math.sin(a) * -60 * after + 40} r={10 * (1 - after) + 2} fill="#8a8ea0" opacity={1 - after} />;
+                    <BarBack t={t} cold={0.15 + 0.8 * cold} />
+                    <Bust t={t} x={620} y={680} s={1.7} color={mix12(WOMAN, '#9aa3b8', cold)} female ph={1} bow={0.45 * cold} />
+                    <Bust t={t} x={1320} y={680} s={1.75} color={MAN} ph={0.5} bow={-0.2 * g * (1 - cold)} />
+                    <BarCounter cold={0.15 + 0.8 * cold} />
+                    {/* カウンターに霜が広がる */}
+                    {Array.from({length: 14}, (_, i) => {
+                      const d = Math.abs(i - 6.5) / 6.5, q = cl(cold * 1.6 - d);
+                      const x = 960 + (i - 6.5) * 150;
+                      return <path key={i} d={`M${x - 50},804 L${x - 20},${804 - 30 * q} L${x},804 L${x + 26},${804 - 44 * q} L${x + 50},804 Z`} fill="#dff4ff" opacity={0.75 * q} />;
                     })}
+                    {/* 雪の粒が静かに降りる */}
+                    {cold > 0 && snow.map((sn, i) => {
+                      const q = ((t * 0.25 + sn.ph) % 1);
+                      return <circle key={i} cx={sn.x + Math.sin(t + i) * 20} cy={q * 760} r={sn.s} fill="#eaf8ff" opacity={cold * 0.7 * (1 - q * 0.6)} />;
+                    })}
+                    {/* 温度計（数字は出さない） */}
+                    <g transform="translate(1710,250)" opacity={g}>
+                      <rect x={-22} y={0} width={44} height={330} rx={22} fill="rgba(8,10,20,0.75)" stroke={C.ink} strokeWidth={3} />
+                      <circle cx={0} cy={350} r={40} fill={mix12(HOT, ICE, cold)} stroke={C.ink} strokeWidth={3} />
+                      <rect x={-11} y={30 + 260 * cold} width={22} height={300 - 260 * cold} rx={11} fill={mix12(HOT, ICE, cold)} />
+                    </g>
                   </svg>
-                  <div style={{position: 'absolute', left: 300, top: 360, width: 640, textAlign: 'center', opacity: g * (1 - crush), transform: `scale(${1 - 0.6 * crush},${1 - 0.9 * crush})`, transformOrigin: '50% 100%'}}>
-                    <span style={{display: 'inline-block', fontFamily: SERIFB, fontSize: 44, color: C.ink, padding: '18px 34px', borderRadius: 26, background: 'rgba(44,52,88,0.95)', whiteSpace: 'nowrap'}}>聞いてよ、今日さ……</span>
-                  </div>
-                  <Tag x={620} y={90} o={g} text="彼女の愚痴" color="#9fc8e8" size={44} w={340} />
+                  {/* 良かれと思った一言（中身は出さない）が女性へ飛んでいき、届いた瞬間に凍る */}
+                  {fly > 0 && (
+                    <div style={{position: 'absolute', left: bx - 130, top: by - 45, width: 260, height: 90, borderRadius: 45, opacity: 1 - 0.5 * after,
+                      background: mix12('#e9dcc0', '#cfeaff', after), border: after > 0 ? `3px solid rgba(223,244,255,${after})` : 'none', boxShadow: `0 0 ${30 * after}px ${ICE}`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16}}>
+                      {[0, 1, 2].map((k) => <div key={k} style={{width: 18, height: 18, borderRadius: 9, background: mix12('#6a5a40', '#7aa0c0', after)}} />)}
+                    </div>
+                  )}
+                  <Tag x={1320} y={120} o={g * (1 - fly)} text="良かれと思って" color={C.gold} size={44} w={400} />
+                  <Tag x={960} y={120} o={K('o04', '空気', 0.3, 0.5)} text="空気がすっと冷える" color={ICE} size={50} w={520} fg="#dff4ff" />
                 </>
               );
             })()}

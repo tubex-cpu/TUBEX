@@ -1,14 +1,14 @@
-// 恋と欲の化学 rikutsu-012「女が本気で惚れる男の会話」パートD（第6章 中上級編「共感・俺・問い」の3段返し・結び・エンドカード）。
-// 文ごとの時間は episodes/rikutsu-012-conversation/video/partD_timeline.json。台本は 03_script_narration.txt（第6章・結び、v4）。
+// 恋と欲の化学 rikutsu-012「女が本気で惚れる男の会話」パートD（第6章 実践編「共感・僕・問い」の3段返し・結び・エンドカード）。
+// 文ごとの時間は episodes/rikutsu-012-conversation/video/partD_timeline.json。台本は 03_script_narration.txt（第6章・結び、v5）。
 // 012 の共通の工夫（Kit12）：彼女の気持ちメーター（HeartMeter、左端）・地雷トラッカー（MineHUD、結びの 904〜907 で all=1）・連想の糸（ChatChain）。
 // このパートの新しい工夫（015・011 になかったもの）：
-//   ①3段の階段：「共感」「俺」「問い」の1段ずつが、音声のチャイム（24.42・33.73・58.47 秒）と同じ瞬間に光って上がる。第6章の間は右上に小さく常駐する
-//   ②会話ボードの段バッジ：連想の糸の吹き出しの横に「①共感 ②俺 ③問い」の札が付き、どの返しがどの段かが一目で分かる
+//   ①3段の階段：「共感」「僕」「問い」の1段ずつが、音声のチャイム（narration.py と同じ式で語の位置から計算）と同じ瞬間に光って上がる。第6章の間は右上に小さく常駐する
+//   ②会話ボードの段バッジ：連想の糸の吹き出しの横に「①共感 ②僕 ③問い」の札が付き、どの返しがどの段かが一目で分かる
 //   ③言葉のダーツ：「大変だったね」に線が引かれ、「悔しい」「恥ずかしい」「腹が立つ」が彼女の胸の的に刺さって光る
 //   ④巻き戻し：京都の悪い例のあと、画面が巻き戻って同じ場面を3段返しでやり直す（メーターも元の位置へ戻ってから上がる）
 //   ⑤場面ごとに違う場所：夜の公園のベンチ（先輩の話）・昼のカフェ（京都の話）・夜のバーのカウンター（「実はね…」）
 //   ⑥「ただのいい人」の枠が割れて男が外へ踏み出す／「1つの話を深く掘る」の縦坑
-// 絵はすべて SVG/HTML の自作（外部の画像・実在のロゴなし。顔なしの人影）。画面の数字は台本にあるものだけ（3段・3つ・1つ目〜3つ目・1人・40代・50代・2章）。
+// 絵はすべて SVG/HTML の自作（外部の画像・実在のロゴなし。顔なしの人影）。画面の数字は台本にあるものだけ（3段・3つ・1つ目〜3つ目・1人・2章）。
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {
@@ -41,7 +41,7 @@ const Chip: React.FC<{o: number; x: number; y: number; text: React.ReactNode; co
   );
 
 // ---------- 3段の階段（このパートの主役の図）。lit：各段の光 0〜1、hint：輪郭だけ光る、bump：段が上がる、labels：名前を出すか ----------
-const STEP = ['共感', '俺', '問い'];
+const STEP = ['共感', '僕', '問い'];
 const Stairs: React.FC<{t: number; x: number; y: number; s?: number; lit: number[]; hint?: number[]; bump?: number[]; labels?: boolean; o?: number; compact?: boolean}> = ({t, x, y, s = 1, lit, hint = [0, 0, 0], bump = [0, 0, 0], labels = true, o = 1, compact}) => {
   if (o <= 0) return null;
   const SW_ = 250, R = compact ? 118 : 180;
@@ -245,21 +245,24 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
   };
   const subHas = (txt: string, fb: number) => subs.find((s) => s.text.includes(txt))?.start ?? fb;
 
-  // ---- 3段のチャイム（音声側：607「共感」・610「俺」・616「問い」の語の直後） ----
-  const CH = [24.42, 33.73, 58.47];
+  // ---- 3段のチャイム（音声側：607「共感」・610「僕」・616「問い」の語の直後。narration.py の step_chime と同じ式） ----
+  const CH = ([['607', '1つ目、「共感」'], ['610', '2つ目、「僕」'], ['616', '3つ目、「問い」']] as const).map(([id, k]) => {
+    const l = L(id);
+    return l.start + (l.end - l.start) * k.length / l.text.length - 0.05;
+  });
   const chimeLit = CH.map((c) => ramp(t, c, c + 0.3));
   const chimeBump = CH.map((c) => (t >= c ? Math.exp(-(t - c) * 3.2) : 0));
 
   // ---- 強調テロップ（約3分半で7個＋結びの言葉。型を続けて同じにしない） ----
   const TT: TTx[] = [
-    {id: '603', a: S('603') - 0.1, b: E('603') + 0.7, parts: [['「共感」「俺」「問い」の', false], ['3段返し', true]], type: 'title', size: 80},
+    {id: '603', a: S('603') - 0.1, b: E('603') + 0.7, parts: [['「共感」「僕」「問い」の', false], ['3段返し', true]], type: 'title', size: 80},
     {id: '627', a: subAt('627', 1) - 0.1, b: E('627') + 0.4, parts: [['あなたの', false], ['京都自慢', true], ['に乗っ取られました', false]], type: 'stamp', size: 76},
   ];
   const SL: SlamT[] = [
     {id: '615', a: subAt('615', 1) + 0.35, b: E('615') + 0.3, rows: [[['「男らしさ」と「安心感」が', false]], [['この一言で', false], ['同時に届く', true]]], size: 96, mode: 'zoom', dimK: 0.8},
-    {id: '618', a: subAt('618', 1) - 0.1, b: E('618') + 0.3, rows: [[['彼女の気持ちを、', false]], [['もう一段深く', true], ['掘る', false]]], size: 104, dimK: 0.6},
-    {id: '633', a: S('633') - 0.05, b: E('633') + 0.35, rows: [[['これが、', false]], [['40代・50代にしか出せない', false], ['余裕', true]]], size: 96},
-    {id: '638', a: subAt('638', 1) - 0.1, b: E('638') + 0.5, rows: [[['あなたはもう', false]], [['「ただのいい人」', true], ['を抜けています', false]]], size: 96, mode: 'zoom', dimK: 0.65},
+    {id: '618', a: subAt('618', 1) - 0.1, b: E('618') + 0.3, rows: [[['女性の気持ちを、', false]], [['もう一段深く', true], ['掘る', false]]], size: 104, dimK: 0.6},
+    {id: '633', a: S('633') - 0.05, b: E('633') + 0.35, rows: [[['これが、', false]], [['モテる男にしか出せない', false], ['余裕', true]]], size: 96},
+    {id: '638', a: subAt('638', 1) - 0.1, b: E('638') + 0.5, rows: [[['「ただのいい人」を抜けて', false]], [['恋愛対象フォルダ', true], ['に入る', false]]], size: 96, mode: 'zoom', dimK: 0.65},
     {id: '913', a: S('913') - 0.05, b: E('913') + 0.35, rows: [[['自分の気持ちを', false]], [['動かしてくれる男', true], ['です', false]]], size: 108, y: 330, dimK: 0.9},
   ];
   const dim = Math.max(0, ...TT.map((x) => fadeWin(t, x.a, x.b, 0.3)), ...SL.map((x) => fadeWin(t, x.a, x.b, 0.3) * (x.dimK ?? 1)));
@@ -336,7 +339,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
   const work: ChatItem[] = [
     {who: 'her', text: '私のミスでもないのに、みんなの前で怒られたんです', at: 0, hook: 'みんなの前'},
     {who: 'me', text: 'みんなの前で？ それは悔しいね', at: S('608') - 0.05, hook: '悔しい'},
-    {who: 'me', text: '俺だったら、その日は家に帰ってからも、ずっとモヤモヤして眠れないな', at: S('611') - 0.05, hook: '俺だったら'},
+    {who: 'me', text: '僕だったら、その日は家に帰ってからも、ずっとモヤモヤして眠れないな', at: S('611') - 0.05, hook: '僕だったら'},
     {who: 'me', text: '一番カチンときたのって、どの一言だった？', at: S('617') - 0.05, hook: 'どの一言'},
   ];
   const kyotoHer: ChatItem = {who: 'her', text: 'この前、1人で京都に行ってきたんです', at: 0, hook: '1人で京都'};
@@ -348,7 +351,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
   const kyotoGood: ChatItem[] = [
     kyotoHer,
     {who: 'me', text: '1人で京都って、けっこう行動力あるね。気持ちよさそう', at: S('629') - 0.05, hook: '行動力'},
-    {who: 'me', text: '俺、1人旅ってやったことないから、素直にちょっと憧れるわ', at: S('630') - 0.05, hook: '憧れる'},
+    {who: 'me', text: '僕、1人旅ってやったことないから、素直にちょっと憧れるな', at: S('630') - 0.05, hook: '憧れる'},
     {who: 'me', text: '一番テンションが上がったのって、どこだった？', at: S('631') - 0.05, hook: 'どこだった'},
   ];
   const CB = {x: 1120, y: 250, w: 1400, size: 36};
@@ -379,7 +382,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
           </Svg>
 
           {/* ===== 章カード：第6章（階段の影が下で順に灯る）・結び ===== */}
-          <ChapterCard t={t} a={0} b={E('c6') + 0.25} no="第6章　中上級編" num="06" title={['いい人止まりを抜ける', '「共感・俺・問い」の3段返し']} size={76} color={HOT} />
+          <ChapterCard t={t} a={0} b={E('c6') + 0.25} no="第6章　実践編" num="06" title={['いい人止まりを抜ける', '「共感・僕・問い」の3段返し']} size={76} color={HOT} />
           {(() => {
             const o = fadeWin(t, S('c6'), E('c6') + 0.25, 0.4);
             return o > 0 ? (
@@ -417,7 +420,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={430} y={812} s={1.35} color={MAN} lean={-0.15} ph={1} o={r(S('602') + 0.3, 0.5)} />
                   </Svg>
                   <Label o={chainP} x={960} y={900} text={<>土台は<span style={{color: C.goldHi}}>連想ゲーム</span></>} size={42} font={SERIFB} />
-                  <Label o={r(a, 0.5) * (1 - r(S('602') + 0.4))} x={960} y={300} text={<span style={{color: HOT2}}>中上級編</span>} size={110} />
+                  <Label o={r(a, 0.5) * (1 - r(S('602') + 0.4))} x={960} y={300} text={<span style={{color: HOT2}}>実践編</span>} size={110} />
                   <Label o={r(S('602') + 0.8)} x={1640} y={250} text={<>次の<span style={{color: HOT2}}>返し方</span></>} size={58} />
                   {t > S('604') + 0.4 && <div style={{position: 'absolute', left: 1540, top: 360, opacity: r(S('604') + 0.4)}}><CountUp t={t} a={S('604') + 0.4} to={3} unit="つ" size={170} dur={0.9} color={HOT2} /></div>}
                 </>
@@ -496,7 +499,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 610：2つ目「俺」。主語の札が「君」から「俺」へ裏返る ===== */}
+          {/* ===== 610：2つ目「僕」。主語の札が「君」から「僕」へ裏返る ===== */}
           <Shot t={t} w={g.D5} enter="punch" exit="whipL" cam={[1.0, 1.05]}>
             {(() => {
               const a = S('610');
@@ -505,13 +508,13 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
               const front = ang < 90;
               return (
                 <>
-                  <Label o={r(a - 0.2)} x={960} y={110} text={<>2つ目　<span style={{color: C.goldHi}}>「俺」</span></>} size={64} />
+                  <Label o={r(a - 0.2)} x={960} y={110} text={<>2つ目　<span style={{color: C.goldHi}}>「僕」</span></>} size={64} />
                   <div style={{position: 'absolute', left: 960 - 520, top: 330, width: 1040, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30}}>
                     <div style={{fontFamily: SANS, fontSize: 34, color: C.dim, letterSpacing: 6}}>主語</div>
                     <div style={{width: 300, height: 220, borderRadius: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `perspective(1400px) rotateY(${front ? ang : ang - 180}deg)`,
                       background: front ? 'rgba(40,50,80,0.9)' : 'linear-gradient(160deg, rgba(255,214,150,0.25), rgba(60,40,20,0.9))', border: `4px solid ${front ? ICE : C.goldHi}`,
                       boxShadow: front ? `0 0 30px ${ICE}55` : `0 0 ${40 + 20 * Math.sin(t * 3)}px rgba(255,217,138,0.6)`}}>
-                      <span style={{fontFamily: SERIF, fontSize: 150, color: front ? ICE : '#fff', textShadow: front ? undefined : `0 0 30px ${C.goldHi}`}}>{front ? '君' : '俺'}</span>
+                      <span style={{fontFamily: SERIF, fontSize: 150, color: front ? ICE : '#fff', textShadow: front ? undefined : `0 0 30px ${C.goldHi}`}}>{front ? '君' : '僕'}</span>
                     </div>
                     <div style={{fontFamily: SERIFB, fontSize: 64, color: C.ink, letterSpacing: 4, whiteSpace: 'nowrap'}}>{front ? 'は、こうすべき' : 'なら、こう感じる'}</div>
                   </div>
@@ -525,7 +528,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 611：夜の部屋。眠れずにモヤモヤしている男（「俺だったら…」の一言） ===== */}
+          {/* ===== 611：夜の部屋。眠れずにモヤモヤしている男（「僕だったら…」の一言） ===== */}
           <Shot t={t} w={g.D6} enter="whipL" exit="fade" cam={[1.02, 1.08, 0, 20, 0, -10]}>
             {(() => {
               const a = S('611');
@@ -548,13 +551,13 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                       return <path key={i} d={`M${cx - 40},${cy} q20,-30 40,0 t40,0 q-20,30 -40,10`} fill="none" stroke="#9aa6c4" strokeWidth={5} opacity={Math.sin(Math.PI * q) * r(a + 1.5)} />;
                     })}
                   </Svg>
-                  <Say x={960} y={70} p={r(a, 0.45)} lines={['「俺だったら、その日は家に帰ってからも、', 'ずっとモヤモヤして眠れないな」']} size={46} gold />
+                  <Say x={960} y={70} p={r(a, 0.45)} lines={['「僕だったら、その日は家に帰ってからも、', 'ずっとモヤモヤして眠れないな」']} size={46} gold />
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== 612〜613：矢印の向き。「君はこうすべき」は彼女へ刺さる／「俺ならこう感じる」は自分の胸へ戻る ===== */}
+          {/* ===== 612〜613：矢印の向き。「君はこうすべき」は彼女へ刺さる／「僕ならこう感じる」は自分の胸へ戻る ===== */}
           <Shot t={t} w={g.D7} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -20]}>
             {(() => {
               const a = S('612');
@@ -581,7 +584,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                     </g>
                   </Svg>
                   <Chip o={r(a - 0.1)} x={580} y={300} text="「君はこうすべき」" col={ICE} size={46} strike={no} />
-                  <Chip o={p2} x={1380} y={300} text="「俺ならこう感じる」" col={C.goldHi} size={46} glow={0.4 * p2} />
+                  <Chip o={p2} x={1380} y={300} text="「僕ならこう感じる」" col={C.goldHi} size={46} glow={0.4 * p2} />
                   <Label o={no} x={580} y={370} text="指示" size={46} color={ICE} font={SERIFB} />
                   <Label o={r(subAt('613', 1))} x={1380} y={370} text="感じ方を伝える" size={46} color={C.goldHi} font={SERIFB} />
                 </>
@@ -691,7 +694,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
               const a = S('619');
               const close = r(subAt('619', 2) - 0.1, 1.0);
               const gap = 560 - 260 * close;
-              const ask = r(subAt('620', 0) + 1.0, 0.5);
+              const ask = r(subAt('620', 1) - 0.1, 0.5);
               const ally = r(subAt('620', 2) - 0.2, 0.6);
               return (
                 <>
@@ -838,7 +841,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                 <>
                   <ChatChain t={t} items={kyotoGood} x={CB.x} y={CB.y} w={CB.w} size={CB.size} o={r(REW + 0.9)} />
                   <Badges items={kyotoGood} />
-                  <Label o={r(REW + 0.9) * (1 - r(S('629') - 0.2))} x={1090} y={120} text={<>「共感・俺・問い」の<span style={{color: HOT2}}>3段返し</span>なら</>} size={58} />
+                  <Label o={r(REW + 0.9) * (1 - r(S('629') - 0.2))} x={1090} y={120} text={<>「共感・僕・問い」の<span style={{color: HOT2}}>3段返し</span>なら</>} size={58} />
                   {rew > 0 && (
                     <AbsoluteFill style={{opacity: rew, alignItems: 'center', justifyContent: 'center'}}>
                       <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 3px, transparent 3px, transparent 9px)', transform: `translateY(${(t * 400) % 9}px)`}} />
@@ -885,7 +888,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 634〜635：主役は彼女のまま。話す時間の棒は、あなたのほうが短い ===== */}
+          {/* ===== 634〜635：主役は女性のまま。話す時間の棒は、あなたのほうが短い ===== */}
           <Shot t={t} w={g.K6} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -20]}>
             {(() => {
               const a = S('634'), b = S('635');
@@ -899,10 +902,10 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                     <Fig t={t} x={1000} y={820} s={1.9} color={WOMAN} female ph={2} o={0.4 + 0.6 * spot} />
                     <Fig t={t} x={1470} y={820} s={1.4} color="#7b8299" dir={-1} ph={1} o={0.4 + 0.6 * spot} />
                   </Svg>
-                  <Label o={r(a, 0.5) * (1 - r(b - 0.3, 0.4))} x={1000} y={120} text={<>話の主役は、最後まで<span style={{color: HOT2}}>彼女</span></>} size={56} />
+                  <Label o={r(a, 0.5) * (1 - r(b - 0.3, 0.4))} x={1000} y={120} text={<>話の主役は、最後まで<span style={{color: HOT2}}>女性</span></>} size={56} />
                   {bars > 0 && (
                     <div style={{position: 'absolute', left: 500, top: 200, width: 1000, opacity: r(b, 0.4)}}>
-                      {[['彼女', 0.95, HOT], ['あなた', 0.42, C.goldHi]].map(([nm, k, col], i) => (
+                      {[['女性', 0.95, HOT], ['あなた', 0.42, C.goldHi]].map(([nm, k, col], i) => (
                         <div key={i} style={{display: 'flex', alignItems: 'center', gap: 26, marginBottom: 46}}>
                           <div style={{width: 150, fontFamily: SERIFB, fontSize: 48, color: col as string, textAlign: 'right'}}>{nm}</div>
                           <div style={{height: 70, width: 760 * (k as number) * out3(cl((bars - i * 0.15) / 0.85)), borderRadius: 35, background: `linear-gradient(90deg, ${col}88, ${col})`, boxShadow: `0 0 26px ${col}66`}} />
@@ -916,16 +919,18 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 636：共感も、俺の一言も、問い返しも、すべて「一言」 ===== */}
+          {/* ===== 636：共感も、僕の一言も、問い返しも、すべて「一言」 ===== */}
           <Shot t={t} w={g.K7} enter="whipL" exit="fade" cam={[1.0, 1.05]}>
             {(() => {
               const a = S('636');
-              const items = ['共感', '俺の一言', '問い返し'];
-              const st = r(subAt('636', 1) + 0.1, 0.4);
+              const items = ['共感', '僕の一言', '問い返し'];
+              // 「問い返しも、」で3枚目、「すべて一言で」でスタンプ（2つ目の字幕の頭から約0.7秒）
+              const appear = [a, a + 0.8, subAt('636', 1) - 0.1];
+              const st = r(subAt('636', 1) + 0.7, 0.4);
               return (
                 <>
                   {items.map((s, i) => {
-                    const p = r(a + i * 0.7, 0.4);
+                    const p = r(appear[i], 0.4);
                     const col = i === 0 ? HOT : i === 1 ? C.goldHi : '#ffb070';
                     return (
                       <div key={i} style={{position: 'absolute', left: 300 + i * 460, top: 380, width: 400, height: 240, borderRadius: 26, opacity: p, transform: `translateY(${(1 - out3(p)) * 40 + Math.sin(t * 1.4 + i) * 5}px)`,
@@ -934,14 +939,14 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                       </div>
                     );
                   })}
-                  {items.map((_, i) => <Stamp key={i} x={500 + i * 460} y={660} p={r(subAt('636', 1) + 0.1 + i * 0.25, 0.3)} text="一言で" color={C.key} size={50} rot={-8} />)}
+                  {items.map((_, i) => <Stamp key={i} x={500 + i * 460} y={660} p={r(subAt('636', 1) + 0.7 + i * 0.25, 0.3)} text="一言で" color={C.key} size={50} rot={-8} />)}
                   <Label o={st} x={960} y={160} text={<>すべて<span style={{color: C.key}}>一言</span>で終わらせる</>} size={60} />
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== 637：夜のバー。3段返しを続けたあと、彼女のほうから「実はね…」 ===== */}
+          {/* ===== 637：夜のバー。3段返しを続けたあと、女性のほうから「実はね…」 ===== */}
           <Shot t={t} w={g.K8} enter="iris" exit="fade" cam={[1.0, 1.1, 0, -30, 0, -30]}>
             {(() => {
               const a = S('637');
@@ -958,28 +963,37 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
                   </Svg>
                   <Label o={r(a) * (1 - jit)} x={960} y={130} text="3段返しを続けると…" size={56} />
                   <Say x={1180} y={150} p={jit} lines={['「実はね…」']} size={78} gold tail="r" />
-                  <Stamp x={470} y={470} p={ans} text="答え合わせ" color={C.goldHi} size={64} rot={-8} />
+                  <Stamp x={470} y={470} p={ans} text="心を開いた証拠" color={C.goldHi} size={60} rot={-8} />
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== 638：「ただのいい人」の枠が割れ、男が外へ踏み出す ===== */}
+          {/* ===== 638：「ただのいい人」の枠が割れ、男が外へ踏み出して「恋愛対象」のフォルダへ入る ===== */}
           <Shot t={t} w={g.K9} enter="fade" exit="fade" cam={[1.0, 1.06]}>
             {(() => {
               const a = S('638');
               const brk = r(a + 0.5, 0.6);
               const step = r(a + 0.8, 1.2);
+              const fold = r(a + 0.9, 0.6);
+              const inF = r(a + 1.9, 0.5);
               return (
                 <>
                   <Svg>
                     <g opacity={1 - 0.7 * brk}>
-                      <rect x={700} y={250} width={520} height={620} rx={10} fill="rgba(80,86,104,0.25)" stroke="#8a92aa" strokeWidth={8} />
-                      {brk > 0 && <path d="M960,250 L920,420 L1010,520 L940,700 L980,870" fill="none" stroke="#fff" strokeWidth={5} opacity={brk} />}
+                      <rect x={420} y={250} width={520} height={620} rx={10} fill="rgba(80,86,104,0.25)" stroke="#8a92aa" strokeWidth={8} />
+                      {brk > 0 && <path d="M680,250 L640,420 L730,520 L660,700 L700,870" fill="none" stroke="#fff" strokeWidth={5} opacity={brk} />}
                     </g>
-                    <Fig t={t} x={960 + 520 * step} y={850} s={2.0} color={mix12('#8a92aa', '#ffe2b8', step)} walk={step > 0.02 && step < 0.98 ? 1 : 0} ph={1} />
+                    {/* 恋愛対象フォルダ（右）。男が入ると温かく光る */}
+                    <g opacity={fold} transform={`translate(1420,560) scale(${0.9 + 0.1 * out3(fold)})`}>
+                      <ellipse cx={0} cy={40} rx={330} ry={260} fill={HOT} opacity={0.10 + 0.14 * inF} style={{filter: 'blur(40px)'}} />
+                      <path d="M-280,-230 L-110,-230 L-80,-190 L280,-190 L280,300 L-280,300 Z" fill={mix12('rgba(60,40,52,0.85)', 'rgba(120,50,70,0.85)', inF)} stroke={HOT2} strokeWidth={6}
+                        style={{filter: `drop-shadow(0 0 ${12 + 18 * inF}px ${HOT})`}} />
+                    </g>
+                    <Fig t={t} x={680 + 740 * step} y={850} s={2.0} color={mix12('#8a92aa', '#ffe2b8', step)} walk={step > 0.02 && step < 0.98 ? 1 : 0} ph={1} />
                   </Svg>
-                  <Label o={r(a - 0.2) * (1 - brk)} x={960} y={180} text={<span style={{color: '#aab2c8'}}>「ただのいい人」</span>} size={60} font={SERIFB} />
+                  <Label o={r(a - 0.2) * (1 - brk)} x={680} y={180} text={<span style={{color: '#aab2c8'}}>「ただのいい人」</span>} size={60} font={SERIFB} />
+                  <Label o={fold} x={1420} y={290} text={<span style={{color: HOT2}}>恋愛対象</span>} size={58} font={SERIFB} />
                 </>
               );
             })()}
@@ -1016,7 +1030,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={g.Z2} enter="whipL" exit="fade" cam={[1.0, 1.05]}>
             {(() => {
               const a = S('903');
-              const push = r(subAt('903', 1) - 0.1, 1.2);
+              const push = r(subAt('903', 2) - 0.1, 1.2);
               return (
                 <>
                   <Svg>
@@ -1066,9 +1080,9 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
           <Shot t={t} w={g.Z4} enter="whipL" exit="fade" cam={[1.0, 1.05, 0, -20]}>
             {(() => {
               const items: [string, React.ReactNode][] = [
-                ['908', <>彼女の言葉を1つ拾って、<span style={{color: C.goldHi}}>連想ゲーム</span></>],
+                ['908', <>女性の言葉を1つ拾って、<span style={{color: C.goldHi}}>連想ゲーム</span></>],
                 ['909', <>正しい答えを<span style={{color: ICE}}>飲み込む</span></>],
-                ['910', <><span style={{color: HOT2}}>「共感・俺・問い」</span>＋印象深い人の話</>],
+                ['910', <><span style={{color: HOT2}}>「共感・僕・問い」</span>＋印象深い人の話</>],
               ];
               return (
                 <>
@@ -1093,20 +1107,27 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 911：彼女の感情が動いたとき、目の前にいるのはあなた ===== */}
+          {/* ===== 911：女性の感情が動いたとき、その隣にいる男が「特別な男」になる ===== */}
           <Shot t={t} w={g.Z5} enter="fade" exit="fade" cam={[1.0, 1.08, 0, 0, 0, -20]}>
             {(() => {
               const a = S('911');
-              const move = r(a + 0.2, 1.0), you = r(subAt('911', 1), 0.6);
+              const move = r(a + 0.2, 1.0), sp = r(subAt('911', 1) - 0.1, 0.8);
               return (
-                <Svg>
-                  <circle cx={1160} cy={560} r={120 + 120 * move} fill={HOT} opacity={0.14 * move} style={{filter: 'blur(30px)'}} />
-                  <Fig t={t} x={1160} y={850} s={2.0} color={WOMAN} female dir={-1} ph={2} />
-                  <Heart x={1166} y={600} s={0.6 + 0.3 * move + 0.05 * Math.sin(t * 6)} color={HOT} o={0.4 + 0.6 * move} />
-                  <path d={`M1130,610 Q960,${520} 800,600`} fill="none" stroke={C.goldHi} strokeWidth={5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - you} style={{filter: `drop-shadow(0 0 10px ${C.goldHi})`}} />
-                  <circle cx={760} cy={560} r={100 + 60 * you} fill={C.goldHi} opacity={0.12 * you} style={{filter: 'blur(26px)'}} />
-                  <Fig t={t} x={760} y={850} s={2.0} color={mix12(MAN, '#ffe2b8', you)} ph={1} />
-                </Svg>
+                <>
+                  <Svg>
+                    <circle cx={1160} cy={560} r={120 + 120 * move} fill={HOT} opacity={0.14 * move} style={{filter: 'blur(30px)'}} />
+                    {/* 隣の男に上から金の光（特別な男） */}
+                    <path d="M860,120 L720,850 L1000,850 Z" fill="#ffe2b0" opacity={0.16 * sp} />
+                    <ellipse cx={860} cy={860} rx={170} ry={28} fill="#ffe2b0" opacity={0.28 * sp} />
+                    <Fig t={t} x={1160} y={850} s={2.0} color={WOMAN} female dir={-1} ph={2} />
+                    <Heart x={1166} y={600} s={0.6 + 0.3 * move + 0.05 * Math.sin(t * 6)} color={HOT} o={0.4 + 0.6 * move} />
+                    <path d={`M1130,600 Q1010,${540 + Math.sin(t * 3) * 10} 900,600`} fill="none" stroke={C.goldHi} strokeWidth={5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - sp} style={{filter: `drop-shadow(0 0 10px ${C.goldHi})`}} />
+                    <circle cx={860} cy={560} r={100 + 60 * sp} fill={C.goldHi} opacity={0.12 * sp} style={{filter: 'blur(26px)'}} />
+                    <Fig t={t} x={860} y={850} s={2.0} color={mix12(MAN, '#ffe2b8', sp)} ph={1} />
+                  </Svg>
+                  <Label o={move} x={1160} y={170} text={<>女性の<span style={{color: HOT2}}>感情が動く</span></>} size={48} font={SERIFB} />
+                  <Chip o={sp} x={720} y={260} text={<>その隣が<span style={{color: C.goldHi}}>特別な男</span></>} col={C.goldHi} size={50} glow={0.4 + 0.2 * Math.sin(t * 3)} />
+                </>
               );
             })()}
           </Shot>
@@ -1155,7 +1176,7 @@ export const Body12D: React.FC<Body12DProps> = ({lines, subs, duration}) => {
           {/* エンドカード（チャンネル登録の案内の声と同時にボタン） */}
           <EndCard t={t} from={gEnd[0]} endAt={subHas('チャンネル登録', S('915') + 2.3)} duration={duration} />
 
-          {/* 012 の工夫：彼女の気持ちメーター（左端） */}
+          {/* 012 の工夫：女性の気持ちメーター（左端） */}
           <HeartMeter t={t} o={meterO} v={heat} />
           {/* 012 の工夫：地雷トラッカー（結びのまとめで4つとも解除済み） */}
           <MineHUD t={t} o={fadeWin(t, S('904') - 0.2, E('907') + 0.6, 0.4)} cur={0} shown={4} all={t >= ALLMINE ? 1 : 0} />

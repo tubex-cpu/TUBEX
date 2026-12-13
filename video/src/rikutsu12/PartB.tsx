@@ -1,6 +1,6 @@
 // 恋と欲の化学 rikutsu-012「女が本気で惚れる男の会話」パートB
 // 第2章（地雷①「うなずくだけ、共感だけ。それでは『女友達』と変わらない」）＋第3章（地雷②「武勇伝。『この人、自信ないのかな』と思われている」）。
-// 文ごとの時間は episodes/rikutsu-012-conversation/video/partB_timeline.json。台本は 03_script_narration.txt（v4）。
+// 文ごとの時間は episodes/rikutsu-012-conversation/video/partB_timeline.json。台本は 03_script_narration.txt（v5）。
 // このパートの工夫（012 共通の HeartMeter・MineHUD・ChatChain に加えて）：
 //   ① 章カードの「地雷の警告」：章カードの頭から 0.35 秒で、地雷のアイコンが赤く光って揺れる（音声の警告音と同じ瞬間）
 //   ② うなずく男の首がずっと縦に揺れ、その横で「女友達」の影に溶けていく（205〜207）
@@ -261,14 +261,14 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
   const TT: TTx[] = [
     {id: '220', a: at('220', 0.42), b: E('220') + 0.35, parts: [['女性が本当に心を動かされるのは', false], ['「人の話」', true]], type: 'title', size: 74},
     {id: '223', a: S('223') - 0.05, b: E('223') + 0.3, parts: [['人は、', false], ['本音を打ち明けた相手', true], ['を好きになる', false]], type: 'serif', size: 86},
-    {id: '313', a: S('313') - 0.05, b: E('313') + 0.35, parts: [['自慢話は、', false], ['あなたを大きく見せません', true]], type: 'stamp', size: 80},
+    {id: '313', a: S('313') - 0.05, b: E('313') + 0.35, parts: [['自慢話をするほど、', false], ['あなたは小さく見える', true]], type: 'stamp', size: 80},
     {id: '324', a: at('324', 0.5), b: duration - 0.6, parts: [['自分の話を', false], ['聞いてほしい', true], ['のです', false]], type: 'title', size: 92},
   ];
   const SL: SlamT[] = [
     {id: '204', a: S('204') - 0.05, b: E('204') + 0.4, rows: [[['うなずくだけの男は', false]], [['いい人止まり', true]]], size: 112},
     {id: '209', a: S('209') - 0.05, b: E('209') + 0.35, rows: [[['ただ受け止めるだけでは', false]], [['男としての魅力', true], ['は上がらない', false]]], size: 96},
     {id: '302', a: S('302') - 0.1, b: S('303') - 0.15, rows: [[['それが、', false], ['武勇伝', true], ['です', false]]], size: 140, mode: 'zoom'},
-    {id: '322', a: S('322') - 0.05, b: E('322') + 0.35, rows: [[['包み紙を変えても', false]], [['中身が自慢なら', false], ['即アウト', true]]], size: 104},
+    {id: '322', a: S('322') - 0.05, b: E('322') + 0.35, rows: [[['謙遜や愚痴で言い方を変えても', false]], [['中身が自慢なら', false], ['即アウト', true]]], size: 96},
   ];
   const winAll = [...TT.map((x) => ({a: x.a, b: x.b})), ...SL.map((x) => ({a: x.a, b: x.b}))];
   const dim = Math.max(0, ...winAll.map((x) => fadeWin(t, x.a, x.b, 0.3)));
@@ -286,7 +286,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
   const bokeh = useBokeh(1202, 22);
 
   // ---- 会話の温度：温まる（HOT）と冷める（ICE）の差し色 ----
-  const hotK = keyv(t, [[0, 0], [S('211'), 0.35], [S('214'), 0.4], [S('218'), 0.75], [S('219'), 0.2], [S('220'), 0.55], [S('221'), 0.9], [S('222'), 0.45], [S('224'), 0.8], [E('225'), 0.8], [109, 0], [S('324'), 0.25]], 0.8);
+  const hotK = keyv(t, [[0, 0], [S('211'), 0.35], [S('214'), 0.4], [S('218'), 0.75], [S('219'), 0.2], [S('220'), 0.55], [S('221'), 0.9], [S('222'), 0.45], [S('224'), 0.8], [E('225'), 0.8], [S('c3'), 0], [S('324'), 0.25]], 0.8);
   const iceK = keyv(t, [[0, 0.15], [S('203'), 0.35], [S('208'), 0.15], [S('210'), 0], [S('306'), 0.3], [S('308'), 0.85], [S('313'), 0.5], [S('315'), 0.6], [S('316'), 0.7], [S('323'), 0.4], [S('324'), 0.1]], 0.8);
 
   // ---- 彼女の気持ちメーター（会話の例のあいだだけ） ----
@@ -524,7 +524,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                       <span style={{fontFamily: SERIF, fontSize: 96, color: C.goldHi, opacity: q, display: 'inline-block', transform: `rotate(${Math.sin(t * 3) * 6}deg)`}}>？</span>
                     ) : (
                       <span style={{fontFamily: SERIFB, fontSize: 56, color: '#2a2016', background: C.goldHi, padding: '12px 36px', borderRadius: 14, boxShadow: '0 0 40px rgba(255,217,138,0.5)', opacity: r(at('211', 0.1) + 0.36, 0.4),
-                        transform: `scale(${0.85 + 0.15 * out3(r(at('211', 0.1) + 0.36, 0.4))})`, display: 'inline-block'}}>彼女にとって印象深い人の話</span>
+                        transform: `scale(${0.85 + 0.15 * out3(r(at('211', 0.1) + 0.36, 0.4))})`, display: 'inline-block'}}>女性にとって印象深い人の話</span>
                     )}
                   </div>
                   <Label o={r(at('211', 0.45), 0.5)} x={1060} y={890} text={<>大事な<K c={C.goldHi}>カギ</K>の1つ</>} size={40} color={C.dim} />
@@ -701,12 +701,12 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 221：その感情が動いた瞬間、目の前にいるのはあなた（バーのカウンター） ===== */}
+          {/* ===== 221：女性が感情を動かしながら話しているとき、その話を受け止めているのは目の前のあなただけ（バーのカウンター） ===== */}
           <Shot t={t} w={g.F2} enter="fade" exit="zoomOut" cam={[1.0, 1.08, 0, -30]}>
             {(() => {
               const a = S('221');
-              const flow = r(at('221', 0.35), 1.0);
-              const spot = r(at('221', 0.55), 0.6);
+              const flow = r(at('221', 0.3), 1.0);
+              const spot = r(at('221', 0.5), 0.6);
               return (
                 <>
                   <Svg>
@@ -724,9 +724,13 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                     <circle cx={1360} cy={620} r={170} fill={C.goldHi} opacity={0.18 * spot} style={{filter: 'blur(26px)'}} />
                     <Glass1 x={980} y={818} />
                     <Glass1 x={1140} y={818} />
+                    {/* 話している女性の吹き出し（言葉は出さない） */}
+                    <TalkBubble t={t} x={600} y={400} p={r(a + 0.3)} w={300} rows={3} col="rgba(255,179,193,0.85)" speed={1.6} />
+                    {/* 受け止める男の胸に光がたまる */}
+                    <circle cx={1360} cy={640} r={40 + 50 * spot + 6 * Math.sin(t * 5)} fill={HOT2} opacity={0.35 * spot} style={{filter: 'blur(14px)'}} />
                   </Svg>
-                  <Label o={r(a + 0.2)} x={760} y={260} text={<>感情が<K c={HOT}>動いた瞬間</K></>} size={50} />
-                  <Label o={spot} x={1360} y={200} text={<>目の前にいるのは<K c={C.goldHi}>あなた</K></>} size={54} />
+                  <Label o={r(a + 0.2)} x={760} y={200} text={<>感情を<K c={HOT}>動かしながら</K>話す</>} size={50} />
+                  <Label o={spot} x={1360} y={200} text={<>受け止めるのは<K c={C.goldHi}>あなただけ</K></>} size={54} />
                 </>
               );
             })()}
@@ -941,14 +945,14 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                     <Bust t={t} x={460} y={800} s={1.3} color={MANC} ph={1} />
                     <TalkBubble t={t} x={500} y={540} p={r(a - 0.2)} w={300} rows={3} col="rgba(255,217,138,0.7)" speed={2} />
                   </Svg>
-                  <Label o={r(a + 0.1) * (1 - r(S('309') + 0.2))} x={1220} y={200} text={<>彼女の<K c={ICE}>頭の中</K>は</>} size={60} />
+                  <Label o={r(a + 0.1) * (1 - r(S('309') + 0.2))} x={1220} y={200} text={<>女性の<K c={ICE}>頭の中</K>は</>} size={60} />
                   {th.map(([s, id, x, y]) => <IceThought key={id} x={x} y={y} p={r(S(id) - 0.05, 0.3)} text={s} size={id === '312' ? 44 : 50} />)}
                 </>
               );
             })()}
           </Shot>
 
-          {/* ===== 313〜314：自慢話は大きく見せない（影が縮む）／過去の手柄にすがる男を一瞬で見抜く ===== */}
+          {/* ===== 313〜314：自慢話をするほど小さく見える（話すたびに男と影が縮む）／過去の手柄にすがる男を一瞬で見抜く ===== */}
           <Shot t={t} w={g.J1} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, -20]}>
             {(() => {
               const a = S('313'), b = S('314');
@@ -958,11 +962,14 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <Svg>
-                    {/* 313：壁の影が縮む */}
+                    {/* 313：自慢の吹き出しが増えるほど、男も壁の影も縮む */}
                     <g opacity={1 - cling}>
                       <rect x={300} y={140} width={1320} height={740} fill="rgba(30,34,52,0.6)" />
-                      <Fig t={t} x={960} y={880} s={lerp(4.0, 1.6, shrink)} color="rgba(0,0,0,0.55)" ph={1} />
-                      <Fig t={t} x={960} y={900} s={1.6} color={MANC} ph={1} />
+                      <Fig t={t} x={960} y={880} s={lerp(3.2, 1.0, shrink)} color="rgba(0,0,0,0.55)" ph={1} />
+                      <Fig t={t} x={960} y={900} s={lerp(2.2, 0.8, shrink)} color={MANC} ph={1} />
+                      {[0, 1, 2].map((k) => (
+                        <TalkBubble key={k} t={t} x={[700, 1220, 960][k]} y={[330, 360, 230][k]} p={r(a + 0.2 + k * 0.45, 0.3)} w={lerp(300, 240, shrink)} rows={2} col="rgba(255,217,138,0.7)" tail={k === 0 ? 'r' : 'l'} speed={2} />
+                      ))}
                     </g>
                     {/* 314：過去の手柄（トロフィー）にすがる。今の自分は薄い */}
                     <g opacity={cling}>
@@ -1121,11 +1128,13 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 321〜322：包み紙が破れる → 「自慢したい本心を隠している」と一発で見抜かれる ===== */}
+          {/* ===== 321〜322：包みが破れる → 「自慢したい本心を隠している」と一発で見抜かれる／322 は札が「謙遜」「愚痴」と入れ替わっても中身は自慢のまま ===== */}
           <Shot t={t} w={g.K4} enter="zoom" exit="fade" cam={[1.0, 1.06, 0, 0, 0, -10]}>
             {(() => {
               const a = S('321');
               const tear = r(at('321', 0.3), 0.5);
+              // 322：言い方（札）を変えても、中身は自慢のまま
+              const swap = t >= S('322') - 0.1 ? (Math.floor((t - S('322') + 0.1) / 0.55) % 2 === 0 ? '愚痴で言っても' : '謙遜で言っても') : '謙遜で包む';
               return (
                 <>
                   <Svg>
@@ -1142,7 +1151,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                       <line x1={50} y1={50} x2={120} y2={120} stroke={ICE} strokeWidth={16} strokeLinecap="round" />
                     </g>
                   </Svg>
-                  <WrapBubble x={860} y={330} p={1} lines={['「俺なんて大したことないよ。', 'たまたま会社が大きくなっただけで」']} wrap="謙遜で包む" size={44} tear={tear} />
+                  <WrapBubble x={860} y={330} p={1} lines={['「俺なんて大したことないよ。', 'たまたま会社が大きくなっただけで」']} wrap={swap} size={44} tear={tear} />
                   <Label o={r(at('321', 0.55))} x={860} y={180} text={<>「自慢したい本心を隠している」</>} size={52} color={C.ink} />
                   <Label o={r(at('321', 0.75))} x={860} y={640} text={<>一発で<K c={ICE}>見抜かれる</K></>} size={52} />
                 </>
@@ -1150,7 +1159,7 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== 323：武勇伝を語っている時間は、彼女の話を聞けたはずの時間 ===== */}
+          {/* ===== 323：あなたが武勇伝を語っている間、女性は自分の話をするチャンスを奪われている（時計の女性の色が金色に食われる） ===== */}
           <Shot t={t} w={g.L1} enter="whipL" exit="fade" cam={[1.0, 1.05, 0, -15]}>
             {(() => {
               const a = S('323');
@@ -1169,9 +1178,11 @@ export const Body12B: React.FC<Body12BProps> = ({lines, subs, duration}) => {
                     <line x1={cx} y1={cy} x2={p1[0]} y2={p1[1]} stroke="#fff" strokeWidth={6} strokeLinecap="round" />
                     <circle cx={cx} cy={cy} r={12} fill="#fff" />
                     <Bust t={t} x={460} y={760} s={1.3} color={HER} female ph={3} o={0.5 + 0.5 * (1 - k)} />
+                    {/* 女性が話そうとした吹き出しが、しぼんで消える */}
+                    <TalkBubble t={t} x={500} y={470} p={r(a, 0.3) * (1 - r(at('323', 0.5), 1.2))} w={lerp(260, 140, k)} rows={2} col="rgba(255,179,193,0.8)" />
                   </Svg>
-                  <Label o={r(a + 0.2)} x={cx} y={130} text={<><K c={C.goldHi}>武勇伝</K>を語っている時間</>} size={50} />
-                  <Label o={r(at('323', 0.55))} x={cx} y={830} text={<>＝ <K c={HOT2}>彼女の話を聞けたはずの時間</K></>} size={48} />
+                  <Label o={r(a + 0.2)} x={cx} y={130} text={<>あなたが<K c={C.goldHi}>武勇伝</K>を語っている間</>} size={50} />
+                  <Label o={r(at('323', 0.55))} x={cx} y={830} text={<>女性が話す<K c={HOT2}>チャンスが奪われる</K></>} size={48} />
                 </>
               );
             })()}
