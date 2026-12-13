@@ -96,7 +96,7 @@ const BarCounter: React.FC<{cold?: number}> = ({cold = 0}) => (
 );
 
 /** カフェ（窓・観葉植物・暖色の照明）。day：昼の窓の明るさ */
-const Cafe: React.FC<{t: number; day?: number; cold?: number; seed?: number}> = ({t, day = 0.6, cold = 0, seed = 7}) => {
+const Cafe: React.FC<{t: number; day?: number; cold?: number; seed?: number; plantX?: number}> = ({t, day = 0.6, cold = 0, seed = 7, plantX = 1780}) => {
   const bk = useMemo(() => {
     const r = rng(seed);
     return Array.from({length: 16}, () => ({x: r() * 1920, y: 80 + r() * 500, s: 20 + r() * 50, ph: r() * 6}));
@@ -114,7 +114,7 @@ const Cafe: React.FC<{t: number; day?: number; cold?: number; seed?: number}> = 
       ))}
       {bk.map((b, i) => <circle key={i} cx={b.x + Math.sin(t * 0.3 + b.ph) * 10} cy={b.y} r={b.s} fill={mix12('#ffd29a', ICE, cold)} opacity={0.05 + 0.03 * Math.sin(t + b.ph)} />)}
       {/* 植物 */}
-      <g transform={`translate(150,720) rotate(${Math.sin(t * 0.8) * 2})`}>
+      <g transform={`translate(${plantX},720) rotate(${Math.sin(t * 0.8) * 2})`}>
         {[-40, -15, 10, 35].map((a, i) => <path key={i} d={`M0,0 Q${a},-120 ${a * 2.2},-${200 + i * 20}`} stroke="#3e6a46" strokeWidth={14} fill="none" strokeLinecap="round" />)}
         <rect x={-40} y={-10} width={80} height={70} rx={8} fill="#5a3a24" />
       </g>
@@ -1014,7 +1014,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     {/* 次へ次への矢印 */}
                     {next > 0 && [0, 1, 2].map((i) => {
                       const q = ((t * 1.4 + i / 3) % 1);
-                      return <path key={i} d={`M${1520 + q * 200},${300 + i * 90} l30,20 l-30,20`} fill="none" stroke={C.crimsonHi} strokeWidth={8} strokeLinecap="round" opacity={next * (1 - q)} />;
+                      return <path key={i} d={`M${1650 + q * 170},${300 + i * 90} l30,20 l-30,20`} fill="none" stroke={C.crimsonHi} strokeWidth={8} strokeLinecap="round" opacity={next * (1 - q)} />;
                     })}
                   </svg>
                   {Q.map(([id, s], i) => {
@@ -1033,7 +1033,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                       </div>
                     );
                   })}
-                  <Tag x={1600} y={480} o={next} text="すぐ次の質問へ" color={C.crimsonHi} size={42} w={380} />
+                  <Tag x={1690} y={580} o={next} text="すぐ次の質問へ" color={C.crimsonHi} size={42} w={380} />
                 </>
               );
             })()}
@@ -1078,7 +1078,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
                     <Park t={t} />
                     <path d={`M200,${880 - ballR} L${700 + q * 500},${880 - ballR}`} stroke={C.goldHi} strokeWidth={6} strokeDasharray="4 18" opacity={0.6} />
                     <Fig t={t} x={600 + q * 500} y={880} s={2.3} color={MAN} walk={1} ph={0} />
-                    <Fig t={t} x={980 + q * 500} y={882} s={2.2} color={WOMAN} female walk={1} ph={0.6} dir={-1} />
+                    <Fig t={t} x={980 + q * 500} y={882} s={2.2} color={WOMAN} female walk={1} ph={0.6} />
                     <g transform={`translate(${790 + q * 500},${880 - ballR}) rotate(${t * 200})`}>
                       <Glow cx={0} cy={0} rx={ballR * 2.2} ry={ballR * 2.2} col={C.goldHi} o={0.35} />
                       <circle r={ballR} fill={C.goldHi} opacity={0.9} />
@@ -1102,12 +1102,12 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
-                    <ellipse cx={960} cy={900} rx={220} ry={26} fill="rgba(0,0,0,0.45)" />
-                    <Fig t={t} x={960} y={900} s={2.8} color={MAN} ph={0.4} droop={0.3} />
+                    <ellipse cx={960} cy={940} rx={190} ry={22} fill="rgba(0,0,0,0.45)" />
+                    <Fig t={t} x={960} y={940} s={2.3} color={MAN} ph={0.4} droop={0.3} />
                   </svg>
                   <Tag x={960} y={110} o={p * (1 - ch)} text="言葉に詰まる男の共通点" color={C.gold} size={50} w={640} />
                   {ch > 0 && (
-                    <div style={{position: 'absolute', left: 660, top: 140, width: 600, height: 220, perspective: 1200}}>
+                    <div style={{position: 'absolute', left: 660, top: 50, width: 600, height: 220, perspective: 1200}}>
                       <div style={{width: 600, height: 220, borderRadius: 24, background: 'rgba(26,32,58,0.95)', border: `3px solid ${C.goldHi}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
                         transform: `rotateX(${((t - S('102')) * 2.5 % 1) * 180 > 150 ? 0 : 0}deg)`, opacity: ch}}>
                         <span style={{fontFamily: SERIF, fontSize: 110, color: C.goldHi, letterSpacing: 10, opacity: 0.4 + 0.6 * (1 - ((t - S('102')) * 2.5 % 1))}}>{T[k]}</span>
@@ -1146,7 +1146,7 @@ export const Body12A: React.FC<Body12AProps> = ({lines, subs, duration}) => {
           {/* ===== 106：すぐ話すことがなくなる。次の話題を探し続けて、余計に疲れる（足場が崩れ、体力のゲージが減る） ===== */}
           <Shot t={t} w={win('106', '106', 0.3, 0.3)} enter="blur" exit="fade" cam={[1.0, 1.06, 0, 0, 0, -10]}>
             {(() => {
-              const cr = P('106', 0.2, 1.6), tired = K('106', '疲れる', 1.4, 1.2), search = K('106', '次の話題', 0.3, 0.5);
+              const cr = P('106', 0.2, 1.6), tired = K('106', '疲れる', 2.4, 1.2), search = K('106', '次の話題', 0.3, 0.5);
               return (
                 <>
                   <Bleed bg={`radial-gradient(ellipse 50% 60% at 50% 50%, rgba(58,109,143,${0.08 + 0.15 * tired}) 0%, transparent 70%)`} />
