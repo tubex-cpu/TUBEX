@@ -158,7 +158,7 @@ export const ChatChain: React.FC<{t: number; items: ChatItem[]; x?: number; y?: 
             <span style={{fontFamily: SANS, fontWeight: 500, fontSize: size, lineHeight: 1.35, padding: '16px 30px', borderRadius: 30, whiteSpace: 'nowrap',
               background: me ? (it.bad ? '#5a3a3a' : '#e9dcc0') : '#2c3458', color: me ? (it.bad ? '#ffd9d9' : '#2a2016') : C.ink,
               border: it.bad ? `3px solid ${NG12}` : 'none', boxShadow: '0 10px 26px rgba(0,0,0,0.4)'}}>
-              <span style={{fontFamily: SANS, fontSize: size * 0.6, marginRight: 14, opacity: 0.7}}>{me ? 'あなた' : '彼女'}</span>
+              <span style={{fontFamily: SANS, fontSize: size * 0.6, marginRight: 14, opacity: 0.7}}>{me ? 'あなた' : '女性'}</span>
               {parts.length === 2 ? (
                 <>
                   {parts[0]}
