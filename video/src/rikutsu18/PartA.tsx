@@ -307,10 +307,10 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
   const pIn = kw('004', '心拍', false) - 0.2;
   const pulseO = Math.max(fw(t, pIn, E('009') + 0.25, 0.5), fw(t, kw('110', 'わざと', false) - 0.2, E('111') - 0.3, 0.5), fw(t, S('119') - 0.1, E('119') + 0.2, 0.4)) * (1 - 0.92 * dim);
   const sync =
-    t < S('110') - 2 ? 0.14 + 0.86 * ramp(t, HB0, LOCK + 0.45) // 金色になる（sync>0.92）のが、ちょうど心音が重なる瞬間
+    t < S('110') - 2 ? 0.14 + 0.86 * cl((t - HB0) / (LOCK + 0.45 - HB0)) // 線形（ramp はイーズがかかるので使わない）。 金色になる（sync>0.92）のが、ちょうど心音が重なる瞬間
     : t < S('119') - 1 ? 0.1 * (1 - ramp(t, kw('110', 'わざと', false), E('110')))
     : 0;
-  const big = ramp(t, S('007') - 0.45, S('007') + 0.25) * (1 - ramp(t, S('008') - 0.2, S('008') + 0.5));
+  const big = ramp(t, S('007') - 0.45, S('007') + 0.25) * (1 - ramp(t, LOCK + 0.7, LOCK + 1.4)); // 心音が重なって金色に揃うまで真ん中に大きく出す
   const coldP = t > S('110') - 2 ? 1 : 0;
   const pY = coldP ? (t > S('112') ? 165 : 105) : 210 + (470 - 210) * out3(big), pAmp = coldP ? 28 : 34 + (100 - 34) * out3(big), pX = 260 - 100 * out3(big), pW = 1400 + 200 * out3(big);
   const coldK = t > S('110') - 2 ? 1 : 0;
@@ -419,7 +419,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                   {['声をかける', '距離を縮める', 'いつも男のあなたから'].map((s, i) => (
                     <div key={i} style={{position: 'absolute', left: 1260, top: 395 + i * 80, opacity: ar[i], fontFamily: SERIFB, fontSize: 30, color: GOLD18, whiteSpace: 'nowrap'}}>{s}</div>
                   ))}
-                  <div style={{position: 'absolute', left: 1060, top: 760, opacity: none, fontFamily: SERIFB, fontSize: 34, color: '#c0c6d6', whiteSpace: 'nowrap'}}>向こうから …… 一度もない</div>
+                  <div style={{position: 'absolute', left: 1290, top: 650, opacity: none, fontFamily: SERIFB, fontSize: 28, color: '#c0c6d6', whiteSpace: 'nowrap'}}>向こうから……一度もない</div>
                   <Phone x={520} y={70} w={520} h={880} o={ph}>
                     <div style={{position: 'absolute', left: 0, right: 0, top: 44, textAlign: 'center', fontFamily: SANS, fontSize: 26, color: C.dim}}>トーク履歴</div>
                     {log.map(([k, s], i) => {
@@ -493,7 +493,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                     <div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: SANS, fontSize: 26, color: C.dim}}>新着メッセージ</div>
                     <div style={{position: 'absolute', left: 0, right: 0, top: 250, textAlign: 'center', fontFamily: SERIFB, fontSize: 40, color: '#9aa3b8'}}>なし</div>
                   </Phone>
-                  <div style={{position: 'absolute', left: 700 - 200, top: 80, width: 400, textAlign: 'center', opacity: h, transform: `scale(${0.8 + 0.2 * out3(h)})`, fontFamily: SERIF, fontSize: 110, color: GOLD18, letterSpacing: 16, textShadow: `0 0 30px ${GOLD18}88`}}>半年</div>
+                  <div style={{position: 'absolute', left: 60, top: 420, width: 400, textAlign: 'center', opacity: h, transform: `scale(${0.8 + 0.2 * out3(h)})`, fontFamily: SERIF, fontSize: 110, color: GOLD18, letterSpacing: 16, textShadow: `0 0 30px ${GOLD18}88`}}>半年</div>
                 </>
               );
             })()}
@@ -815,7 +815,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== 007：心拍と、手の汗のリズムでした（心拍ラインが真ん中に大きく。2人の胸の光が線と同じリズムで打つ） ===== */}
-          <Shot t={t} w={[S('007') - 0.35, E('007') + 0.35]} enter="fade" exit="fade" cam={[1.0, 1.03]}>
+          <Shot t={t} w={[S('007') - 0.35, LOCK + 1.2]} enter="fade" exit="fade" cam={[1.0, 1.03]}>
             {(() => {
               const p = P('007', -0.3, 0.5), hb = K('007', '心拍', 0.1, 0.4), sw = K('007', '手の汗', 0.1, 0.4);
               const lk = ramp(t, LOCK - 0.2, LOCK + 0.3);
@@ -836,9 +836,9 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== 008：惹かれ合う2人ほど、心臓のリズムと手の汗の出方が、本人たちも気づかないうちに揃っていた（喫茶店で話す2人。胸の光が同じリズム） ===== */}
-          <Shot t={t} w={win('008', '008', 0.2, 0.3)} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, 10]}>
+          <Shot t={t} w={[LOCK + 0.7, E('008') + 0.3]} enter="fade" exit="whipL" cam={[1.0, 1.05, 0, 10]}>
             {(() => {
-              const p = P('008', -0.1, 0.5), un = K('008', '本人たちも', 0.3, 0.5);
+              const p = ramp(t, LOCK + 0.7, LOCK + 1.2), un = K('008', '本人たちも', 0.3, 0.5);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
@@ -854,7 +854,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                     {[0, 1].map((i) => <Sweat key={i} x={i ? 1150 : 770} y={830} t={t * 1.1} o={p * 0.8} ph={0} />)}
                   </svg>
                   <Say x={640} y={340} p={p} lines={['それでね…']} size={40} tail="b" />
-                  <Say x={1280} y={340} p={ramp(t, S('008') + 0.6, S('008') + 1.0)} lines={['えー、ほんとに？']} size={40} tail="b" />
+                  <Say x={1280} y={340} p={ramp(t, LOCK + 1.2, LOCK + 1.6)} lines={['えー、ほんとに？']} size={40} tail="b" />
                   <Tag x={960} y={480} o={un} text="本人たちも気づかないうちに" color={GOLD18} size={42} w={600} fg={GOLD18} />
                 </>
               );
@@ -886,8 +886,8 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                     ))}
                     {/* 伸びる手 */}
                     <g opacity={tr}>
-                      <line x1={1700} y1={1200} x2={1400 - 60 * out3(tr) + shake} y2={760 - 40 * out3(tr)} stroke={MAN} strokeWidth={46} strokeLinecap="round" />
-                      <circle cx={1400 - 60 * out3(tr) + shake} cy={760 - 40 * out3(tr)} r={38} fill={MAN} />
+                      <line x1={2150} y1={760} x2={1460 - 40 * out3(tr) + shake} y2={600} stroke={MAN} strokeWidth={46} strokeLinecap="round" />
+                      <circle cx={1460 - 40 * out3(tr) + shake} cy={600} r={38} fill={MAN} />
                     </g>
                   </svg>
                   <Tag x={960} y={120} o={K('009', '意識', 0.3, 0.5)} text="意識も操作もできない" color={GOLD18} size={46} w={520} fg={GOLD18} />
@@ -977,7 +977,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
           {/* ===== 013：心拍は測れません。だから作れる「愛想」を数えるのをやめて、隠せない「相手の行動」だけで判定（計測器は「？」・愛想の数取り器を捨てる） ===== */}
           <Shot t={t} w={win('013', '013', 0.3, 0.6)} enter="whipL" exit="fade" cam={[1.0, 1.05]}>
             {(() => {
-              const m = P('013', -0.1, 0.4), cnt = K('013', '愛想', 0.3, 0.4), stop = K('013', 'やめて', 0.3, 0.5);
+              const m = P('013', -0.1, 0.4), cnt = ramp(t, subHas('だから作れる', S('013') + 0.5) - 0.1, subHas('だから作れる', S('013') + 0.5) + 0.3), stop = K('013', 'やめて', 0.3, 0.5);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
