@@ -127,6 +127,8 @@ def subs(text, start, end, maxlen=22, pauses=None):
                 pieces = []
                 for c in clauses(q):
                     pieces += split(c)
+                if len(pieces) > 1 and pieces[-1] == '」':  # 「？」の後の閉じ括弧だけが残ると「「」と…」になるので前へ付ける
+                    last = pieces.pop(); pieces[-1] += last
                 units.append('\x00' + pieces[0]); units += pieces[1:]  # 長い台詞は前の文とつなげず、行頭から始める
             i = j
         else:
@@ -137,7 +139,7 @@ def subs(text, start, end, maxlen=22, pauses=None):
             i = j
     def tail_at(cur):
         # 行が溢れるとき、行の中の最後の読点・句点（台詞の外）で切って、残りを次の行へ回す位置
-        depth, k = 0, -1
+        depth, k = max(cur.count('」') - cur.count('「'), 0), -1  # 前の行から続く台詞の中は、閉じ括弧までを台詞の中として数える
         for n, ch in enumerate(cur[:-1]):
             depth += (ch == '「') - (ch == '」')
             if depth == 0 and ch in '、。？':
