@@ -285,6 +285,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
   // 画面の札・吹き出しに同じ言葉が出ている間は字幕を出さない（社長 2026-12-13）
   const HIDE: TelopWin[] = [
     {a: S('002') + 0.02, b: E('002') - 0.02, text: ''},
+    {a: subHas('相手はあなたをどれくらい', S('104') + 2.8) + 0.02, b: subEnd('相手はあなたをどれくらい', S('104') + 4.6) - 0.02, text: ''},
     {a: subHas('楽しかったのは自分だけ', S('106')) + 0.02, b: subEnd('楽しかったのは自分だけ', E('106')) - 0.02, text: ''},
     {a: S('110') + 0.02, b: subEnd('この関係も終わるのか', S('110') + 3) - 0.02, text: ''},
     {a: subHas('相手の気持ちを確かめるための試し', S('113')) + 0.02, b: E('113') - 0.02, text: ''},
@@ -310,7 +311,8 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
     : t < S('119') - 1 ? 0.1 * (1 - ramp(t, kw('110', 'わざと', false), E('110')))
     : 0;
   const big = ramp(t, S('007') - 0.45, S('007') + 0.25) * (1 - ramp(t, S('008') - 0.2, S('008') + 0.5));
-  const pY = 210 + (470 - 210) * out3(big), pAmp = 34 + (100 - 34) * out3(big), pX = 260 - 100 * out3(big), pW = 1400 + 200 * out3(big);
+  const coldP = t > S('110') - 2 ? 1 : 0;
+  const pY = coldP ? (t > S('112') ? 165 : 105) : 210 + (470 - 210) * out3(big), pAmp = coldP ? 28 : 34 + (100 - 34) * out3(big), pX = 260 - 100 * out3(big), pW = 1400 + 200 * out3(big);
   const coldK = t > S('110') - 2 ? 1 : 0;
 
   // ---- 冷めていく3つの順番（上の帯）。名前は話したときに出す ----
@@ -897,7 +899,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
           {/* ===== 010：両想いのサインは、笑顔のように作れるところではなく、隠そうとしても隠せないところに出る（仮面と胸の光） ===== */}
           <Shot t={t} w={win('010', '010', 0.3, 0.3)} enter="fade" exit="whipL" cam={[1.0, 1.05]}>
             {(() => {
-              const m = K('010', '笑顔', 0.3, 0.5), h = K('010', '隠そう', 0.4, 0.5);
+              const m = K('010', '笑顔', 0.3, 0.5), h = K('010', 'ではなく', 0.1, 0.5);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
@@ -979,7 +981,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
-                    <g transform="translate(620,470)" opacity={m}>
+                    <g transform="translate(640,480) scale(1.3)" opacity={m}>
                       <rect x={-260} y={-180} width={520} height={360} rx={24} fill="#141a2a" stroke="#5a6078" strokeWidth={5} />
                       <rect x={-230} y={-150} width={460} height={250} rx={10} fill="#0a1020" />
                       <path d="M-220,-20 L220,-20" stroke="#3a4a5a" strokeWidth={3} />
@@ -993,7 +995,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                       <circle cx={0} cy={-130} r={30} fill="#c0c6d6" />
                     </g>
                   </svg>
-                  <Tag x={620} y={760} o={m} text="測れない" color="#9aa3b8" size={42} w={260} />
+                  <Tag x={640} y={800} o={m} text="測れない" color="#9aa3b8" size={42} w={260} />
                   <Tag x={1340} y={260} o={cnt} text="「愛想」" color="#c0c6d6" size={46} w={240} strike={stop} />
                 </>
               );
@@ -1097,7 +1099,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
-                    <g opacity={h * (1 - 0.85 * res)}>
+                    <g opacity={h * (1 - res)}>
                       <Bust t={t} x={640} y={640} s={1.6} color={MAN} ph={0.4} />
                       <Bust t={t} x={1280} y={644} s={1.55} color={WOMAN} female ph={1.6} />
                     </g>
@@ -1167,7 +1169,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
           {/* ===== 107：大人の女性には「必死な女・軽い女と思われたくない」という防衛本能（彼女の前に光の盾。言葉が跳ね返る） ===== */}
           <Shot t={t} w={win('107', '107', 0.3, 0.3)} enter="fade" exit="whipL" cam={[1.0, 1.05]}>
             {(() => {
-              const p = P('107', -0.1, 0.5), sh = K('107', '防衛本能', 0.5, 0.6), wd = K('107', '必死な女', 0.4, 0.5);
+              const p = P('107', -0.1, 0.5), sh = P('107', 0.4, 0.8), lb = K('107', '防衛本能', 0.4, 0.5), wd = K('107', '必死な女', 0.4, 0.5);
               return (
                 <>
                   <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
@@ -1183,7 +1185,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                       <div key={i} style={{position: 'absolute', left: x, top: y, opacity: wd * (k > 0 ? 1 : 0) * (1 - ramp(k, 0.8, 1) * 0.5), fontFamily: SERIFB, fontSize: 50, color: '#e8b0c0', whiteSpace: 'nowrap', transform: `rotate(${k > 0.5 ? (i ? 14 : -14) : 0}deg)`}}>「{s}」</div>
                     );
                   })}
-                  <Tag x={1040} y={170} o={sh} text="防衛本能" color={ICE} size={50} w={300} fg={ICE} />
+                  <Tag x={1040} y={170} o={lb} text="防衛本能" color={ICE} size={50} w={300} fg={ICE} />
                 </>
               );
             })()}
@@ -1244,8 +1246,8 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                     )}
                   </svg>
                   <Say x={760} y={190} p={th * (1 - away)} lines={['自分から声をかけるのをやめたら', 'この関係も終わるのか？']} size={42} think />
-                  <Tag x={1250} y={160} o={K('110', 'わざと', 0.2, 0.5)} text="わざと距離を置く" color={ICE} size={44} w={400} fg={ICE} />
-                  <Tag x={1250} y={250} o={neg} text="誘わずに放置" color={ICE} size={44} w={340} fg={ICE} />
+                  <Tag x={1250} y={300} o={K('110', 'わざと', 0.2, 0.5)} text="わざと距離を置く" color={ICE} size={44} w={400} fg={ICE} />
+                  <Tag x={1250} y={390} o={neg} text="誘わずに放置" color={ICE} size={44} w={340} fg={ICE} />
                 </>
               );
             })()}
@@ -1274,7 +1276,6 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                       );
                     })}
                   </svg>
-                  <Tag x={1120} y={130} o={K('111', '次の順番', 0.3, 0.5)} text="次の順番" color={ICE} size={46} w={260} fg={ICE} />
                 </>
               );
             })()}
@@ -1354,7 +1355,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                       <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
                         <NightRoom t={t} />
                       </svg>
-                      <Phone x={760} y={90} w={480} h={840}>
+                      <Phone x={760} y={150} w={480} h={780}>
                         <div style={{position: 'absolute', left: 0, right: 0, top: 44, textAlign: 'center', fontFamily: SANS, fontSize: 24, color: C.dim}}>トーク</div>
                         <Bubble x={20} y={120} p={1} text="おつかれさまです！" size={26} w={440} />
                         <Bubble x={460} y={210} p={1} text="おつかれ、また明日" me size={26} w={440} gray={0.6} />
@@ -1371,7 +1372,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                         <Front y={840} col="#0a0d1a" />
                       </svg>
                       <div style={{transform: `scale(${0.85 + 0.35 * out3(sw)})`, transformOrigin: '50% 40%', position: 'absolute', inset: 0}}>
-                        <Say x={960} y={170} p={ramp(t, kw('114', 'あれ', false) - 0.3, kw('114', 'あれ', false) + 0.1)} lines={['あれ、私なにか', '変なこと言ったかな？']} size={50} think />
+                        <Say x={960} y={210} p={ramp(t, kw('114', 'あれ', false) - 0.3, kw('114', 'あれ', false) + 0.1)} lines={['あれ、私なにか', '変なこと言ったかな？']} size={50} think />
                       </div>
                     </AbsoluteFill>
                   )}
@@ -1474,8 +1475,12 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                 <>
                   {pa > 0 && (
                     <AbsoluteFill style={{opacity: pa}}>
-                      <Say x={960} y={190} p={P('120', 0, 0.4)} lines={['結局、その場限りの', '気まぐれだったんだ']} size={50} think />
-                      <Say x={960} y={520} p={ramp(t, subHas('思わせぶり', S('120') + 2) - 0.2, subHas('思わせぶり', S('120') + 2) + 0.2)} lines={['思わせぶりなだけの人だった']} size={50} think />
+                      <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+                        <Bust t={t} x={960} y={720} s={1.8} color={mix12(WOMAN, '#a8a2b0', 0.6)} female ph={1} bow={0.3} />
+                        <Front y={880} col="#0a0d1a" />
+                      </svg>
+                      <Say x={560} y={200} p={P('120', 0, 0.4)} lines={['結局、その場限りの', '気まぐれだったんだ']} size={50} think />
+                      <Say x={1360} y={330} p={ramp(t, subHas('思わせぶり', S('120') + 2) - 0.2, subHas('思わせぶり', S('120') + 2) + 0.2)} lines={['思わせぶりなだけの人だった']} size={50} think />
                     </AbsoluteFill>
                   )}
                   {pb > 0 && (

@@ -119,21 +119,23 @@ const StreetBG: React.FC<{t: number; dusk?: number}> = ({t, dusk = 0.5}) => (
     <line x1={-100} y1={880} x2={2020} y2={880} stroke="rgba(217,179,106,0.25)" strokeWidth={2} />
   </g>
 );
-/** ブレーキペダル（press：踏み込み 0〜1）。足は上から */
+/** ブレーキペダル（横から。上の軸から下がるペダルを、左から来た靴が奥へ踏み込む。press：0〜1） */
 const Pedal: React.FC<{x: number; y: number; s?: number; press: number; leg?: string}> = ({x, y, s = 1, press, leg = MANC}) => {
-  const rot = -30 + 26 * press;
+  const ang = -26 * press;
   return (
     <g transform={`translate(${x},${y}) scale(${s})`}>
-      <rect x={-280} y={70} width={560} height={30} rx={10} fill="#22283c" />
-      <circle cx={0} cy={70} r={16} fill="#3a3e4c" />
-      <g transform={`rotate(${rot},0,70)`}>
-        <rect x={-11} y={-170} width={22} height={240} rx={8} fill="#5d6273" />
-        <rect x={-100} y={-215} width={200} height={70} rx={14} fill="#c9ccd6" stroke="rgba(255,255,255,0.5)" strokeWidth={3} />
-        {[0, 1, 2].map((i) => <rect key={i} x={-78} y={-203 + i * 20} width={156} height={8} rx={4} fill="#3a3e4c" />)}
-        {/* 靴と足 */}
-        <path d="M-120,-222 Q-130,-300 -50,-306 L90,-296 Q132,-284 120,-222 Z" fill="#2a2433" stroke={leg} strokeWidth={3} />
-        <rect x={-60} y={-760} width={110} height={470} rx={30} fill={leg} opacity={0.9} />
+      <rect x={-420} y={60} width={760} height={26} rx={10} fill="#22283c" />
+      <rect x={-40} y={-470} width={260} height={40} rx={10} fill="#22283c" />
+      <circle cx={0} cy={-440} r={18} fill="#5d6273" stroke="rgba(255,255,255,0.4)" strokeWidth={3} />
+      <g transform={`rotate(${ang},0,-440)`}>
+        <rect x={-11} y={-440} width={22} height={420} rx={9} fill="#8a8fa3" />
+        <rect x={-34} y={-90} width={46} height={170} rx={14} fill="#c9ccd6" stroke="rgba(255,255,255,0.6)" strokeWidth={3} />
+        {[0, 1, 2, 3].map((i) => <rect key={i} x={-30} y={-72 + i * 38} width={8} height={24} rx={3} fill="#3a3e4c" />)}
+        {/* 靴と足（左から） */}
+        <path d="M-40,-70 L-40,70 L-230,70 Q-280,66 -282,30 L-270,-40 Q-250,-70 -200,-74 Z" fill="#2a2433" stroke={leg} strokeWidth={4} />
+        <path d="M-270,-30 L-200,-74 L-560,-560 L-700,-470 Z" fill={leg} opacity={0.92} />
       </g>
+      <text x={130} y={-500} fontFamily={SERIFB} fontSize={44} fill="#ff6a7a" letterSpacing={6} opacity={0.5 + 0.5 * press}>ブレーキ</text>
     </g>
   );
 };
@@ -142,7 +144,7 @@ const Weight: React.FC<{x: number; y: number; p: number; text: string; w?: numbe
   p <= 0 ? null : (
     <div style={{position: 'absolute', left: x - w / 2, top: y, width: w, opacity: cl(p * 2), transform: `translateY(${(1 - out3(p)) * -260}px)`}}>
       <div style={{margin: '0 auto', width: 40, height: 26, borderRadius: '20px 20px 0 0', border: '6px solid #8a8fa3', borderBottom: 'none'}} />
-      <div style={{background: 'linear-gradient(180deg,#5d6273,#3a3e4c)', borderRadius: 18, padding: '14px 10px', textAlign: 'center', fontFamily: SERIFB, fontSize: 30, color: C.ink, letterSpacing: 2, boxShadow: '0 12px 26px rgba(0,0,0,0.5)'}}>{text}</div>
+      <div style={{background: 'linear-gradient(180deg,#5d6273,#3a3e4c)', borderRadius: 18, padding: '14px 10px', textAlign: 'center', fontFamily: SERIFB, fontSize: 36, color: C.ink, letterSpacing: 2, boxShadow: '0 12px 26px rgba(0,0,0,0.5)'}}>{text}</div>
     </div>
   );
 /** 確信メーター（半円）。v：0〜1。goalGlow：100% の目盛りの光 */
@@ -151,7 +153,7 @@ const Gauge: React.FC<{t: number; x: number; y: number; r?: number; v: number; g
   const pt = (k: number, rr = r) => [x + Math.cos(ang(k)) * rr, y + Math.sin(ang(k)) * rr];
   const [ex, ey] = pt(v);
   const [nx, ny] = pt(v, r - 40);
-  const [gx, gy] = pt(1, r + 50);
+  const gx = x + r + 10, gy = y + 60;
   return (
     <g opacity={o}>
       <path d={`M${x - r},${y} A${r},${r} 0 0 1 ${x + r},${y}`} fill="none" stroke="rgba(243,236,224,0.16)" strokeWidth={34} strokeLinecap="round" />
@@ -265,7 +267,7 @@ const hlText = (s: string, hl: string[] = [], col: string) => {
   }
   return out;
 };
-const PhoneChat: React.FC<{t: number; x: number; y: number; w?: number; h?: number; items: CI[]; name?: string; o?: number; size?: number; tilt?: number}> = ({t, x, y, w = 520, h = 860, items, name = '〇〇さん', o = 1, size = 30, tilt = 0}) => (
+const PhoneChat: React.FC<{t: number; x: number; y: number; w?: number; h?: number; items: CI[]; name?: string; o?: number; size?: number; tilt?: number}> = ({t, x, y, w = 520, h = 860, items, name = '〇〇さん', o = 1, size = 40, tilt = 0}) => (
   <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 1080, transform: `rotate(${tilt}deg)`, transformOrigin: `${x}px ${y + h / 2}px`}}>
     <Phone x={x} y={y} w={w} h={h} o={o}>
       <div style={{position: 'absolute', left: 0, right: 0, top: 44, height: 70, borderBottom: '1px solid rgba(255,245,230,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontSize: 28, color: C.ink, letterSpacing: 2}}>{name}</div>
@@ -335,7 +337,7 @@ const Paper: React.FC<{t: number; x: number; y: number; reveal: number}> = ({t, 
     <rect x={-260} y={-180} width={520} height={360} rx={6} fill="#efe6d2" stroke="rgba(255,255,255,0.6)" strokeWidth={2} />
     <rect x={-260} y={-180} width={520} height={360} rx={6} fill="url(#pb18burn)" opacity={reveal * 0.8} />
     <path transform="translate(0,-20) scale(4.2)" d="M0,-6 C-10,-22 -34,-14 -30,4 C-27,18 -8,28 0,38 C8,28 27,18 30,4 C34,-14 10,-22 0,-6 Z" fill="#8a4a1e" opacity={reveal * 0.9} />
-    <text x={0} y={150} textAnchor="middle" fontFamily={SERIFB} fontSize={44} fill="#6a3010" opacity={ramp(reveal, 0.6, 1)} letterSpacing={8}>本心</text>
+    <text x={0} y={168} textAnchor="middle" fontFamily={SERIFB} fontSize={34} fill="#6a3010" opacity={ramp(reveal, 0.6, 1)} letterSpacing={8}>本心</text>
   </g>
 );
 
@@ -511,15 +513,15 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <rect x={0} y={900} width={W} height={180} fill="#0e111c" />
-                    <Pedal x={1220} y={820} s={1.0} press={press} />
+                    <Pedal x={1400} y={820} s={1.0} press={press} />
                     {/* ペダルの奥の赤いブレーキランプ */}
-                    <circle cx={1220} cy={300} r={40 + 30 * press} fill="#ff3b55" opacity={0.12 + 0.45 * press} style={{filter: 'blur(14px)'}} />
+                    <circle cx={1640} cy={300} r={40 + 30 * press} fill="#ff3b55" opacity={0.12 + 0.45 * press} style={{filter: 'blur(14px)'}} />
                   </Svg>
                   <Tag x={420} y={250} o={r(at('202', 0.02), 0.4) * (1 - 0.5 * butQ)} text="勇気がない" size={46} w={420} color={COLD18} />
                   <Tag x={420} y={380} o={r(at('202', 0.16), 0.4) * (1 - 0.5 * butQ)} text="自信が持てない" size={46} w={460} color={COLD18} />
                   <Label o={butQ * (1 - r(w1 - 0.3, 0.3))} x={420} y={540} text={<>それだけでは<K>ない</K></>} size={56} />
-                  <Weight x={1030} y={170} p={r(w1, 0.6)} text="今の仲良い関係を壊したくない" w={330} />
-                  <Weight x={1420} y={170} p={r(w2, 0.6)} text="年の差があるから迷惑かもしれない" w={360} />
+                  <Weight x={830} y={300} p={r(w1, 0.6)} text="今の仲良い関係を壊したくない" w={380} />
+                  <Weight x={1090} y={480} p={r(w2, 0.6)} text="年の差があるから迷惑かもしれない" w={400} />
                   <Label o={r(w3, 0.4)} x={420} y={560} text={<>大人ならではの<br /><K>事情や引け目</K></>} size={56} />
                 </>
               );
@@ -658,19 +660,19 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                 <>
                   <PulsePair t={t} o={r(a, 0.6)} sync={0.12} y={210} x={260} w={1400} amp={40} />
                   <Svg>
-                    <Bust t={t} x={540} y={860} s={2.1} color={MANC} ph={1} />
-                    <Bust t={t} x={1380} y={860} s={2.1} color={HERC} female ph={3} />
+                    <Bust t={t} x={540} y={780} s={2.1} color={MANC} ph={1} />
+                    <Bust t={t} x={1380} y={780} s={2.1} color={HERC} female ph={3} />
                     {/* 胸のハートの上に、手のひらの影（隠す） */}
                     {[540, 1380].map((x, i) => (
                       <g key={i}>
-                        <HeartP x={x} y={800} s={1.6} col={i ? '#ff8fb1' : HIM} glow={0.5 + 0.3 * Math.sin(t * 6 + i)} />
-                        <rect x={x - 80} y={lerp(700, 772, hide)} width={160} height={90} rx={40} fill={i ? HERC : MANC} opacity={0.3 + 0.7 * hide} />
+                        <HeartP x={x} y={900} s={1.6} col={i ? '#ff8fb1' : HIM} glow={0.5 + 0.3 * Math.sin(t * 6 + i)} />
+                        <rect x={x - 80} y={lerp(800, 880, hide)} width={160} height={90} rx={40} fill={i ? HERC : MANC} opacity={0.3 + 0.7 * hide} />
                       </g>
                     ))}
                   </Svg>
-                  <Say x={540} y={390} p={r(a + 0.2, 0.4)} lines={['「どうせ自分は', '好かれていない」']} size={36} think />
-                  <Say x={1380} y={390} p={r(q, 0.4)} lines={['「どうせ自分は', '好かれていない」']} size={36} think />
-                  <Label o={r(a + 0.1, 0.4)} x={960} y={600} text={<>同じ</>} size={52} color={GOLD18} />
+                  <Say x={540} y={300} p={r(a + 0.2, 0.4)} lines={['「どうせ自分は', '好かれていない」']} size={36} think />
+                  <Say x={1380} y={300} p={r(q, 0.4)} lines={['「どうせ自分は', '好かれていない」']} size={36} think />
+                  <Label o={r(a + 0.1, 0.4)} x={960} y={420} text={<>同じ</>} size={56} color={GOLD18} />
                 </>
               );
             })()}
@@ -815,8 +817,8 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <rect x={0} y={880} width={W} height={200} fill="#0e111c" />
-                    <Paper t={t} x={960} y={400} reveal={rev} />
-                    <Candle x={960} y={820} t={t} s={2.2} />
+                    <Paper t={t} x={960} y={430} reveal={rev} />
+                    <Candle x={960} y={760} t={t} s={2.4} />
                     {rev > 0 && Array.from({length: 5}, (_, i) => <path key={i} d={`M${880 + i * 40},${700 - ((t * 60 + i * 30) % 120)} q8,-20 0,-40`} fill="none" stroke="rgba(255,214,150,0.4)" strokeWidth={3} />)}
                   </Svg>
                   <Label o={r(a, 0.4) * (1 - r(kw('304', '「興味') - 0.3, 0.3))} x={960} y={130} text={<>両想いかどうかを<K c={GOLD18}>正確に</K></>} size={52} />
@@ -918,7 +920,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
               const tags: [string, number, number][] = [['以前の会話', b1 + 1.4, 270], ['場所', b2 + 0.5, 470], ['2人きり', b2 + 1.6, 570], ['日時', b3 + 0.5, 760]];
               return (
                 <>
-                  <PhoneChat t={t} x={760} y={60} w={600} h={900} size={32} items={[
+                  <PhoneChat t={t} x={760} y={60} w={660} h={920} size={42} items={[
                     {me: true, text: 'この前、古い喫茶店が好きって言ってましたよね。', at: b1, type: 1.5, hl: ['古い喫茶店が好き']},
                     {me: true, text: '駅前に1軒見つけて、〇〇さんと行けたら楽しそうだなと思って。', at: b2, type: 2.2, hl: ['駅前に1軒', '〇〇さんと']},
                     {me: true, text: '金曜の帰り、どうですか？', at: b3, type: 0.9, hl: ['金曜の帰り']},
@@ -926,14 +928,14 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                   {tags.map(([s, k, y], i) => {
                     const p = r(k, 0.4);
                     return (
-                      <div key={i} style={{position: 'absolute', left: 1120, top: y, opacity: p, transform: `translateX(${(1 - p) * 40}px)`, display: 'flex', alignItems: 'center', gap: 16}}>
+                      <div key={i} style={{position: 'absolute', left: 1110, top: y, opacity: p, transform: `translateX(${(1 - p) * 40}px)`, display: 'flex', alignItems: 'center', gap: 16}}>
                         <svg width={70} height={20}><line x1={0} y1={10} x2={64} y2={10} stroke={GOLD18} strokeWidth={4} strokeDasharray="8 6" /></svg>
                         <div style={{fontFamily: SERIFB, fontSize: 44, color: C.ink, padding: '10px 26px', border: `2px solid ${GOLD18}`, borderRadius: 40, background: 'rgba(255,210,122,0.1)', boxShadow: `0 0 18px ${GOLD18}55`, whiteSpace: 'nowrap'}}>{s}</div>
                       </div>
                     );
                   })}
                   <Svg>
-                    <Fig t={t} x={330} y={900} s={2.0} color={MANC} ph={1} reach={0.5} />
+                    <Fig t={t} x={250} y={900} s={2.0} color={MANC} ph={1} reach={0.5} />
                   </Svg>
                 </>
               );
@@ -967,7 +969,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
           {/* ===== 311：なぜこれが両想いの判定テストになるのか（虫めがねで文面を見る） ===== */}
           <Shot t={t} w={g.J0} enter="whipR" exit="fade" cam={[1.0, 1.08]}>
             <>
-              <PhoneChat t={t} x={960} y={140} w={420} h={700} size={24} items={[
+              <PhoneChat t={t} x={960} y={140} w={460} h={720} size={28} items={[
                 {me: true, text: 'この前、古い喫茶店が好きって言ってましたよね。駅前に1軒見つけて、〇〇さんと行けたら楽しそうだなと思って。金曜の帰り、どうですか？', at: S('311') - 1},
               ]} />
               <Svg>
@@ -1000,7 +1002,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                     <path d="M1150,520 L1440,520" stroke={GOLD18} strokeWidth={6} opacity={r(k3 + 0.3, 0.4)} style={{filter: `drop-shadow(0 0 8px ${GOLD18})`}} />
                   </Svg>
                   <Label o={r(a, 0.4)} x={460} y={150} text="ただの食事の誘い" size={44} color={C.dim} />
-                  <Label o={r(kw('312', '同僚や友達'), 0.4)} x={460} y={640} text="同僚や友達としても成立" size={36} color={C.dim} />
+                  <Label o={r(kw('312', '同僚や友達'), 0.4)} x={460} y={900} text="同僚や友達としても成立" size={36} color={C.dim} />
                   {[['前の会話を覚えていて', sp], ['2人きりで', k2], ['日時まで指定', k3]].map(([s, k], i) => (
                     <Tag key={i} x={1150} y={250 + i * 100} o={r(k as number, 0.4)} text={s as string} size={36} w={520} color={GOLD18} />
                   ))}
@@ -1139,11 +1141,11 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
               const a = kw('316', 'また、年下'), j = kw('316', '必ず「別日');
               return (
                 <>
-                  <PhoneChat t={t} x={560} y={170} w={480} h={760} items={[
+                  <PhoneChat t={t} x={560} y={170} w={500} h={760} items={[
                     {me: true, text: '…どうですか？', at: a - 0.3, tone: 'gray'},
                     {text: 'ぜひ！', at: a + 0.6},
                   ]} />
-                  <Label o={r(a + 1.2, 0.4)} x={560} y={600} text={<>愛想<K c={COLD18}>？</K></>} size={64} font={SERIF} />
+                  <Label o={r(a + 1.2, 0.4)} x={1240} y={160} text={<>愛想<K c={COLD18}>？</K></>} size={64} font={SERIF} />
                   <div style={{position: 'absolute', left: 1000, top: 300, opacity: r(j, 0.4), transform: `translateX(${(1 - r(j, 0.4)) * 40}px)`}}>
                     <div style={{display: 'flex', alignItems: 'center', gap: 20, marginBottom: 40}}>
                       <div style={{fontFamily: SANS, fontSize: 38, padding: '16px 26px', borderRadius: 16, background: '#2c3458', color: C.ink}}>「ぜひ！」だけ</div>
@@ -1198,7 +1200,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
               const join = r(set, 0.7);
               return (
                 <>
-                  <PhoneChat t={t} x={560} y={120} w={520} h={820} items={[
+                  <PhoneChat t={t} x={560} y={160} w={560} h={800} items={[
                     {me: true, text: '〇〇さんと話していると視点が面白くて、ゆっくり話したい', at: a, type: 1.8, hl: ['視点が面白くて', 'ゆっくり話したい']},
                   ]} />
                   <div style={{position: 'absolute', left: lerp(1060, 1180, join), top: 380, opacity: r(k1, 0.4), fontFamily: SERIFB, fontSize: 50, color: C.ink, padding: '16px 32px', borderRadius: '40px 0 0 40px', border: `3px solid ${GOLD18}`, background: 'rgba(255,210,122,0.1)', whiteSpace: 'nowrap'}}>リスペクト</div>
@@ -1239,8 +1241,8 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                 <>
                   <Svg>
                     <rect x={0} y={900} width={W} height={180} fill="#0e111c" />
-                    <Pedal x={1300} y={820} press={press} leg={HERC} />
-                    <circle cx={1300} cy={300} r={40 + 30 * press} fill="#ff3b55" opacity={0.12 + 0.4 * press} style={{filter: 'blur(14px)'}} />
+                    <Pedal x={1440} y={820} press={press} leg={HERC} />
+                    <circle cx={1680} cy={300} r={40 + 30 * press} fill="#ff3b55" opacity={0.12 + 0.4 * press} style={{filter: 'blur(14px)'}} />
                   </Svg>
                   <Say x={560} y={250} p={r(k1, 0.4)} lines={['「今さら恋愛なんて', '恥ずかしい」']} size={42} think />
                   <Say x={560} y={500} p={r(k2, 0.4)} lines={['「良い関係を', '壊したくない」']} size={42} think />
@@ -1263,7 +1265,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                     {Array.from({length: 7}, (_, i) => <HeartP key={i} x={1180 + ((i * 97) % 520) + Math.sin(t + i) * 10} y={240 + ((i * 61) % 280)} s={0.8} col="#ff8fb1" o={r(a - 0.2, 0.3) * (1 - away) * 0.8} glow={0.2} />)}
                     <Shield x={1180} y={620} s={0.9} t={t} o={r(a + 0.5, 0.4) * (1 - r(m + 1.5, 0.6))} />
                   </Svg>
-                  <PhoneChat t={t} x={600} y={110} w={540} h={830} items={[
+                  <PhoneChat t={t} x={600} y={160} w={580} h={800} items={[
                     {me: true, text: '前に話していたお店、男1人だと入りにくいから付き合ってくれませんか', at: m, type: 2.0, hl: ['男1人だと入りにくい']},
                   ]} />
                   <Label o={r(a, 0.4) * (1 - r(m - 0.3, 0.3))} x={1380} y={140} text={<>デート感を<K c={COLD18}>出しすぎない</K></>} size={48} />
@@ -1315,7 +1317,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
               const office = fadeWin(t, back + 3.0, c - 0.05, 0.4);
               return (
                 <>
-                  <PulsePair t={t} o={pulseO} sync={syncV} y={120} x={320} w={1300} amp={34} />
+                  <PulsePair t={t} o={pulseO} sync={syncV} y={120} x={320} w={1300} amp={34} labels={false} />
                   {ph1 > 0 && <PhoneChat t={t} x={420} y={200} w={460} h={740} o={ph1} items={[
                     {me: true, text: '金曜の帰り、どうですか？', at: a - 1},
                     {text: 'その日は難しいけど、来週の水曜なら', at: a + 0.2, tone: 'gold'},
@@ -1348,7 +1350,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                     {/* 322：カレンダー（金曜×・来週の水曜○） */}
                     <div style={{opacity: fadeWin(t, w2 - 0.2, b - 0.05, 0.3)}}>
                       <WeekCal x={1000} y={560} marks={[[0, 4, 'x', r(w2 - 0.6, 0.4)], [1, 2, 'o', r(w2 + 0.3, 0.6)]]} />
-                      <Label o={r(eff, 0.4)} x={1840} y={600} text={<>わざわざ<br /><K c={GOLD18}>別の日程</K></>} size={40} />
+                      <Label o={r(eff, 0.4)} x={1380} y={860} text={<>わざわざ<K c={GOLD18}>別の日程</K>を出してまで</>} size={40} />
                     </div>
                     {/* 323：さらっと引く */}
                     <Label o={fadeWin(t, back, back + 3.2, 0.3)} x={1380} y={620} text={<>さらっと<K c={COLD18}>引く</K></>} size={56} />
@@ -1401,7 +1403,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                   ]} />
                   <Svg>
                     {/* 雨雲（悩み・愚痴） */}
-                    <g transform={`translate(${760 + Math.sin(t) * 10},${240})`} opacity={r(g1, 0.4)}>
+                    <g transform={`translate(${1420 + Math.sin(t) * 10},${700})`} opacity={r(g1, 0.4)}>
                       <ellipse cx={-60} cy={0} rx={90} ry={56} fill="#5d6273" /><ellipse cx={50} cy={-20} rx={100} ry={70} fill="#6d7387" /><ellipse cx={120} cy={10} rx={70} ry={46} fill="#5d6273" />
                       {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={-80 + i * 50} y1={60 + ((t * 120 + i * 30) % 60)} x2={-90 + i * 50} y2={84 + ((t * 120 + i * 30) % 60)} stroke={COLD18} strokeWidth={4} />)}
                     </g>
@@ -1471,7 +1473,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                     <Bust t={t} x={720} y={760} s={1.8} color={MANC} ph={1} />
                     <Bust t={t} x={1260} y={760} s={1.8} color={HERC} female ph={3} />
                     <CafeTable t={t} x={990} y={820} s={1.0} />
-                    <HeartP x={720} y={720} s={1.3 + 0.25 * swell * r(a + 0.6, 1)} col="#ff5a7a" glow={0.4 + 0.6 * swell} o={r(a + 0.3, 0.4)} />
+                    <HeartP x={700} y={810} s={1.1 + 0.25 * swell * r(a + 0.6, 1)} col="#ff5a7a" glow={0.4 + 0.6 * swell} o={r(a + 0.3, 0.4)} />
                   </Svg>
                   <Label o={r(a, 0.4)} x={990} y={150} text={<><K c={GOLD18}>2人きりの席</K>が実現したら</>} size={52} />
                 </>
@@ -1675,7 +1677,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
         <AgeTabs t={t} o={ageO} cur={ageCur} />
 
         {/* 334 の心拍ライン（テロップの上の帯。テロップで暗くしない） */}
-        <PulsePair t={t} o={fadeWin(t, S('334') - 0.2, duration - 0.3, 0.6)} sync={keyv(t, [[S('334'), 0.45], [S('334') + 1.2, 0.85]], 2.0)} y={130} x={320} w={1300} amp={32} />
+        <PulsePair t={t} o={fadeWin(t, S('334') - 0.2, duration - 0.3, 0.6)} sync={keyv(t, [[S('334'), 0.45], [S('334') + 1.2, 0.85]], 2.0)} y={130} x={320} w={1300} amp={32} labels={false} />
 
         {/* 強調テロップ */}
         {TEL.map((x, i) => <Telop18 key={i} t={t} x={x} />)}
