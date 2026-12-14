@@ -142,7 +142,7 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
 
   // ---- 2人の心拍ライン：901 でほぼ揃う → 907「あなただけ」で完全に揃って金色 ----
   const SYNC = kw('907', '始まります');
-  const sync = keyv(t, [[0, 0.55], [S('901') + 0.4, 0.62], [subAt('901', 1), 0.8], [S('907'), 0.84], [kw('907', 'あなただけ'), 0.93], [SYNC, 1]], 0.9);
+  const sync = keyv(t, [[0, 0.55], [S('901') + 0.4, 0.62], [subAt('901', 1), 0.8], [S('907'), 0.84], [kw('907', 'あなただけ'), 0.9], [SYNC, 1]], 0.9);
   const flash = t >= SYNC ? Math.exp(-(t - SYNC) * 4) : 0;
   const bokeh = useBokeh(1818, 22);
   const warmth = t < S('907') ? 0.45 + 0.15 * ramp(t, S('903'), S('905') + 2) : 0.75 + 0.2 * ramp(t, SYNC, SYNC + 1.5);
@@ -179,7 +179,7 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
             const a = S('901'), smile = r(a + 0.3, 0.8), beat = r(subAt('901', 1), 0.6);
             return (
               <>
-                <PulsePair t={t} o={r(a - 0.1, 0.6)} sync={sync} y={170} x={300} w={1320} amp={40} />
+                <PulsePair t={t} o={r(a - 0.1, 0.6)} sync={sync} y={170} x={300} w={1320} amp={40} labels={false} />
                 <Svg>
                   <CafeTable t={t} x={960} y={720} s={1.1} />
                   <Fig t={t} x={640} y={890} s={1.9} color={MAN} lean={0.15} ph={1} />
@@ -210,7 +210,7 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
         <Shot t={t} w={g.Z2} enter="whipL" exit="fade" cam={[1.0, 1.06, 20, -20]}>
           {(() => {
             const a = S('902'), p1 = r(a, 0.5), p2 = r(subAt('902', 1) - 0.1, 0.5), end = r(subAt('902', 2) + 0.1, 0.6);
-            const tally = Math.min(7, Math.floor(Math.max(0, t - a - 0.2) / 0.22));
+            const tally = Math.min(10, Math.floor(Math.max(0, t - a - 0.2) / 0.2));
             const gap = 120 + 260 * r(subAt('902', 1), 1.2);
             return (
               <>
@@ -220,7 +220,7 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
                     <rect x={-230} y={-200} width={460} height={330} rx={18} fill="#e9e2d2" transform={`rotate(${-3 + Math.sin(t) * 0.6})`} />
                     {Array.from({length: tally}).map((_, i) => {
                       const grp = Math.floor(i / 5), k = i % 5;
-                      const ox = -130 + grp * 190;
+                      const ox = -110 + grp * 220;
                       const seg = [[ox - 50, -90, ox + 50, -90], [ox, -90, ox, 60], [ox, -20, ox + 46, -20], [ox - 40, -30, ox - 40, 60], [ox - 70, 60, ox + 70, 60]][k];
                       return <line key={i} x1={seg[0]} y1={seg[1]} x2={seg[2]} y2={seg[3]} stroke="#2a2016" strokeWidth={12} strokeLinecap="round" />;
                     })}
@@ -228,9 +228,9 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
                   {/* 右：わざと距離を置いて帰る男と、残された女性 */}
                   <g opacity={p2 * (1 - 0.55 * end)}>
                     <rect x={1060} y={830} width={760} height={10} rx={5} fill="rgba(243,236,224,0.2)" />
-                    <Fig t={t} x={1460 - gap} y={830} s={1.5} color={MAN} dir={-1} walk={t < subAt('902', 2) ? 1 : 0} ph={1} />
-                    <Fig t={t} x={1560} y={830} s={1.5} color={mix12(WOMAN, GRAY, 0.4 * r(subAt('902', 1) + 0.6, 1))} female dir={-1} droop={0.6} ph={2} />
-                    <path d={`M${1460 - gap + 40},600 L${1520},600`} stroke={COLD18} strokeWidth={3} strokeDasharray="8 10" opacity={0.8} />
+                    <Fig t={t} x={1460 - gap} y={830} s={1.85} color={MAN} dir={-1} walk={t < subAt('902', 2) ? 1 : 0} ph={1} />
+                    <Fig t={t} x={1580} y={830} s={1.8} color={mix12(WOMAN, GRAY, 0.4 * r(subAt('902', 1) + 0.6, 1))} female dir={-1} droop={0.6} ph={2} />
+                    <path d={`M${1460 - gap + 40},560 L${1540},560`} stroke={COLD18} strokeWidth={3} strokeDasharray="8 10" opacity={0.8} />
                   </g>
                 </Svg>
                 <Chip o={p1} x={520} y={310} text="笑顔の回数を数える" col="#8a92aa" size={44} strike={end} dim={end} />
@@ -297,17 +297,19 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
                     <rect x={720 + 140 * later + 30} y={870 - 120} width={70} height={52} rx={6} fill="#3a3040" stroke="#8a7f90" strokeWidth={3} />
                     {/* 肩に乗る「仕事」「立場」の重し */}
                     <g opacity={1 - later}>
-                      <g transform={`translate(${650},${520 - 30 * (1 - w1)})`} opacity={w1}><rect x={-80} y={-40} width={160} height={70} rx={10} fill="#2a3048" stroke="#8a92aa" strokeWidth={3} /></g>
-                      <g transform={`translate(${790},${440 - 30 * (1 - w2)})`} opacity={w2}><rect x={-80} y={-40} width={160} height={70} rx={10} fill="#2a3048" stroke="#8a92aa" strokeWidth={3} /></g>
+                      {[['仕事', 570, w1], ['立場', 880, w2]].map(([txt, cx, w], i) => (
+                        <g key={i} transform={`translate(${cx},${560 - 40 * (1 - (w as number)) + Math.sin(t * 2 + i) * 3})`} opacity={w as number}>
+                          <rect x={-90} y={-46} width={180} height={84} rx={12} fill="#2a3048" stroke="#8a92aa" strokeWidth={3} />
+                          <text x={0} y={14} textAnchor="middle" fontFamily={SERIFB} fontSize={42} fill={C.ink} letterSpacing={4}>{txt}</text>
+                        </g>
+                      ))}
                     </g>
                     <Heart x={720 + 140 * later} y={870 - 220} s={0.3} color={mix12(HER, COLD18, fear)} o={fear * (1 - later)} outline />
                   </g>
-                  <Calendar x={1430} y={300} flip={flip} o={later} />
+                  <Calendar x={1580} y={330} flip={flip} o={later} />
                 </Svg>
-                <Label o={w1 * (1 - later)} x={650} y={460} text="仕事" size={40} font={SERIFB} />
-                <Label o={w2 * (1 - later)} x={790} y={380} text="立場" size={40} font={SERIFB} />
                 <Label o={fear * (1 - later)} x={1300} y={420} text={<>傷つくのが<span style={{color: COLD18}}>怖い</span></>} size={56} font={SERIFB} />
-                <Label o={later} x={1430} y={170} text={<><span style={{color: C.crimsonHi}}>半年後</span></>} size={60} font={SERIFB} />
+                <Label o={later} x={1580} y={200} text={<><span style={{color: C.crimsonHi}}>半年後</span></>} size={60} font={SERIFB} />
               </>
             );
           })()}
@@ -326,11 +328,11 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
                   <Fig t={t} x={440 + 160 * step} y={860} s={2.0} color={mix12(MAN, '#ffe2b8', step * 0.5)} walk={step > 0 && step < 1 ? 1 : 0} ph={1} lean={-0.1 * step} />
                   <path d={`M${560 + 160 * step},640 Q${960},${560 + Math.sin(t * 2) * 12} ${1260},640`} fill="none" stroke={GOLD18} strokeWidth={4} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - run} opacity={0.9} style={{filter: `drop-shadow(0 0 8px ${GOLD18})`}} />
                   <Fig t={t} x={1360} y={860} s={1.9} color={mix12(mix12(WOMAN, GRAY, 0.5), WOMAN, run)} female dir={-1} ph={2} droop={0.4 * (1 - run)} />
-                  <g opacity={wait}><Clock t={t} x={1360} y={360} r={90} run={run} t0={subAt('905', 2)} /></g>
+                  <g opacity={wait}><Clock t={t} x={1360} y={290} r={85} run={run} t0={subAt('905', 2)} /></g>
                 </Svg>
                 <Label o={r(a + 0.3)} x={600} y={300} text={<>一歩<span style={{color: GOLD18}}>踏み出す</span></>} size={54} font={SERIFB} />
-                <Label o={wait * (1 - 0.3 * run)} x={1360} y={510} text="同じように待っていた" size={36} color={HER} font={SERIFB} />
-                <Label o={run} x={1360} y={180} text={<>止まっていた時間が<span style={{color: GOLD18}}>動く</span></>} size={44} font={SERIFB} />
+                <Label o={wait * (1 - 0.3 * run)} x={1360} y={400} text="同じように待っていた" size={36} color={HER} font={SERIFB} />
+                <Label o={run} x={1360} y={130} text={<>止まっていた時間が<span style={{color: GOLD18}}>動く</span></>} size={44} font={SERIFB} />
               </>
             );
           })()}
@@ -345,7 +347,7 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
               <>
                 <Svg>
                   {[0, 1, 2, 3].map((i) => {
-                    const x0 = 520 + i * 230, top = 860 - (i + 1) * 110, lit = cl(lvl - i + 1);
+                    const x0 = 520 + i * 230, top = 860 - (i + 1) * 85, lit = cl(lvl - i + 1);
                     const col = i === 3 ? mix12('#5a6078', GOLD18, lit) : mix12('#3a3f55', '#9a8a70', lit);
                     return (
                       <g key={i}>
@@ -355,11 +357,11 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
                   })}
                   {(() => {
                     const k = Math.floor(lvl), q = lvl - k;
-                    const x = 630 + (k + q) * 230, y = 860 - (k + 1) * 110 - (q > 0 ? Math.sin(q * Math.PI) * 30 + q * 110 : 0);
-                    return <Fig t={t} x={x} y={y} s={1.6} color={MAN} walk={climb < 1 ? 0.6 : 0} ph={1} />;
+                    const x = 630 + (k + q) * 230, y = 860 - (k + 1) * 85 - (q > 0 ? Math.sin(q * Math.PI) * 30 + q * 85 : 0);
+                    return <Fig t={t} x={x} y={y} s={1.45} color={MAN} walk={climb < 1 ? 0.6 : 0} ph={1} />;
                   })()}
                 </Svg>
-                <Label o={r(a + 1.2)} x={1335} y={330} text={<span style={{color: GOLD18}}>第4段階</span>} size={52} font={SERIFB} />
+                <Label o={r(a + 1.2)} x={1590} y={500} text={<span style={{color: GOLD18}}>第4段階</span>} size={52} font={SERIFB} />
               </>
             );
           })()}
@@ -372,14 +374,14 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
             const pos = (t - a) * 34 * (0.4 + walkOn);
             return (
               <>
-                <PulsePair t={t} o={r(a - 0.1, 0.6)} sync={sync} y={220} x={260} w={1400} amp={48} />
+                <PulsePair t={t} o={r(a - 0.1, 0.6)} sync={sync} y={220} x={260} w={1400} amp={48} labels={false} />
                 <Svg>
                   {/* 駅の灯り（奥） */}
                   <rect x={1500} y={480} width={300} height={380} rx={10} fill="rgba(255,226,170,0.08)" stroke={mix12('#6a6f88', GOLD18, warmK)} strokeWidth={3} />
                   <rect x={1540} y={520} width={220} height={60} rx={8} fill={mix12('#2a3048', '#ffe2b0', warmK)} opacity={0.6} />
                   <circle cx={1650} cy={600} r={160} fill={GOLD18} opacity={0.12 * warmK} style={{filter: 'blur(30px)'}} />
                   {/* 街灯 */}
-                  {[260, 1000].map((x, i) => (
+                  {[240, 1300].map((x, i) => (
                     <g key={i}>
                       <rect x={x - 4} y={420} width={8} height={440} fill="#3a3f55" />
                       <circle cx={x} cy={420} r={18} fill="#ffe2b0" opacity={0.8} />
@@ -388,13 +390,13 @@ export const Body18D: React.FC<Body18DProps> = ({lines, subs, duration}) => {
                   ))}
                   <rect x={0} y={860} width={1920} height={6} fill="rgba(243,236,224,0.15)" />
                   <Fig t={t} x={640 + pos} y={860} s={1.95} color={mix12(MAN, '#ffe2b8', warmK * 0.6)} walk={0.5 + 0.5 * walkOn} ph={1} />
-                  <Fig t={t} x={790 + pos} y={860} s={1.85} color={mix12(WOMAN, '#ffe2c8', warmK * 0.4)} female walk={0.5 + 0.5 * walkOn} ph={1.15} />
+                  <Fig t={t} x={820 + pos} y={860} s={1.9} color={mix12(WOMAN, '#ffe2c8', warmK * 0.4)} female walk={0.5 + 0.5 * walkOn} ph={1.15} />
                   {/* 2人の胸の光が同じ拍で灯る */}
-                  {[[640, HIM], [790, HER]].map(([x, col], i) => {
+                  {[[640, HIM], [820, HER]].map(([x, col], i) => {
                     const b = Math.max(0, Math.sin(t * 6.9 + (gold ? 0 : i * 1.4)));
                     return <circle key={i} cx={(x as number) + pos} cy={860 - 1.9 * 110} r={22 + 10 * b} fill={gold ? GOLD18 : (col as string)} opacity={0.45} style={{filter: 'blur(8px)'}} />;
                   })}
-                  <path d={`M${660 + pos},${640} Q${715 + pos},${600 + Math.sin(t * 3) * 6} ${770 + pos},${640}`} fill="none" stroke={GOLD18} strokeWidth={4} opacity={warmK} style={{filter: `drop-shadow(0 0 8px ${GOLD18})`}} />
+                  <path d={`M${660 + pos},${640} Q${730 + pos},${600 + Math.sin(t * 3) * 6} ${800 + pos},${640}`} fill="none" stroke={GOLD18} strokeWidth={4} opacity={warmK} style={{filter: `drop-shadow(0 0 8px ${GOLD18})`}} />
                 </Svg>
                 <Label o={r(a, 0.5)} x={960} y={360} text="大人の恋は" size={50} font={SERIFB} />
               </>
