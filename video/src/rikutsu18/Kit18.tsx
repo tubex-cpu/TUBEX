@@ -250,7 +250,9 @@ export const Telop18: React.FC<{t: number; x: T18}> = ({t, x}) => {
   };
   const shadowTxt = '0 0 30px rgba(255,190,120,0.35)';
   const rowsEl = x.rows.map((r, ri) => {
-    const base: React.CSSProperties = {fontFamily: font, fontSize: ri === 0 && x.rows.length > 1 ? size * 0.8 : size, letterSpacing: 6, lineHeight: 1.34, whiteSpace: 'nowrap', textShadow: shadowTxt, ...rowStyle(ri)};
+    const base: React.CSSProperties = {fontFamily: font, fontSize: ri === 0 && x.rows.length > 1 ? size * 0.8 : size, letterSpacing: 6, lineHeight: 1.34, whiteSpace: 'nowrap', textShadow: shadowTxt, ...rowStyle(ri),
+      // 2026-12-14 社長「オレンジの文字の上にある・が他の文字と被らないように」：傍点のある行は上の行との間を空ける
+      ...(x.key === 'dots' && ri > 0 && r.some((q) => q[1]) ? {marginTop: size * 0.34} : {})};
     if (x.fx === 'sync') {
       // 行を左右2つに割って、上下にずらした所から2回脈打ちながら重ねる
       const q = ramp(u, ri * 0.2, ri * 0.2 + 0.9), qe = out3(q), beatK = Math.max(0, Math.sin(q * Math.PI * 4)) * (1 - q);
