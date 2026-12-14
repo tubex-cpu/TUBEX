@@ -70,8 +70,8 @@ export const PulsePair: React.FC<{t: number; o: number; sync: number; x?: number
       <circle cx={x + w * headK} cy={y + dy - beatShape(t * speed + offHer) * ampHer} r={7} fill={colHer} style={{filter: `drop-shadow(0 0 10px ${colHer})`}} />
       {labels && (
         <g fontFamily={SANS} fontSize={26} letterSpacing={3}>
-          <text x={x - 16} y={y - dy + 9} textAnchor="end" fill={colHim}>男</text>
-          <text x={x - 16} y={y + dy + 9} textAnchor="end" fill={colHer}>女性</text>
+          <text x={x - 16} y={y - Math.max(dy, 26) + 9} textAnchor="end" fill={colHim}>男</text>
+          <text x={x - 16} y={y + Math.max(dy, 26) + 9} textAnchor="end" fill={colHer}>女性</text>
         </g>
       )}
     </svg>
@@ -97,9 +97,9 @@ export const StageStairs: React.FC<{t: number; o: number; cur: number; shown: nu
           <div key={i} style={{position: 'absolute', left, top, width: stepW, height: stepH - 14 * s, borderRadius: 14 * s,
             border: `3px solid ${col}`, background: on ? `rgba(255,106,42,${0.16 + 0.12 * pulse})` : fin ? 'rgba(255,210,122,0.12)' : 'rgba(255,255,255,0.04)',
             boxShadow: on ? `0 0 ${22 + 20 * pulse}px rgba(255,106,42,0.7)` : fin ? '0 0 16px rgba(255,210,122,0.45)' : 'none',
-            display: 'flex', alignItems: 'center', gap: 16 * s, padding: `0 ${20 * s}px`, boxSizing: 'border-box', transform: on ? `translateX(${-8 * s}px)` : 'none'}}>
-            <div style={{fontFamily: SANS, fontSize: 24 * s, color: col, letterSpacing: 2, whiteSpace: 'nowrap'}}>第{n}段階</div>
-            <div style={{fontFamily: SERIFB, fontSize: 38 * s, color: vis ? (fin || on ? C.ink : 'rgba(255,255,255,0.7)') : 'rgba(255,255,255,0.35)', letterSpacing: 3, whiteSpace: 'nowrap'}}>{vis ? name : '？'}</div>
+            display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', gap: 2 * s, padding: `0 ${20 * s}px`, boxSizing: 'border-box', transform: on ? `translateX(${-8 * s}px)` : 'none'}}>
+            <div style={{fontFamily: SANS, fontSize: 22 * s, color: col, letterSpacing: 2, whiteSpace: 'nowrap', lineHeight: 1.1}}>第{n}段階</div>
+            <div style={{fontFamily: SERIFB, fontSize: 36 * s, lineHeight: 1.15, color: vis ? (fin || on ? C.ink : 'rgba(255,255,255,0.7)') : 'rgba(255,255,255,0.35)', letterSpacing: 3, whiteSpace: 'nowrap'}}>{vis ? name : '？'}</div>
           </div>
         );
       })}
