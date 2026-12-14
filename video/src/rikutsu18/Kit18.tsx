@@ -34,6 +34,7 @@ const beatShape = (p: number) => {
 };
 /** 2人の心拍ライン。t：秒、sync：0（ずれている）〜1（揃っている）、y：線の中心の高さ、w：幅、amp：振れ幅 */
 export const PulsePair: React.FC<{t: number; o: number; sync: number; x?: number; y?: number; w?: number; amp?: number; bpm?: number; labels?: boolean}> = ({t, o, sync, x = 160, y = 140, w = 1600, amp = 46, bpm = 66, labels = true}) => {
+  const uid = React.useId().replace(/:/g, '');
   if (o <= 0) return null;
   const s = cl(sync), N = 220, speed = bpm / 60, beatsOnScreen = 3.2;
   const offHer = 0.37 * (1 - s); // 女性の線の位相のずれ（揃うと0）
@@ -54,14 +55,14 @@ export const PulsePair: React.FC<{t: number; o: number; sync: number; x?: number
   return (
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, opacity: o, pointerEvents: 'none'}}>
       <defs>
-        <linearGradient id="pp18fade" x1="0" x2="1">
+        <linearGradient id={`pp18fade${uid}`} x1="0" x2="1">
           <stop offset="0" stopColor="#fff" stopOpacity={0} />
           <stop offset="0.25" stopColor="#fff" stopOpacity={1} />
           <stop offset="1" stopColor="#fff" stopOpacity={1} />
         </linearGradient>
-        <mask id="pp18mask"><rect x={x} y={y - amp * 2} width={w} height={amp * 4} fill="url(#pp18fade)" /></mask>
+        <mask id={`pp18mask${uid}`}><rect x={x} y={y - amp * 2} width={w} height={amp * 4} fill={`url(#pp18fade${uid})`} /></mask>
       </defs>
-      <g mask="url(#pp18mask)">
+      <g mask={`url(#pp18mask${uid})`}>
         <path d={path(0, amp, -dy)} fill="none" stroke={colHim} strokeWidth={4} strokeLinejoin="round" style={{filter: `drop-shadow(0 0 ${8 + 14 * glow}px ${colHim})`}} />
         <path d={path(offHer, ampHer, dy)} fill="none" stroke={colHer} strokeWidth={4} strokeLinejoin="round" opacity={0.95} style={{filter: `drop-shadow(0 0 ${8 + 14 * glow}px ${colHer})`}} />
       </g>
