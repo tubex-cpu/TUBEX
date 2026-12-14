@@ -23,7 +23,7 @@ SPEAKER, SPEED, SR = 52, 1.34, 48000
 SCRIPT = (HERE.parent / '03_script_narration.txt').read_text(encoding='utf-8').split('\n')
 CACHE = Path('/tmp/claude-0/rikutsu018_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
-RANGES = {'A': (3, 50), 'B': (51, 99), 'C': (100, 124), 'D': (125, 135)}  # 台本 v5（2026-12-14）
+RANGES = {'A': (3, 53), 'B': (54, 102), 'C': (103, 127), 'D': (128, 138)}  # 台本 v5.1（2026-12-14 冒頭に3行追加）
 CARD = {'脈ありサイン': 'c0', '通説の否定': 'c0', '第1章': 'c1', '第2章': 'c2', '第3章': 'c3', '第4章': 'c4', '第5章': 'c5', '第6章': 'c6', '第7章': 'c7', '結び': 'c9'}
 a0, b0 = RANGES[PART]
 LINES, cur, n = [], 'o', 0
@@ -41,6 +41,7 @@ for raw in SCRIPT[a0 - 1:b0]:
             LINES.append(('#title', '', 7.0))
         LINES.append(('#' + cid, '', 3.2)); cur = cid[1]; n = 0
         continue
+    s = re.sub(r'^冒頭　', '', s)  # 2026-12-14 社長「冒頭の2文字をカット」：見出しの「冒頭」を読み上げない
     gap = 0.6 if len(s) <= 14 else 0.42
     n += 1
     LINES.append((f'{cur}{n:02d}', s, gap))
@@ -311,6 +312,91 @@ MUSIC = {  # 018：夜、2人きりの帰り道の温度（エレピ・ナイロ
 }
 
 
+# ---------- 2026-12-14 社長「BGMを全部変更して」：v2。ハープとピアノの静かな音色に全部入れ替え、調・速さ・型も変える ----------
+def harp_sec(bpm, prog, bell=None):
+    """ハープの分散和音（上行して戻る8分）＋ごく薄いパッド。ベースは小節の頭だけ"""
+    def f(sec):
+        s = B.Song(bpm); s.prog(0, B.HARP); s.prog(1, B.SYNTHPAD); s.prog(2, B.FINGBASS); s.prog(3, B.CELESTA)
+        beats = sec * bpm / 60; bar = 0
+        while bar * 4 < beats:
+            at = bar * 4; r, k = prog[bar % len(prog)]; c = B.chord(r, k, 4)
+            seq = [c[0], c[1], c[2], c[0] + 12, c[2] + 12 if len(c) < 4 else c[3] + 12, c[0] + 12, c[2], c[1]]
+            for i, p in enumerate(seq): s.note(0, p, at + i * 0.5, 0.9, 20 + (5 if i == 0 else 0))
+            for p in c[:3]: s.note(1, p - 12, at, 4, 10)
+            s.note(2, 12 * 2 + B.N[r], at, 2.5, 34)
+            if bell and bar % 4 == 3: s.note(3, bell, at + 3, 0.6, 16)
+            bar += 1
+        return s
+    return f
+
+
+def piano_sec(bpm, prog, low=False):
+    """ピアノの2音だけを2拍ごとに置く静かな型＋弦のロングトーン（影のある場面）"""
+    def f(sec):
+        s = B.Song(bpm); s.prog(0, B.PIANO); s.prog(1, B.SLOWSTR); s.prog(2, B.FINGBASS)
+        beats = sec * bpm / 60; bar = 0
+        while bar * 4 < beats:
+            at = bar * 4; r, k = prog[bar % len(prog)]; c = B.chord(r, k, 3 if low else 4)
+            s.note(0, c[0] + 12, at, 1.8, 24); s.note(0, c[2] + 12, at + 0.02, 1.8, 20)
+            s.note(0, c[1] + 12, at + 2, 1.8, 18); s.note(0, (c[3] if len(c) > 3 else c[0] + 12) + 12, at + 3, 0.9, 15)
+            for p in c[:3]: s.note(1, p, at, 4, 14)
+            s.note(2, 12 * 2 + B.N[r], at, 3.6, 30)
+            bar += 1
+        return s
+    return f
+
+
+def opening2(sec, title_s):
+    """冒頭 v2：ピアノの単音が1拍ごとに落ちる静かな不安（D短調）。タイトルでハープのグリッサンドと F の和音に開く"""
+    bpm = 76; s = B.Song(bpm); s.prog(0, B.PIANO); s.prog(1, B.SYNTHPAD); s.prog(2, B.FINGBASS); s.prog(3, B.HARP); s.prog(4, B.SLOWSTR)
+    beats = sec * bpm / 60; tb = title_s * bpm / 60
+    prog = [('D', 'm7'), ('Bb', 'M7'), ('G', 'm7'), ('A', 'sus')]; bar = 0
+    while bar * 4 < tb:
+        at = bar * 4; r, k = prog[bar % 4]; c = B.chord(r, k, 4)
+        for i, p in enumerate([c[0] + 12, c[2] + 12, c[1] + 12, c[2] + 12]): s.note(0, p, at + i, 0.9, 22 if i else 26)
+        for p in c[:3]: s.note(1, p - 12, at, 4, 16)
+        s.note(2, 12 * 2 + B.N[r], at, 3.5, 34)
+        bar += 1
+    for i, p in enumerate(B.chord('F', 'add9', 4) + [p + 12 for p in B.chord('F', 'add9', 4)]):
+        s.note(3, p, tb - 0.9 + i * 0.11, 2.5, 34)
+    for p in B.chord('F', 'add9', 4):
+        s.note(4, p, tb, beats - tb, 40)
+    s.ramp(4, 11, 30, 100, tb, 1.5)
+    s.note(2, 12 * 2 + B.N['F'], tb, beats - tb, 40)
+    return s
+
+
+def finale2(sec, resolve_at):
+    """結び v2：ハープの分散和音が少しずつ厚くなり、エンドカードの頭で G の和音に解決"""
+    bpm = 70; s = B.Song(bpm); s.prog(0, B.HARP); s.prog(1, B.STRINGS); s.prog(2, B.FINGBASS); s.prog(3, B.PIANO)
+    beats = sec * bpm / 60; rb = resolve_at * bpm / 60
+    prog = [('E', 'm7'), ('C', 'M7'), ('G', 'M'), ('D', 'sus')]; bar = 0
+    while (bar + 1) * 4 <= rb:
+        at = bar * 4; r, k = prog[bar % 4]; c = B.chord(r, k, 4)
+        grow = min(1.0, at / max(rb, 1))
+        for i, p in enumerate([c[0], c[1], c[2], c[0] + 12, c[2], c[1]]): s.note(0, p + 12, at + i * (4 / 6), 1.0, int(20 + 10 * grow))
+        if grow > 0.4:
+            for p in c[:3]: s.note(1, p + 12, at, 4, int(12 + 18 * grow))
+        s.note(2, 12 * 2 + B.N[r], at, 3.8, int(30 + 12 * grow))
+        bar += 1
+    at = bar * 4
+    if at < rb:
+        for p in B.chord('D', 'M', 5): s.note(1, p, at, rb - at, 30)
+    for p in B.chord('G', 'add9', 4):
+        s.note(1, p + 12, rb, beats - rb, 40); s.note(3, p + 12, rb, 3, 34)
+    s.note(2, 12 * 2 + B.N['G'], rb, beats - rb, 42)
+    return s
+
+
+MUSIC = {  # 018 v2：ハープ＝2人の間の空気、ピアノ＝ひとりで考え込む時間。第4章は長調のハープで前へ進む
+    'c0': harp_sec(80, [('F', 'M7'), ('D', 'm7'), ('Bb', 'M7'), ('C', 'sus')], 96),
+    'c1': piano_sec(66, [('C', 'm7'), ('Ab', 'M7'), ('F', 'm7'), ('G', 'sus')], low=True),
+    'c2': piano_sec(72, [('A', 'm7'), ('F', 'M7'), ('D', 'm7'), ('E', 'sus')]),
+    'c3': harp_sec(84, [('Bb', 'M7'), ('G', 'm7'), ('Eb', 'M7'), ('F', 'sus')], 94),
+    'c4': harp_sec(88, [('Eb', 'M7'), ('C', 'm7'), ('Ab', 'M7'), ('Bb', 'sus')], 99),
+}
+
+
 def play_section(fn, a, b, tail=2.0):
     x = B.play(fn(b - a + tail), b - a + tail, SR)
     tt = np.arange(len(x)) / SR
@@ -322,7 +408,7 @@ music = np.zeros((int(dur * SR) + SR * 4, 2))
 cards = [l['id'] for l in tl if l['id'] in MUSIC or l['id'] == 'c9']
 if PART == 'A':
     ti = L['title']
-    op = B.play(opening(ti['end'] + 1.5, ti['start'] - 0.15), ti['end'], SR)
+    op = B.play(opening2(ti['end'] + 1.5, ti['start'] - 0.15), ti['end'], SR)
     fade = np.ones(len(op)); f0 = int((ti['end'] - 3.0) * SR); f1 = int((ti['end'] - 0.3) * SR)
     fade[f0:f1] = np.linspace(1, 0, f1 - f0) ** 1.6; fade[f1:] = 0
     music[:len(op)] += op * fade[:, None]
@@ -331,7 +417,7 @@ for i, c in enumerate(cards):
     a, b = bounds[i], bounds[i + 1]
     if c == 'c9':
         res = L['end']['start'] - a
-        x = B.play(finale(dur - a + 1, res), dur - a, SR); tt = np.arange(len(x)) / SR
+        x = B.play(finale2(dur - a + 1, res), dur - a, SR); tt = np.arange(len(x)) / SR
         x *= (np.clip(tt / 1.2, 0, 1) * np.clip((dur - a - tt) / 2.5, 0, 1) ** 1.3)[:, None]
     else:
         x = play_section(MUSIC[c], a, b)
