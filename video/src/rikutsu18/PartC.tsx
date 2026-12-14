@@ -126,11 +126,11 @@ const LossCard: React.FC<{x: number; y: number; n: number; p: number; label: num
   if (p <= 0) return null;
   const col = mix12('#7d859c', RED, on);
   return (
-    <div style={{position: 'absolute', left: x - 270, top: y, width: 540, height: 128, borderRadius: 16, border: `3px solid ${col}`, background: on > 0.5 ? 'rgba(80,16,24,0.85)' : 'rgba(14,18,34,0.88)',
+    <div style={{position: 'absolute', left: x - 290, top: y, width: 580, height: 128, borderRadius: 16, border: `3px solid ${col}`, background: on > 0.5 ? 'rgba(80,16,24,0.85)' : 'rgba(14,18,34,0.88)',
       boxShadow: on > 0.05 ? `0 0 ${18 + 10 * Math.sin(t * 5)}px rgba(255,77,77,${0.5 * on})` : 'none', display: 'flex', alignItems: 'center', gap: 18, padding: '0 22px', boxSizing: 'border-box',
       opacity: cl(p * 1.6), transform: `translateY(${(1 - out3(p)) * -40}px)`}}>
       <div style={{flex: '0 0 auto', width: 66, height: 66, borderRadius: 33, background: col, color: '#10131f', fontFamily: SANS, fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{n}</div>
-      <div style={{fontFamily: SERIFB, fontSize: 31, color: C.ink, letterSpacing: 1, whiteSpace: 'nowrap', opacity: label, lineHeight: 1.3}}>{label > 0 ? LOSS[n - 1] : ''}</div>
+      <div style={{fontFamily: SERIFB, fontSize: Math.min(31, 430 / LOSS[n - 1].length), color: C.ink, letterSpacing: 1, whiteSpace: 'nowrap', opacity: label, lineHeight: 1.3}}>{label > 0 ? LOSS[n - 1] : ''}</div>
       {label <= 0 && <div style={{fontFamily: SERIFB, fontSize: 40, color: 'rgba(255,255,255,0.4)'}}>？</div>}
     </div>
   );
