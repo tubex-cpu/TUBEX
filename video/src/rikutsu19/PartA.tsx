@@ -1,13 +1,13 @@
 // 恋と欲の化学 rikutsu-019「女の脳が勝手に好きになる男の4つの条件」パートA（冒頭 o01〜o39＋タイトル）。
 // 台本 v5（episodes/rikutsu-019-brain-likes/03_script_narration.txt、社長の版）。文ごとの時間は episodes/rikutsu-019-brain-likes/video/partA_timeline.json。
 // 社長 2026-12-14「今回の動画今までの最高傑作にしたい」：映画のような編集（シネスコの黒帯・粒・色の階調・レンズの光・場所と時刻の字幕）＋
-// チャンネルの世界観（研究室の背景・金と赤・化学）を残す。思想の場面（o05〜o11）は所長のキャラクターが語る（口は声の大きさで動く）。
+// チャンネルの世界観（研究室の背景・金と赤・化学）を残す。思想の場面（o05〜o11）は案内役の棒人間が語る（社長 2026-12-14「棒人間に差し替える」。色はフラスコの液体、頭の光が声の大きさで脈打つ）。
 // 物質（ホルモン）は化学構造式で見せる（セロトニン・ドーパミン）。答え（4つの条件の中身・3つの場面・最後に明かす1つ）は冒頭では出さない。
 // 絵はすべて SVG/HTML の自作。人影は顔なし。数字は台本にあるものだけ（2万2,000人・約8割・48歳・30代・40代・9時・半年・4つ・3つ）。
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, SANS, SERIF, SERIFB, cl, ramp, useFonts, LabBackground, Subs, Line, Sub, Fig, Glass, MAN, WOMAN, out3} from '../rikutsu10/Kit10';
-import {Shot19, AMBER, TEAL, KEY19, KEY19B, SILVER, win, ease, Letterbox, FilmLook, Flare, Super, Bokeh, Director, Molecule, Telop19, T19, t19win} from './Kit19';
+import {Shot19, AMBER, TEAL, KEY19, KEY19B, SILVER, win, ease, Letterbox, FilmLook, Flare, Super, Bokeh, Flasky, Molecule, Telop19, T19, t19win} from './Kit19';
 
 export type Body19AProps = {duration: number; lines: Line[]; subs: Sub[]; amp: {start: number; fps: number; v: number[]}};
 
@@ -212,7 +212,7 @@ const Body19A: React.FC<Body19AProps> = ({lines, subs, amp, duration}) => {
         <LabBackground t={t} warm={0.25} />
         <AbsoluteFill style={{background: 'radial-gradient(ellipse 34% 60% at 30% 52%, rgba(255,200,130,0.22) 0%, rgba(0,0,0,0) 70%), rgba(0,0,0,0.35)'}} />
         <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-          <Director t={t} x={540} y={500} s={1.05} amp={ampAt(t)} gesture={Math.max(win(t, S('o05'), E('o05') + 0.2, 0.5) * 0.8, win(t, S('o11') - 0.2, E('o11') + 0.6, 0.5))} look={0.25 * Math.sin(t * 0.3)} serious={ramp(t, S('o06'), S('o06') + 1)} />
+          <Flasky t={t} x={560} y={930} s={1.75} id="host" amp={ampAt(t)} gesture={Math.max(win(t, S('o05'), E('o05') + 0.2, 0.5) * 0.8, win(t, S('o11') - 0.2, E('o11') + 0.6, 0.5))} />
         </svg>
         {/* o06 一人の部屋の窓 */}
         {lonelyO > 0 && (
