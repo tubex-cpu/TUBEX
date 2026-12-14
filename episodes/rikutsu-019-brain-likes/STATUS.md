@@ -6,5 +6,5 @@
 | リサーチ | 01_research.md（F01〜F12）・02_competitors.md 作成（2026-12-14） |
 | 企画 | 03_plan.md・04_titles.md（v3、②上段は「空気扱いの男を」か「圏外の男を」で保留）。ゲートA通過（2026-12-14 社長「台本制作に進んで」） |
 | 経験則の質問 | 質問中（2026-12-14） |
-| 台本 | v2（2026-12-14）。競合の強みの共通点を全部取り入れて書き直し（約7,900字）。社長の確認待ち | `03_script_narration.txt`・Google ドキュメント https://docs.google.com/document/d/1uX-MMPpzfSvogiXySKDW-JL40gvgacfFvydLh71_c5Q/edit |
-| 動画 | 未 |
+| 台本 | v5（2026-12-14 社長が Google ドキュメント https://docs.google.com/document/d/1TL_19iI0cgnPQhE9VBOGq6ZlmbV5PVbaVBS8bJ8rbz0/edit で書いた版）。`03_script_narration.txt` に取り込み（冒頭の「約7割」の行だけ確認できた数字に差し替え。`01_research.md` 末尾） |
+| 動画 | 冒頭3分の試作（パートA：冒頭＋タイトル、約3分12秒）を制作中（2026-12-14 社長「まずは冒頭３分の動画を制作して」）。`video/narration.py`・`video/src/rikutsu19/` |

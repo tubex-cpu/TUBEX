@@ -42,6 +42,8 @@ import rikutsu12C from '../../episodes/rikutsu-012-conversation/video/partC_time
 import {Rikutsu12D, Body12DProps} from './rikutsu12/PartD';
 import rikutsu12D from '../../episodes/rikutsu-012-conversation/video/partD_timeline.json';
 import {Rikutsu18A, Body18AProps} from './rikutsu18/PartA';
+import {Rikutsu19A, Body19AProps} from './rikutsu19/PartA';
+import rikutsu19A from '../../episodes/rikutsu-019-brain-likes/video/partA_timeline.json';
 import rikutsu18A from '../../episodes/rikutsu-018-mutual-feelings/video/partA_timeline.json';
 import {Rikutsu18B, Body18BProps} from './rikutsu18/PartB';
 import rikutsu18B from '../../episodes/rikutsu-018-mutual-feelings/video/partB_timeline.json';
@@ -293,6 +295,15 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={rikutsu12D as Body12DProps}
     />
     {/* 恋と欲の化学 rikutsu-018 パートA。社長 2026-12-14「最新版の台本で動画制作を始めてください」（台本 v5） */}
+    <Composition
+      id="Rikutsu19A"
+      component={Rikutsu19A}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={Math.ceil((rikutsu19A as Body19AProps).duration * 30)}
+      defaultProps={rikutsu19A as Body19AProps}
+    />
     <Composition
       id="Rikutsu18A"
       component={Rikutsu18A}
