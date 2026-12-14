@@ -29,7 +29,7 @@
 | rikutsu-014-composure | 恋と欲の化学（`channels/new-romance/`） | 余裕のある男 | 企画書作成（2026-12-09）。ゲートA・経験則（余裕の源）の回答待ち |
 | rikutsu-015-ikeoji | 恋と欲の化学（`channels/new-romance/`） | 人生後半イケおじになる男（年齢で差が開く理由） | 台本 v3.10・動画完成・ゲートB通過（2026-12-11 社長「015ゲートB通過」）。BGM 全体0.6倍・第4章は新曲。次はサムネ（Codex）・公開準備 |
 | rikutsu-016-distance | 恋と欲の化学（`channels/new-romance/`） | 好きな女性と距離を置く男（効く男と忘れられる男） | 企画書作成（2026-12-11）。ゲートA・経験則の回答待ち |
-| rikutsu-018-mutual-feelings | 恋と欲の化学（`channels/new-romance/`） | 両想いなのに始まらない大人の男女（見えないサインと始め方） | ゲートA通過（2026-12-14）。動画制作中 |
+| rikutsu-018-mutual-feelings | 恋と欲の化学（`channels/new-romance/`） | 両想いなのに始まらない大人の男女（見えないサインと始め方） | ゲートA通過（2026-12-14）。動画完成・ゲートB待ち（2026-12-14） |
 | rikutsu-019-brain-likes | 恋と欲の化学（`channels/new-romance/`） | 女の脳はどんな男を好きになるのか（恋愛総合研究所の人気動画のブラッシュアップ・案A） | 企画書 v1（2026-12-14）。ゲートA待ち |
 | shoku-karakuri-week1 | 新規チャンネル「食のからくり帳」（`channels/shoku-karakuri/`） | 初週の企画。案は `channels/shoku-karakuri/week1_plan.md` | **制作中止**（2026-11-13 社長）。新規着手しない。既存の成果物・PR は記録として残す |
 | habi-001-sumer | ① ハビ判事（`channels/habi-judge/`） | 日本人とシュメール判決（社長作の台本あり） | **納品済み・重複制作しない**（2026-10-25 指示）。公開実績は別途URLで確認し、未確認でも再制作しない |
