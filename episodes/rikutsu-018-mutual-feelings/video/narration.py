@@ -23,7 +23,7 @@ SPEAKER, SPEED, SR = 52, 1.34, 48000
 SCRIPT = (HERE.parent / '03_script_narration.txt').read_text(encoding='utf-8').split('\n')
 CACHE = Path('/tmp/claude-0/rikutsu018_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
-RANGES = {'A': (3, 50), 'B': (51, 99), 'C': (100, 123), 'D': (124, 134)}  # 台本 v5（2026-12-14）
+RANGES = {'A': (3, 50), 'B': (51, 99), 'C': (100, 124), 'D': (125, 135)}  # 台本 v5（2026-12-14）
 CARD = {'脈ありサイン': 'c0', '通説の否定': 'c0', '第1章': 'c1', '第2章': 'c2', '第3章': 'c3', '第4章': 'c4', '第5章': 'c5', '第6章': 'c6', '第7章': 'c7', '結び': 'c9'}
 a0, b0 = RANGES[PART]
 LINES, cur, n = [], 'o', 0
