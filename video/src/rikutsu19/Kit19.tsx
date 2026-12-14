@@ -327,7 +327,7 @@ export {SERIF};
 // 線は深紅→赤→琥珀→金のグラデーションで、ゆっくり渦を巻くように色が流れる。頭はガラスのフラスコのように、
 // 中で赤と金の液体が渦を巻き、泡がのぼる。顔は描かない（チャンネルの人影と同じ）。話すときは頭の光が声に合わせて脈打つ。
 export const LIQ = ['#5e0a18', '#c4162e', '#ff3b55', '#ff8a1e', '#ffd36a'] as const;
-export const Flasky: React.FC<{t: number; x: number; y: number; s?: number; amp?: number; gesture?: number; wave?: number; o?: number; id?: string; walk?: number; dir?: 1 | -1}> = ({t, x, y, s = 1, amp = 0, gesture = 0, wave = 0, o = 1, id = 'fk', walk = 0, dir = 1}) => {
+export const FlaskyStick: React.FC<{t: number; x: number; y: number; s?: number; amp?: number; gesture?: number; wave?: number; o?: number; id?: string; walk?: number; dir?: 1 | -1}> = ({t, x, y, s = 1, amp = 0, gesture = 0, wave = 0, o = 1, id = 'fk', walk = 0, dir = 1}) => {
   if (o <= 0) return null;
   const breath = Math.sin(t * 1.6) * 3;
   const bob = Math.sin(t * 1.6) * 2 + amp * 5 + Math.abs(Math.cos(t * 4.2)) * 6 * walk;
@@ -405,6 +405,89 @@ export const Flasky: React.FC<{t: number; x: number; y: number; s?: number; amp?
             <circle cx={0} cy={0} r={52} fill={LIQ[4]} opacity={0.18 * amp} />
           </g>
         </g>
+      </g>
+    </g>
+  );
+};
+
+// ---------- 案内役（2026-12-14 社長「このキャラの形のイメージで色を変えてほしい」：大きな球の頭＋小さな体の2頭身） ----------
+// 形は「大きな頭と小さな体」という一般的な2頭身の比率だけを取り入れたオリジナル。頭はガラスの球で、中でフラスコの液体（深紅と金）が
+// 渦を巻き、泡がのぼる。体は液体のグラデーションの丸いカプセル。顔は描かない。話すときは頭の光が声に合わせて脈打つ。
+// 足もとが y。高さは約 340*s。
+export const Flasky: React.FC<{t: number; x: number; y: number; s?: number; amp?: number; gesture?: number; wave?: number; o?: number; id?: string; walk?: number; dir?: 1 | -1}> = ({t, x, y, s = 1, amp = 0, gesture = 0, wave = 0, o = 1, id = 'fk', walk = 0, dir = 1}) => {
+  if (o <= 0) return null;
+  const breath = Math.sin(t * 1.6);
+  const bob = Math.sin(t * 1.6) * 2 + amp * 6 + Math.abs(Math.cos(t * 4.2)) * 8 * walk;
+  const sw = Math.sin(t * 4.2) * walk;
+  const tilt = Math.sin(t * 0.9) * 4 + amp * 3 + sw * 3;
+  const armR = 30 - gesture * 120 + Math.sin(t * 3) * 10 * wave;
+  const armL = -30 + Math.sin(t * 1.3) * 4;
+  const glow = 0.55 + 0.45 * amp;
+  const R = 112;
+  const bubbles = Array.from({length: 10}, (_, i) => {
+    const q = (t * (0.28 + i * 0.04) + i * 0.29) % 1;
+    return {x: -70 + ((i * 37) % 140), y: 80 - q * 170, r: 4 + (i % 3) * 3, o: Math.sin(Math.PI * q)};
+  });
+  const sw1 = Math.sin(t * 0.8), sw2 = Math.cos(t * 0.6);
+  return (
+    <g transform={`translate(${x},${y - bob}) scale(${s * dir},${s})`} opacity={o}>
+      <defs>
+        <linearGradient id={`${id}b`} x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0" stopColor={LIQ[2]} />
+          <stop offset="0.55" stopColor={LIQ[1]} />
+          <stop offset="1" stopColor={LIQ[0]} />
+        </linearGradient>
+        <linearGradient id={`${id}l`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={LIQ[1]} />
+          <stop offset="1" stopColor={LIQ[0]} />
+        </linearGradient>
+        <radialGradient id={`${id}h`} cx="0.6" cy="0.65" r="0.75">
+          <stop offset="0" stopColor="#fff1b8" />
+          <stop offset="0.22" stopColor={LIQ[4]} />
+          <stop offset="0.55" stopColor={LIQ[3]} />
+          <stop offset="1" stopColor={LIQ[1]} />
+        </radialGradient>
+        <linearGradient id={`${id}r`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={LIQ[0]} />
+          <stop offset="0.5" stopColor={LIQ[1]} />
+          <stop offset="1" stopColor={LIQ[2]} />
+        </linearGradient>
+        <clipPath id={`${id}c`}><circle cx={0} cy={0} r={R} /></clipPath>
+        <filter id={`${id}f`} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="8" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <ellipse cx={0} cy={4} rx={90} ry={14} fill={LIQ[3]} opacity={0.4 * glow} style={{filter: 'blur(10px)'}} />
+      {/* 脚：短い丸い足 */}
+      <rect x={-34 + sw * 10} y={-46} width={26} height={46} rx={13} fill={`url(#${id}l)`} />
+      <rect x={8 - sw * 10} y={-46} width={26} height={46} rx={13} fill={`url(#${id}l)`} />
+      {/* 体：丸いカプセル */}
+      <g transform={`translate(0,${breath * 1.5})`}>
+        <g transform={`rotate(${armL},-44,-118)`}><rect x={-58} y={-122} width={24} height={64} rx={12} fill={`url(#${id}l)`} /></g>
+        <g transform={`rotate(${armR},44,-118)`}><rect x={34} y={-122} width={24} height={64} rx={12} fill={`url(#${id}l)`} /></g>
+        <rect x={-50} y={-138} width={100} height={102} rx={46} fill={`url(#${id}b)`} />
+        <path d="M-30,-120 Q-36,-90 -28,-62" stroke="rgba(255,235,200,0.45)" strokeWidth={6} strokeLinecap="round" fill="none" />
+        <rect x={-50} y={-138} width={100} height={102} rx={46} fill="none" stroke="rgba(255,220,180,0.25)" strokeWidth={2} />
+      </g>
+      {/* 頭：大きなガラスの球の中で、深紅と金の液体が渦を巻く */}
+      <g transform={`translate(0,${-138 - R + 14 + breath * 2}) rotate(${tilt})`} filter={`url(#${id}f)`}>
+        <circle cx={0} cy={0} r={R + 14} fill={LIQ[3]} opacity={0.22 * glow} style={{filter: 'blur(22px)'}} />
+        <g clipPath={`url(#${id}c)`}>
+          <circle cx={0} cy={0} r={R} fill={`url(#${id}h)`} />
+          <g transform={`rotate(${(t * 12) % 360},0,0)`}>
+            <path d={`M${-R},${-R} L-10,${-R} C${40 + sw1 * 16},-60 -60,-10 ${10 + sw2 * 12},30 C60,64 ${-20 + sw1 * 12},96 20,${R} L${-R},${R} Z`} fill={`url(#${id}r)`} opacity={0.9} />
+            <path d={`M${-R},-30 C-70,-56 -46,10 -4,-12 C36,-32 ${54 + sw2 * 12},16 ${R},0`} stroke="#ffc35a" strokeWidth={10} fill="none" opacity={0.55} />
+            <path d={`M${-R},60 C-60,36 -24,84 16,66 C52,48 80,86 ${R},70`} stroke={LIQ[2]} strokeWidth={14} fill="none" opacity={0.5} />
+            <path d={`M-60,-80 C-20,-96 10,-60 50,-84`} stroke="#ffe7a0" strokeWidth={5} fill="none" opacity={0.45} />
+          </g>
+          {bubbles.map((b, i) => <circle key={i} cx={b.x} cy={b.y} r={b.r} fill="none" stroke="rgba(255,236,190,0.9)" strokeWidth={2} opacity={b.o} />)}
+          <ellipse cx={-10} cy={-R + 18} rx={R + 20} ry={26} fill="rgba(10,6,20,0.3)" />
+        </g>
+        <circle cx={0} cy={0} r={R} fill="none" stroke="rgba(255,245,230,0.6)" strokeWidth={4} />
+        <path d={`M-72,-58 Q-56,-86 -22,-96`} stroke="rgba(255,255,255,0.8)" strokeWidth={9} strokeLinecap="round" fill="none" />
+        <circle cx={-80} cy={-30} r={6} fill="rgba(255,255,255,0.7)" />
+        <circle cx={0} cy={0} r={R} fill={LIQ[4]} opacity={0.2 * amp} />
       </g>
     </g>
   );

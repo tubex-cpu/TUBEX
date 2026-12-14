@@ -24,32 +24,34 @@ SPEAKER, SPEED, SR = 52, 1.34, 48000
 SCRIPT = (HERE.parent / '03_script_narration.txt').read_text(encoding='utf-8').split('\n')
 CACHE = Path('/tmp/claude-0/rikutsu019_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
-RANGES = {'A': (3, 55)}  # 台本 v5（2026-12-14 社長の版）冒頭のみ
-CARD = {'脈ありサイン': 'c0', '通説の否定': 'c0', '第1章': 'c1', '第2章': 'c2', '第3章': 'c3', '第4章': 'c4', '第5章': 'c5', '第6章': 'c6', '第7章': 'c7', '結び': 'c9'}
+RANGES = {'A': (3, 55), 'B': (57, 146), 'C': (148, 219), 'D': (221, 306), 'E': (308, 365), 'F': (367, 417)}  # 台本 v5 最終版（2026-12-14）
+CARD = {'通説の否定': 'c0', '第1章': 'c1', '第2章': 'c2', '第3章': 'c3', '第4章': 'c4', '結び': 'c9', '場面1': 's1', '場面2': 's2', '場面3': 's3'}
 a0, b0 = RANGES[PART]
 LINES, cur, n = [], 'o', 0
 for raw in SCRIPT[a0 - 1:b0]:
     s = raw.strip()
     if not s:
         continue
-    m = re.match(r'^(脈ありサイン|通説の否定|第\d章|結び)　', s)
+    if s.startswith('冒頭　'):  # 見出し（「冒頭　ある夜、急に「男」に見えた」）は読み上げない
+        continue
+    m = re.match(r'^(通説の否定|第\d章|結び)(（条件\d）)?　', s) or re.match(r'^(場面\d)：', s)
     if m:
         cid = CARD[m.group(1)]
         if LINES:
             LINES[-1] = (LINES[-1][0], LINES[-1][1], 1.0)
-        if PART == 'A' and cid == 'c0':  # 冒頭の後にタイトルカード
-            LINES[-1] = (LINES[-1][0], LINES[-1][1], 0.6)
-            LINES.append(('#title', '', 7.0))
-        LINES.append(('#' + cid, '', 3.2)); cur = cid[1]; n = 0
-        continue
-    if s.startswith('冒頭　'):  # 見出し（「冒頭　ある夜、急に「男」に見えた」）は読み上げない
+        LINES.append(('#' + cid, '', 3.4 if cid[0] == 'c' else 2.8)); cur = cid; n = 0
         continue
     gap = 0.6 if len(s) <= 14 else 0.42
     n += 1
-    LINES.append((f'{cur}{n:02d}', s, gap))
+    LINES.append((f'{cur}{n:02d}' if cur == 'o' else f'{cur}-{n:02d}', s, gap))
 if PART == 'A':  # 冒頭のあとにタイトルカード
     LINES[-1] = (LINES[-1][0], LINES[-1][1], 0.9)
     LINES.append(('#title', '', 8.0))
+elif PART == 'F':
+    LINES[-1] = (LINES[-1][0], LINES[-1][1], 0.8)
+    LINES.append(('#end', '', 12.0))
+else:
+    LINES[-1] = (LINES[-1][0], LINES[-1][1], 1.6)
 # 間の調整：思想の場面と「……あれ？」の前後は長めに取る
 GAPS = {'o03': 0.8, 'o04': 1.5, 'o05': 1.0, 'o07': 0.8, 'o10': 0.9, 'o11': 1.6, 'o12': 0.9, 'o17': 0.8, 'o18': 0.9, 'o19': 1.6, 'o22': 1.4, 'o26': 1.1, 'o29': 1.0, 'o33': 1.0, 'o35': 0.8, 'o37': 0.9}
 LINES = [(i, t, GAPS.get(i, g)) for i, t, g in LINES]
@@ -57,7 +59,7 @@ LINES = [(i, t, GAPS.get(i, g)) for i, t, g in LINES]
 READ = [('「', ''), ('」', ''), ('……', ''), ('40代、50代、60代', 'よんじゅうだい、ごじゅうだい、ろくじゅうだい'), ('40代', 'よんじゅうだい'), ('30代', 'さんじゅうだい'),
         ('48歳', 'よんじゅうはっさい'), ('9時', 'くじ'), ('2万2,000人', 'にまんにせんにん'), ('8日以上', 'ようかいじょう'), ('約8割', 'やくはちわり'), ('1年で', 'いちねんで'),
         ('1つ目', 'ひとつめ'), ('2つ目', 'ふたつめ'), ('1つ', 'ひとつ'), ('2つ', 'ふたつ'), ('3つ', 'みっつ'), ('4つ', 'よっつ'), ('2人', 'ふたり'), ('1人', 'ひとり'),
-        ('第3章', 'だいさんしょう'), ('指一本', 'ゆびいっぽん'), ('一杯', 'いっぱい'), ('一目で', 'ひとめで'), ('裏で', 'うらで'), ('圏外', 'けんがい'), ('後を絶ちません', 'あとをたちません')]
+        ('第3章', 'だいさんしょう'), ('指一本', 'ゆびいっぽん'), ('一杯', 'いっぱい'), ('一目で', 'ひとめで'), ('裏で', 'うらで'), ('圏外', 'けんがい'), ('後を絶ちません', 'あとをたちません'), ('1960年代', 'せんきゅうひゃくろくじゅうねんだい'), ('750人', 'ななひゃくごじゅうにん'), ('18歳', 'じゅうはっさい'), ('3分の2', 'さんぶんのに'), ('7割', 'ななわり'), ('40代・50代', 'よんじゅうだい、ごじゅうだい'), ('1ミリ', 'いちミリ'), ('1段階', 'いちだんかい'), ('回数×（かける）短さ', 'かいすうかける、みじかさ'), ('2時間', 'にじかん'), ('5分', 'ごふん'), ('LINE', 'ライン'), ('SNS', 'エスエヌエス'), ('2割', 'にわり'), ('女性7、男3', 'じょせいなな、おとこさん'), ('1問', 'いちもん'), ('20個', 'にじゅっこ'), ('10個', 'じゅっこ'), ('1点', 'いってん'), ('3週間前', 'さんしゅうかんまえ'), ('3分で', 'さんぷんで'), ('〇〇さん', 'まるまるさん'), ('1軒', 'いっけん'), ('167組', 'ひゃくろくじゅうななくみ'), ('1ヶ月', 'いっかげつ'), ('9ヶ月', 'きゅうかげつ'), ('数ヶ月', 'すうかげつ'), ('100パーセント', 'ひゃくパーセント'), ('1杯', 'いっぱい'), ('1本', 'いっぽん'), ('1冊', 'いっさつ'), ('条件1', 'じょうけんいち'), ('条件2', 'じょうけんに'), ('条件3', 'じょうけんさん'), ('条件4', 'じょうけんよん'), ('1つ。', 'ひとつ。'), ('2つ。', 'ふたつ。'), ('3つ。', 'みっつ。'), ('4つ。', 'よっつ。'), ('1つ目', 'ひとつめ'), ('3つ目', 'みっつめ'), ('4つ目', 'よっつめ'), ('一晩', 'ひとばん'), ('後半戦', 'こうはんせん'), ('一人で', 'ひとりで'), ('何歳', 'なんさい'), ('今週', 'こんしゅう'), ('真逆', 'まぎゃく'), ('扁桃体', 'へんとうたい'), ('値踏み', 'ねぶみ'), ('盛大', 'せいだい'), ('武勇伝', 'ぶゆうでん'), ('即レス', 'そくレス'), ('一撃', 'いちげき'), ('抗えません', 'あらがえません'), ('一目惚れ', 'ひとめぼれ'), ('第一印象', 'だいいちいんしょう'), ('一目では', 'ひとめでは')]
 
 
 def _query(t):
@@ -67,7 +69,7 @@ def _query(t):
 
 def reading(text):
     t = text
-    for a, b in READ:
+    for a, b in sorted(READ, key=lambda r: -len(r[0])):
         t = t.replace(a, b)
     return t
 
@@ -301,18 +303,87 @@ def play_section(fn, a, b, fin=1.6, fout=2.0, hard_end=False):
 music = np.zeros((int(dur * SR) + SR * 6, 2))
 def put(x, at):
     i0 = int(at * SR); m = min(len(x), len(music) - i0); music[i0:i0 + m] += x[:m]
-are = L['o19']
-SECTIONS = [(sec_dark, 0.0, L['o05']['start'] - 0.4, dict(fin=0.3)),
-            (sec_heart, L['o05']['start'] - 0.6, L['o12']['start'] - 0.2, dict(fin=1.4)),
-            (sec_bar, L['o12']['start'] + 0.1, are['start'] - 0.15, dict(fin=1.0, hard_end=True)),  # 「……あれ？」の直前で全部止める
-            (sec_dark, are['end'] + 0.3, L['o27']['start'] - 0.2, dict(fin=1.5)),
-            (sec_tension, L['o27']['start'] - 0.3, L['title']['start'] - 0.05, dict(fin=0.8, hard_end=True))]
-for fn, a, b, kw in SECTIONS:
-    put(play_section(fn, a, b, **kw), a)
-ti = L['title']
-xt = B.play(sec_title(ti['end'] - ti['start'] + 1), ti['end'] - ti['start'] + 0.5, SR); tt = np.arange(len(xt)) / SR
-xt *= np.clip((ti['end'] - ti['start'] + 0.5 - tt) / 3.0, 0, 1)[:, None] ** 1.4
-put(xt, ti['start'])
+
+
+def sec_beds(prog, bpm, lead, lead_oct=5, pulse=False, airy=False):
+    """019 本編の曲：パッド＋分散和音（lead）＋ベース。pulse=True で心拍のようなキック、airy=True でハープとチェレスタ"""
+    def f(sec):
+        s = B.Song(bpm); s.prog(0, lead); s.prog(1, B.SYNTHPAD); s.prog(2, B.FINGBASS); s.prog(3, B.CELESTA); s.prog(4, B.SLOWSTR)
+        beats = sec * bpm / 60; bar = 0
+        while bar * 4 < beats:
+            at = bar * 4; r, k = prog[bar % len(prog)]; c = B.chord(r, k, lead_oct - 1)
+            for p in c[:3]: s.note(1, p - 12, at, 4, 18)
+            if airy:
+                for i, p in enumerate([c[0], c[1], c[2], c[0] + 12, c[2], c[1]]): s.note(0, p + 12, at + i * (4 / 6), 0.9, 20)
+                if bar % 2 == 1: s.note(3, c[2] + 24, at + 3, 0.5, 18)
+            else:
+                for i in range(8): s.note(0, c[(i * 2) % len(c)] + 12 + (12 if i in (3, 7) else 0), at + i * 0.5, 0.42, 20 + (5 if i % 4 == 0 else 0))
+            s.note(2, 12 * 2 + B.N[r], at, 1.8, 34); s.note(2, 12 * 2 + B.N[r], at + 2.5, 1.2, 26)
+            if bar % 4 >= 2:
+                for p in c[:3]: s.note(4, p, at, 4, 14)
+            if pulse:
+                s.note(9, B.KICK, at, 0.4, 44); s.note(9, B.KICK, at + 0.35, 0.3, 30); s.note(9, B.KICK, at + 2, 0.4, 40); s.note(9, B.KICK, at + 2.35, 0.3, 28)
+            bar += 1
+        return s
+    return f
+
+
+def finale_resolve(sec, resolve_at):
+    """締め：ピアノの分散和音と弦が厚くなり、エンドカードの頭で D の和音に解決"""
+    bpm = 68; s = B.Song(bpm); s.prog(0, B.PIANO); s.prog(1, B.STRINGS); s.prog(2, B.FINGBASS); s.prog(3, B.CELESTA)
+    beats = sec * bpm / 60; rb = resolve_at * bpm / 60
+    prog = [('B', 'm7'), ('G', 'M7'), ('D', 'M7'), ('A', 'sus')]; bar = 0
+    while (bar + 1) * 4 <= rb:
+        at = bar * 4; r, k = prog[bar % 4]; c = B.chord(r, k, 4); grow = min(1.0, at / max(rb, 1))
+        for i, p in enumerate([c[0], c[2], c[1] + 12, c[2]]): s.note(0, p + 12, at + i, 1.1, int(24 + 10 * grow))
+        if grow > 0.3:
+            for p in c[:3]: s.note(1, p + 12, at, 4, int(14 + 22 * grow))
+        s.note(2, 12 * 2 + B.N[r], at, 3.8, int(30 + 12 * grow))
+        bar += 1
+    for p in B.chord('D', 'add9', 4):
+        s.note(1, p + 12, rb, beats - rb, 44); s.note(0, p + 12, rb, 3, 40)
+    s.note(2, 26, rb, beats - rb, 44); s.note(3, 86, rb, 2, 44); s.note(3, 93, rb + 0.05, 2, 38)
+    return s
+
+
+BEDS = {
+    'c0': sec_beds([('A', 'm7'), ('F', 'M7'), ('C', 'M'), ('E', 'sus')], 80, B.PIANO, pulse=False),
+    'c1': sec_beds([('D', 'm'), ('Bb', 'M7'), ('G', 'm7'), ('A', 'sus')], 76, B.EPIANO, pulse=True),
+    'c2': sec_beds([('C', 'M7'), ('A', 'm7'), ('F', 'M7'), ('G', 'sus')], 96, B.EPIANO),
+    'c3': sec_beds([('E', 'm7'), ('C', 'M7'), ('G', 'M'), ('D', 'sus')], 70, B.PIANO, airy=True),
+    's1': sec_beds([('F', 'M7'), ('D', 'm7'), ('Bb', 'M7'), ('C', 'sus')], 72, B.HARP, airy=True),
+    's2': sec_beds([('E', 'm'), ('C', 'M'), ('A', 'm'), ('B', 'sus')], 104, B.CELESTA, pulse=True),
+    's3': sec_beds([('G', 'M7'), ('E', 'm7'), ('C', 'M7'), ('D', 'sus')], 92, VIBES),
+    'c4': sec_beds([('Bb', 'M7'), ('G', 'm7'), ('Eb', 'M7'), ('F', 'sus')], 74, B.PIANO),
+}
+fx_used = []
+if PART == 'A':
+    are = L['o19']
+    SECTIONS = [(sec_dark, 0.0, L['o05']['start'] - 0.4, dict(fin=0.3)),
+                (sec_heart, L['o05']['start'] - 0.6, L['o12']['start'] - 0.2, dict(fin=1.4)),
+                (sec_bar, L['o12']['start'] + 0.1, are['start'] - 0.15, dict(fin=1.0, hard_end=True)),  # 「……あれ？」の直前で全部止める
+                (sec_dark, are['end'] + 0.3, L['o27']['start'] - 0.2, dict(fin=1.5)),
+                (sec_tension, L['o27']['start'] - 0.3, L['title']['start'] - 0.05, dict(fin=0.8, hard_end=True))]
+    for fn, a, b, kw in SECTIONS:
+        put(play_section(fn, a, b, **kw), a)
+    ti = L['title']
+    xt = B.play(sec_title(ti['end'] - ti['start'] + 1), ti['end'] - ti['start'] + 0.5, SR); tt = np.arange(len(xt)) / SR
+    xt *= np.clip((ti['end'] - ti['start'] + 0.5 - tt) / 3.0, 0, 1)[:, None] ** 1.4
+    put(xt, ti['start'])
+else:
+    cards = [l for l in tl if l['id'] in BEDS or l['id'] == 'c9']
+    bounds = [c['start'] for c in cards] + [dur]
+    for i, c in enumerate(cards):
+        a_, b_ = bounds[i], bounds[i + 1]
+        if c['id'] == 'c9':  # 結び：バーの曲で始まり、締めでピアノと弦に移って解決する
+            close = L.get('c9-35') or tl[-2]
+            put(play_section(sec_bar, a_, close['start'] - 0.2), a_)
+            fin_a = close['start'] - 0.4
+            x = B.play(finale_resolve(dur - fin_a + 1, (L['end']['start'] - fin_a)), dur - fin_a, SR); tt = np.arange(len(x)) / SR
+            x *= (np.clip(tt / 2.0, 0, 1) * np.clip((dur - fin_a - tt) / 3.0, 0, 1) ** 1.3)[:, None]
+            put(x, fin_a)
+        else:
+            put(play_section(BEDS[c['id']], a_, b_), a_)
 music = music[:len(voice)]
 board = B.Pedalboard([B.HighpassFilter(38), B.Reverb(room_size=0.7, wet_level=0.2, dry_level=0.88), B.Compressor(threshold_db=-18, ratio=2.0)])
 music = board(music.T.astype(np.float32), SR).T.astype(np.float64)
@@ -322,39 +393,53 @@ for l in tl:
     if not l['text']: continue
     a, b = int((l['start'] - 0.15) * SR), int((l['end'] + 0.2) * SR)
     env[max(0, a):b] = 0.085
-env[int(ti['start'] * SR):] = 0.42
+if PART == 'A':
+    env[int(L['title']['start'] * SR):] = 0.42
+if PART == 'F':
+    env[int(L['end']['start'] * SR):] = 0.36
 k = int(0.25 * SR)
 cs = np.concatenate([[0.0], np.cumsum(env)]); lo = np.clip(np.arange(len(env)) - k // 2, 0, len(env)); hi = np.clip(lo + k, 0, len(env))
 env = (cs[hi] - cs[lo]) / np.maximum(hi - lo, 1)
 mix = np.stack([voice, voice], 1) * 0.9 + music * env[:, None]
 vmax = np.abs(voice).max()
-fx_used = []
-# 音の工夫①「……あれ？」：全部の音が止まったところに、グラスの氷が1回鳴る（高い2音の減衰する正弦波）
 def ice():
     n = int(1.2 * SR); tt = np.arange(n) / SR
     x = sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, a, d in ((2637, 0.5, 7), (3951, 0.3, 9), (5274, 0.15, 12)))
     return np.stack([x * 0.9, x], 1)
-x = ice() * vmax * 0.16; i0 = int((are['start'] - 0.55) * SR); mix[i0:i0 + len(x)] += x; fx_used.append(('o19', 'ice'))
-# 音の工夫②：スイッチを押す音（「いい人スイッチ」で3回連打、「異性スイッチ」では鳴らない）
-def click():
-    n = int(0.06 * SR); tt = np.arange(n) / SR
-    nz = np.random.default_rng(3).standard_normal(n)
-    x = (nz * 0.4 + np.sin(2 * np.pi * 1800 * tt)) * np.exp(-tt * 90)
-    return np.stack([x, x], 1)
-l29 = L['o29']; j = l29['text'].find('連打')
-if j > 0:
-    at = l29['start'] + (l29['end'] - l29['start']) * j / len(l29['text'])
-    for q in range(3):
-        x = click() * vmax * 0.35; i0 = int((at + q * 0.17) * SR); mix[i0:i0 + len(x)] += x
-    fx_used.append(('o29', 'click x3', round(at, 2)))
+if PART == 'A':
+    # 音の工夫①「……あれ？」：全部の音が止まったところに、グラスの氷が1回鳴る（高い2音の減衰する正弦波）
+    x = ice() * vmax * 0.16; i0 = int((are['start'] - 0.55) * SR); mix[i0:i0 + len(x)] += x; fx_used.append(('o19', 'ice'))
+    # 音の工夫②：スイッチを押す音（「いい人スイッチ」で3回連打、「異性スイッチ」では鳴らない）
+    def click():
+        n = int(0.06 * SR); tt = np.arange(n) / SR
+        nz = np.random.default_rng(3).standard_normal(n)
+        x = (nz * 0.4 + np.sin(2 * np.pi * 1800 * tt)) * np.exp(-tt * 90)
+        return np.stack([x, x], 1)
+    l29 = L['o29']; j = l29['text'].find('連打')
+    if j > 0:
+        at = l29['start'] + (l29['end'] - l29['start']) * j / len(l29['text'])
+        for q in range(3):
+            x = click() * vmax * 0.35; i0 = int((at + q * 0.17) * SR); mix[i0:i0 + len(x)] += x
+        fx_used.append(('o29', 'click x3', round(at, 2)))
+else:
+    # 章・場面の札が出るときの効果音（rikutsu-003 の chapter_sfx）
+    fx = chapter_sfx(SR) / 0.9 * (vmax * 0.9)
+    for c in [l for l in tl if l['id'] in BEDS or l['id'] == 'c9']:
+        i0 = int(c['start'] * SR); m = min(len(fx), len(mix) - i0); mix[i0:i0 + m] += fx[:m]; fx_used.append((c['id'], 'card'))
+    # 結びの乾杯：冒頭の「……あれ？」と同じ氷の音で、冒頭の夜につなげる
+    for l in tl:
+        j = l['text'].find('乾杯')
+        if j >= 0:
+            at = l['start'] + (l['end'] - l['start']) * j / len(l['text'])
+            x = ice() * vmax * 0.2; i0 = int(at * SR); mix[i0:i0 + len(x)] += x; fx_used.append((l['id'], 'ice', round(at, 2)))
 mix = mix / max(np.abs(mix).max(), 1e-9) * 0.95
 raw = OUT / f'_mix{PART}.wav'
 with wave.open(str(raw), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), '-c:a', 'aac', '-b:a', '192k', str(OUT / f'part{PART}.m4a')], check=True)
 raw.unlink()
-# キャラクターの口：思想の場面（o05〜o11）の声の大きさを 30fps で書き出す（0〜1）
-a, b = L['o05']['start'] - 0.2, L['o11']['end'] + 0.3
+# キャラクターの光：パート全体の声の大きさを 30fps で書き出す（0〜1）
+a, b = 0.0, dur
 fr = 30; hop = SR // fr
 seg = voice[int(a * SR):int(b * SR)]
 amp = [float(np.sqrt(np.mean(seg[i * hop:(i + 1) * hop] ** 2))) for i in range(len(seg) // hop)]

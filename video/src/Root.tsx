@@ -45,6 +45,12 @@ import {Rikutsu18A, Body18AProps} from './rikutsu18/PartA';
 import {Rikutsu19A, Body19AProps} from './rikutsu19/PartA';
 import {Rikutsu19Chara} from './rikutsu19/CharaSheet';
 import rikutsu19A from '../../episodes/rikutsu-019-brain-likes/video/partA_timeline.json';
+import {Rikutsu19B, Rikutsu19C, Rikutsu19D, Rikutsu19E, Rikutsu19F, Body19Props} from './rikutsu19/PartsBF';
+import rikutsu19B from '../../episodes/rikutsu-019-brain-likes/video/partB_timeline.json';
+import rikutsu19C from '../../episodes/rikutsu-019-brain-likes/video/partC_timeline.json';
+import rikutsu19D from '../../episodes/rikutsu-019-brain-likes/video/partD_timeline.json';
+import rikutsu19E from '../../episodes/rikutsu-019-brain-likes/video/partE_timeline.json';
+import rikutsu19F from '../../episodes/rikutsu-019-brain-likes/video/partF_timeline.json';
 import rikutsu18A from '../../episodes/rikutsu-018-mutual-feelings/video/partA_timeline.json';
 import {Rikutsu18B, Body18BProps} from './rikutsu18/PartB';
 import rikutsu18B from '../../episodes/rikutsu-018-mutual-feelings/video/partB_timeline.json';
@@ -296,6 +302,11 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={rikutsu12D as Body12DProps}
     />
     {/* 恋と欲の化学 rikutsu-018 パートA。社長 2026-12-14「最新版の台本で動画制作を始めてください」（台本 v5） */}
+    <Composition id="Rikutsu19B" component={Rikutsu19B} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu19B as Body19Props).duration * 30)} defaultProps={rikutsu19B as Body19Props} />
+    <Composition id="Rikutsu19C" component={Rikutsu19C} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu19C as Body19Props).duration * 30)} defaultProps={rikutsu19C as Body19Props} />
+    <Composition id="Rikutsu19D" component={Rikutsu19D} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu19D as Body19Props).duration * 30)} defaultProps={rikutsu19D as Body19Props} />
+    <Composition id="Rikutsu19E" component={Rikutsu19E} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu19E as Body19Props).duration * 30)} defaultProps={rikutsu19E as Body19Props} />
+    <Composition id="Rikutsu19F" component={Rikutsu19F} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu19F as Body19Props).duration * 30)} defaultProps={rikutsu19F as Body19Props} />
     <Composition id="Rikutsu19Chara" component={Rikutsu19Chara} width={1920} height={1080} fps={30} durationInFrames={120} />
     <Composition
       id="Rikutsu19A"

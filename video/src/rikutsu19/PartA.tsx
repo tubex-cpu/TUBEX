@@ -33,7 +33,7 @@ const CityNight: React.FC<{t: number}> = ({t}) => (
   </svg>
 );
 /** バーのカウンター（棚の瓶・ペンダントライト・カウンター） */
-const BarSet: React.FC<{t: number; dim?: number; freeze?: number}> = ({t, dim = 0, freeze = 0}) => {
+export const BarSet: React.FC<{t: number; dim?: number; freeze?: number}> = ({t, dim = 0, freeze = 0}) => {
   const tt = t - freeze * (t % 1000);
   return (
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, filter: dim ? `saturate(${1 - 0.8 * dim}) brightness(${1 - 0.35 * dim})` : undefined}}>
@@ -188,7 +188,7 @@ const Body19A: React.FC<Body19AProps> = ({lines, subs, amp, duration}) => {
           {/* 歩く人たち（女性） */}
           {[0, 1, 2, 3].map((i) => {
             const x = ((t * 70 + i * 520) % 2300) - 200;
-            return <Fig key={i} t={t} x={x} y={930} s={1.55} color={WOMAN} female walk={1} ph={i * 1.3} o={0.75} />;
+            return <Fig key={i} t={t} x={x} y={850} s={1.45} color={WOMAN} female walk={1} ph={i * 1.3} o={0.75} />;
           })}
           {/* 視線のビーム：男の前を素通りする */}
           {[0, 1, 2, 3].map((i) => {
@@ -196,8 +196,8 @@ const Body19A: React.FC<Body19AProps> = ({lines, subs, amp, duration}) => {
             const o = win(t, S('o02') - 0.2, E('o04'), 0.5) * 0.5;
             return <line key={i} x1={x + 10} y1={770} x2={x + 600} y2={720} stroke={WOMAN} strokeWidth={3} opacity={o} strokeDasharray="10 14" />;
           })}
-          <Fig t={t} x={960} y={950} s={2.3} color={MAN} droop={0.5 + 0.3 * ramp(t, S('o03'), E('o04'))} />
-          <ellipse cx={960} cy={960} rx={150} ry={20} fill="#000" opacity={0.5} />
+          <Fig t={t} x={960} y={860} s={2.15} color={MAN} droop={0.5 + 0.3 * ramp(t, S('o03'), E('o04'))} />
+          <ellipse cx={960} cy={868} rx={150} ry={20} fill="#000" opacity={0.5} />
         </svg>
         {/* o04 年代：3つの札が順に灯って消える */}
         {['40代', '50代', '60代'].map((s, i) => {
@@ -212,7 +212,7 @@ const Body19A: React.FC<Body19AProps> = ({lines, subs, amp, duration}) => {
         <LabBackground t={t} warm={0.25} />
         <AbsoluteFill style={{background: 'radial-gradient(ellipse 34% 60% at 30% 52%, rgba(255,200,130,0.22) 0%, rgba(0,0,0,0) 70%), rgba(0,0,0,0.35)'}} />
         <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-          <Flasky t={t} x={560} y={930} s={1.75} id="host" amp={ampAt(t)} gesture={Math.max(win(t, S('o05'), E('o05') + 0.2, 0.5) * 0.8, win(t, S('o11') - 0.2, E('o11') + 0.6, 0.5))} />
+          <Flasky t={t} x={560} y={860} s={1.6} id="host" amp={ampAt(t)} gesture={Math.max(win(t, S('o05'), E('o05') + 0.2, 0.5) * 0.8, win(t, S('o11') - 0.2, E('o11') + 0.6, 0.5))} />
         </svg>
         {/* o06 一人の部屋の窓 */}
         {lonelyO > 0 && (
@@ -365,8 +365,8 @@ const Body19A: React.FC<Body19AProps> = ({lines, subs, amp, duration}) => {
           <Stairs t={t} p={ramp(t, kw('o31', '順番'), kw('o31', '順番') + 1.4)} skip={ramp(t, kw('o32', 'すっ飛ばし'), kw('o32', 'すっ飛ばし') + 1.1)} x={660} y={620} />
           {/* o33 警戒のランプと、いい人止まりの標識 */}
           <g opacity={win(t, S('o33') - 0.1, E('o33') + 0.6)}>
-            <circle cx={420} cy={820} r={44} fill={KEY19} opacity={0.5 + 0.5 * Math.max(0, Math.sin(t * 10))} style={{filter: `drop-shadow(0 0 24px ${KEY19})`}} />
-            <text x={420} y={910} textAnchor="middle" fontFamily="RSans, sans-serif" fontSize={34} fill={KEY19} letterSpacing={4}>警戒中</text>
+            <circle cx={420} cy={800} r={44} fill={KEY19} opacity={0.5 + 0.5 * Math.max(0, Math.sin(t * 10))} style={{filter: `drop-shadow(0 0 24px ${KEY19})`}} />
+            <text x={420} y={880} textAnchor="middle" fontFamily="RSans, sans-serif" fontSize={34} fill={KEY19} letterSpacing={4}>警戒中</text>
             <g opacity={ramp(t, kw('o33', 'いい人止まり') - 0.2, kw('o33', 'いい人止まり') + 0.3)}>
               <rect x={1380} y={760} width={360} height={110} rx={14} fill="#2a1418" stroke={KEY19} strokeWidth={4} />
               <text x={1560} y={832} textAnchor="middle" fontFamily="RSerif, serif" fontSize={48} fill={C.ink} letterSpacing={4}>いい人止まり</text>
@@ -386,10 +386,10 @@ const Body19A: React.FC<Body19AProps> = ({lines, subs, amp, duration}) => {
               <div style={{position: 'absolute', left: 960, top: 120, transform: 'translateX(-50%)', opacity: o, fontFamily: SERIFB, fontSize: 44, color: C.goldHi, letterSpacing: 8, whiteSpace: 'nowrap'}}>半世紀以上の心理学と脳科学</div>
               <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: o}}>
                 <ellipse cx={1320} cy={620} rx={260} ry={330} fill={AMBER} opacity={0.25 * ramp(t, kw('o34', '女性の脳'), kw('o34', '女性の脳') + 0.8)} style={{filter: 'blur(40px)'}} />
-                <Fig t={t} x={600} y={860} s={2.3} color="#7f8aa3" droop={0.4} o={ramp(t, kw('o34', 'いい人'), kw('o34', 'いい人') + 0.5)} />
-                <Fig t={t} x={1320} y={860} s={2.3} color={MAN} o={ramp(t, kw('o34', '女性の脳'), kw('o34', '女性の脳') + 0.5)} />
-                <text x={600} y={940} textAnchor="middle" fontFamily="RSerif, serif" fontSize={42} fill="#9aa3b8" letterSpacing={4} opacity={ramp(t, kw('o34', 'いい人'), kw('o34', 'いい人') + 0.5)}>いい人で終わる男</text>
-                <text x={1320} y={940} textAnchor="middle" fontFamily="RSerif, serif" fontSize={42} fill={AMBER} letterSpacing={4} opacity={ramp(t, kw('o34', '女性の脳'), kw('o34', '女性の脳') + 0.5)}>勝手に好きになる男</text>
+                <Fig t={t} x={600} y={790} s={2.1} color="#7f8aa3" droop={0.4} o={ramp(t, kw('o34', 'いい人'), kw('o34', 'いい人') + 0.5)} />
+                <Fig t={t} x={1320} y={790} s={2.1} color={MAN} o={ramp(t, kw('o34', '女性の脳'), kw('o34', '女性の脳') + 0.5)} />
+                <text x={600} y={860} textAnchor="middle" fontFamily="RSerif, serif" fontSize={42} fill="#9aa3b8" letterSpacing={4} opacity={ramp(t, kw('o34', 'いい人'), kw('o34', 'いい人') + 0.5)}>いい人で終わる男</text>
+                <text x={1320} y={860} textAnchor="middle" fontFamily="RSerif, serif" fontSize={42} fill={AMBER} letterSpacing={4} opacity={ramp(t, kw('o34', '女性の脳'), kw('o34', '女性の脳') + 0.5)}>勝手に好きになる男</text>
                 <text x={960} y={620} textAnchor="middle" fontFamily="RSerif, serif" fontSize={90} fill={C.goldHi} opacity={ramp(t, kw('o34', '差'), kw('o34', '差') + 0.4)}>⇔</text>
               </svg>
             </>
@@ -441,7 +441,7 @@ const Body19A: React.FC<Body19AProps> = ({lines, subs, amp, duration}) => {
               <g opacity={o}>
                 <ellipse cx={960} cy={600} rx={420} ry={460} fill={AMBER} opacity={0.35 + 0.15 * ramp(t, S('o39'), E('o39'))} style={{filter: 'blur(50px)'}} />
                 {Array.from({length: 14}, (_, i) => <line key={i} x1={960} y1={560} x2={960 + Math.cos((i / 14) * Math.PI * 2) * 900} y2={560 + Math.sin((i / 14) * Math.PI * 2) * 900} stroke={AMBER} strokeWidth={30} opacity={0.05} />)}
-                <Fig t={t} x={960} y={900} s={2.8} color="#0a0806" />
+                <Fig t={t} x={960} y={860} s={2.6} color="#0a0806" />
               </g>
             ) : null;
           })()}
