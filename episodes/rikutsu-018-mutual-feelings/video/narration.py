@@ -162,8 +162,11 @@ def subs(text, start, end, maxlen=22, pauses=None):
         else:
             merged.append(c)
     # 今回の工夫：字幕の切れ目が読点・？の直後なら、その「間」の実際の時刻で切り替える。それ以外は区間内の文字数で比例配分
-    marks = [i + 1 for i, ch in enumerate(text) if ch in '、？！' and i + 1 < len(text)]
-    pt = dict(zip(marks, pauses or [])) if pauses and len(pauses) >= len(marks) else {}
+    # 2026-12-14 修正：文の途中の「。」でも VOICEVOX は間（pause_mora）を入れるので、句点も数える。
+    # 数が合わないとき（読み替えで句読点が増減した行）は、ずれた時刻で切り替えないよう比例配分に戻す
+    marks = [i + 1 for i, ch in enumerate(text) if ch in '、？！。' and i + 1 < len(text)]
+    pt = dict(zip(marks, pauses)) if pauses and len(pauses) == len(marks) else {}
+    if pauses and len(pauses) != len(marks): print('間の数が合わない（比例配分）:', text[:24], len(pauses), len(marks), file=sys.stderr)
     ends, pos = [], 0
     for c in merged:
         pos += len(c); ends.append(pos)
