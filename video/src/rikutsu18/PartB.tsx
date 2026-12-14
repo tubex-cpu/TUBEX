@@ -133,7 +133,7 @@ const Pedal: React.FC<{x: number; y: number; s?: number; press: number; leg?: st
         {[0, 1, 2, 3].map((i) => <rect key={i} x={-30} y={-72 + i * 38} width={8} height={24} rx={3} fill="#3a3e4c" />)}
         {/* 靴と足（左から） */}
         <path d="M-40,-70 L-40,70 L-230,70 Q-280,66 -282,30 L-270,-40 Q-250,-70 -200,-74 Z" fill="#2a2433" stroke={leg} strokeWidth={4} />
-        <path d="M-270,-30 L-200,-74 L-560,-560 L-700,-470 Z" fill={leg} opacity={0.92} />
+        <path d="M-262,-34 L-206,-72 L-520,-580 L-610,-520 Z" fill={leg} opacity={0.92} />
       </g>
       <text x={130} y={-500} fontFamily={SERIFB} fontSize={44} fill="#ff6a7a" letterSpacing={6} opacity={0.5 + 0.5 * press}>ブレーキ</text>
     </g>
@@ -336,7 +336,7 @@ const Paper: React.FC<{t: number; x: number; y: number; reveal: number}> = ({t, 
   <g transform={`translate(${x},${y}) rotate(${Math.sin(t * 0.8) * 1.5})`}>
     <rect x={-260} y={-180} width={520} height={360} rx={6} fill="#efe6d2" stroke="rgba(255,255,255,0.6)" strokeWidth={2} />
     <rect x={-260} y={-180} width={520} height={360} rx={6} fill="url(#pb18burn)" opacity={reveal * 0.8} />
-    <path transform="translate(0,-20) scale(4.2)" d="M0,-6 C-10,-22 -34,-14 -30,4 C-27,18 -8,28 0,38 C8,28 27,18 30,4 C34,-14 10,-22 0,-6 Z" fill="#8a4a1e" opacity={reveal * 0.9} />
+    <path transform="translate(0,-45) scale(4.0)" d="M0,-6 C-10,-22 -34,-14 -30,4 C-27,18 -8,28 0,38 C8,28 27,18 30,4 C34,-14 10,-22 0,-6 Z" fill="#8a4a1e" opacity={reveal * 0.9} />
     <text x={0} y={168} textAnchor="middle" fontFamily={SERIFB} fontSize={34} fill="#6a3010" opacity={ramp(reveal, 0.6, 1)} letterSpacing={8}>本心</text>
   </g>
 );
@@ -1119,14 +1119,14 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                     {/* 右：昼のカフェ（日の光と時計） */}
                     <rect x={1040} y={200} width={760} height={660} rx={20} fill="rgba(255,226,170,0.12)" stroke="rgba(255,214,150,0.4)" strokeWidth={3} opacity={r(b - 0.2, 0.4)} />
                     <g opacity={r(b - 0.2, 0.4)}>
-                      <circle cx={1640} cy={320} r={70} fill="#ffe2ad" style={{filter: 'drop-shadow(0 0 30px #ffd9a0)'}} />
+                      <circle cx={1730} cy={270} r={50} fill="#ffe2ad" style={{filter: 'drop-shadow(0 0 30px #ffd9a0)'}} />
                       <CafeTable t={t} x={1300} y={700} s={0.8} />
-                      <Clock t={t} x={1420} y={420} r={110} hand={0} arc={[0, (1 / 12) * r(c, 1.2)]} />
+                      <Clock t={t} x={1260} y={420} r={110} hand={0} arc={[0, (1 / 12) * r(c, 1.2)]} />
                     </g>
                   </Svg>
                   <Label o={r(a, 0.4)} x={500} y={130} text="夜の居酒屋" size={44} color={C.dim} />
                   <Label o={r(b, 0.4)} x={1420} y={130} text={<>昼のランチ・<K c={GOLD18}>夕方前のカフェ</K></>} size={44} />
-                  <div style={{position: 'absolute', left: 1420, top: 560, transform: 'translateX(-50%)', opacity: r(c, 0.3), whiteSpace: 'nowrap'}}>
+                  <div style={{position: 'absolute', left: 1590, top: 360, transform: 'translateX(-50%)', opacity: r(c, 0.3), whiteSpace: 'nowrap'}}>
                     <CountUp t={t} a={c} to={1} unit="時間だけ" size={100} dur={0.6} color={GOLD18} />
                   </div>
                   <Label o={r(kw('316', '逃げ道'), 0.4)} x={1420} y={790} text={<>逃げ道を<K c={GOLD18}>作る</K></>} size={40} />
@@ -1455,7 +1455,7 @@ export const Body18B: React.FC<Body18BProps> = ({lines, subs, duration}) => {
                     <Bust t={t} x={460} y={820} s={1.6} color={HERC} female ph={3} />
                   </Svg>
                   <Label o={r(a, 0.4)} x={460} y={350} text="愚痴を聞かせた瞬間" size={44} />
-                  <Label o={drop} x={1060} y={700} text={<>「<K c={COLD18}>面倒な人</K>」</>} size={58} />
+                  <Label o={drop} x={1060} y={860} text={<>「<K c={COLD18}>面倒な人</K>」</>} size={58} />
                 </>
               );
             })()}
