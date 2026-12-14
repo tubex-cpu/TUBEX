@@ -322,3 +322,90 @@ export const Telop19: React.FC<{t: number; x: T19}> = ({t, x}) => {
   );
 };
 export {SERIF};
+
+// ---------- 案内役の棒人間（2026-12-14 社長「キャラは棒人間で構いません。色はフラスコの中の液体のような色に」） ----------
+// 線は深紅→赤→琥珀→金のグラデーションで、ゆっくり渦を巻くように色が流れる。頭はガラスのフラスコのように、
+// 中で赤と金の液体が渦を巻き、泡がのぼる。顔は描かない（チャンネルの人影と同じ）。話すときは頭の光が声に合わせて脈打つ。
+export const LIQ = ['#5e0a18', '#c4162e', '#ff3b55', '#ff8a1e', '#ffd36a'] as const;
+export const Flasky: React.FC<{t: number; x: number; y: number; s?: number; amp?: number; gesture?: number; wave?: number; o?: number; id?: string; walk?: number; dir?: 1 | -1}> = ({t, x, y, s = 1, amp = 0, gesture = 0, wave = 0, o = 1, id = 'fk', walk = 0, dir = 1}) => {
+  if (o <= 0) return null;
+  const breath = Math.sin(t * 1.6) * 3;
+  const bob = Math.sin(t * 1.6) * 2 + amp * 5 + Math.abs(Math.cos(t * 4.2)) * 6 * walk;
+  const sw = Math.sin(t * 4.2) * walk;
+  const rot = (t * 40) % 360;
+  const nod = Math.sin(t * 0.9) * 3 + amp * 3;
+  const armR = -20 - gesture * 105 + Math.sin(t * 3) * 8 * wave;
+  const armL = 25 + Math.sin(t * 1.3) * 3;
+  const glow = 0.55 + 0.45 * amp;
+  const lw = 20;
+  const bubbles = Array.from({length: 7}, (_, i) => {
+    const q = (t * (0.35 + i * 0.05) + i * 0.37) % 1;
+    return {x: -30 + ((i * 23) % 60), y: 40 - q * 90, r: 3 + (i % 3) * 2, o: Math.sin(Math.PI * q)};
+  });
+  const limb = (d: string, k: string) => (
+    <g key={k}>
+      <path d={d} stroke={`url(#${id}g)`} strokeWidth={lw} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={d} stroke="rgba(255,240,210,0.35)" strokeWidth={lw * 0.28} strokeLinecap="round" fill="none" transform="translate(-4,-3)" />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x},${y - bob}) scale(${s * dir},${s})`} opacity={o}>
+      <defs>
+        <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1={-120} y1={-300} x2={120} y2={40} gradientTransform={`rotate(${rot * 0.25},0,-130)`}>
+          <stop offset="0" stopColor={LIQ[1]} />
+          <stop offset="0.35" stopColor={LIQ[2]} />
+          <stop offset="0.6" stopColor={LIQ[3]} />
+          <stop offset="1" stopColor={LIQ[4]} />
+        </linearGradient>
+        <radialGradient id={`${id}h`} cx="0.62" cy="0.62" r="0.7">
+          <stop offset="0" stopColor="#fff1b8" stopOpacity={1} />
+          <stop offset="0.25" stopColor={LIQ[4]} stopOpacity={1} />
+          <stop offset="0.6" stopColor={LIQ[3]} stopOpacity={0.95} />
+          <stop offset="1" stopColor={LIQ[1]} stopOpacity={1} />
+        </radialGradient>
+        <linearGradient id={`${id}r`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={LIQ[0]} />
+          <stop offset="0.5" stopColor={LIQ[1]} />
+          <stop offset="1" stopColor={LIQ[2]} />
+        </linearGradient>
+        <clipPath id={`${id}c`}><circle cx={0} cy={0} r={52} /></clipPath>
+        <filter id={`${id}f`} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="10" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      {/* 足もとの光 */}
+      <ellipse cx={0} cy={6} rx={110} ry={16} fill={LIQ[3]} opacity={0.35 * glow} style={{filter: 'blur(12px)'}} />
+      <g filter={`url(#${id}f)`}>
+        {/* 脚 */}
+        {limb(`M0,-110 L${-34 + sw * 24},0`, 'l1')}
+        {limb(`M0,-110 L${34 - sw * 24},0`, 'l2')}
+        {/* 胴 */}
+        <g transform={`translate(0,${breath * 0.4})`}>
+          {limb('M0,-110 L0,-235', 'b')}
+          {/* 腕 */}
+          <g transform={`rotate(${armL},0,-215)`}>{limb('M0,-215 L-8,-130', 'al')}</g>
+          <g transform={`rotate(${armR},0,-215)`}>{limb('M0,-215 L8,-130', 'ar')}</g>
+          {/* 頭：ガラスの球の中で液体が渦を巻く */}
+          <g transform={`translate(0,${-300 + breath * 0.3}) rotate(${nod})`}>
+            <circle cx={0} cy={0} r={58} fill={LIQ[3]} opacity={0.25 * glow} style={{filter: 'blur(18px)'}} />
+            <g clipPath={`url(#${id}c)`}>
+              <circle cx={0} cy={0} r={52} fill={`url(#${id}h)`} />
+              <g transform={`rotate(${Math.sin(t * 0.7) * 25},0,0)`}>
+                {/* 左は深紅の液体、右は金の液体が渦を巻いて混ざる（フラスコの液体の色） */}
+                <path d={`M-60,-60 L-6,-60 C${18 + Math.sin(t * 1.3) * 8},-30 -30,-6 ${4 + Math.sin(t * 1.1) * 6},16 C30,34 ${-8 + Math.sin(t) * 6},50 10,64 L-60,64 Z`} fill={`url(#${id}r)`} opacity={0.92} />
+                <path d={`M-60,-18 C-36,-30 -24,4 -2,-6 C18,-16 ${26 + Math.sin(t * 1.7) * 6},10 60,0`} stroke="#ffc35a" strokeWidth={6} fill="none" opacity={0.55} />
+                <path d={`M-50,30 C-30,18 -12,44 8,34 C26,24 40,44 60,36`} stroke={LIQ[2]} strokeWidth={8} fill="none" opacity={0.5} />
+              </g>
+              <ellipse cx={-6} cy={-46} rx={60} ry={14} fill="rgba(10,6,20,0.35)" />
+              {bubbles.map((b, i) => <circle key={i} cx={b.x} cy={b.y} r={b.r} fill="none" stroke="rgba(255,236,190,0.9)" strokeWidth={1.6} opacity={b.o} />)}
+            </g>
+            <circle cx={0} cy={0} r={52} fill="none" stroke="rgba(255,245,230,0.55)" strokeWidth={3} />
+            <path d="M-34,-30 Q-26,-42 -10,-46" stroke="rgba(255,255,255,0.75)" strokeWidth={5} strokeLinecap="round" fill="none" />
+            <circle cx={0} cy={0} r={52} fill={LIQ[4]} opacity={0.18 * amp} />
+          </g>
+        </g>
+      </g>
+    </g>
+  );
+};
