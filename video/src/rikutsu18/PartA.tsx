@@ -275,6 +275,8 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
   const TEL: T18[] = [
     {a: S('o06') - 0.05, b: E('o06') + 0.38, fx: 'ink', key: 'fill', size: 112, rows: [[['この関係は', false]], [['1ミリも', true], ['動きません', false]]]},
     {a: subHas('関係を壊さずに', S('o09')) - 0.02, b: E('o09') + 0.3, fx: 'door', key: 'beat', size: 108, rows: [[['関係を壊さずに踏み切る', false]], [['判断基準', true]]]},
+    {a: S('o10') - 0.05, b: E('o10') + 0.35, fx: 'pulse', key: 'fill', size: 108, rows: [[['リスクのない', false]], [['たった1回の', false], ['テスト', true]]]},
+    {a: subHas('今の関係を保ったまま', S('o12')) - 0.02, b: E('o12') + 0.3, fx: 'thread', key: 'beat', size: 104, rows: [[['今の関係を保ったまま', false]], [['本心だけを', false], ['安全に確かめる', true]]]},
     {a: S('003') - 0.05, b: E('003') + 0.35, fx: 'tilt', key: 'fill', size: 112, rows: [[['まったく', false], ['当てになりません', true]]]},
     {a: subHas('隠そうとしても', S('010')) + 0.01, b: E('010') + 0.38, fx: 'ecg', key: 'beat', size: 104, rows: [[['隠そうとしても', false]], [['隠せない', true], ['ところに出ます', false]]]},
     {a: subHas('隠せない「相手', S('013')) + 0.01, b: E('013') + 0.5, fx: 'bloom', key: 'fill', size: 104, rows: [[['隠せない', false], ['「相手の行動」', true]], [['だけで判定してください', false]]]},
@@ -515,7 +517,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
             })()}
           </Shot>
 
-          {/* ===== o07：40代・50代の男がここで足踏みする理由は、たった1つ（同じ場所で足踏みする男・伏せた理由の札） ===== */}
+          {/* ===== o07：大人の男がここで足踏みする理由は、たった1つ（同じ場所で足踏みする男・伏せた理由の札） ===== */}
           <Shot t={t} w={win('o07', 'o07', 0.3, 0.3)} enter="whipL" exit="fade" cam={[1.0, 1.06, 20, 0]}>
             {(() => {
               const one0 = subHas('たった1つ', kw('o07', 'たった1つ', false)), p = P('o07', -0.1, 0.5), one = ramp(t, one0 - 0.1, one0 + 0.4);
@@ -526,7 +528,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                     {[0, 1, 2, 3, 4].map((i) => <ellipse key={i} cx={720 + (i % 2 ? 16 : -16)} cy={910 + (i % 3) * 3} rx={40 + i * 10} ry={10 + i * 2} fill="none" stroke={GOLD18} strokeWidth={2} opacity={(0.5 - i * 0.08) * p} />)}
                     <Fig t={t} x={720} y={900} s={2.3} color={MAN} walk={1} ph={0.3} />
                   </svg>
-                  <Tag x={720} y={120} o={p} text="40代・50代の男" color={C.gold} size={48} w={460} />
+                  <Tag x={720} y={120} o={p} text="大人の男" color={C.gold} size={48} w={460} />
                   <div style={{position: 'absolute', left: 1380 - 220, top: 260, width: 440, height: 440, opacity: cl(one * 1.4), transform: `perspective(1400px) rotateY(${(1 - out3(one)) * 70}deg)`,
                     borderRadius: 26, border: `4px solid ${GOLD18}`, background: 'rgba(30,24,16,0.85)', boxShadow: `0 0 50px ${GOLD18}44`, textAlign: 'center'}}>
                     <div style={{fontFamily: SANS, fontSize: 34, color: GOLD18, marginTop: 40, letterSpacing: 8}}>足踏みする理由</div>
@@ -572,7 +574,7 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
           </Shot>
 
           {/* ===== o09：社交辞令なのか、気になっている・好きなのかを見極め、関係を壊さずに踏み切る判断基準を解き明かす（揺れ続ける天秤・鍵のかかった箱） ===== */}
-          <Shot t={t} w={[S('o09') - 0.3, tA + 0.3]} enter="whipR" exit="fade" cam={[1.04, 1.0]}>
+          <Shot t={t} w={win('o09', 'o09', 0.3, 0.3)} enter="whipR" exit="fade" cam={[1.04, 1.0]}>
             {(() => {
               const p = P('o09', -0.1, 0.5), b = K('o09', 'あなたを気になって', 0.3, 0.5), lens = K('o09', '見極め', 0.3, 0.5);
               const tilt = Math.sin(t * 1.7) * 12 * p;
@@ -601,6 +603,96 @@ export const Body18A: React.FC<Body18AProps> = ({lines, subs, duration}) => {
                   <Tag x={960} y={220} o={p} text="彼女の本心" color={GOLD18} size={50} w={340} fg={GOLD18} />
                   <Tag x={600} y={820} o={p} text="社交辞令" color="#9aa8c6" size={40} w={260} />
                   <Tag x={1320} y={820} o={b} text="気になっている・好き" color={HER} size={40} w={420} />
+                </>
+              );
+            })()}
+          </Shot>
+
+          {/* ===== o10：答えは、リスクのないたった1回のテストで出せます（1枚のカードを差し出す→裏返ると答え） ===== */}
+          <Shot t={t} w={win('o10', 'o10', 0.3, 0.3)} enter="fade" exit="whipL" cam={[1.0, 1.06, 0, -8]}>
+            {(() => {
+              const p = P('o10', -0.1, 0.5), fl = K('o10', 'テスト', 0.2, 0.6), ang = 180 * (1 - fl);
+              return (
+                <>
+                  <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+                    <g opacity={p}>
+                      <Fig t={t} x={430} y={930} s={1.9} color={MAN} ph={0.2} lean={0.04} />
+                      <Fig t={t} x={1500} y={930} s={1.85} color={WOMAN} female dir={-1} ph={1.1} />
+                      <ChestGlow x={430} y={930 - 215} t={t} col={HIM} o={0.7 * p} id="o10H" />
+                      <ChestGlow x={1500} y={930 - 205} t={t} col={HER} o={0.7 * p} off={0.37} id="o10W" />
+                    </g>
+                  </svg>
+                  <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
+                    <div style={{width: 360, height: 480, marginTop: 40, opacity: p, transform: `translateY(${(1 - p) * 60}px) perspective(900px) rotateY(${ang}deg)`, transformStyle: 'preserve-3d', position: 'relative'}}>
+                      <div style={{position: 'absolute', inset: 0, borderRadius: 26, border: `4px solid ${GOLD18}`, background: 'linear-gradient(160deg,#2b2433,#16121d)', backfaceVisibility: 'hidden', transform: 'rotateY(180deg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontSize: 150, color: GOLD18}}>?</div>
+                      <div style={{position: 'absolute', inset: 0, borderRadius: 26, border: `4px solid ${GOLD18}`, background: 'linear-gradient(160deg,#3a2a35,#1d1520)', backfaceVisibility: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26, boxShadow: `0 0 ${60 * fl}px rgba(255,210,122,0.5)`}}>
+                        <div style={{fontFamily: SANS, fontSize: 40, letterSpacing: 8, color: C.ink}}>答え合わせ</div>
+                        <div style={{display: 'flex', gap: 22}}>
+                          <div style={{fontFamily: SANS, fontSize: 46, padding: '10px 22px', borderRadius: 14, background: HER, color: '#1a1018'}}>脈あり</div>
+                          <div style={{fontFamily: SANS, fontSize: 46, padding: '10px 22px', borderRadius: 14, border: '3px solid #9aa8c6', color: '#9aa8c6'}}>社交辞令</div>
+                        </div>
+                        <div style={{fontFamily: SANS, fontSize: 34, color: GOLD18}}>1回で分かる</div>
+                      </div>
+                    </div>
+                  </AbsoluteFill>
+                </>
+              );
+            })()}
+          </Shot>
+
+          {/* ===== o11：確信は頭の中で悩んでも手に入らない。相手の反応で確かめる（男の頭上で渦巻く「?」→彼女から返ってくる光の波） ===== */}
+          <Shot t={t} w={win('o11', 'o11', 0.3, 0.3)} enter="whipL" exit="fade" cam={[1.02, 1.08, 10, 0]}>
+            {(() => {
+              const p = P('o11', -0.1, 0.5), rv = K('o11', '相手の反応', 0.3, 0.6), swirl = 1 - rv;
+              const qs = Array.from({length: 7}, (_, i) => i);
+              return (
+                <>
+                  <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+                    <g opacity={p}>
+                      <Fig t={t} x={520} y={940} s={1.95} color={MAN} ph={0.4} lean={-0.05} />
+                      <Fig t={t} x={1420} y={940} s={1.9} color={WOMAN} female dir={-1} ph={1.3} />
+                      {qs.map((i) => {
+                        const a = t * 1.6 + (i * Math.PI * 2) / 7, r = 120 + 18 * Math.sin(t * 2 + i);
+                        return <text key={i} x={520 + Math.cos(a) * r} y={330 + Math.sin(a) * r * 0.45} fontFamily={SERIF} fontSize={54} fill="#9aa8c6" opacity={0.75 * swirl} textAnchor="middle">?</text>;
+                      })}
+                      {[0, 1, 2].map((k) => {
+                        const ph = ((t * 0.9 + k / 3) % 1);
+                        return <path key={k} d={`M${1360 - ph * 760},${600 - 60 * Math.sin(ph * Math.PI)} q 30,-40 0,-80`} fill="none" stroke={HER} strokeWidth={8} strokeLinecap="round" opacity={rv * (1 - ph) * 0.9} />;
+                      })}
+                      <circle cx={520} cy={700} r={30 + 26 * rv} fill={HER} opacity={0.35 * rv} />
+                    </g>
+                  </svg>
+                  <Tag x={520} y={160} o={p * (0.4 + 0.6 * swirl)} text="頭の中で悩む" color="#9aa8c6" size={42} w={340} />
+                  <Tag x={1420} y={300} o={rv} text="相手の反応で確かめる" color={HER} size={42} w={460} fg={HER} />
+                </>
+              );
+            })()}
+          </Shot>
+
+          {/* ===== o12：告白して玉砕するのとは違い、今の関係を保ったまま本心だけを安全に確かめる（崖へ続く道に×／2人をつなぐ橋は残る） ===== */}
+          <Shot t={t} w={[S('o12') - 0.3, tA + 0.3]} enter="fade" exit="fade" cam={[1.05, 1.0]}>
+            {(() => {
+              const p = P('o12', -0.1, 0.5), x = K('o12', '玉砕', 0.1, 0.4), safe = K('o12', '今の関係を保ったまま', 0.3, 0.6);
+              return (
+                <>
+                  <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+                    <g opacity={p * (1 - 0.55 * safe)}>
+                      <path d="M120,820 L640,820 L700,1080 L120,1080 Z" fill="#1d1a24" />
+                      <path d="M120,820 L640,820" stroke="#5a566a" strokeWidth={6} />
+                      <text x={380} y={760} fontFamily={SANS} fontSize={46} fill="#9aa8c6" textAnchor="middle">いきなり告白</text>
+                      <g opacity={x} transform="translate(560,660)">
+                        <line x1={-70} y1={-70} x2={70} y2={70} stroke={C.crimsonHi} strokeWidth={18} strokeLinecap="round" />
+                        <line x1={70} y1={-70} x2={-70} y2={70} stroke={C.crimsonHi} strokeWidth={18} strokeLinecap="round" />
+                      </g>
+                    </g>
+                    <g opacity={safe}>
+                      <Fig t={t} x={1000} y={900} s={1.7} color={MAN} ph={0.3} />
+                      <Fig t={t} x={1700} y={900} s={1.65} color={WOMAN} female dir={-1} ph={1.0} />
+                      <path d="M1060,760 Q1350,700 1640,760" fill="none" stroke={GOLD18} strokeWidth={10} strokeLinecap="round" strokeDasharray="1400" strokeDashoffset={1400 * (1 - safe)} />
+                      <ChestGlow x={1700} y={900 - 190} t={t} col={HER} o={0.9 * safe} off={0.37} id="o12W" />
+                      <ChestGlow x={1000} y={900 - 195} t={t} col={HIM} o={0.9 * safe} id="o12H" />
+                    </g>
+                  </svg>
                 </>
               );
             })()}
