@@ -2,6 +2,8 @@
 
 社長「ABC全部扱う、順番はC→B→A」（2026-12-15）の C。根拠：`02_competitors.md`、`01_research.md`、`channels/new-romance/20_trend_20261215.md`
 
+企画書の Google ドキュメント：https://docs.google.com/document/d/1MH6YpYNAk4cFn5K3Cx68sEVho5XK35ACIbBzxKR6pgE/edit?tab=t.lhaptrc4ll25 （タブ「21 誘い方（おじアタックの境目）」）
+
 ## ① 企画戦略と狙い
 - 想定視聴者：40〜60代の男。職場・行きつけの店・趣味の場に、気になる年下の女性がいる。誘いたいが「おじアタック」と笑われるのが怖い
 - 誰でも予想する展開：「若い子を誘うのは迷惑。誘うなら冗談っぽく軽く、断られても傷が浅い形で」
