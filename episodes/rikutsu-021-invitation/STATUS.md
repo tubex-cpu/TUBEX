@@ -7,4 +7,4 @@
 | 企画 | v1.2（2026-12-15）。**ゲートA通過**（2026-12-15 社長「021台本制作に進んで」） | `03_plan.md` |
 | タイトル・サムネのコピー | v1（3組） | `04_titles.md` |
 | 経験則の質問 | 済（2026-12-15、社長の答えを記録） | `01_research.md`「経験則」 |
-| 台本 | v1.3（2026-12-15）。社長のドキュメントのコメント4件を反映（冒頭1行目をおじアタックに・年齢の読み上げを「大人の男」に・追いLINEの言い切り・前提の分かりにくい1文）。v1.2：社長の指摘で共通点・「何で私？」への納得できる理由（恋愛感を出さない）・職場の関係値ごとの誘い方を追加。v1.1：社長の指摘で冒頭の後に「前提」（普段話している女性が対象・話したこともない女性へのいきなりDMは論外）を追加し、第1章に接続。思想強め（軸：笑ってごまかす男が一番ダサい）。社長の確認待ち。Google ドキュメント https://docs.google.com/document/d/1dQ8NYI2-Mxeu0Sl7kNa_Im3lWV5HvJptLe1IwiEIWQo/edit | `03_script_narration.txt` |
+| 台本 | v2.1（2026-12-15）。社長が Google ドキュメントで v2 に全面改稿（加点は普段の振る舞い・誘い方は減点回避、約6,100字）→ Claude が規則点検で最小修正し、社長の指示で新規ドキュメントに出した https://docs.google.com/document/d/1h_HlbN-yUD4BqTu7jbd9pMi_bRCjDUpEbChRyc76bCM/edit 。元の v2 ドキュメント https://docs.google.com/document/d/1dQ8NYI2-Mxeu0Sl7kNa_Im3lWV5HvJptLe1IwiEIWQo/edit は触っていない。使う研究は F01 マカンドルー・F03 イーストウィックのみ（F02・F04 は外れた）。社長の確認待ち | `03_script_narration.txt` |
