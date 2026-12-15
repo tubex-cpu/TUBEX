@@ -7,4 +7,4 @@
 | 企画 | v1.2（2026-12-15）。**ゲートA通過**（2026-12-15 社長「021台本制作に進んで」） | `03_plan.md` |
 | タイトル・サムネのコピー | v1（3組） | `04_titles.md` |
 | 経験則の質問 | 済（2026-12-15、社長の答えを記録） | `01_research.md`「経験則」 |
-| 台本 | v1（2026-12-15、約6,950字・6章）。思想強め（軸：笑ってごまかす男が一番ダサい）。社長の確認待ち。Google ドキュメント https://docs.google.com/document/d/1dQ8NYI2-Mxeu0Sl7kNa_Im3lWV5HvJptLe1IwiEIWQo/edit | `03_script_narration.txt` |
+| 台本 | v1.1（2026-12-15、約7,400字・6章＋前提）。社長の指摘で冒頭の後に「前提」（普段話している女性が対象・話したこともない女性へのいきなりDMは論外）を追加し、第1章に接続。思想強め（軸：笑ってごまかす男が一番ダサい）。社長の確認待ち。Google ドキュメント https://docs.google.com/document/d/1dQ8NYI2-Mxeu0Sl7kNa_Im3lWV5HvJptLe1IwiEIWQo/edit | `03_script_narration.txt` |
