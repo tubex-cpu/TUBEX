@@ -51,6 +51,14 @@ import rikutsu19C from '../../episodes/rikutsu-019-brain-likes/video/partC_timel
 import rikutsu19D from '../../episodes/rikutsu-019-brain-likes/video/partD_timeline.json';
 import rikutsu19E from '../../episodes/rikutsu-019-brain-likes/video/partE_timeline.json';
 import rikutsu19F from '../../episodes/rikutsu-019-brain-likes/video/partF_timeline.json';
+import {Rikutsu21A, Rikutsu21B, Rikutsu21C, Rikutsu21D, Rikutsu21E, Rikutsu21F, Rikutsu21G, Body21Props} from './rikutsu21/Parts21';
+import rikutsu21A from '../../episodes/rikutsu-021-invitation/video/partA_timeline.json';
+import rikutsu21B from '../../episodes/rikutsu-021-invitation/video/partB_timeline.json';
+import rikutsu21C from '../../episodes/rikutsu-021-invitation/video/partC_timeline.json';
+import rikutsu21D from '../../episodes/rikutsu-021-invitation/video/partD_timeline.json';
+import rikutsu21E from '../../episodes/rikutsu-021-invitation/video/partE_timeline.json';
+import rikutsu21F from '../../episodes/rikutsu-021-invitation/video/partF_timeline.json';
+import rikutsu21G from '../../episodes/rikutsu-021-invitation/video/partG_timeline.json';
 import rikutsu18A from '../../episodes/rikutsu-018-mutual-feelings/video/partA_timeline.json';
 import {Rikutsu18B, Body18BProps} from './rikutsu18/PartB';
 import rikutsu18B from '../../episodes/rikutsu-018-mutual-feelings/video/partB_timeline.json';
@@ -307,6 +315,13 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Rikutsu19D" component={Rikutsu19D} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu19D as Body19Props).duration * 30)} defaultProps={rikutsu19D as Body19Props} />
     <Composition id="Rikutsu19E" component={Rikutsu19E} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu19E as Body19Props).duration * 30)} defaultProps={rikutsu19E as Body19Props} />
     <Composition id="Rikutsu19F" component={Rikutsu19F} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu19F as Body19Props).duration * 30)} defaultProps={rikutsu19F as Body19Props} />
+    <Composition id="Rikutsu21A" component={Rikutsu21A} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu21A as Body21Props).duration * 30)} defaultProps={rikutsu21A as Body21Props} />
+    <Composition id="Rikutsu21B" component={Rikutsu21B} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu21B as Body21Props).duration * 30)} defaultProps={rikutsu21B as Body21Props} />
+    <Composition id="Rikutsu21C" component={Rikutsu21C} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu21C as Body21Props).duration * 30)} defaultProps={rikutsu21C as Body21Props} />
+    <Composition id="Rikutsu21D" component={Rikutsu21D} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu21D as Body21Props).duration * 30)} defaultProps={rikutsu21D as Body21Props} />
+    <Composition id="Rikutsu21E" component={Rikutsu21E} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu21E as Body21Props).duration * 30)} defaultProps={rikutsu21E as Body21Props} />
+    <Composition id="Rikutsu21F" component={Rikutsu21F} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu21F as Body21Props).duration * 30)} defaultProps={rikutsu21F as Body21Props} />
+    <Composition id="Rikutsu21G" component={Rikutsu21G} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu21G as Body21Props).duration * 30)} defaultProps={rikutsu21G as Body21Props} />
     <Composition id="Rikutsu19Chara" component={Rikutsu19Chara} width={1920} height={1080} fps={30} durationInFrames={120} />
     <Composition
       id="Rikutsu19A"
