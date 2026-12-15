@@ -4,6 +4,7 @@
 // 絵と文字は y≦880（字幕の帯と重ねない。社長 2026-12-14）。数字は台本にあるものだけ（1ミリ・3つ・4つ・2回・1行・1時間・30分・1軒）。
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import {HIDE21} from './hideSubs21';
 import {C, SANS, SERIF, SERIFB, cl, ramp, out3, useFonts, Subs, Line, Sub, Fig, MAN, WOMAN} from '../rikutsu10/Kit10';
 import {Shot19, AMBER, TEAL, KEY19, KEY19B, SILVER, win, Letterbox, FilmLook, Flare, Flasky, t19win, FX19} from '../rikutsu19/Kit19';
 import {FLOOR, Ctx, Lab19, Txt, ChapterCard, HostBoard, StudyTag, Bub, Phone, Versus, Steps, Gauge} from '../rikutsu19/Scenes19';
@@ -1588,7 +1589,9 @@ const G: Cfg = {
 };
 
 // ======================================================================
-const Body: React.FC<Body21Props & {cfg: Cfg}> = ({lines, subs, amp, duration, cfg}) => {
+const Body: React.FC<Body21Props & {cfg: Cfg; part: string}> = ({lines, subs: subs0, amp, duration, cfg, part}) => {
+  // 同じ場面の画面の文と同じ字幕は出さない（テロップ優先・社長 2026-12-15）
+  const subs = subs0.filter((x) => !(HIDE21[part] ?? []).includes(x.text));
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
@@ -1632,14 +1635,14 @@ const Body: React.FC<Body21Props & {cfg: Cfg}> = ({lines, subs, amp, duration, c
   );
 };
 
-const mk = (cfg: Cfg): React.FC<Body21Props> => (p) => {
+const mk = (cfg: Cfg, part: string): React.FC<Body21Props> => (p) => {
   useFonts();
-  return <Body {...p} cfg={cfg} />;
+  return <Body {...p} cfg={cfg} part={part} />;
 };
-export const Rikutsu21A = mk(A);
-export const Rikutsu21B = mk(B);
-export const Rikutsu21C = mk(Cc);
-export const Rikutsu21D = mk(D);
-export const Rikutsu21E = mk(E4);
-export const Rikutsu21F = mk(F);
-export const Rikutsu21G = mk(G);
+export const Rikutsu21A = mk(A, 'A');
+export const Rikutsu21B = mk(B, 'B');
+export const Rikutsu21C = mk(Cc, 'C');
+export const Rikutsu21D = mk(D, 'D');
+export const Rikutsu21E = mk(E4, 'E');
+export const Rikutsu21F = mk(F, 'F');
+export const Rikutsu21G = mk(G, 'G');

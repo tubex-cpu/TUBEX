@@ -22,6 +22,7 @@ from sfx import chapter_sfx
 PART = sys.argv[1]
 OUT = ROOT / 'video/public/episodes/rikutsu-021'; OUT.mkdir(parents=True, exist_ok=True)
 SPEAKER, SPEED, SR = 52, 1.34, 48000
+MINPAUSE = 0.34  # 文の中の読点・句点の間の下限（speedScale 前の秒。2026-12-15 社長「ナレーションの間が詰まりすぎ」）
 SCRIPT = (HERE.parent / '03_script_narration.txt').read_text(encoding='utf-8').split('\n')
 CACHE = Path('/tmp/claude-0/rikutsu021_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
@@ -42,7 +43,7 @@ for s in SCRIPT[a0:b0]:
         cid = CARD[m.group(1)]
         LINES.append(('#' + cid, '', 3.4)); cur = cid; n = 0
         continue
-    gap = 0.6 if len(s) <= 14 else 0.42
+    gap = 0.72 if len(s) <= 14 else 0.56  # 2026-12-15 社長「間が詰まりすぎて不自然に早口になる」→ 文と文の間を広げた（旧 0.6／0.42）
     n += 1
     LINES.append((f'{cur}{n:02d}' if cur == 'o' else f'{cur}-{n:02d}', s, gap))
 if PART == 'A':
@@ -67,7 +68,7 @@ READ = [('「', ''), ('」', ''), ('『', ''), ('』', ''), ('……', ''), ('�
         ('小手先', 'こてさき'), ('薄っぺらい', 'うすっぺらい'), ('生々しい', 'なまなましい'), ('一度', 'いちど'), ('見る目', 'みるめ'), ('解像度', 'かいぞうど'), ('横柄', 'おうへい'),
         ('露骨', 'ろこつ'), ('本能的', 'ほんのうてき'), ('淡々', 'たんたん'), ('裏返し', 'うらがえし'), ('即答', 'そくとう'), ('即OK', 'そくオーケー'), ('逆転', 'ぎゃくてん'),
         ('距離感', 'きょりかん'), ('立ち位置', 'たちいち'), ('業務連絡', 'ぎょうむれんらく'), ('社交辞令', 'しゃこうじれい'), ('追い打ち', 'おいうち'), ('追いLINE', 'おいライン'),
-        ('一番', 'いちばん'), ('何者', 'なにもの'), ('何が', 'なにが'), ('何で', 'なんで'), ('〇〇', 'まるまる'), ('来週', 'らいしゅう'), ('木曜', 'もくよう'), ('格', 'かく'),
+        ('一番', 'いちばん'), ('何者', 'なにもの'), ('何が', 'なにが'), ('何で', 'なにで'), ('行こう', 'いこう'), ('真に受けて', 'まにうけて'), ('根本原因', 'こんぽんげんいん'), ('誘えば', 'さそえば'), ('〇〇', 'まるまる'), ('来週', 'らいしゅう'), ('木曜', 'もくよう'), ('格', 'かく'),
         ('入れ替えて', 'いれかえて'), ('いい人', 'いいひと'), ('いい男', 'いいおとこ'), ('大人の男', 'おとなのおとこ'), ('年上の男', 'としうえのおとこ'), ('年下女性', 'としたじょせい')]
 def _query(t):
     q = urllib.parse.urlencode({'text': t, 'speaker': SPEAKER})
@@ -84,10 +85,13 @@ def reading(text):
 def vv(text):
     """音声と、文の中の「間」（読点・句点などの pause_mora）の終わりの時刻（秒）を返す"""
     t = reading(text)
-    key = CACHE / hashlib.sha1(f'{SPEAKER}|{SPEED}|{t}'.encode()).hexdigest()
+    key = CACHE / hashlib.sha1(f'{SPEAKER}|{SPEED}|{MINPAUSE}|{t}'.encode()).hexdigest()
     if key.with_suffix('.npy').exists():
         return np.load(key.with_suffix('.npy')), json.load(open(key.with_suffix('.json')))
     aq = _query(t)
+    for ap in aq['accent_phrases']:
+        if ap.get('pause_mora'):
+            ap['pause_mora']['vowel_length'] = max(ap['pause_mora']['vowel_length'], MINPAUSE)
     aq.update(speedScale=SPEED, outputSamplingRate=SR, prePhonemeLength=0.05, postPhonemeLength=0.08, intonationScale=1.05)
     req = urllib.request.Request(f'http://127.0.0.1:50021/synthesis?speaker={SPEAKER}', data=json.dumps(aq).encode(), headers={'Content-Type': 'application/json'})
     tmp = OUT / f'_p18{PART}.wav'; tmp.write_bytes(urllib.request.urlopen(req).read())
