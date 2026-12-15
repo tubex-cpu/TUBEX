@@ -69,6 +69,39 @@ export const ChapterCard: React.FC<{t: number; a: number; label: string; title: 
   );
 };
 
+// ---------- 場面の札：章の札（フラスコ）とは別の絵。シャーレの中で2つの人影が近づき、場面の番号が光る ----------
+export const SceneCard: React.FC<{t: number; a: number; n: number; label: string; title: string[]}> = ({t, a, n, label, title}) => {
+  const p = out3(cl((t - a - 0.2) / 1.4));
+  const gap = 150 - 95 * p;
+  return (
+    <AbsoluteFill>
+      <Lab19 t={t} warm={0.45} dark={0.55} seed={23 + n} />
+      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+        <defs>
+          <radialGradient id={`scDish${n}`} cx="0.5" cy="0.45" r="0.6"><stop offset="0" stopColor={LIQ[4]} stopOpacity={0.35} /><stop offset="0.7" stopColor={LIQ[2]} stopOpacity={0.12} /><stop offset="1" stopColor={LIQ[0]} stopOpacity={0} /></radialGradient>
+        </defs>
+        <ellipse cx={560} cy={560} rx={330 * (0.8 + 0.2 * p)} ry={300 * (0.8 + 0.2 * p)} fill={LIQ[3]} opacity={0.18 * p} style={{filter: 'blur(40px)'}} />
+        <ellipse cx={560} cy={560} rx={270} ry={150} fill={`url(#scDish${n})`} stroke="rgba(255,245,230,0.55)" strokeWidth={5} opacity={p} />
+        <ellipse cx={560} cy={540} rx={270} ry={150} fill="none" stroke="rgba(255,245,230,0.3)" strokeWidth={3} opacity={p} />
+        {[-1, 1].map((d) => (
+          <g key={d} transform={`translate(${560 + d * gap},${580}) scale(${-d},1)`} opacity={p}>
+            <circle cx={0} cy={-150} r={34} fill={d < 0 ? '#e9d3a8' : LIQ[3]} />
+            <path d="M-38,-104 Q0,-120 38,-104 L46,20 L-46,20 Z" fill={d < 0 ? '#e9d3a8' : LIQ[3]} opacity={0.92} />
+          </g>
+        ))}
+        <circle cx={560} cy={450} r={10 + 30 * cl((t - a - 1.2) / 0.6)} fill="none" stroke={C.goldHi} strokeWidth={3} opacity={cl((t - a - 1.2) / 0.3) * (1 - cl((t - a - 1.8) / 0.8))} />
+        <text x={560} y={330} textAnchor="middle" fontFamily="RSerif, serif" fontSize={150} fill={C.goldHi} opacity={ramp(t, a + 0.4, a + 1.0)} style={{filter: `drop-shadow(0 0 24px ${LIQ[3]})`}}>{n}</text>
+      </svg>
+      <div style={{position: 'absolute', left: 960, top: 330, opacity: ramp(t, a + 0.3, a + 0.8)}}>
+        <div style={{fontFamily: SANS, fontSize: 40, color: C.goldHi, letterSpacing: 14, marginBottom: 22}}>{label}</div>
+        {title.map((s, i) => (
+          <div key={i} style={{fontFamily: SERIF, fontSize: Math.min(72, Math.floor(880 / Math.max(...title.map((x) => x.length)) / 1.08)), lineHeight: 1.3, color: C.ink, letterSpacing: 5, whiteSpace: 'nowrap', opacity: ramp(t, a + 0.5 + i * 0.25, a + 1.0 + i * 0.25), transform: `translateY(${(1 - out3(cl((t - a - 0.5 - i * 0.25) / 0.6))) * 18}px)`, filter: 'drop-shadow(0 6px 20px rgba(0,0,0,0.8))'}}>{s}</div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 // ---------- 案内役＋黒板：チャンネルの見立てを語る場面 ----------
 export type Item = {at: number; text: string; hot?: boolean; strike?: number; sub?: string};
 export const HostBoard: React.FC<{t: number; amp: number; title?: string; items: Item[]; gesture?: number; size?: number; o?: number}> = ({t, amp, title, items, gesture = 0, size = 56, o = 1}) => (
@@ -87,7 +120,7 @@ export const HostBoard: React.FC<{t: number; amp: number; title?: string; items:
           <div key={i} style={{display: 'flex', alignItems: 'center', gap: 26, marginBottom: 34, opacity: q, transform: `translateX(${(1 - q) * 40}px)`}}>
             <div style={{width: 22, height: 22, borderRadius: 22, flex: 'none', background: `radial-gradient(circle at 35% 35%, ${LIQ[4]}, ${LIQ[2]} 60%, ${LIQ[0]})`, boxShadow: `0 0 16px ${LIQ[3]}`}} />
             <div style={{position: 'relative'}}>
-              <div style={{fontFamily: SERIFB, fontSize: size, color: C.ink, letterSpacing: 3, whiteSpace: 'nowrap', lineHeight: 1.25, ...(it.hot ? gradKey : {})}}>{it.text}</div>
+              <div style={{fontFamily: SERIFB, fontSize: Math.min(size, Math.floor(900 / (it.text.length * 1.08))), color: C.ink, letterSpacing: 3, whiteSpace: 'nowrap', lineHeight: 1.25, ...(it.hot ? gradKey : {})}}>{it.text}</div>
               {it.sub && <div style={{fontFamily: SANS, fontSize: 30, color: 'rgba(243,236,224,0.7)', letterSpacing: 3, marginTop: 6}}>{it.sub}</div>}
               {it.strike !== undefined && <div style={{position: 'absolute', left: -6, top: '50%', height: 6, borderRadius: 4, background: KEY19, width: `${out3(cl((t - it.strike) / 0.4)) * 104}%`, boxShadow: `0 0 12px ${KEY19}`}} />}
             </div>
@@ -126,7 +159,7 @@ export const Brain: React.FC<{t: number; x: number; y: number; s?: number; amy?:
       ].map((d, i) => <path key={i} d={d} stroke="rgba(255,220,210,0.25)" strokeWidth={4} fill="none" />)}
       {/* おでこの奥（前頭前野）：理性・疑う回路 */}
       <ellipse cx={210} cy={-70} rx={88} ry={70} fill={TEAL} opacity={0.12 + 0.5 * pfc * (1 - pfcLow * 0.85)} style={{filter: 'blur(4px)'}} />
-      {labels && pfc > 0 && <text x={210} y={-160} textAnchor="middle" fontFamily="RSans, sans-serif" fontSize={30} fill={TEAL} opacity={pfc}>おでこの奥</text>}
+      {labels && pfc > 0 && <text x={210} y={-160} textAnchor="middle" fontFamily="RSans, sans-serif" fontSize={30} fill={TEAL} opacity={pfc}>前頭前野</text>}
       {/* ご褒美の回路（中心部） */}
       {rew > 0 && (
         <g opacity={rew}>
@@ -543,7 +576,6 @@ export const Oxytocin: React.FC<{t: number; x: number; y: number; p: number; s?:
         </g>
       ))}
       <text x={0} y={300} textAnchor="middle" fontFamily="RSerif, serif" fontSize={54} fill={AMBER} letterSpacing={6} opacity={cl(p * 2.5 - 1.2)}>オキシトシン</text>
-      <text x={0} y={350} textAnchor="middle" fontFamily="RSans, sans-serif" fontSize={28} fill="rgba(243,236,224,0.75)" letterSpacing={4} opacity={cl(p * 2.5 - 1.5)}>C43H66N12O12S2</text>
     </g>
   );
 };

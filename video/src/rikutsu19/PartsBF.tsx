@@ -8,7 +8,7 @@ import {C, SANS, SERIF, SERIFB, cl, ramp, out3, useFonts, Subs, Line, Sub, Fig, 
 import {Shot19, AMBER, TEAL, KEY19, KEY19B, SILVER, LIQ, win, Letterbox, FilmLook, Flare, Super, Bokeh, Flasky, Molecule, Telop19, T19, t19win, FX19} from './Kit19';
 import {BarSet} from './PartA';
 import {
-  FLOOR, Ctx, Lab19, Txt, Count, ChapterCard, HostBoard, StudyTag, Brain, Alarm, Bub, Phone, Versus, Steps, HIM, OTHER, Seats, TwoLines, Weeks, TimeBlocks, SameFace,
+  FLOOR, Ctx, Lab19, Txt, Count, ChapterCard, SceneCard, HostBoard, StudyTag, Brain, Alarm, Bub, Phone, Versus, Steps, HIM, OTHER, Seats, TwoLines, Weeks, TimeBlocks, SameFace,
   RatioBar, MatchDots, Iceberg, Switch2, Gauge, CalPhone, Bridge, Knob, Rate, Cup, PhotoCard, Scale, Stairs19, Oxytocin,
 } from './Scenes19';
 
@@ -263,7 +263,7 @@ const B: Cfg = {
             {at: a0 + 2.0, text: 'おーい', me: true, read: false},
             {at: a0 + 2.6, text: '来週はどう？', me: true, read: false},
           ]} />
-          <Txt x={1340} y={330} size={48} o={ramp(t, kw('c1-12', '毎日'), kw('c1-12', '毎日') + 0.4)} col={SILVER}>毎日LINE・毎週食事に誘う</Txt>
+          <Txt x={1340} y={330} size={48} o={ramp(t, kw('c1-12', '追い'), kw('c1-12', '追い') + 0.4)} col={SILVER}>追いLINE・毎週食事に誘う</Txt>
           <Txt x={1340} y={470} size={44} o={ramp(t, S('c1-13'), S('c1-13') + 0.4)} col={SILVER}>本人は「距離を縮めているつもり」</Txt>
           <Txt x={1340} y={610} size={54} o={ramp(t, S('c1-14'), S('c1-14') + 0.4)} hot>脳内では、まったく逆</Txt>
         </>
@@ -806,7 +806,7 @@ const D: Cfg = {
       );
     }},
     // ---------- 場面1 ----------
-    {from: 's1', en: 'blur', ex: 'whipL', v: (c) => <ChapterCard t={c.t} a={c.S('s1') - 0.6} label="場面1" title={['会えない時間に', '「自分の世界」が見えたとき']} />},
+    {from: 's1', en: 'blur', ex: 'whipL', v: (c) => <SceneCard t={c.t} a={c.S('s1') - 0.6} n={1} label="場面1" title={['会えない時間に', '「自分の世界」が見えたとき']} />},
     {from: 's1-01', en: 'whipL', ex: 'fade', v: (c) => {
       const {t, S, kw} = c;
       const drop = ramp(t, kw('s1-02', '大きく下がって'), kw('s1-02', '大きく下がって') + 1.2);
@@ -838,7 +838,7 @@ const D: Cfg = {
             {at: a0 + 0.2, text: 'じゃあ、また連絡するね'},
             {at: a0 + 0.4, text: '了解！待ってる！', me: true, read: true},
           ]} />
-          <div style={{position: 'absolute', left: 1320, top: 380}}>
+          <div style={{position: 'absolute', left: 1060, top: 380}}>
             {[['休日はいつでも空いている', kw('s1-06', '休日')], ['LINEは数分で即レス', kw('s1-06', 'LINE')], ['SNSには毎回いいね', kw('s1-06', 'SNS')]].map(([s, a], i) => (
               <div key={i} style={{fontFamily: SERIFB, fontSize: 42, color: SILVER, marginBottom: 30, whiteSpace: 'nowrap', opacity: ramp(t, a as number, (a as number) + 0.3)}}>・{s as string}</div>
             ))}
@@ -912,7 +912,7 @@ const D: Cfg = {
       );
     }},
     // ---------- 場面2 ----------
-    {from: 's2', en: 'blur', ex: 'whipL', v: (c) => <ChapterCard t={c.t} a={c.S('s2') - 0.6} label="場面2" title={['「2人とも初めて」の', 'ドキドキを一緒に味わったとき']} />},
+    {from: 's2', en: 'blur', ex: 'whipL', v: (c) => <SceneCard t={c.t} a={c.S('s2') - 0.6} n={2} label="場面2" title={['「2人とも初めて」の', 'ドキドキを一緒に味わったとき']} />},
     {from: 's2-01', en: 'whipL', ex: 'fade', cam: [1.0, 1.05], v: (c) => {
       const {t, S, kw} = c;
       return (
@@ -1003,7 +1003,7 @@ const D: Cfg = {
       );
     }},
     // ---------- 場面3 ----------
-    {from: 's3', en: 'blur', ex: 'whipL', v: (c) => <ChapterCard t={c.t} a={c.S('s3') - 0.6} label="場面3" title={['普段は頼れる男が', 'ふと「隙」を見せて小さく頼ってきたとき']} />},
+    {from: 's3', en: 'blur', ex: 'whipL', v: (c) => <SceneCard t={c.t} a={c.S('s3') - 0.6} n={3} label="場面3" title={['普段は頼れる男が', 'ふと「隙」を見せて小さく頼ってきたとき']} />},
     {from: 's3-01', en: 'whipL', ex: 'fade', v: (c) => {
       const {t, S, kw} = c;
       const sp = ramp(t, kw('s3-03', 'こぼして'), kw('s3-03', 'こぼして') + 0.6);
@@ -1187,8 +1187,8 @@ const E4: Cfg = {
         <>
           <Lab19 t={t} warm={0.25} dark={0.5} />
           <StudyTag t={t} a={S('c4-12')} place="ロンドン大学" title="深く愛している相手の写真を見る脳" />
-          {svg(<Brain t={t} x={860} y={560} s={1.25} amy={ramp(t, kw('c4-12', '扁桃体'), kw('c4-12', '扁桃体') + 0.4)} alarm={0} sleep={low} pfc={ramp(t, kw('c4-12', 'おでこ'), kw('c4-12', 'おでこ') + 0.4)} pfcLow={low} />)}
-          <Txt x={1520} y={420} size={44} o={ramp(t, kw('c4-12', 'おでこ'), kw('c4-12', 'おでこ') + 0.4)} col={TEAL}>疑う・評価する</Txt>
+          {svg(<Brain t={t} x={860} y={560} s={1.25} amy={ramp(t, kw('c4-12', '扁桃体'), kw('c4-12', '扁桃体') + 0.4)} alarm={0} sleep={low} pfc={ramp(t, kw('c4-12', '前頭前野'), kw('c4-12', '前頭前野') + 0.4)} pfcLow={low} />)}
+          <Txt x={1520} y={420} size={44} o={ramp(t, kw('c4-12', '前頭前野'), kw('c4-12', '前頭前野') + 0.4)} col={TEAL}>疑う・評価する</Txt>
           <Txt x={1520} y={500} size={44} o={ramp(t, kw('c4-12', '扁桃体'), kw('c4-12', '扁桃体') + 0.4)} col={SILVER}>見張り番</Txt>
           <Txt x={1520} y={600} size={54} o={low} hot>どちらも静かになる</Txt>
           <Txt x={960} y={820} size={46} o={ramp(t, S('c4-13'), S('c4-13') + 0.4)} col={C.goldHi}>「この人はもう疑わなくていい」</Txt>
