@@ -187,12 +187,14 @@ const A: Cfg = {
       return (
         <>
           <Lab19 t={t} warm={0.25} dark={0.55} />
+          <div style={{position: 'absolute', inset: 0, opacity: 1 - ramp(t, kw('o11', 'ある1つ') - 0.4, kw('o11', 'ある1つ'))}}>
           <Checks t={t} y={200} size={52} items={[
             {at: S('o09'), text: '引いていい3つの手順', ok: true},
             {at: kw('o10', 'ちょうど'), text: 'ちょうどいい距離の空け方', ok: true},
             {at: kw('o10', '押し引き'), text: '押し引きの線引き', ok: true},
             {at: kw('o11', '追うのを'), text: '追うのをやめた"あと"の、ある1つの行動'},
           ]} />
+          </div>
         </>
       );
     }},
@@ -365,13 +367,14 @@ const B: Cfg = {
     }},
     // c1-11：連絡をやめた途端に好かれる男の「3つの条件」へ
     {from: 'c1-11', en: 'rise', ex: 'fade', v: (c) => {
-      const {t, kw} = c;
+      const {t, S, kw} = c;
       return (
         <>
           <Lab19 t={t} warm={0.3} />
           {['条件①', '条件②', '条件③'].map((s, i) => (
-            <div key={s} style={{position: 'absolute', left: 520 + i * 440, top: 470, transform: `translate(-50%,-50%) scale(${0.9 + 0.1 * out3(ramp(t, kw('c1-11', '3つ') + i * 0.3, kw('c1-11', '3つ') + i * 0.3 + 0.4))})`, width: 340, height: 300, borderRadius: 26, background: 'rgba(40,26,12,0.6)', border: `3px solid ${AMBER}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontSize: 64, color: C.goldHi, opacity: ramp(t, kw('c1-11', '3つ') + i * 0.3, kw('c1-11', '3つ') + i * 0.3 + 0.4)}}>{s}</div>
+            <div key={s} style={{position: 'absolute', left: 520 + i * 440, top: 470, transform: `translate(-50%,-50%) scale(${0.9 + 0.1 * out3(ramp(t, kw('c1-11', '3つ') + i * 0.3, kw('c1-11', '3つ') + i * 0.3 + 0.4))})`, width: 340, height: 300, borderRadius: 26, background: 'rgba(40,26,12,0.6)', border: `3px solid ${AMBER}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontSize: 64, color: C.goldHi, opacity: 0.35 * ramp(t, S('c1-11') + i * 0.3, S('c1-11') + i * 0.3 + 0.5) + 0.65 * ramp(t, kw('c1-11', '3つ') + i * 0.3, kw('c1-11', '3つ') + i * 0.3 + 0.4)}}>{s}</div>
           ))}
+          <Txt x={960} y={760} size={48} col={C.goldHi} o={up(c, 'c1-11') * (1 - up(c, 'c1-11', '追うのをやめる前'))}>連絡をやめた途端に、急に好かれる男の共通点</Txt>
           <Txt x={960} y={200} size={50} col={SILVER} o={up(c, 'c1-11', '追うのをやめる前')}>追うのをやめる前に、満たしておくこと</Txt>
         </>
       );
@@ -1196,7 +1199,6 @@ const F: Cfg = {
           <Lab19 t={t} warm={0.15} dark={0.6} />
           <Txt x={960} y={180} size={52} col={SILVER} o={up(c, 'c5-12')}>いちばん大事な見極めポイント</Txt>
           <Notif t={t} at={S('c5-13') - 0.2} x={960} y={280} w={620} name="彼女" text="最近どうしたの？" />
-          <Txt x={960} y={500} size={56} hot o={up(c, 'c5-13', 'まだ恋の')}>まだ恋の始まりではない</Txt>
           {[{w: '確かめたい', l: '「確かめたい」だけの確認'}, {w: 'キープ', l: 'キープとして様子見'}].map((p, i) => (
             <div key={i} style={{position: 'absolute', left: 620 + i * 680, top: 680, transform: 'translateX(-50%)', padding: '16px 30px', borderRadius: 18, background: 'rgba(18,22,36,0.8)', border: '2px solid rgba(216,221,232,0.3)', fontFamily: SERIFB, fontSize: 40, color: C.ink, whiteSpace: 'nowrap', opacity: up(c, 'c5-14', p.w)}}>{p.l}</div>
           ))}
@@ -1266,7 +1268,7 @@ const F: Cfg = {
     }},
   ],
   tel: (c) => [
-    tl(c.kw('c5-08', '隠さない') - 0.1, c.kw('c5-08', 'そして') + 0.2, [[['隠さない', true], ['責めない', false]], [['追いかけない', true]]], 2, 104, '隠さない、責めない、追いかけない。'),
+    tl(c.kw('c5-13', 'まだ恋の') - 0.1, c.E('c5-13') + 0.4, [[['「どうしたの？」は', false]], [['まだ恋の始まりではない', true]]], 2, 100, '実は、追うのをやめた後に来る女性からの「どうしたの？」は、まだ恋の始まりではありません'),
   ],
 };
 
@@ -1393,11 +1395,15 @@ const Body: React.FC<Body22Props & {cfg: Cfg; part: string}> = ({lines, subs: su
   const TEL = cfg.tel(c);
   const lb = Math.max(0, ...bs.map((b, i) => (b.bar ? win(t, wins[i][0], wins[i][1], 0.8) : 0)));
   const warm = cl(0.2 + 0.4 * lb);
+  // 強調テロップが出ている間は、後ろの場面を暗く沈めて文字を重ねない（022 で追加）
+  const telOn = Math.max(0, ...TEL.map((x) => win(t, x.a - 0.15, x.b + 0.1, 0.3)));
   return (
     <AbsoluteFill style={{background: '#05060b'}}>
-      {bs.map((b, i) => (t >= wins[i][0] && t <= wins[i][1] ? (
-        <Shot19 key={i} t={t} w={wins[i]} enter={b.en ?? 'fade'} exit={b.ex ?? 'fade'} cam={b.cam ?? [1.0, 1.04]}>{b.v(c)}</Shot19>
-      ) : null))}
+      <AbsoluteFill style={{opacity: 1 - 0.78 * telOn, filter: telOn > 0.01 ? `blur(${6 * telOn}px)` : undefined}}>
+        {bs.map((b, i) => (t >= wins[i][0] && t <= wins[i][1] ? (
+          <Shot19 key={i} t={t} w={wins[i]} enter={b.en ?? 'fade'} exit={b.ex ?? 'fade'} cam={b.cam ?? [1.0, 1.04]}>{b.v(c)}</Shot19>
+        ) : null))}
+      </AbsoluteFill>
       {(cfg.flare ?? []).map((id, i) => <Flare key={i} t={t} at={S(id) - 0.4} y={460 + (i % 3) * 60} col={i % 2 ? TEAL : AMBER} />)}
       <FilmLook f={f} warm={warm} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,0.72), rgba(0,0,0,0.35))', opacity: Math.max(0, ...TEL.map((x) => win(t, x.a - 0.1, x.b + 0.1, 0.3)))}} />
