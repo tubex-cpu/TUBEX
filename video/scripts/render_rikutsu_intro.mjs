@@ -12,18 +12,18 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = '/opt/pw-browsers';
 const be = fs.readdirSync(base).filter((d) => d.startsWith('chromium_headless_shell-')).flatMap((d) => ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell'].map((f) => path.join(base, d, f))).find((p) => fs.existsSync(p));
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.ts'), publicDir: process.env.V6_FONTS});
-const comp = await selectComposition({serveUrl, id: process.env.COMP ?? 'RikutsuIntro', browserExecutable: be});  // COMP=RikutsuPart1 で全編・前半
+const comp = await selectComposition({serveUrl, id: process.env.COMP ?? 'RikutsuIntro', browserExecutable: be, chromiumOptions: {gl: process.env.GL}});  // COMP=RikutsuPart1 で全編・前半
 const [mode, out, secs] = process.argv.slice(2);
 if (mode === 'still') {
   fs.mkdirSync(out, {recursive: true});
   for (const s of secs.split(',')) {
     const frame = Math.min(comp.durationInFrames - 1, Math.round(Number(s) * comp.fps));
-    await renderStill({serveUrl, composition: comp, frame, output: path.join(out, `r_${s}.png`), browserExecutable: be});
+    await renderStill({serveUrl, composition: comp, frame, output: path.join(out, `r_${s}.png`), browserExecutable: be, chromiumOptions: {gl: process.env.GL}});
     console.log('still', s);
   }
 } else {
   let last = 0;
-  await renderMedia({serveUrl, composition: comp, codec: 'h264', crf: 16, outputLocation: out, browserExecutable: be, concurrency: Number(process.env.CONC ?? 4), muted: true,
+  await renderMedia({serveUrl, composition: comp, codec: 'h264', crf: 16, outputLocation: out, browserExecutable: be, chromiumOptions: {gl: process.env.GL}, concurrency: Number(process.env.CONC ?? 4), muted: true,
     ...(process.env.FRAMES ? {frameRange: process.env.FRAMES.split('-').map(Number)} : {}),
     onProgress: ({renderedFrames}) => { if (renderedFrames - last >= 90) { last = renderedFrames; console.log('frames', renderedFrames); } }});
   console.log('done', out);
