@@ -52,7 +52,7 @@ export const DayTrack: React.FC<{t: number; a: number; day: number; x?: number; 
         <path d="M0,0 L-24,-40 L24,-40 Z" fill={z.col} />
         <circle cy={-70} r={34} fill={z.col} opacity={0.25 + 0.1 * Math.sin(t * 5)} />
       </g>
-      {z.label && <text x={cl((px(day) - 300) / 1320) * 1320 + 300} y={y - 150} textAnchor="middle" fontFamily="RSerifB, serif" fontSize={54} fill={z.col}>{z.label}</text>}
+      {z.label && <text x={cl((px(day) - 460) / 1000) * 1000 + 460} y={y - 150} textAnchor="middle" fontFamily="RSerifB, serif" fontSize={54} fill={z.col}>{z.label}</text>}
     </svg>
   );
 };
