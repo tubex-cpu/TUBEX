@@ -113,6 +113,43 @@ def vv(text):
     return x, pauses
 
 
+def _moras(t):
+    """読み（reading 済み）の文の、モーラごとの開始時刻（speedScale 前の秒）と全体の長さ"""
+    key = CACHE / ('m_' + hashlib.sha1(f'{SPEAKER}|{MINPAUSE}|{t}'.encode()).hexdigest() + '.json')
+    if key.exists():
+        return json.load(open(key))
+    aq = _query(t)
+    tt, st = 0.05, []
+    for ap in aq['accent_phrases']:
+        for m in ap['moras']:
+            st.append(tt); tt += (m.get('consonant_length') or 0) + m['vowel_length']
+        if ap.get('pause_mora'):
+            tt += max(ap['pause_mora']['vowel_length'], MINPAUSE)
+    r = {'st': st, 'tot': tt + 0.08}
+    json.dump(r, open(key, 'w')); return r
+
+
+def _nmora(t):
+    key = CACHE / ('n_' + hashlib.sha1(f'{SPEAKER}|{t}'.encode()).hexdigest() + '.json')
+    if key.exists():
+        return json.load(open(key))
+    aq = _query(t)
+    n = sum(len(ap['moras']) for ap in aq['accent_phrases'])
+    json.dump(n, open(key, 'w')); return n
+
+
+def mora_cut(text, prefix_len, dur):
+    """text の先頭 prefix_len 字までを読み終え、次の語を読み始める時刻（行の頭からの秒）。
+    2026-12-17 社長「ナレーションと字幕のタイミングがズレています」：読点の数ではなく、読みのモーラ数で合わせる"""
+    full = _moras(reading(text))
+    pre = text[:prefix_len].replace('「', '').replace('」', '').replace('"', '')
+    n = _nmora(reading(pre))
+    k = dur / full['tot']
+    if n >= len(full['st']):
+        return dur
+    return full['st'][n] * k
+
+
 def subs(text, start, end, maxlen=22, pauses=None):
     """字幕：下に1行（22字目安）。かぎ括弧の中で切らない、3字以下の切れ端は前へ寄せる（rikutsu-006 と同じ）"""
     def split(p):
@@ -182,24 +219,14 @@ def subs(text, start, end, maxlen=22, pauses=None):
     # 今回の工夫：字幕の切れ目が読点・？の直後なら、その「間」の実際の時刻で切り替える。それ以外は区間内の文字数で比例配分
     # 2026-12-14 修正：文の途中の「。」でも VOICEVOX は間（pause_mora）を入れるので、句点も数える。
     # 数が合わないとき（読み替えで句読点が増減した行）は、ずれた時刻で切り替えないよう比例配分に戻す
-    marks = [i + 1 for i, ch in enumerate(text) if ch in '、？！。' and i + 1 < len(text)]
-    pt = dict(zip(marks, pauses)) if pauses and len(pauses) == len(marks) else {}
-    if pauses and len(pauses) != len(marks): print('間の数が合わない（比例配分）:', text[:24], len(pauses), len(marks), file=sys.stderr)
     ends, pos = [], 0
     for c in merged:
         pos += len(c); ends.append(pos)
-    res, t, i = [], start, 0
-    while i < len(merged):
-        j = i
-        while j < len(merged) - 1 and ends[j] not in pt:
-            j += 1
-        seg_end = start + pt[ends[j]] if (j < len(merged) - 1 and ends[j] in pt) else end
-        seg_end = min(max(seg_end, t + 0.3), end)
-        grp = merged[i:j + 1]; tot = sum(len(c) for c in grp)
-        for c in grp:
-            d = (seg_end - t) * len(c) / tot if c is not grp[-1] else seg_end - t
-            res.append({'text': c.rstrip('。'), 'start': round(t, 3), 'end': round(t + d, 3)}); t += d
-        i = j + 1
+    res, t, last = [], start, start
+    for n, c in enumerate(merged):
+        e = end if n == len(merged) - 1 else start + mora_cut(text, ends[n], end - start)
+        e = min(max(e, t + 0.3), end)
+        res.append({'text': c.rstrip('。'), 'start': round(t, 3), 'end': round(e, 3)}); t = e
     # 台詞が2行にまたがるときは、各行でかぎ括弧を閉じ直す（画面では括弧を消して、中の文字を色で強調する）
     op = False
     for x in res:

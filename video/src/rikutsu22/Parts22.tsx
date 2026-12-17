@@ -1415,10 +1415,12 @@ const Body: React.FC<Body22Props & {cfg: Cfg; part: string; t3d?: FX3[]}> = ({li
   );
 };
 
+const FX22: Record<string, FX3[]> = {A: ['fly'], B: ['flip', 'dust', 'glass'], C: ['dust', 'fly', 'flip'], D: ['fly', 'glass', 'flip', 'dust', 'fly'], E: ['glass', 'dust'], F: ['flip'], G: ['dust']};
 const mk = (cfg: Cfg, part: string): React.FC<Body22Props> => (p) => {
   useFonts();
-  return <Body {...p} cfg={cfg} part={part} />;
+  return <Body {...p} cfg={cfg} part={part} t3d={FX22[part]} />;
 };
+// 2026-12-17 社長「022OKです。その方針で進めてください」：強調テロップの3D演出を全編に入れる（はんこ型の st は glass）
 export const Rikutsu22A = mk(A, 'A');
 export const Rikutsu22B = mk(B, 'B');
 export const Rikutsu22C = mk(Cc, 'C');

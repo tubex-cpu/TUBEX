@@ -8,5 +8,5 @@
 | タイトル・サムネのコピー | v3（2026-12-16）。サムネは社長OK、タイトルの後半を伸びた動画の言葉に変更（社長「上記でお願い。３パターン修正してドキュメントに反映して」）。サムネのコピーは社長案、タイトルを更新 | `04_titles.md` |
 | 経験則 | 社長作の台本に社長の経験則が入っている（3日〜5日・デート中のジャブ・「落ち着いたら教えてね」）。社長の言葉のまま記録（2026-12-16） | `01_research.md`「経験則」 |
 | 台本 | 社長作の台本（2026-12-16 https://docs.google.com/document/d/1nUxYkBO9j6rl3v7IeebwERZmPOBnMnm6sn82ESxH3MI/edit ）を Claude が点検し、社長の指示「2,3,4,5,7修正実行して。他は変えないで」で修正版を新しいドキュメントに作成（元は上書きしていない）：https://docs.google.com/document/d/1RAKW0QSA_MRGCHCZsVuG2ldgin787F_cHmMjbwxoNbE/edit 。未修正のまま残した指摘＝1（出典の分からない研究2つ：翌朝の連絡の実験、オンラインで好意をはっきり示す研究）と6（①の「手順」の回収） | 上記2つ |
-| 動画 | v3（2026-12-17、14:55。読み6種・テロップの重なりと色・ハイプ削除を反映）。v2（2026-12-17、社長の台本修正2か所を反映）。v1（2026-12-16、14:57）。**ゲートB待ち**。軽量版 `preview.mp4`、Remotion `video/src/rikutsu22/`（Parts22.tsx・Kit22.tsx）。冒頭3分の3D試作 `video/src/rikutsu22/Open3D.tsx`（Rikutsu22A3/B3）は社長の判断待ち | `preview.mp4` |
+| 動画 | v3（2026-12-17、14:55。読み6種・テロップの重なりと色・ハイプ削除を反映）。v2（2026-12-17、社長の台本修正2か所を反映）。v1（2026-12-16、14:57）。**ゲートB待ち**。軽量版 `preview.mp4`、Remotion `video/src/rikutsu22/`（Parts22.tsx・Kit22.tsx）。冒頭3分の3D試作 `video/src/rikutsu22/Open3D.tsx`（Rikutsu22A3/B3）は社長の判断待ち | `preview.mp4` |（2026-12-17 社長「022OKです」→ 3Dテロップ全編採用・字幕タイミング修正で再レンダー中）
 | 概要欄 | v1（2026-12-16） | `07_description.md` |
