@@ -6,4 +6,4 @@
 | 調査 | 未 | — |
 | 企画 | 未（〇〇の答えは社長が渡す競合の文字起こしを読んでから） | — |
 | タイトル・サムネのコピー | サムネのコピー3組は社長が決定（2026-12-17）。タイトルは案（確認待ち） | `04_titles.md` |
-- 企画リストの Google ドキュメントにタブを追加（2026-12-17、途中版）：https://docs.google.com/document/d/1MH6YpYNAk4cFn5K3Cx68sEVho5XK35ACIbBzxKR6pgE/edit?tab=t.xdyj6qn43vzy
+- 企画リストの Google ドキュメントにタブを追加（2026-12-17、途中版）：https://docs.google.com/document/d/1MH6YpYNAk4cFn5K3Cx68sEVho5XK35ACIbBzxKR6pgE/edit?tab=t.xdyj6qn43vzy（2026-12-17 タイトルとサムネのコピー3組〈確定〉を反映）
