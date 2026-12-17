@@ -8,3 +8,4 @@
 | タイトル・サムネのコピー | v1（2026-12-17）。3組とも配信 | `04_titles.md` |
 | 経験則 | 未（ゲートA通過後に質問） | `01_research.md` |
 | 台本 | 未 | — |
+- 企画リストの Google ドキュメントにタブを追加（2026-12-17）：https://docs.google.com/document/d/1MH6YpYNAk4cFn5K3Cx68sEVho5XK35ACIbBzxKR6pgE/edit?tab=t.73hah0vzc21p
