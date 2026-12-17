@@ -8,6 +8,7 @@ import {HIDE22} from './hideSubs22';
 import {C, SANS, SERIF, SERIFB, cl, ramp, out3, useFonts, Subs, Line, Sub, Fig, MAN, WOMAN} from '../rikutsu10/Kit10';
 import {Shot19, AMBER, TEAL, KEY19, KEY19B, SILVER, win, Letterbox, FilmLook, Flare, Flasky, t19win, FX19} from '../rikutsu19/Kit19';
 import {FLOOR, Ctx, Lab19, Txt, ChapterCard, HostBoard, StudyTag, Bub, Phone, Versus, Count} from '../rikutsu19/Scenes19';
+import {Telop3D, FX3} from './Telop3D';
 import {Office, Izakaya, Jar, Stamp, Clock21, MoodLine, Say, Mark, Telop21, T21, RED21, GOOD21, COOL21} from '../rikutsu21/Kit21';
 import {Notif, DayTrack, PushPull, Rhythm, WantLike, Door, Checks, Glow, PINK22} from './Kit22';
 
@@ -1359,7 +1360,7 @@ const G: Cfg = {
 };
 
 // ======================================================================
-const Body: React.FC<Body22Props & {cfg: Cfg; part: string}> = ({lines, subs: subs0, amp, duration, cfg, part}) => {
+const Body: React.FC<Body22Props & {cfg: Cfg; part: string; t3d?: FX3[]}> = ({lines, subs: subs0, amp, duration, cfg, part, t3d}) => {
   // 同じ場面の画面の文と同じ字幕は出さない（テロップ優先・社長 2026-12-15）
   const subs = subs0.filter((x) => !(HIDE22[part] ?? []).includes(x.text));
   const f = useCurrentFrame();
@@ -1406,7 +1407,7 @@ const Body: React.FC<Body22Props & {cfg: Cfg; part: string}> = ({lines, subs: su
       {(cfg.flare ?? []).map((id, i) => <Flare key={i} t={t} at={S(id) - 0.4} y={460 + (i % 3) * 60} col={i % 2 ? TEAL : AMBER} />)}
       <FilmLook f={f} warm={warm} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,0.72), rgba(0,0,0,0.35))', opacity: Math.max(0, ...TEL.map((x) => win(t, x.a - 0.1, x.b + 0.1, 0.3)))}} />
-      {TEL.map((x, i) => <Telop21 key={i} t={t} x={x} />)}
+      {TEL.map((x, i) => (t3d?.[i] ? <Telop3D key={i} t={t} x={x} fx={t3d[i]} /> : <Telop21 key={i} t={t} x={x} />))}
       <Letterbox k={lb} />
       <Subs t={t} subs={subs} telops={TEL.map(t19win)} quoteColor={KEY19B} />
       <AbsoluteFill style={{background: '#000', opacity: (1 - ramp(t, 0, 0.5)) * 0.9 + (cfg.end ? ramp(t, duration - 2.5, duration) : 0), pointerEvents: 'none'}} />
@@ -1425,3 +1426,10 @@ export const Rikutsu22D = mk(D, 'D');
 export const Rikutsu22E = mk(E4, 'E');
 export const Rikutsu22F = mk(F, 'F');
 export const Rikutsu22G = mk(G, 'G');
+// 強調テロップだけ3D演出にした冒頭3分の試作（2026-12-17）
+const mkT = (cfg: Cfg, part: string, t3d: FX3[]): React.FC<Body22Props> => (p) => {
+  useFonts();
+  return <Body {...p} cfg={cfg} part={part} t3d={t3d} />;
+};
+export const Rikutsu22AT = mkT(A, 'A', ['fly']);
+export const Rikutsu22BT = mkT(B, 'B', ['flip', 'dust', 'glass']);
