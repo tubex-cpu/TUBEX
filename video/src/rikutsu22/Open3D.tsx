@@ -475,7 +475,6 @@ const A3: Cfg = {
     {from: 'o03', cam: mv(O.cards, [0, 2.2, 8], [0, 2.1, -4], [0, 2.0, -26], [0, 2.0, -40], 52, 46)},
     {from: 'o04', cam: mv(O.street, [0, 11, 9], [0, 0.5, -0.5], [0, 7.5, 7.5], [0, 0.8, -0.5], 40, 38), html: (c) => (
       <>
-        {['40代', '50代', '60代'].map((s, i) => <div key={s} style={{position: 'absolute', left: 520 + i * 440, top: 150, transform: 'translateX(-50%)', padding: '14px 40px', borderRadius: 40, border: `3px solid ${AMBER}`, background: 'rgba(10,10,16,0.6)', fontFamily: SANS, fontSize: 48, color: C.goldHi, letterSpacing: 6, opacity: ramp(c.t, c.kw('o04', '40代') + i * 0.35, c.kw('o04', '40代') + i * 0.35 + 0.4)}}>{s}</div>)}
         <Txt x={960} y={760} size={50} col={SILVER} o={up(c, 'o04', '目の前', 0.6)}>目の前の女性との関係に落とし込むと……</Txt>
       </>
     )},
@@ -498,7 +497,7 @@ const A3: Cfg = {
     {from: 'o07', cam: mv(O.street, [-4, 1.6, 7], [0.5, 1.4, 0], [-1.2, 1.9, 5.6], [1.0, 1.5, 0], 34, 32), html: (c) => (
       <>
         <Txt x={500} y={170} size={46} col={SILVER} o={up(c, 'o07', '一歩引', 0.5)}>同じように一歩引いただけ</Txt>
-        <Notif t={c.t} at={c.kw('o07', '今度')} x={1340} y={120} w={640} name="彼女" text="今度またごはん行こうよ" />
+        <Notif t={c.t} at={c.kw('o07', '今度')} x={1340} y={120} w={740} name="彼女" text="今度またお家に行ってもいい？" />
         <Txt x={1340} y={400} size={56} hot o={up(c, 'o07', '放って', 0.5)}>放っておけなくなる</Txt>
       </>
     )},

@@ -109,13 +109,12 @@ const A: Cfg = {
         </>
       );
     }},
-    // o04：40代・50代・60代の男が、目の前の関係に落とし込むのは難しい
+    // o04：目の前の関係に落とし込むのは難しい
     {from: 'o04', en: 'whipR', ex: 'fade', v: (c) => {
       const {t, kw} = c;
       return (
         <>
           <Lab19 t={t} warm={0.2} />
-          {['40代', '50代', '60代'].map((s, i) => <div key={s} style={{position: 'absolute', left: 520 + i * 440, top: 220, transform: 'translateX(-50%)', padding: '14px 40px', borderRadius: 40, border: `3px solid ${AMBER}`, fontFamily: SANS, fontSize: 48, color: C.goldHi, letterSpacing: 6, opacity: ramp(t, kw('o04', '40代') + i * 0.35, kw('o04', '40代') + i * 0.35 + 0.4)}}>{s}</div>)}
           {svg(
             <>
               <Fig t={t} x={760} y={FLOOR} s={2.1} color={MAN} droop={0.5} />
@@ -154,7 +153,7 @@ const A: Cfg = {
         </>
       );
     }},
-    // o07：同じように引いたのに、女性の方から「今度またごはん行こうよ」
+    // o07：同じように引いたのに、女性の方から「今度またお家に行ってもいい？」
     {from: 'o07', en: 'iris', ex: 'punch', v: (c) => {
       const {t, S, kw} = c;
       const pingAt = S('o08') - 0.7;
@@ -168,8 +167,8 @@ const A: Cfg = {
               <Fig t={t} x={1260 - 120 * ramp(t, kw('o07', '食いつ'), kw('o07', '食いつ') + 1.5)} y={FLOOR} s={2.0} color={WOMAN} female dir={-1} walk={win(t, kw('o07', '食いつ'), kw('o07', '食いつ') + 1.5)} />
             </>,
           )}
-          <Txt x={760} y={200} size={46} col={SILVER} o={up(c, 'o07', '一歩引', 0.5)}>同じように一歩引いただけ</Txt>
-          <Notif t={t} at={kw('o07', '今度')} x={1300} y={130} w={620} name="彼女" text="今度またごはん行こうよ" />
+          <Txt x={620} y={200} size={46} col={SILVER} o={up(c, 'o07', '一歩引', 0.5)}>同じように一歩引いただけ</Txt>
+          <Notif t={t} at={kw('o07', '今度')} x={1320} y={130} w={740} name="彼女" text="今度またお家に行ってもいい？" />
           <Txt x={1300} y={420} size={56} hot o={up(c, 'o07', '放って', 0.5)}>放っておけなくなる</Txt>
         </>
       );
