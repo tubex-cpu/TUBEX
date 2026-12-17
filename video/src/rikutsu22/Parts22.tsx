@@ -1344,8 +1344,8 @@ const G: Cfg = {
             <div style={{fontFamily: SANS, fontSize: 36, color: C.goldHi, letterSpacing: 18, opacity: p}}>恋と欲の化学</div>
             <div style={{fontFamily: SERIF, fontSize: 84, letterSpacing: 8, marginTop: 18, color: C.ink, opacity: p, whiteSpace: 'nowrap'}}>恋にも欲にも、理屈がある</div>
             <div style={{display: 'flex', gap: 30, marginTop: 40, opacity: ramp(t, S('c9-11'), S('c9-11') + 0.5)}}>
-              {['高評価', 'ハイプ', 'チャンネル登録'].map((s, i) => (
-                <div key={s} style={{padding: '14px 34px', borderRadius: 40, fontFamily: SANS, fontSize: 34, letterSpacing: 4, color: '#1a1006', background: i === 2 ? KEY19B : C.goldHi, opacity: ramp(t, (i === 2 ? S('c9-12') : S('c9-11')) + i * 0.2, (i === 2 ? S('c9-12') : S('c9-11')) + 0.4 + i * 0.2)}}>{s}</div>
+              {['高評価', 'チャンネル登録'].map((s, i) => (
+                <div key={s} style={{padding: '14px 34px', borderRadius: 40, fontFamily: SANS, fontSize: 34, letterSpacing: 4, color: '#1a1006', background: i === 1 ? KEY19B : C.goldHi, opacity: ramp(t, (i === 1 ? S('c9-12') : S('c9-11')) + i * 0.2, (i === 1 ? S('c9-12') : S('c9-11')) + 0.4 + i * 0.2)}}>{s}</div>
               ))}
             </div>
           </AbsoluteFill>

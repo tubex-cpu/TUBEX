@@ -28,7 +28,7 @@
 ・Huang, Yeomans, Brooks, Minson & Gino (2017) Journal of Personality and Social Psychology 113(3):430-452 https://pubmed.ncbi.nlm.nih.gov/28447835/
 
 ■ 応援のお願い
-この動画が役に立ったら、高評価とハイプで応援してください。ハイプしてもらえると、この動画がもっと多くの人に届きます。
+この動画が役に立ったら、高評価で応援してください。
 感想や、恋愛で気になっている疑問も、気軽にコメントで教えてください。次の動画のテーマにします。
 
 ■ 音声・音楽
