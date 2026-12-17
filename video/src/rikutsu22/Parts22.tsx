@@ -873,7 +873,7 @@ const D: Cfg = {
               <Fig t={t} x={620} y={FLOOR} s={2.0} color="#a9b0c2" reach={ring} />
             </>,
           )}
-          <Txt x={1100} y={200} size={48} col={SILVER} o={up(c, 'c3-35', '返事は')}>返事は来る</Txt>
+          <Txt x={960} y={200} size={52} col={SILVER} o={up(c, 'c3-35', '返事は') * (1 - up(c, 'c3-35', '一生', 0.3))}>返事は来る</Txt>
           <Txt x={960} y={200} size={52} hot o={up(c, 'c3-35', '一生')}>開けたいのかは、一生わからない</Txt>
         </>
       );
@@ -921,7 +921,7 @@ const D: Cfg = {
           <Lab19 t={t} warm={0.45} />
           <DayTrack t={t} a={S('c3-39')} day={1 + 3 * out3(ramp(t, kw('c3-39', '3日'), kw('c3-39', '3日') + 1.2))} y={330} />
           {svg(<Fig t={t} x={960} y={FLOOR} s={1.9} color="#ffe2a8" walk={1} />)}
-          <Txt x={960} y={560} size={46} col={GOOD21} o={up(c, 'c3-39', '仕事や')}>仕事や趣味、自分の生活へ</Txt>
+          <Txt x={1480} y={720} size={62} col={C.ink} o={up(c, 'c3-39', '仕事や')}>仕事や趣味、自分の生活へ</Txt>
         </>
       );
     }},
