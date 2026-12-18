@@ -48,14 +48,14 @@ B = [
  dict(from_='f048', st='duo', cam='orbitR', args=dict(talk=0.9, says=[dict(s='それでね、私がね', at='f049:彼女は', who='C')])),
  dict(from_='f050', st='word', cam='low', args=dict(fig='hero', droop=0.5, words=[W('これは恋愛ではない', 'f050:恋愛'), W('無料のカウンセラー', 'f050:無料', True)])),
  dict(from_='f051', st='signal', cam='orbitR', cut='flash', args=dict(on=2, at='f051', labels=SIG)),
- dict(from_='f052', st='duo', cam='close', args=dict(hero=False, droop=0.8, focus=[0.2, 2.2, 0], herPhone=1, thought=dict(s='私なんてダメだよね', at='f052:私なんて'))),
- dict(from_='f053', st='battery', cam='push', args=dict(**{'from': 0.8}, to=0.1, at='f053:エネルギー', dur=4, label='あなたのバッテリー', word=dict(s='恋愛ではなく、ただの介護', at='f053:介護'))),
- dict(from_='f054', st='signal', cam='orbitL', cut='flash', args=dict(on=3, at='f054', labels=SIG)),
- dict(from_='f055', st='ai', cam='orbitR', args=dict(fig='her', figX=-1.8, word=dict(s='生身のAI', at='f056:生身'))),
- dict(from_='f057', st='bomb', cam='push', args=dict(at='f057:態度', word=dict(s='本音を伝えた途端に態度が急変', at='f057:態度'))),
- dict(from_='f058', st='scale', cam='orbitL', cut='black', args=dict(word=dict(s='認めることと奴隷は別物', at='f058:まったく'))),
- dict(from_='f059', st='list', cam='pull', args=dict(title='応えてくれる女性だけを選ぶ', items=[dict(n='記憶', s='記憶コスト', at='f059:記憶'), dict(n='観察', s='観察コスト', at='f059:観察'), dict(n='リスク', s='リスクコスト', at='f059:リスク')])),
- dict(from_='f060', st='mirror', cam='crane', args=dict()),
+ dict(from_='f053', st='duo', cam='close', args=dict(hero=False, droop=0.8, focus=[0.2, 2.2, 0], herPhone=1, thought=dict(s='私なんてダメだよね', at='f053:私なんて'))),
+ dict(from_='f054', st='battery', cam='push', args=dict(**{'from': 0.8}, to=0.1, at='f054:エネルギー', dur=4, label='あなたのバッテリー', word=dict(s='恋愛ではなく、ただの介護', at='f054:介護'))),
+ dict(from_='f055', st='signal', cam='orbitL', cut='flash', args=dict(on=3, at='f055', labels=SIG)),
+ dict(from_='f056', st='ai', cam='orbitR', args=dict(fig='her', figX=-1.8, word=dict(s='生身のAI', at='f057:生身'))),
+ dict(from_='f058', st='bomb', cam='push', args=dict(at='f058:態度', word=dict(s='本音を伝えた途端に態度が急変', at='f058:態度'))),
+ dict(from_='f059', st='scale', cam='orbitL', cut='black', args=dict(word=dict(s='認めることと奴隷は別物', at='f059:まったく'))),
+ dict(from_='f060', st='list', cam='pull', args=dict(title='応えてくれる女性だけを選ぶ', items=[dict(n='記憶', s='記憶コスト', at='f060:記憶'), dict(n='観察', s='観察コスト', at='f060:観察'), dict(n='リスク', s='リスクコスト', at='f060:リスク')])),
+ dict(from_='f061', st='mirror', cam='crane', args=dict()),
 ]
 T = [
  dict(at='f007:言葉では', to='f007', rows=[[['見るべきは', False]], [['言葉ではなく行動', True]]], fx='glass'),
@@ -64,9 +64,9 @@ T = [
  dict(at='f028', to='f028', rows=[[['褒める側から', False]], [['認められたい側へ', True]]], fx='fly'),
  dict(at='f035:他の', to='f035', rows=[[['他の男には作れない', False]], [['最強のホームポジション', True]]], fx='glass'),
  dict(at='f046:即座に', to='f046', rows=[[['3つのサインが出たら', False]], [['即座に撤退', True]]], fx='flip'),
- dict(at='f056:都合', to='f056', rows=[[['欲しいのは', False]], [['都合のいい生身のAI', True]]], fx='dust'),
- dict(at='f058:奴隷', to='f058', rows=[[['認めることと', False]], [['機嫌を取る奴隷は別物', True]]], fx='fly'),
- dict(at='f060:安売り', to='f060', rows=[[['自分の価値を', False]], [['安売りする暇はない', True]]], fx='glass'),
+ dict(at='f057:都合', to='f057', rows=[[['欲しいのは', False]], [['都合のいい生身のAI', True]]], fx='dust'),
+ dict(at='f059:奴隷', to='f059', rows=[[['認めることと', False]], [['機嫌を取る奴隷は別物', True]]], fx='fly'),
+ dict(at='f061:安売り', to='f061', rows=[[['自分の価値を', False]], [['安売りする暇はない', True]]], fx='glass'),
 ]
 out = {'head': sys.argv[1] if len(sys.argv) > 1 else '', 'beats': [{('from' if k == 'from_' else k): v for k, v in b.items()} for b in B], 'tels': T}
 json.dump(out, open(__file__.replace('.py', '.json'), 'w'), ensure_ascii=False, indent=0)

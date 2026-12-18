@@ -502,7 +502,7 @@ const World: React.FC<{c: Ctx; cam: Cam; stage: keyof typeof O}> = ({c, cam, sta
         );
       })()}
       {stage === 'crowd' && (() => {
-        const burn = ramp(t, kw('o02', '焼かれた'), kw('o02', '焼かれた') + 1.4);
+        const burn = ramp(t, kw('o02', '飢えきって'), kw('o02', '飢えきって') + 1.4);
         const focus = ramp(t, S('o03') - 0.2, S('o03') + 2.5);
         return (
           <group position={o}>
@@ -510,7 +510,7 @@ const World: React.FC<{c: Ctx; cam: Cam; stage: keyof typeof O}> = ({c, cam, sta
             <pointLight position={[0, 3, 4]} intensity={18 * focus} distance={10} color="#ffcf9a" />
             <Floor c={V(0, 0, 0)} r={80} pool={0} />
             <Crowd t={t} c={V(0, 0, 0)} n={330} rows={15} q={LQ.grey} burn={burn} seed={5} dim={focus * 0.6} />
-            {/* 頭が焼かれる：群衆の上にゆらぐ橙の光 */}
+            {/* 承認に飢える：群衆の上にゆらぐ橙の光 */}
             <Dust t={t} c={V(0, 1.4, -8)} n={700} spread={[34, 4, 20]} col="#ff8a3a" size={0.08} o={burn} seed={9} />
             <Shaft p={V(0, 12, 2.2)} h={12} r={1.6} col="#ffd9a8" o={focus} />
             <Flasky3D t={t} p={V(0, 0, 2.2)} q={LQ.hero} o={1} glow={0.2 + 0.6 * focus} rot={0.2} />

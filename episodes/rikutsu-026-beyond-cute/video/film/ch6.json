@@ -561,15 +561,15 @@
 {
 "from": "f030",
 "st": "battery",
-"cam": "crane",
+"cam": "drift",
 "args": {
 "level": 0.9,
 "label": "脳の低燃費メーター",
 "_tint0": null,
-"tint": "#ffcf9a"
+"tint": "#ffa98a"
 },
 "_cam0": "push",
-"var": 14
+"var": 13
 },
 {
 "from": "f031",
@@ -641,17 +641,17 @@
 {
 "from": "f035",
 "st": "battery",
-"cam": "pull",
+"cam": "crane",
 "args": {
 "figX": -2.2,
 "fig": "her",
 "level": 1.0,
 "label": "警戒アラーム オフ",
 "_tint0": null,
-"tint": "#9fd8ff"
+"tint": "#ffcf9a"
 },
 "_cam0": "orbitL",
-"var": 15
+"var": 14
 },
 {
 "from": "f036",
@@ -961,7 +961,7 @@
 "var": 5
 },
 {
-"from": "f052",
+"from": "f053",
 "st": "duo",
 "cam": "low",
 "args": {
@@ -975,7 +975,7 @@
 "herPhone": 1,
 "thought": {
 "s": "私なんてダメだよね",
-"at": "f052:私なんて"
+"at": "f053:私なんて"
 },
 "_tint0": null,
 "tint": "#a8ffd8"
@@ -984,33 +984,33 @@
 "var": 47
 },
 {
-"from": "f053",
+"from": "f054",
 "st": "battery",
-"cam": "close",
+"cam": "pull",
 "args": {
 "from": 0.8,
 "to": 0.1,
-"at": "f053:エネルギー",
+"at": "f054:エネルギー",
 "dur": 4,
 "label": "あなたのバッテリー",
 "word": {
 "s": "恋愛ではなく、ただの介護",
-"at": "f053:介護"
+"at": "f054:介護"
 },
 "_tint0": null,
-"tint": "#ffb3c7"
+"tint": "#9fd8ff"
 },
 "_cam0": "push",
-"var": 16
+"var": 15
 },
 {
-"from": "f054",
+"from": "f055",
 "st": "signal",
 "cam": "low",
 "cut": "flash",
 "args": {
 "on": 3,
-"at": "f054",
+"at": "f055",
 "labels": [
 "質問がゼロ",
 "底に穴の空いたバケツ",
@@ -1023,7 +1023,7 @@
 "var": 6
 },
 {
-"from": "f055",
+"from": "f056",
 "st": "ai",
 "cam": "drift",
 "args": {
@@ -1031,7 +1031,7 @@
 "figX": -1.8,
 "word": {
 "s": "生身のAI",
-"at": "f056:生身"
+"at": "f057:生身"
 },
 "_tint0": null,
 "tint": "#ffcf9a"
@@ -1040,14 +1040,14 @@
 "var": 7
 },
 {
-"from": "f057",
+"from": "f058",
 "st": "bomb",
 "cam": "pull",
 "args": {
-"at": "f057:態度",
+"at": "f058:態度",
 "word": {
 "s": "本音を伝えた途端に態度が急変",
-"at": "f057:態度"
+"at": "f058:態度"
 },
 "_tint0": null,
 "tint": "#ffa98a"
@@ -1056,14 +1056,14 @@
 "var": 6
 },
 {
-"from": "f058",
+"from": "f059",
 "st": "scale",
 "cam": "close",
 "cut": "black",
 "args": {
 "word": {
 "s": "認めることと奴隷は別物",
-"at": "f058:まったく"
+"at": "f059:まったく"
 },
 "_tint0": null,
 "tint": "#ffe08a"
@@ -1072,7 +1072,7 @@
 "var": 4
 },
 {
-"from": "f059",
+"from": "f060",
 "st": "list",
 "cam": "push",
 "args": {
@@ -1081,17 +1081,17 @@
 {
 "n": "記憶",
 "s": "記憶コスト",
-"at": "f059:記憶"
+"at": "f060:記憶"
 },
 {
 "n": "観察",
 "s": "観察コスト",
-"at": "f059:観察"
+"at": "f060:観察"
 },
 {
 "n": "リスク",
 "s": "リスクコスト",
-"at": "f059:リスク"
+"at": "f060:リスク"
 }
 ],
 "_tint0": null,
@@ -1101,7 +1101,7 @@
 "var": 28
 },
 {
-"from": "f060",
+"from": "f061",
 "st": "mirror",
 "cam": "crane",
 "args": {
@@ -1228,8 +1228,8 @@ true
 "fx": "flip"
 },
 {
-"at": "f056:都合",
-"to": "f056",
+"at": "f057:都合",
+"to": "f057",
 "rows": [
 [
 [
@@ -1247,8 +1247,8 @@ true
 "fx": "dust"
 },
 {
-"at": "f058:奴隷",
-"to": "f058",
+"at": "f059:奴隷",
+"to": "f059",
 "rows": [
 [
 [
@@ -1266,8 +1266,8 @@ true
 "fx": "fly"
 },
 {
-"at": "f060:安売り",
-"to": "f060",
+"at": "f061:安売り",
+"to": "f061",
 "rows": [
 [
 [
