@@ -11,7 +11,7 @@
 {
 "from": "f001",
 "st": "list",
-"cam": "pull",
+"cam": "orbitR",
 "cut": "black",
 "args": {
 "title": "ここまでの武器",
@@ -41,13 +41,17 @@
 "s": "ステルス承認欲求",
 "at": "f001:ステルス"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "pull",
+"var": 22
 },
 {
 "from": "f002",
 "st": "word",
-"cam": "drift",
+"cam": "low",
 "args": {
 "fig": "hero",
 "words": [
@@ -60,13 +64,17 @@
 "at": "f003:社交辞令",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "drift",
+"var": 83
 },
 {
 "from": "f004",
 "st": "duo",
-"cam": "orbitL",
+"cam": "drift",
 "args": {
 "says": [
 {
@@ -74,13 +82,17 @@
 "at": "f005:わあ",
 "who": "C"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitL",
+"var": 40
 },
 {
 "from": "f005:めんどくさ",
 "st": "duo",
-"cam": "close",
+"cam": "crane",
 "args": {
 "hero": false,
 "focus": [
@@ -91,13 +103,17 @@
 "thought": {
 "s": "また薄いお世辞か。めんどくさいな",
 "at": "f005:めんどくさ"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "close",
+"var": 41
 },
 {
 "from": "f006",
 "st": "word",
-"cam": "low",
+"cam": "high",
 "cut": "black",
 "args": {
 "words": [
@@ -110,19 +126,27 @@
 "at": "f006:1ミリ",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "low",
+"var": 84
 },
 {
 "from": "f007",
 "st": "mirror",
-"cam": "push",
+"cam": "high",
 "args": {
 "word": {
 "s": "無意識に出てくる行動",
 "at": "f007:無意識"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 12
 },
 {
 "from": "f009",
@@ -156,13 +180,17 @@
 "s": "固有の呼び方",
 "at": "f036"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "pull",
+"var": 23
 },
 {
 "from": "f011",
 "st": "duo",
-"cam": "orbitR",
+"cam": "pull",
 "args": {
 "says": [
 {
@@ -175,8 +203,12 @@
 "at": "f011:ところで",
 "who": "C"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 42
 },
 {
 "from": "f012",
@@ -195,13 +227,17 @@
 "at": "f012:ガード",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "drift",
+"var": 85
 },
 {
 "from": "f013",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "push",
 "args": {
 "talk": 0.1,
 "says": [
@@ -221,13 +257,17 @@
 "who": "C"
 }
 ],
-"herGlowAt": "f013:実は"
-}
+"herGlowAt": "f013:実は",
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 27
 },
 {
 "from": "f015",
 "st": "list",
-"cam": "orbitR",
+"cam": "orbitL",
 "cut": "flash",
 "args": {
 "title": "5つの反応テスト",
@@ -257,39 +297,57 @@
 "s": "固有の呼び方",
 "at": "f036"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 24
 },
 {
 "from": "f016",
 "st": "tabs",
-"cam": "drift",
+"cam": "high",
 "args": {
 "items": [
 "資格の勉強",
 "仕事のプロジェクト",
 "新しく始めた趣味",
 "ジム通い"
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "drift",
+"var": 2
 },
 {
 "from": "f017",
 "st": "phone",
-"cam": "push",
+"cam": "pull",
 "args": {
 "at": "f018",
 "burst": 0.5,
+"msgs": [
+"この前言ってたプレゼン",
+"なんとか終わりました！",
+"あのあとおすすめの店",
+"行ってみましたよ！"
+],
 "word": {
 "s": "彼女の方からLINEが届く",
 "at": "f017:LINE"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "push",
+"var": 7
 },
 {
 "from": "f018",
 "st": "duo",
-"cam": "orbitL",
+"cam": "close",
 "args": {
 "hero": false,
 "herPhone": 1,
@@ -305,13 +363,17 @@
 "at": "f019",
 "who": "C"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 43
 },
 {
 "from": "f020",
 "st": "word",
-"cam": "low",
+"cam": "crane",
 "cut": "black",
 "args": {
 "fig": "hero",
@@ -326,13 +388,17 @@
 "at": "f020:勝負",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "low",
+"var": 86
 },
 {
 "from": "f021",
 "st": "brain",
-"cam": "orbitR",
+"cam": "wide",
 "args": {
 "sync": "f022:完全に",
 "l1": "彼女の承認欲求",
@@ -340,13 +406,17 @@
 "word": {
 "s": "行き先があなたに固定",
 "at": "f022:固定"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitR",
+"var": 9
 },
 {
 "from": "f023",
 "st": "list",
-"cam": "pull",
+"cam": "low",
 "cut": "flash",
 "args": {
 "title": "5つの反応テスト",
@@ -376,62 +446,82 @@
 "s": "固有の呼び方",
 "at": "f036"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "pull",
+"var": 25
 },
 {
 "from": "f024",
 "st": "tabs",
-"cam": "drift",
+"cam": "crane",
 "args": {
 "items": [
 "仕事の小さな悩み",
 "次に挑戦したいこと",
 "友達へのプレゼント選び",
 "髪型や服の迷い"
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "drift",
+"var": 3
 },
 {
 "from": "f025",
 "st": "crowd",
-"cam": "high",
+"cam": "drift",
 "args": {
 "burn": 0.4,
 "hero": false,
 "word": {
 "s": "雑に褒める男 説教する男",
 "at": "f025:雑に"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "high",
+"var": 11
 },
 {
 "from": "f026",
 "st": "mirror",
-"cam": "orbitL",
+"cam": "drift",
 "args": {
 "litAt": "f026:輪郭",
 "word": {
 "s": "私の輪郭を正確に見抜いてくれる",
 "at": "f026:輪郭"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 13
 },
 {
 "from": "f027",
 "st": "rank",
-"cam": "crane",
+"cam": "pull",
 "args": {
 "heroAt": -1,
 "seat": 1,
 "herSeat": "f027",
-"seatLabel": "判断を仰ぐ相手"
-}
+"seatLabel": "判断を仰ぐ相手",
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "crane",
+"var": 13
 },
 {
 "from": "f029",
 "st": "list",
-"cam": "orbitR",
+"cam": "high",
 "cut": "flash",
 "args": {
 "title": "5つの反応テスト",
@@ -461,30 +551,41 @@
 "s": "固有の呼び方",
 "at": "f036"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitR",
+"var": 26
 },
 {
 "from": "f030",
 "st": "battery",
-"cam": "push",
+"cam": "crane",
 "args": {
 "level": 0.9,
-"label": "脳の低燃費メーター"
-}
+"label": "脳の低燃費メーター",
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "push",
+"var": 14
 },
 {
 "from": "f031",
 "st": "cafe",
-"cam": "wide",
+"cam": "orbitR",
 "args": {
-"tint": "#ffd9a8"
-}
+"tint": "#ffd9a8",
+"_tint0": "#ffd9a8"
+},
+"_cam0": "wide",
+"var": 28
 },
 {
 "from": "f032",
 "st": "duo",
-"cam": "orbitL",
+"cam": "wide",
 "args": {
 "hero": false,
 "herPhone": 1,
@@ -492,22 +593,30 @@
 "thought": {
 "s": "あ、そういえば…",
 "at": "f032:あ、そう"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitL",
+"var": 44
 },
 {
 "from": "f033",
 "st": "cafe",
-"cam": "orbitR",
+"cam": "low",
 "args": {
 "talk": 0.0,
-"herGlowAt": "f033:肩の力"
-}
+"herGlowAt": "f033:肩の力",
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 29
 },
 {
 "from": "f034",
 "st": "duo",
-"cam": "close",
+"cam": "push",
 "args": {
 "hero": false,
 "focus": [
@@ -522,24 +631,32 @@
 "at": "f034:なんか",
 "who": "C"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "close",
+"var": 45
 },
 {
 "from": "f035",
 "st": "battery",
-"cam": "orbitL",
+"cam": "pull",
 "args": {
 "figX": -2.2,
 "fig": "her",
 "level": 1.0,
-"label": "警戒アラーム オフ"
-}
+"label": "警戒アラーム オフ",
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 15
 },
 {
 "from": "f036",
 "st": "list",
-"cam": "pull",
+"cam": "drift",
 "cut": "flash",
 "args": {
 "title": "5つの反応テスト",
@@ -569,24 +686,32 @@
 "s": "固有の呼び方",
 "at": "f036"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "pull",
+"var": 27
 },
 {
 "from": "f037",
 "st": "rank",
-"cam": "orbitR",
+"cam": "push",
 "args": {
 "heroAt": -1,
 "seat": 1,
 "herSeat": "f037",
-"seatLabel": "あなたといるときだけの自分"
-}
+"seatLabel": "あなたといるときだけの自分",
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 14
 },
 {
 "from": "f038",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "high",
 "args": {
 "talk": 0.2,
 "says": [
@@ -596,13 +721,17 @@
 "who": "C"
 }
 ],
-"herGlowAt": "f038"
-}
+"herGlowAt": "f038",
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitL",
+"var": 30
 },
 {
 "from": "f039",
 "st": "word",
-"cam": "push",
+"cam": "pull",
 "args": {
 "fig": "hero",
 "glow": 1.0,
@@ -616,8 +745,12 @@
 "at": "f039:特別",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "push",
+"var": 87
 },
 {
 "from": "f040",
@@ -631,13 +764,17 @@
 "at": "f040",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 88
 },
 {
 "from": "f041",
 "st": "word",
-"cam": "drift",
+"cam": "wide",
 "args": {
 "fig": "hero",
 "words": [
@@ -650,26 +787,34 @@
 "at": "f041:絶対",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "drift",
+"var": 89
 },
 {
 "from": "f042",
 "st": "signal",
-"cam": "push",
+"cam": "high",
 "args": {
 "on": 0,
 "labels": [
 "質問がゼロ",
 "底に穴の空いたバケツ",
 "本音で不機嫌"
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 2
 },
 {
 "from": "f043",
 "st": "crowd",
-"cam": "wide",
+"cam": "crane",
 "args": {
 "burn": 0.2,
 "dim": 0.3,
@@ -677,13 +822,17 @@
 "word": {
 "s": "心地いいと感じる女性が集まる",
 "at": "f043:心地"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "wide",
+"var": 12
 },
 {
 "from": "f044",
 "st": "ai",
-"cam": "orbitL",
+"cam": "pull",
 "cut": "black",
 "args": {
 "fig": "grey",
@@ -691,32 +840,44 @@
 "word": {
 "s": "承認のブラックホール",
 "at": "f044:ブラックホール"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 6
 },
 {
 "from": "f045",
 "st": "folder",
-"cam": "high",
+"cam": "pull",
 "args": {
 "word": {
 "s": "都合のいい財布や相談役",
 "at": "f045:財布"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "high",
+"var": 6
 },
 {
 "from": "f046",
 "st": "signal",
-"cam": "push",
+"cam": "crane",
 "args": {
 "on": 0,
 "labels": [
 "質問がゼロ",
 "底に穴の空いたバケツ",
 "本音で不機嫌"
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "push",
+"var": 3
 },
 {
 "from": "f047",
@@ -730,8 +891,12 @@
 "質問がゼロ",
 "底に穴の空いたバケツ",
 "本音で不機嫌"
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 4
 },
 {
 "from": "f048",
@@ -745,13 +910,17 @@
 "at": "f049:彼女は",
 "who": "C"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitR",
+"var": 46
 },
 {
 "from": "f050",
 "st": "word",
-"cam": "low",
+"cam": "push",
 "args": {
 "fig": "hero",
 "droop": 0.5,
@@ -765,13 +934,17 @@
 "at": "f050:無料",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "low",
+"var": 90
 },
 {
 "from": "f051",
 "st": "signal",
-"cam": "orbitR",
+"cam": "pull",
 "cut": "flash",
 "args": {
 "on": 2,
@@ -780,13 +953,17 @@
 "質問がゼロ",
 "底に穴の空いたバケツ",
 "本音で不機嫌"
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitR",
+"var": 5
 },
 {
 "from": "f052",
 "st": "duo",
-"cam": "close",
+"cam": "low",
 "args": {
 "hero": false,
 "droop": 0.8,
@@ -799,13 +976,17 @@
 "thought": {
 "s": "私なんてダメだよね",
 "at": "f052:私なんて"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "close",
+"var": 47
 },
 {
 "from": "f053",
 "st": "battery",
-"cam": "push",
+"cam": "close",
 "args": {
 "from": 0.8,
 "to": 0.1,
@@ -815,13 +996,17 @@
 "word": {
 "s": "恋愛ではなく、ただの介護",
 "at": "f053:介護"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 16
 },
 {
 "from": "f054",
 "st": "signal",
-"cam": "orbitL",
+"cam": "low",
 "cut": "flash",
 "args": {
 "on": 3,
@@ -830,50 +1015,66 @@
 "質問がゼロ",
 "底に穴の空いたバケツ",
 "本音で不機嫌"
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 6
 },
 {
 "from": "f055",
 "st": "ai",
-"cam": "orbitR",
+"cam": "drift",
 "args": {
 "fig": "her",
 "figX": -1.8,
 "word": {
 "s": "生身のAI",
 "at": "f056:生身"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 7
 },
 {
 "from": "f057",
 "st": "bomb",
-"cam": "push",
+"cam": "pull",
 "args": {
 "at": "f057:態度",
 "word": {
 "s": "本音を伝えた途端に態度が急変",
 "at": "f057:態度"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "push",
+"var": 6
 },
 {
 "from": "f058",
 "st": "scale",
-"cam": "orbitL",
+"cam": "close",
 "cut": "black",
 "args": {
 "word": {
 "s": "認めることと奴隷は別物",
 "at": "f058:まったく"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 4
 },
 {
 "from": "f059",
 "st": "list",
-"cam": "pull",
+"cam": "push",
 "args": {
 "title": "応えてくれる女性だけを選ぶ",
 "items": [
@@ -892,14 +1093,23 @@
 "s": "リスクコスト",
 "at": "f059:リスク"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "pull",
+"var": 28
 },
 {
 "from": "f060",
 "st": "mirror",
 "cam": "crane",
-"args": {}
+"args": {
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "crane",
+"var": 14
 }
 ],
 "tels": [

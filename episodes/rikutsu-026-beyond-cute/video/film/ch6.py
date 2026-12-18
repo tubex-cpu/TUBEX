@@ -17,7 +17,7 @@ B = [
  dict(from_='f013', st='cafe', cam='orbitL', args=dict(talk=0.1, says=[dict(s='実は最初は全然できなくてさ', at='f013:実は', who='C'), dict(s='これ選ぶとき、すごく迷ったんだよね', at='f013:これ選ぶ', who='C'), dict(s='本当は、ちょっと自信なかったんだ', at='f013:本当は', who='C')], herGlowAt='f013:実は')),
  dict(from_='f015', st='list', cam='orbitR', cut='flash', args=L5()),
  dict(from_='f016', st='tabs', cam='drift', args=dict(items=['資格の勉強', '仕事のプロジェクト', '新しく始めた趣味', 'ジム通い'])),
- dict(from_='f017', st='phone', cam='push', args=dict(at='f018', burst=0.5, word=dict(s='彼女の方からLINEが届く', at='f017:LINE'))),
+ dict(from_='f017', st='phone', cam='push', args=dict(at='f018', burst=0.5, msgs=['この前言ってたプレゼン', 'なんとか終わりました！', 'あのあとおすすめの店', '行ってみましたよ！'], word=dict(s='彼女の方からLINEが届く', at='f017:LINE'))),
  dict(from_='f018', st='duo', cam='orbitL', args=dict(hero=False, herPhone=1, herGlowAt='f018', says=[dict(s='この前言ってたプレゼン、なんとか終わりました！', at='f018', who='C'), dict(s='あのあと、おすすめの店、行ってみましたよ！', at='f019', who='C')])),
  dict(from_='f020', st='word', cam='low', cut='black', args=dict(fig='hero', glow=0.9, words=[W('これが来たら', 'f020:これが'), W('もう勝負は決まっている', 'f020:勝負', True)])),
  dict(from_='f021', st='brain', cam='orbitR', args=dict(sync='f022:完全に', l1='彼女の承認欲求', l2='あなた', word=dict(s='行き先があなたに固定', at='f022:固定'))),

@@ -7,7 +7,7 @@ B = [
  dict(from_='a002', st='duo', cam='orbitL', args=dict(her=False, heroPhone=1, talk=0.2, says=[
    dict(s='今日も可愛いね', at='a003'), dict(s='お仕事お疲れ様、無理しないでね', at='a004'), dict(s='〇〇さんって本当に優しいよね', at='a005'), dict(s='すごいね、尊敬するよ', at='a006')])),
  dict(from_='a007', st='word', cam='close', args=dict(words=[W('純粋な優しさ', 'a007:純粋')], fig='hero', glow=0.7, focus=[0, 2.3, 1.2])),
- dict(from_='a008', st='phone', cam='push', cut='black', args=dict(at='a009:スマホ')),
+ dict(from_='a008', st='phone', cam='push', cut='black', args=dict(at='a009:スマホ', msgs=['今日も可愛いね', 'お仕事お疲れ様', '無理しないでね', '本当に優しいよね', '尊敬するよ', '今夜はゆっくり休んでね'])),
  dict(from_='a012', st='duo', cam='close', args=dict(hero=False, herPhone=1, focus=[0.2, 2.2, 0], thought=dict(s='はいはい、優しい優しい', at='a013:はいはい'))),
  dict(from_='a014', st='duo', cam='orbitR', args=dict(hero=False, herPhone=1, says=[dict(s='ありがとうございます！', at='a014:ありがとう', who='C')])),
  dict(from_='a016', st='word', cam='low', args=dict(words=[W('感情は', 'a016'), W('1ミリも動いていない', 'a016:1ミリ', True)])),

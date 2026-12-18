@@ -11,7 +11,7 @@
 {
 "from": "b001",
 "st": "word",
-"cam": "push",
+"cam": "orbitL",
 "cut": "black",
 "args": {
 "words": [
@@ -25,13 +25,17 @@
 "key": true
 }
 ],
-"fig": "hero"
-}
+"fig": "hero",
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "push",
+"var": 10
 },
 {
 "from": "b002",
 "st": "word",
-"cam": "drift",
+"cam": "low",
 "args": {
 "fig": "her",
 "words": [
@@ -44,24 +48,32 @@
 "at": "b003:虚栄心",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "drift",
+"var": 11
 },
 {
 "from": "b004",
 "st": "brain",
-"cam": "orbitL",
+"cam": "close",
 "args": {
 "word": {
 "s": "ドーパミンが出るから？",
 "at": "b004:ドーパミン"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 4
 },
 {
 "from": "b006",
 "st": "word",
-"cam": "low",
+"cam": "high",
 "args": {
 "fig": "hero",
 "words": [
@@ -74,13 +86,17 @@
 "at": "b006:現象",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "low",
+"var": 12
 },
 {
 "from": "b007",
 "st": "word",
-"cam": "push",
+"cam": "drift",
 "args": {
 "words": [
 {
@@ -92,13 +108,17 @@
 "at": "b007:真っ先",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "push",
+"var": 13
 },
 {
 "from": "b008",
 "st": "duo",
-"cam": "orbitR",
+"cam": "low",
 "args": {
 "talk": 0.5,
 "says": [
@@ -118,13 +138,17 @@
 "s": "絶対に間違ってないよ",
 "at": "b009:絶対"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 8
 },
 {
 "from": "b010",
 "st": "word",
-"cam": "drift",
+"cam": "crane",
 "args": {
 "words": [
 {
@@ -136,13 +160,17 @@
 "at": "b010:絶対",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "drift",
+"var": 14
 },
 {
 "from": "b011",
 "st": "duo",
-"cam": "close",
+"cam": "wide",
 "cut": "black",
 "args": {
 "hero": false,
@@ -154,8 +182,12 @@
 "thought": {
 "s": "いい人なんだけど、なんか物足りない",
 "at": "b012:いい人"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "close",
+"var": 9
 },
 {
 "from": "b013",
@@ -166,13 +198,15 @@
 "word": {
 "s": "全部見透かされている",
 "at": "b014:全部"
-}
-}
+},
+"_tint0": null
+},
+"_cam0": "orbitL"
 },
 {
 "from": "b015",
 "st": "word",
-"cam": "close",
+"cam": "pull",
 "args": {
 "fig": "her",
 "glow": 0.9,
@@ -191,13 +225,17 @@
 "at": "b015:一番",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "close",
+"var": 15
 },
 {
 "from": "b017",
 "st": "word",
-"cam": "low",
+"cam": "close",
 "cut": "flash",
 "args": {
 "words": [
@@ -210,24 +248,32 @@
 "at": "b017:逆転",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "low",
+"var": 16
 },
 {
 "from": "b018",
 "st": "brain",
-"cam": "crane",
+"cam": "push",
 "args": {
 "word": {
 "s": "快楽を得ることではない",
 "at": "b018:快楽"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "crane",
+"var": 5
 },
 {
 "from": "b019",
 "st": "brain",
-"cam": "orbitR",
+"cam": "pull",
 "args": {
 "sync": "b020:予測",
 "l1": "予測",
@@ -235,26 +281,34 @@
 "word": {
 "s": "24時間365日の仕事",
 "at": "b019:24時間"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitR",
+"var": 6
 },
 {
 "from": "b021",
 "st": "mirror",
-"cam": "push",
+"cam": "orbitR",
 "cut": "black",
 "args": {
 "litAt": "b022:鏡",
 "word": {
 "s": "鏡がないと見えない",
 "at": "b022:鏡"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 1
 },
 {
 "from": "b023",
 "st": "word",
-"cam": "drift",
+"cam": "wide",
 "args": {
 "fig": "her",
 "words": [
@@ -271,13 +325,17 @@
 "at": "b026",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "drift",
+"var": 17
 },
 {
 "from": "b027",
 "st": "word",
-"cam": "close",
+"cam": "push",
 "args": {
 "fig": "her",
 "glow": 0.3,
@@ -296,13 +354,17 @@
 "at": "b027:自分ひとり",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 18
 },
 {
 "from": "b029",
 "st": "brain",
-"cam": "orbitL",
+"cam": "high",
 "args": {
 "sync": "b030:外部",
 "l1": "他人の反応",
@@ -310,13 +372,17 @@
 "word": {
 "s": "外部センサー",
 "at": "b030:外部"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitL",
+"var": 7
 },
 {
 "from": "b031",
 "st": "word",
-"cam": "push",
+"cam": "orbitR",
 "args": {
 "fig": "her",
 "words": [
@@ -329,8 +395,12 @@
 "at": "b032:ワガママ",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 19
 },
 {
 "from": "b034",
@@ -349,8 +419,12 @@
 "at": "b034:飽きられる",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "low",
+"var": 20
 },
 {
 "from": "b035",
@@ -362,25 +436,31 @@
 "word": {
 "s": "何を乗っても60キロ",
 "at": "b036:食べ過ぎ"
-}
-}
+},
+"_tint0": null
+},
+"_cam0": "orbitL"
 },
 {
 "from": "b037",
 "st": "scale",
-"cam": "close",
+"cam": "orbitR",
 "args": {
 "stuck": "60kg",
 "word": {
 "s": "この体重計、壊れてる",
 "at": "b038:あ、この"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "close",
+"var": 1
 },
 {
 "from": "b040",
 "st": "cafe",
-"cam": "wide",
+"cam": "push",
 "cut": "black",
 "args": {
 "tint": "#ffcf9a",
@@ -400,13 +480,16 @@
 "at": "b043:余裕",
 "who": "C"
 }
-]
-}
+],
+"_tint0": "#ffcf9a"
+},
+"_cam0": "wide",
+"var": 5
 },
 {
 "from": "b044",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "pull",
 "args": {
 "talk": 0.6,
 "says": [
@@ -422,13 +505,17 @@
 "s": "気にしすぎだよ",
 "at": "b045:気にし"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 6
 },
 {
 "from": "b046",
 "st": "duo",
-"cam": "close",
+"cam": "orbitL",
 "args": {
 "hero": false,
 "focus": [
@@ -439,38 +526,50 @@
 "thought": {
 "s": "慰めてほしいわけじゃない",
 "at": "b048:いや"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "close",
+"var": 10
 },
 {
 "from": "b048:この人",
 "st": "duo",
-"cam": "orbitR",
+"cam": "low",
 "args": {
 "hero": false,
 "droop": 0.4,
 "thought": {
 "s": "何を言っても同じことしか返さない",
 "at": "b048:この人"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitR",
+"var": 11
 },
 {
 "from": "b049",
 "st": "folder",
-"cam": "high",
+"cam": "low",
 "args": {
 "shutAt": "b050:シャッター",
 "word": {
 "s": "センサーとして使えない",
 "at": "b050:自分の輪郭"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "high",
+"var": 2
 },
 {
 "from": "b051",
 "st": "word",
-"cam": "push",
+"cam": "high",
 "cut": "flash",
 "args": {
 "fig": "hero",
@@ -485,13 +584,17 @@
 "at": "b051:高精度",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "push",
+"var": 21
 },
 {
 "from": "b052",
 "st": "cafe",
-"cam": "orbitR",
+"cam": "drift",
 "args": {
 "talk": 0.3,
 "says": [
@@ -508,13 +611,17 @@
 "at": "b053:急に"
 }
 ],
-"herGlowAt": "b056"
-}
+"herGlowAt": "b056",
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 7
 },
 {
 "from": "b054",
 "st": "duo",
-"cam": "close",
+"cam": "high",
 "args": {
 "hero": false,
 "focus": [
@@ -526,25 +633,33 @@
 "thought": {
 "s": "え、なんで分かるの？",
 "at": "b056"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "close",
+"var": 12
 },
 {
 "from": "b058",
 "st": "mirror",
-"cam": "crane",
+"cam": "high",
 "args": {
 "litAt": "b058:ピタリ",
 "word": {
 "s": "輪郭が焦点を結ぶ",
 "at": "b058:ピタリ"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "crane",
+"var": 2
 },
 {
 "from": "b060",
 "st": "word",
-"cam": "close",
+"cam": "drift",
 "args": {
 "fig": "her",
 "glow": 1.0,
@@ -563,25 +678,33 @@
 "at": "b061:正確",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "close",
+"var": 22
 },
 {
 "from": "b062",
 "st": "scale",
-"cam": "pull",
+"cam": "high",
 "args": {
 "stuck": "60kg",
 "word": {
 "s": "壊れた体重計には戻れない",
 "at": "b062:壊れた"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "pull",
+"var": 2
 },
 {
 "from": "b065",
 "st": "word",
-"cam": "push",
+"cam": "crane",
 "cut": "black",
 "args": {
 "fig": "hero",
@@ -595,13 +718,17 @@
 "at": "b065:卒業",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 23
 },
 {
 "from": "b066",
 "st": "list",
-"cam": "pull",
+"cam": "orbitR",
 "args": {
 "title": "高精度なセンサーになる3つのステップ",
 "items": [
@@ -620,24 +747,32 @@
 "s": "無意識の癖を拾う",
 "at": "b083"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "pull",
+"var": 6
 },
 {
 "from": "b068",
 "st": "mirror",
-"cam": "orbitL",
+"cam": "crane",
 "args": {
 "word": {
 "s": "矛盾する2つの面",
 "at": "b068:矛盾"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitL",
+"var": 3
 },
 {
 "from": "b069",
 "st": "word",
-"cam": "low",
+"cam": "pull",
 "args": {
 "words": [
 {
@@ -649,13 +784,17 @@
 "at": "b069:表の顔",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "low",
+"var": 24
 },
 {
 "from": "b070",
 "st": "cafe",
-"cam": "orbitR",
+"cam": "low",
 "args": {
 "talk": 0.4,
 "says": [
@@ -668,13 +807,17 @@
 "at": "b071:本当は"
 }
 ],
-"herGlowAt": "b075"
-}
+"herGlowAt": "b075",
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 8
 },
 {
 "from": "b072",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "wide",
 "args": {
 "talk": 0.4,
 "says": [
@@ -687,8 +830,12 @@
 "at": "b073:実は"
 }
 ],
-"herGlowAt": "b075"
-}
+"herGlowAt": "b075",
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitL",
+"var": 9
 },
 {
 "from": "b075",
@@ -712,13 +859,17 @@
 "at": "b075:奥",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 25
 },
 {
 "from": "b076",
 "st": "list",
-"cam": "orbitR",
+"cam": "high",
 "cut": "flash",
 "args": {
 "title": "高精度なセンサーになる3つのステップ",
@@ -738,25 +889,33 @@
 "s": "無意識の癖を拾う",
 "at": "b083"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 7
 },
 {
 "from": "b077",
 "st": "bomb",
-"cam": "push",
+"cam": "orbitR",
 "args": {
 "at": "b077:決めつけ",
 "word": {
 "s": "占い師みたいに決めつける",
 "at": "b077:占い"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 1
 },
 {
 "from": "b078",
 "st": "duo",
-"cam": "close",
+"cam": "drift",
 "args": {
 "hero": false,
 "focus": [
@@ -767,13 +926,17 @@
 "thought": {
 "s": "分かった気になって気持ち悪い",
 "at": "b078:何この"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "close",
+"var": 13
 },
 {
 "from": "b079",
 "st": "cafe",
-"cam": "orbitR",
+"cam": "orbitL",
 "cut": "black",
 "args": {
 "talk": 0.3,
@@ -787,13 +950,17 @@
 "at": "b079:俺には"
 }
 ],
-"herGlowAt": "b080"
-}
+"herGlowAt": "b080",
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 10
 },
 {
 "from": "b081",
 "st": "word",
-"cam": "drift",
+"cam": "wide",
 "args": {
 "fig": "her",
 "glow": 0.8,
@@ -807,13 +974,17 @@
 "at": "b081:彼女の方",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "drift",
+"var": 26
 },
 {
 "from": "b083",
 "st": "list",
-"cam": "pull",
+"cam": "orbitL",
 "cut": "flash",
 "args": {
 "title": "高精度なセンサーになる3つのステップ",
@@ -833,13 +1004,17 @@
 "s": "無意識の癖を拾う",
 "at": "b083"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "pull",
+"var": 8
 },
 {
 "from": "b084",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "low",
 "args": {
 "talk": 0.3,
 "says": [
@@ -852,25 +1027,33 @@
 "at": "b086:まず俺"
 }
 ],
-"herGlowAt": "b088"
-}
+"herGlowAt": "b088",
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 11
 },
 {
 "from": "b087",
 "st": "mirror",
-"cam": "push",
+"cam": "close",
 "args": {
 "litAt": "b087:鏡",
 "word": {
 "s": "鏡のように映してあげる",
 "at": "b087:鏡"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "push",
+"var": 4
 },
 {
 "from": "b088",
 "st": "word",
-"cam": "close",
+"cam": "push",
 "args": {
 "fig": "her",
 "glow": 1.0,
@@ -889,33 +1072,45 @@
 "at": "b088:くっきり",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "close",
+"var": 27
 },
 {
 "from": "b089",
 "st": "scale",
-"cam": "orbitR",
+"cam": "crane",
 "cut": "black",
 "args": {
 "stuck": "60kg",
 "word": {
 "s": "今日で捨ててください",
 "at": "b089:今日で"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 3
 },
 {
 "from": "b090",
 "st": "mirror",
-"cam": "crane",
+"cam": "push",
 "args": {
 "litAt": "b091:自分の輪郭",
 "word": {
 "s": "輪郭を映すあなたの目",
 "at": "b091:自分の輪郭"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "crane",
+"var": 5
 }
 ],
 "tels": [

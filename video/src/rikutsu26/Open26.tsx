@@ -112,8 +112,10 @@ export const textTex = (s: string, o: TextOpt) => {
   return {tex, aspect: w / h, w, h};
 };
 /** 文字を 3D の板として置く（高さ hgt の世界単位） */
-export const TextBoard: React.FC<{s: string; o: TextOpt; p: THREE.Vector3; hgt: number; op?: number; rot?: [number, number, number]; add?: boolean; sweep?: number}> = ({s, o, p, hgt, op = 1, rot = [0, 0, 0], add, sweep}) => {
+export const TextBoard: React.FC<{s: string; o: TextOpt; p: THREE.Vector3; hgt: number; op?: number; rot?: [number, number, number]; add?: boolean; sweep?: number; maxW?: number}> = ({s, o, p, hgt: h0, op = 1, rot = [0, 0, 0], add, sweep, maxW = 9}) => {
   const {tex, aspect} = useMemo(() => textTex(s, o), [s, JSON.stringify(o)]);
+  // 横に長い文字は画面の外へはみ出さないよう、幅 maxW に収まるまで縮める（社長 2026-12-18「テロップが見切れているところは全て修正」）
+  const hgt = Math.min(h0, maxW / aspect);
   if (op <= 0.005) return null;
   return (
     <group position={p} rotation={rot}>
@@ -262,14 +264,16 @@ export const Crowd: React.FC<{t: number; c: THREE.Vector3; n?: number; rows?: nu
 
 // ---------------------------------------------------------------- スマホ（コールドオープン）
 const NOTIFS = ['可愛い！', '素敵ですね！', 'いいね', 'タイプです', '笑顔が素敵ですね', '可愛い！', 'いいね', '素敵ですね！'];
-export const notifTex = (s: string, i: number) => canvasTex('nf' + s + i, 640, 150, (g) => {
+export const notifTex = (s: string, i: number, heart = true) => canvasTex('nf' + s + i + (heart ? 'h' : 'm'), 640, 150, (g) => {
   g.fillStyle = 'rgba(22,26,38,0.92)';
   const r = 34; g.beginPath(); g.moveTo(r, 0); g.arcTo(640, 0, 640, 150, r); g.arcTo(640, 150, 0, 150, r); g.arcTo(0, 150, 0, 0, r); g.arcTo(0, 0, 640, 0, r); g.fill();
-  g.fillStyle = '#ff5a7a'; g.beginPath(); g.arc(78, 75, 38, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#fff'; g.font = `900 46px ${SANS_C}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('♥', 78, 78);
-  g.textAlign = 'left'; g.font = `700 44px ${SANS_C}`; g.fillText(s, 140, 80);
+  g.fillStyle = heart ? '#ff5a7a' : '#06c755'; g.beginPath(); g.arc(78, 75, 38, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff'; g.font = `900 ${heart ? 46 : 30}px ${SANS_C}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(heart ? '♥' : 'LINE', 78, heart ? 78 : 77);
+  const fs = s.length > 11 ? Math.floor(44 * 11 / s.length) : 44;
+  g.textAlign = 'left'; g.font = `700 ${fs}px ${SANS_C}`; g.fillText(s, 140, 80);
 });
-export const Phone: React.FC<{t: number; p: THREE.Vector3; rot: number; glow: number; n: number}> = ({t, p, rot, glow, n}) => {
+export const Phone: React.FC<{t: number; p: THREE.Vector3; rot: number; glow: number; n: number; msgs?: string[]}> = ({t, p, rot, glow, n, msgs}) => {
+  const L = msgs ?? NOTIFS;
   const scr = useMemo(() => canvasTex('scr', 360, 760, (g) => {
     const gr = g.createLinearGradient(0, 0, 0, 760); gr.addColorStop(0, '#1b2a4a'); gr.addColorStop(1, '#3a1430');
     g.fillStyle = gr; g.fillRect(0, 0, 360, 760);
@@ -281,14 +285,15 @@ export const Phone: React.FC<{t: number; p: THREE.Vector3; rot: number; glow: nu
       {/* 画面の上を流れる通知（n 件） */}
       {Array.from({length: Math.min(n, 9)}, (_, i) => {
         const y = 1.15 - i * 0.3;
-        return <mesh key={i} position={[0, y, 0.07]}><planeGeometry args={[1.28, 0.3]} /><meshBasicMaterial map={notifTex(NOTIFS[(n - i) % NOTIFS.length], (n - i) % 8)} transparent toneMapped={false} /></mesh>;
+        return <mesh key={i} position={[0, y, 0.07]}><planeGeometry args={[1.28, 0.3]} /><meshBasicMaterial map={notifTex(L[(n - i) % L.length], (n - i) % 8, !msgs)} transparent toneMapped={false} /></mesh>;
       })}
       <Halo p={V(0, 0, 0.5)} col="#8fd0ff" r={0.9} o={glow} />
     </group>
   );
 };
 /** 画面から飛び出してくる通知とハート */
-export const Burst: React.FC<{t: number; a: number; p: THREE.Vector3; rate: (x: number) => number; o?: number}> = ({t, a, p, rate, o = 1}) => {
+export const Burst: React.FC<{t: number; a: number; p: THREE.Vector3; rate: (x: number) => number; o?: number; msgs?: string[]}> = ({t, a, p, rate, o = 1, msgs}) => {
+  const L = msgs ?? NOTIFS;
   const items = [];
   // 発射時刻の列（だんだん間隔が詰まる）
   let at = a, gap = 0.55, i = 0;
@@ -297,7 +302,7 @@ export const Burst: React.FC<{t: number; a: number; p: THREE.Vector3; rate: (x: 
     if (age < 2.4) {
       const dx = (rnd(i) - 0.5) * 9, dy = (rnd(i + 50) - 0.3) * 5, dz = 6 + rnd(i + 90) * 5;
       const u = out3(age / 2.4);
-      items.push({i, x: p.x + dx * u, y: p.y + dy * u, z: p.z + dz * u, rot: (rnd(i + 7) - 0.5) * 0.8 * u, op: Math.min(1, age * 4) * (1 - ramp(age, 1.6, 2.4)), s: NOTIFS[i % NOTIFS.length]});
+      items.push({i, x: p.x + dx * u, y: p.y + dy * u, z: p.z + dz * u, rot: (rnd(i + 7) - 0.5) * 0.8 * u, op: Math.min(1, age * 4) * (1 - ramp(age, 1.6, 2.4)), s: L[i % L.length]});
     }
     at += gap; gap = Math.max(0.05, gap * rate(at)); i++;
   }
@@ -306,7 +311,7 @@ export const Burst: React.FC<{t: number; a: number; p: THREE.Vector3; rate: (x: 
       {items.map((x) => (
         <mesh key={x.i} position={[x.x, x.y, x.z]} rotation={[0, 0, x.rot]}>
           <planeGeometry args={[1.6, 0.375]} />
-          <meshBasicMaterial map={notifTex(x.s, x.i % 8)} transparent opacity={x.op * o} depthWrite={false} toneMapped={false} />
+          <meshBasicMaterial map={notifTex(x.s, x.i % 8, !msgs)} transparent opacity={x.op * o} depthWrite={false} toneMapped={false} />
         </mesh>
       ))}
     </>

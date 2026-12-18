@@ -22,7 +22,7 @@ B = [
  dict(from_='g018', st='cafe', cam='orbitL', args=dict(talk=0.3, herGlowAt='g018:背筋', says=[dict(s='前に言ってた仕事の山場、無事に乗り切ったんだね', at='g018:前に'), dict(s='今日、いつもより少しだけ表情がすっきりしてるよ', at='g018:今日'), dict(s='俺まで背筋が伸びるんだよな', at='g018:背筋'), dict(s='すごく綺麗だよ', at='g018:綺麗')])),
  dict(from_='g019', st='duo', cam='wide', args=dict(talk=0.0)),
  dict(from_='g020', st='word', cam='low', args=dict(fig='hero', glow=0.7, words=[W('会話が途切れても焦らない', 'g020:会話'), W('心地よい沈黙を2人で味わう', 'g020:心地', True)])),
- dict(from_='g021', st='phone', cam='push', args=dict(at='g021:LINE', burst=0.6, word=dict(s='彼女の方から先にLINEが届く', at='g021:彼女の方'))),
+ dict(from_='g021', st='phone', cam='push', args=dict(at='g021:LINE', burst=0.6, msgs=['今日はありがとうございました', '変に力が入らなくて', 'すごく落ち着きます', 'また聞いてくださいね'], word=dict(s='彼女の方から先にLINEが届く', at='g021:彼女の方'))),
  dict(from_='g022', st='duo', cam='orbitR', args=dict(hero=False, herPhone=1, herGlowAt='g022', says=[dict(s='今日はありがとうございました', at='g022', who='C'), dict(s='〇〇さんと話してると、すごく落ち着きます', at='g022:話してる', who='C'), dict(s='また進展があったら聞いてくださいね', at='g022:また進展', who='C')])),
  dict(from_='g023', st='mirror', cam='orbitL', args=dict(litAt='g023:映す')),
  dict(from_='g024', st='word', cam='close', cut='black', args=dict(words=[W('最後に', 'g024:最後'), W('1つだけ伝えたいこと', 'g024:1つだけ', True)])),

@@ -24,6 +24,7 @@ export type Beat = {
   st: Stage;
   cam?: CamK;
   cut?: 'black' | 'whip' | 'flash';
+  var?: number;
   args?: Record<string, any>;
 };
 type CamK = 'push' | 'pull' | 'orbitL' | 'orbitR' | 'low' | 'high' | 'drift' | 'close' | 'wide' | 'crane';
@@ -69,29 +70,67 @@ const textsOf = (o: any): string[] => {
   return [];
 };
 /** 言葉の札：at の時刻に浮かび上がる。 */
-const Word: React.FC<{c: C; s: string; at: string; p: V3; hgt?: number; col?: string; grad?: [string, string]; glow?: string; font?: string; sweep?: boolean; to?: string}> = ({c, s, at, p, hgt = 0.6, col, grad, glow = '#ff9a3a', font = SERIF_C, sweep, to}) => {
-  const a = c.at(at); const o = ramp(c.t, a - 0.1, a + 0.5) * (to ? 1 - ramp(c.t, c.at(to), c.at(to) + 0.4) : 1);
-  const rise = 1 - out3(ramp(c.t, a - 0.1, a + 0.8));
-  return <TextBoard s={s} o={{size: 110, font, col: col ?? '#fff3e0', grad, glow}} p={V(p[0], p[1] - 0.25 * rise, p[2])} hgt={hgt} op={o} sweep={sweep ? ramp(c.t, a, a + 1.6) : undefined} />;
+// 強調の言葉の出方を毎回変える（社長 2026-12-18「毎回このテロップの演出が同じで飽きる」）。文字と時刻から8種のどれかを決める
+const hashS = (x: string) => { let h = 7; for (let i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) >>> 0; return h; };
+const Word: React.FC<{c: C; s: string; at: string; p: V3; hgt?: number; col?: string; grad?: [string, string]; glow?: string; font?: string; sweep?: boolean; to?: string}> = ({c, s, at, p, hgt = 0.6, col, grad, glow = '#ff9a3a', font = SERIF_C, to}) => {
+  const a = c.at(at); const out = to ? 1 - ramp(c.t, c.at(to), c.at(to) + 0.4) : 1;
+  const m = hashS(s + at) % 8;
+  const e = out3(ramp(c.t, a - 0.1, a + (m === 3 ? 0.9 : 0.7))); const r = 1 - e;
+  let x = p[0], y = p[1], z = p[2], h = hgt, rot: [number, number, number] = [0, 0, 0], o = ramp(c.t, a - 0.1, a + 0.45);
+  if (m === 0) y -= 0.25 * r;                                    // 下から浮かぶ
+  else if (m === 1) z -= 3.5 * r;                                // 奥から迫る
+  else if (m === 2) x -= 2.2 * r;                                // 左から流れ込む
+  else if (m === 3) rot = [0, r * 1.5, 0];                       // カードがめくれる
+  else if (m === 4) h *= 1 + 0.45 * r;                           // 大きく出て締まる
+  else if (m === 5) o = c.t < a + 0.5 ? (Math.sin((c.t - a) * 70) > -0.2 ? ramp(c.t, a - 0.05, a + 0.1) : 0.15) : 1;   // ネオンが点く
+  else if (m === 6) y += 0.6 * r;                                // 上から降りる
+  else rot = [0, 0, -0.28 * r];                                  // 傾いて立ち直る
+  return <TextBoard s={s} o={{size: 110, font, col: col ?? '#fff3e0', grad, glow}} p={V(x, y, z)} hgt={h} op={o * out} rot={rot} />;
 };
 const qOf = (w?: string): Liq => LQ[(w ?? 'hero') as Who] ?? LQ.hero;
 
 // ---------------------------------------------------------------- 舞台
 let brainGeo: THREE.BufferGeometry | null = null;
-const BrainCloud: React.FC<{col: string}> = ({col}) => {
+// 脳（横から見た形）：前後に長い楕円体に、しわ（脳回）、左右を分ける溝、小脳と脳幹を足す。社長 2026-12-18「脳の形っぽくして」
+const brainMain = () => {
   if (!brainGeo) {
-    const n = 1400, pos = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      const u = rnd(i) * Math.PI * 2, v = Math.acos(2 * rnd(i + 7) - 1);
-      const r = 1.6 * (0.85 + 0.15 * rnd(i + 11));
-      const side = Math.cos(u) > 0 ? 1 : -1;
-      pos[i * 3] = Math.sin(v) * Math.cos(u) * r * 1.15 + side * 0.08;
-      pos[i * 3 + 1] = Math.cos(v) * r * 0.85;
-      pos[i * 3 + 2] = Math.sin(v) * Math.sin(u) * r * 1.35;
+    const g = new THREE.SphereGeometry(1, 160, 110); const P = g.attributes.position as THREE.BufferAttribute; const v = new THREE.Vector3();
+    for (let i = 0; i < P.count; i++) {
+      v.fromBufferAttribute(P, i);
+      const {x, y, z} = v;
+      // しわ：向きの違う波を重ねて、曲がりくねった溝を作る
+      const gy = Math.sin(x * 13.0 + Math.sin(y * 7.0) * 2.2) * Math.sin(y * 12.0 + Math.sin(z * 9.0) * 2.0) + 0.7 * Math.sin(z * 15.0 + Math.sin(x * 6.0) * 2.4);
+      let r = 1 + 0.05 * Math.sign(gy) * Math.pow(Math.abs(gy), 0.6);
+      r -= 0.16 * Math.exp(-(z * z) / 0.004) * Math.max(0, y + 0.2);       // 左右を分ける深い溝（上側）
+      r -= 0.07 * Math.exp(-Math.pow(y + 0.05 - 0.35 * x, 2) / 0.006) * (x > -0.2 ? 1 : 0); // 横の溝（シルビウス裂）
+      v.multiplyScalar(r);
+      v.set(v.x * 1.32, v.y * (v.y < 0 ? 0.72 : 0.92), v.z * 1.02);       // 前後に長く、底は平たく
+      P.setXYZ(i, v.x, v.y, v.z);
     }
-    brainGeo = new THREE.BufferGeometry(); brainGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.computeVertexNormals(); brainGeo = g;
   }
-  return <points geometry={brainGeo}><pointsMaterial map={dotTex()} color={col} size={0.09} transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></points>;
+  return brainGeo;
+};
+let cerebGeo: THREE.BufferGeometry | null = null;
+const cereb = () => {
+  if (!cerebGeo) {
+    const g = new THREE.SphereGeometry(1, 80, 60); const P = g.attributes.position as THREE.BufferAttribute; const v = new THREE.Vector3();
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); v.multiplyScalar(1 + 0.04 * Math.sin(v.y * 28)); P.setXYZ(i, v.x, v.y, v.z); }   // 小脳の細かい横じま
+    g.computeVertexNormals(); cerebGeo = g;
+  }
+  return cerebGeo;
+};
+const BrainCloud: React.FC<{col: string; xray?: number; glow?: number}> = ({col, xray = 0, glow = 0.35}) => {
+  const mat = (k: number) => xray > 0.5
+    ? <meshBasicMaterial color="#bfe8ff" wireframe transparent opacity={0.22 * k} toneMapped={false} depthWrite={false} blending={THREE.AdditiveBlending} />
+    : <meshStandardMaterial color="#e8a7b4" roughness={0.55} metalness={0.05} emissive={col} emissiveIntensity={glow * k} />;
+  return (
+    <group scale={1.45}>
+      <mesh geometry={brainMain()}>{mat(1)}</mesh>
+      <mesh geometry={cereb()} position={[-0.95, -0.55, 0]} scale={[0.42, 0.3, 0.62]}>{mat(0.8)}</mesh>
+      <mesh position={[-0.55, -0.85, 0]} rotation={[0, 0, 0.35]}><cylinderGeometry args={[0.13, 0.1, 0.6, 24]} />{mat(0.7)}</mesh>
+    </group>
+  );
 };
 const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
   const {t} = c;
@@ -186,7 +225,7 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
             const on = i === cur ? 1 : 0.35;
             const col = i === cur ? '#ffb347' : '#8a8f9c';
             return (
-              <group key={i} position={[x, 0, 0]}>
+              <group key={i} position={[x, 0, (bt.var ?? 0) % 2 ? -Math.abs(i - (N - 1) / 2) * 0.9 : 0]} rotation={[0, (bt.var ?? 0) % 2 ? -(i - (N - 1) / 2) * 0.2 : 0, 0]}>
                 <mesh position={[0, -1.6 + 3.2 * up, 0]}><boxGeometry args={[N > 4 ? 2.1 : N > 3 ? 2.9 : 3.3, 3.2, 0.5]} /><meshStandardMaterial color="#15161c" roughness={0.35} metalness={0.6} emissive={col} emissiveIntensity={0.06 * on} /></mesh>
                 <mesh position={[0, 3.25 * up + 0.02, 0.26]}><planeGeometry args={[2.3, 0.02]} /><meshBasicMaterial color={col} toneMapped={false} transparent opacity={up} /></mesh>
                 <TextBoard s={it.n} o={{size: 90, font: SANS_C, col: i === cur ? '#ffcf8a' : '#c9cdd6', glow: i === cur ? '#ff8a3a' : undefined}} p={V(0, -1.6 + 3.2 * up + 0.95, 0.27)} hgt={0.5} op={up} />
@@ -229,30 +268,50 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
       );
     }
     case 'brain': {
-      // 脳＝予測と現実のズレを直す装置。2本の波（予測＝金、現実＝薔薇）が sync の時刻で1本に重なる。
+      // 横から見た脳。l1/l2 があるときだけ、2本の線（例：予測と現実）が sync の時刻で1本に重なる図を出す。
+      // beams があるときは、その名前の光の流れが左から脳へ流れ込む。xray は透けて見える（レントゲン）表現。
       const sync = A.sync ? sm(ramp(t, c.at(A.sync), c.at(A.sync) + 1.6)) : (A.synced ? 1 : 0);
-      const pts = 140;
-      const wave = (k: number, amp: number, ph: number) => Array.from({length: pts}, (_, i) => {
-        const x = (i / (pts - 1) - 0.5) * 9;
-        return V(x, 1.5 + Math.sin(x * 1.3 + t * 1.6 + ph) * amp * (1 - sync) + Math.sin(x * 0.7 + t) * 0.12 + k * 0.0, 0);
-      });
+      const waves = !!A.l1 && !A.beams && !A.xray;
+      const bx = waves ? -4.4 : 0, by = waves ? 1.4 : 2.0, bz = waves ? -0.6 : -1.0;
+      const pts = 140, X0 = -2.3, X1 = 4.0;
+      const wy = (x: number, ph: number) => 1.3 + Math.sin(x * 1.3 + t * 1.6 + ph) * 0.75 * (1 - sync) + Math.sin(x * 0.7 + t) * 0.1;
+      const wave = (ph: number) => Array.from({length: pts}, (_, i) => { const x = X0 + (i / (pts - 1)) * (X1 - X0); return V(x, wy(x, ph), 0); });
       const line = (p: THREE.Vector3[], col: string) => {
         const g = new THREE.BufferGeometry().setFromPoints(p);
-        return <line><primitive object={g} attach="geometry" /><lineBasicMaterial color={col} transparent opacity={0.95} toneMapped={false} /></line>;
+        return <line><primitive object={g} attach="geometry" /><lineBasicMaterial color={col} transparent opacity={0.95} toneMapped={false} linewidth={2} /></line>;
       };
+      const beams: string[] = A.beams ?? [];
+      const bcol = ['#ffc861', '#ff7fa8', '#8fd0ff'];
       return (
         <>
           {env(false)}
-          <group position={[0, 3.9, -3.0]} rotation={[0, t * 0.15, 0]} scale={0.85}>
-            <BrainCloud col={sync > 0.5 ? '#ffd27a' : '#ff8a9a'} />
+          <directionalLight position={[3, 5, 6]} intensity={1.4} color="#ffe8f0" />
+          <group position={[bx, by, bz]} rotation={[0.08, -0.35 + Math.sin(t * 0.25) * 0.35, 0]} scale={waves ? 0.62 : 1.15}>
+            <BrainCloud col={sync > 0.5 || beams.length ? '#ffb347' : '#ff5a7a'} xray={A.xray ? 1 : 0} glow={0.25 + 0.4 * sync} />
           </group>
-          <Halo p={V(0, 3.9, -3.0)} col={sync > 0.5 ? '#ffb347' : '#ff5a7a'} r={1.2} o={0.35 + 0.4 * sync} />
-          {line(wave(0, 0.9, 0), '#ffc861')}
-          {line(wave(1, 0.9, 2.4), '#ff6f98')}
-          <TextBoard s={A.l1 ?? '予測'} o={{size: 90, font: SANS_C, col: '#ffc861'}} p={V(-5.6, 2.15, 0)} hgt={0.5} op={1 - sync * 0.6} />
-          <TextBoard s={A.l2 ?? '現実'} o={{size: 90, font: SANS_C, col: '#ff8aac'}} p={V(-5.6, 0.85, 0)} hgt={0.5} op={1 - sync * 0.6} />
-          {A.word && <Word c={c} s={A.word.s} at={A.word.at} p={[0, 0.2, 0.8]} hgt={0.7} grad={['#fff3d6', '#ffb347']} sweep />}
-          {sync > 0.02 && <Halo p={V(0, 1.5, 0.2)} col="#fff0c0" r={2.4 * sync} o={0.5 * Math.sin(Math.PI * Math.min(1, sync))} />}
+          <Halo p={V(bx, by, bz)} col={A.xray ? '#8fd0ff' : sync > 0.5 ? '#ffb347' : '#ff5a7a'} r={2.2} o={0.3 + 0.3 * sync} />
+          {waves && <>
+            {line(wave(0), '#ffc861')}
+            {line(wave(2.4), '#ff6f98')}
+            {/* 2本の差（ズレ）を縦の点線で見せる。重なると消える */}
+            {Array.from({length: 9}, (_, i) => { const x = X0 + 0.4 + i * 0.68; const y1 = wy(x, 0), y2 = wy(x, 2.4);
+              return <mesh key={i} position={[x, (y1 + y2) / 2, -0.01]}><planeGeometry args={[0.03, Math.abs(y1 - y2)]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.35 * (1 - sync)} toneMapped={false} /></mesh>; })}
+            <TextBoard s={A.l1} o={{size: 90, font: SANS_C, col: '#ffc861'}} p={V(X1 + 0.85, wy(X1, 0) + 0.18, 0)} hgt={0.5} op={1} />
+            <TextBoard s={A.l2} o={{size: 90, font: SANS_C, col: '#ff8aac'}} p={V(X1 + 0.85, wy(X1, 2.4) - 0.18, 0)} hgt={0.5} op={1 - sync} />
+            <TextBoard s="ズレ" o={{size: 80, font: SANS_C, col: '#ffffff'}} p={V(0.85, 2.5, 0)} hgt={0.4} op={0.8 * (1 - sync)} />
+            <TextBoard s="ぴったり重なる" o={{size: 80, font: SANS_C, col: '#fff0c0', glow: '#ffb347'}} p={V(0.85, 2.0, 0)} hgt={0.42} op={sync} />
+          </>}
+          {beams.map((b, k) => {
+            const y0 = 2.0 + (k - (beams.length - 1) / 2) * 1.5;
+            return (
+              <group key={k}>
+                {Array.from({length: 26}, (_, j) => { const u = ((t * 0.45 + j / 26 + k * 0.13) % 1); const x = mix(-4.6, -1.4, u); const y = mix(y0, by, u * u);
+                  return <mesh key={j} position={[x, y, mix(0.5, bz, u)]}><sphereGeometry args={[0.06 * (1 - u * 0.5), 8, 8]} /><meshBasicMaterial color={bcol[k % 3]} transparent opacity={0.9 * Math.sin(Math.PI * u)} toneMapped={false} /></mesh>; })}
+                <TextBoard s={b} o={{size: 90, font: SANS_C, col: bcol[k % 3]}} p={V(-4.4, y0 + 0.45, 0.5)} hgt={0.46} op={ramp(t, c.a + k * 0.4, c.a + k * 0.4 + 0.6)} />
+              </group>
+            );
+          })}
+          {A.word && <Word c={c} s={A.word.s} at={A.word.at} p={[waves ? 0.85 : 0, waves ? 3.6 : -0.3, waves ? 0 : 0.8]} hgt={0.7} grad={['#fff3d6', '#ffb347']} sweep />}
         </>
       );
     }
@@ -409,8 +468,8 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
         <>
           <ambientLight intensity={0.3} />
           <pointLight position={[0, 0, 4]} intensity={20} distance={12} color="#8fd0ff" />
-          <Phone t={t} p={V(0, 0.2, 0)} rot={Math.sin(t * 0.4) * 0.25 - 0.15} glow={0.6} n={6 + Math.floor(ramp(t, c.a, a + 6) * 30)} />
-          <Burst t={t} a={a} p={V(0, 0.2, 0.2)} rate={() => 0.95} o={A.burst ?? 0.7} />
+          <Phone t={t} p={V(0, 0.2, 0)} rot={Math.sin(t * 0.4) * 0.25 - 0.15} glow={0.6} n={6 + Math.floor(ramp(t, c.a, a + 6) * 30)} msgs={A.msgs} />
+          <Burst t={t} a={a} p={V(0, 0.2, 0.2)} rate={() => 0.95} o={A.burst ?? 0.7} msgs={A.msgs} />
           {A.word && <Word c={c} s={A.word.s} at={A.word.at} p={[0, 2.4, 1.5]} hgt={0.5} grad={['#eaf6ff', '#8fd0ff']} glow="#3a9aff" sweep />}
         </>
       );
@@ -568,8 +627,8 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
   const bt = B[k];
   const c: C = {t, at, end, a, b, u: (t - a) / Math.max(0.1, b - a)};
   const camK: CamK = bt.cam ?? (['push', 'orbitL', 'drift', 'orbitR', 'pull', 'low'] as CamK[])[k % 6];
-  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'rank' ? [0.6, 2.3, 0] : bt.st === 'tabs' ? [0, 1.4 - ((bt.args?.items?.length ?? 1) - 1) / 2 * ((bt.args?.items?.length ?? 0) > 3 ? 1.05 : 1.25) - 0.15, 0] : bt.st === 'fan' ? [0, 2.5, 0] : [0, 2.5, 0]);
-  const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' ? ((bt.args?.items?.length ?? 0) > 4 ? 15.5 : 12.5) : bt.st === 'rank' ? 12.5 : bt.st === 'tabs' ? 13 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : 10);
+  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'phone' ? [0, 0.9, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'rank' ? [0.6, 2.3, 0] : bt.st === 'tabs' ? [0, 1.4 - ((bt.args?.items?.length ?? 1) - 1) / 2 * ((bt.args?.items?.length ?? 0) > 3 ? 1.05 : 1.25) - 0.15, 0] : bt.st === 'fan' ? [0, 2.5, 0] : [0, 2.5, 0]);
+  const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' ? ((bt.args?.items?.length ?? 0) > 4 ? 19 : 12.5) : bt.st === 'rank' ? 12.5 : bt.st === 'phone' ? 12 : bt.st === 'tabs' ? 13 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : 10);
   const cam = bt.st === 'chap' || bt.st === 'end' ? {pos: V(0, 0, mix(10, 8.8, c.u)), look: V(0, 0, 0), fov: 40} : camOf(camK, c, focus, dist, k);
   const nextCut = k + 1 < B.length ? B[k + 1].cut ?? 'whip' : undefined;
   const cut = k === 0 ? undefined : bt.cut ?? 'whip';

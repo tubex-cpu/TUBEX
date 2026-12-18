@@ -11,7 +11,7 @@
 {
 "from": "e001",
 "st": "word",
-"cam": "push",
+"cam": "wide",
 "cut": "black",
 "args": {
 "fig": "hero",
@@ -25,13 +25,17 @@
 "at": "e001:心を独占",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "push",
+"var": 62
 },
 {
 "from": "e002",
 "st": "mirror",
-"cam": "close",
+"cam": "orbitL",
 "args": {
 "litAt": "e003:鏡",
 "focus": [
@@ -42,13 +46,17 @@
 "word": {
 "s": "耳の痛い鏡",
 "at": "e003:耳の"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "close",
+"var": 10
 },
 {
 "from": "e004",
 "st": "word",
-"cam": "low",
+"cam": "push",
 "cut": "flash",
 "args": {
 "words": [
@@ -61,26 +69,34 @@
 "at": "e004:ステルス",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "low",
+"var": 63
 },
 {
 "from": "e005",
 "st": "crowd",
-"cam": "wide",
+"cam": "high",
 "args": {
 "burn": 0.4,
 "hero": false,
 "word": {
 "s": "承認欲求が強い人はイタい",
 "at": "e005:ダサい"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "wide",
+"var": 8
 },
 {
 "from": "e006",
 "st": "duo",
-"cam": "orbitL",
+"cam": "drift",
 "args": {
 "talk": 0.0,
 "says": [
@@ -93,13 +109,17 @@
 "at": "e006:私を",
 "who": "C"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitL",
+"var": 31
 },
 {
 "from": "e007",
 "st": "word",
-"cam": "drift",
+"cam": "orbitR",
 "args": {
 "words": [
 {
@@ -111,24 +131,32 @@
 "at": "e007:消えて",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "drift",
+"var": 64
 },
 {
 "from": "e008",
 "st": "brain",
-"cam": "crane",
+"cam": "orbitR",
 "args": {
 "word": {
 "s": "地下に潜って進化した",
 "at": "e008:地下"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "crane",
+"var": 8
 },
 {
 "from": "e009",
 "st": "word",
-"cam": "push",
+"cam": "low",
 "args": {
 "fig": "hero",
 "words": [
@@ -141,13 +169,17 @@
 "at": "e009:認めて",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 65
 },
 {
 "from": "e010",
 "st": "word",
-"cam": "orbitR",
+"cam": "high",
 "args": {
 "fig": "hero",
 "words": [
@@ -160,26 +192,34 @@
 "at": "e010:ステルス",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 66
 },
 {
 "from": "e011",
 "st": "bomb",
-"cam": "push",
+"cam": "close",
 "cut": "black",
 "args": {
 "at": "e011:最悪",
 "word": {
 "s": "最悪の自爆スイッチ",
 "at": "e011:最悪"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "push",
+"var": 4
 },
 {
 "from": "e012",
 "st": "word",
-"cam": "low",
+"cam": "drift",
 "args": {
 "fig": "hero",
 "words": [
@@ -192,13 +232,17 @@
 "at": "e012:嫌われて",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "low",
+"var": 67
 },
 {
 "from": "e013",
 "st": "list",
-"cam": "pull",
+"cam": "low",
 "args": {
 "title": "ステルス承認の3大自爆",
 "items": [
@@ -217,13 +261,17 @@
 "s": "過剰な謙遜・自虐アピール",
 "at": "e034"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "pull",
+"var": 16
 },
 {
 "from": "e016",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "high",
 "args": {
 "says": [
 {
@@ -231,13 +279,17 @@
 "at": "e016:最近",
 "who": "C"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitL",
+"var": 21
 },
 {
 "from": "e017",
 "st": "cafe",
-"cam": "orbitR",
+"cam": "drift",
 "args": {
 "talk": 0.9,
 "says": [
@@ -253,13 +305,17 @@
 "s": "こう動いたほうが絶対にいいよ",
 "at": "e018:こう動いた"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 22
 },
 {
 "from": "e019",
 "st": "word",
-"cam": "drift",
+"cam": "crane",
 "args": {
 "fig": "hero",
 "glow": 0.7,
@@ -273,13 +329,17 @@
 "at": "e019:経験豊富",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "drift",
+"var": 68
 },
 {
 "from": "e020",
 "st": "duo",
-"cam": "close",
+"cam": "crane",
 "cut": "black",
 "args": {
 "hero": false,
@@ -291,26 +351,34 @@
 "thought": {
 "s": "私、解決策なんて聞いてないんだけど",
 "at": "e021:いや"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 32
 },
 {
 "from": "e021:この人",
 "st": "duo",
-"cam": "orbitL",
+"cam": "pull",
 "args": {
 "hero": false,
 "droop": 0.5,
 "thought": {
 "s": "私を道具にしてるだけ",
 "at": "e021:道具"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitL",
+"var": 33
 },
 {
 "from": "e022",
 "st": "word",
-"cam": "low",
+"cam": "pull",
 "args": {
 "words": [
 {
@@ -322,13 +390,17 @@
 "at": "e022:優しさ",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "low",
+"var": 69
 },
 {
 "from": "e024",
 "st": "list",
-"cam": "orbitR",
+"cam": "high",
 "cut": "flash",
 "args": {
 "title": "ステルス承認の3大自爆",
@@ -348,26 +420,34 @@
 "s": "過剰な謙遜・自虐アピール",
 "at": "e034"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 17
 },
 {
 "from": "e025",
 "st": "tabs",
-"cam": "drift",
+"cam": "orbitR",
 "args": {
 "items": [
 "流行っている映画",
 "人気のお店",
 "若い世代のトレンド",
 "職場の誰かの頑張り"
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "drift",
+"var": 1
 },
 {
 "from": "e026",
 "st": "duo",
-"cam": "orbitL",
+"cam": "close",
 "args": {
 "talk": 0.7,
 "says": [
@@ -379,13 +459,17 @@
 "s": "本質は昔から変わってないよ",
 "at": "e028:本質"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 34
 },
 {
 "from": "e029",
 "st": "word",
-"cam": "push",
+"cam": "close",
 "cut": "black",
 "args": {
 "words": [
@@ -398,13 +482,17 @@
 "at": "e029:評論家",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "push",
+"var": 70
 },
 {
 "from": "e031",
 "st": "crowd",
-"cam": "high",
+"cam": "orbitR",
 "args": {
 "burn": 0.2,
 "dim": 0.4,
@@ -412,13 +500,17 @@
 "word": {
 "s": "ノーリスクで承認を回収",
 "at": "e031:ノーリスク"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "high",
+"var": 9
 },
 {
 "from": "e032",
 "st": "word",
-"cam": "drift",
+"cam": "wide",
 "args": {
 "fig": "her",
 "words": [
@@ -431,13 +523,17 @@
 "at": "e033:安全な",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "drift",
+"var": 71
 },
 {
 "from": "e034",
 "st": "list",
-"cam": "pull",
+"cam": "drift",
 "cut": "flash",
 "args": {
 "title": "ステルス承認の3大自爆",
@@ -457,13 +553,17 @@
 "s": "過剰な謙遜・自虐アピール",
 "at": "e034"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "pull",
+"var": 18
 },
 {
 "from": "e035",
 "st": "duo",
-"cam": "orbitR",
+"cam": "wide",
 "args": {
 "talk": 0.4,
 "droop": 0.4,
@@ -480,13 +580,17 @@
 "s": "つまらない男と食事してくれてありがとうね",
 "at": "e037:つまらない"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 35
 },
 {
 "from": "e038",
 "st": "word",
-"cam": "low",
+"cam": "push",
 "args": {
 "fig": "hero",
 "droop": 0.3,
@@ -500,8 +604,12 @@
 "at": "e038:ガツガツ",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "low",
+"var": 72
 },
 {
 "from": "e039",
@@ -512,13 +620,17 @@
 "word": {
 "s": "褒め言葉のカツアゲ",
 "at": "e039:カツアゲ"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 5
 },
 {
 "from": "e040",
 "st": "duo",
-"cam": "close",
+"cam": "push",
 "cut": "black",
 "args": {
 "hero": false,
@@ -530,26 +642,34 @@
 "thought": {
 "s": "うわ、また始まった",
 "at": "e041:うわ"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "close",
+"var": 36
 },
 {
 "from": "e041:めんどくさ",
 "st": "duo",
-"cam": "orbitL",
+"cam": "orbitR",
 "args": {
 "hero": false,
 "droop": 0.6,
 "thought": {
 "s": "私、この人の介護士じゃないんだけど",
 "at": "e041:介護士"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitL",
+"var": 37
 },
 {
 "from": "e042",
 "st": "battery",
-"cam": "orbitR",
+"cam": "high",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -561,24 +681,32 @@
 "word": {
 "s": "最悪の高コスト物件",
 "at": "e043:最悪"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitR",
+"var": 12
 },
 {
 "from": "e044",
 "st": "battery",
-"cam": "push",
+"cam": "drift",
 "args": {
 "figX": -2.2,
 "fig": "her",
 "level": 0.15,
-"label": "第3章の脳のバッテリー"
-}
+"label": "第3章の脳のバッテリー",
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "push",
+"var": 13
 },
 {
 "from": "e046",
 "st": "word",
-"cam": "drift",
+"cam": "orbitR",
 "cut": "black",
 "args": {
 "fig": "hero",
@@ -593,33 +721,45 @@
 "at": "e046:すごく",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "drift",
+"var": 73
 },
 {
 "from": "e047",
 "st": "folder",
-"cam": "high",
+"cam": "close",
 "args": {
 "shutAt": "e047:静かに",
 "word": {
 "s": "静かに距離を置かれ続ける",
 "at": "e047:静かに"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "high",
+"var": 4
 },
 {
 "from": "e048",
 "st": "rank",
-"cam": "push",
+"cam": "high",
 "args": {
-"heroAt": 0
-}
+"heroAt": 0,
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "push",
+"var": 10
 },
 {
 "from": "e049",
 "st": "word",
-"cam": "close",
+"cam": "low",
 "cut": "black",
 "args": {
 "words": [
@@ -628,13 +768,17 @@
 "at": "e049",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 74
 },
 {
 "from": "e050",
 "st": "word",
-"cam": "push",
+"cam": "high",
 "args": {
 "words": [
 {
@@ -646,8 +790,12 @@
 "at": "e050:最強",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 75
 },
 {
 "from": "e051",
@@ -666,13 +814,17 @@
 "at": "e051:プライド",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "drift",
+"var": 76
 },
 {
 "from": "e052",
 "st": "duo",
-"cam": "orbitL",
+"cam": "low",
 "args": {
 "says": [
 {
@@ -683,26 +835,34 @@
 "s": "すごいね",
 "at": "e052:すごい"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitL",
+"var": 38
 },
 {
 "from": "e053",
 "st": "crowd",
-"cam": "wide",
+"cam": "high",
 "args": {
 "burn": 0.6,
 "hero": false,
 "word": {
 "s": "薄っぺらい褒め言葉にうんざり",
 "at": "e053:薄っぺらい"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "wide",
+"var": 10
 },
 {
 "from": "e054",
 "st": "word",
-"cam": "low",
+"cam": "crane",
 "cut": "black",
 "args": {
 "fig": "her",
@@ -716,57 +876,76 @@
 "at": "e054:一撃",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "low",
+"var": 77
 },
 {
 "from": "e055",
 "st": "rank",
-"cam": "crane",
+"cam": "drift",
 "args": {
 "heroAt": -1,
 "seatAt": "e055:丸ごと",
 "herSeat": "e055:丸ごと",
-"seatLabel": "審査員の席"
-}
+"seatLabel": "審査員の席",
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "crane",
+"var": 11
 },
 {
 "from": "e057",
 "st": "rank",
-"cam": "orbitR",
+"cam": "crane",
 "args": {
 "heroAt": -1,
 "seat": 1,
 "herSeat": "e057",
-"seatLabel": "一段上の席"
-}
+"seatLabel": "一段上の席",
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitR",
+"var": 12
 },
 {
 "from": "e058",
 "st": "cafe",
-"cam": "wide",
+"cam": "crane",
 "cut": "black",
 "args": {
-"tint": "#ffd9a8"
-}
+"tint": "#ffd9a8",
+"_tint0": "#ffd9a8"
+},
+"_cam0": "wide",
+"var": 23
 },
 {
 "from": "e060",
 "st": "duo",
-"cam": "orbitL",
+"cam": "high",
 "args": {
 "says": [
 {
 "s": "本当に仕事できてすごいね！",
 "at": "e060:本当に"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 39
 },
 {
 "from": "e061",
 "st": "cafe",
-"cam": "orbitR",
+"cam": "pull",
 "args": {
 "talk": 0.3,
 "says": [
@@ -783,13 +962,17 @@
 "at": "e062:さんなら"
 }
 ],
-"herGlowAt": "e063"
-}
+"herGlowAt": "e063",
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 24
 },
 {
 "from": "e063",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "close",
 "args": {
 "talk": 0.3,
 "says": [
@@ -806,13 +989,17 @@
 "at": "e065:選ぶもの"
 }
 ],
-"herGlowAt": "e066"
-}
+"herGlowAt": "e066",
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 25
 },
 {
 "from": "e066",
 "st": "cafe",
-"cam": "orbitR",
+"cam": "wide",
 "args": {
 "talk": 0.3,
 "says": [
@@ -829,13 +1016,17 @@
 "at": "e067:ありがとう"
 }
 ],
-"herGlowAt": "e067:正解"
-}
+"herGlowAt": "e067:正解",
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitR",
+"var": 26
 },
 {
 "from": "e068",
 "st": "word",
-"cam": "drift",
+"cam": "pull",
 "cut": "black",
 "args": {
 "words": [
@@ -848,8 +1039,12 @@
 "at": "e069:一言",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "drift",
+"var": 78
 },
 {
 "from": "e070",
@@ -873,24 +1068,32 @@
 "at": "e070:100倍",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "close",
+"var": 79
 },
 {
 "from": "e071",
 "st": "mirror",
-"cam": "orbitL",
+"cam": "low",
 "args": {
 "word": {
 "s": "1人のプロフェッショナルとして",
 "at": "e072:プロフェッショナル"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 11
 },
 {
 "from": "e073",
 "st": "list",
-"cam": "pull",
+"cam": "crane",
 "args": {
 "title": "審査員の席を譲る",
 "items": [
@@ -909,13 +1112,17 @@
 "s": "感心する",
 "at": "e073:感心"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "pull",
+"var": 19
 },
 {
 "from": "e074",
 "st": "word",
-"cam": "low",
+"cam": "wide",
 "args": {
 "fig": "hero",
 "glow": 0.8,
@@ -929,13 +1136,17 @@
 "at": "e074:驚く",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "low",
+"var": 80
 },
 {
 "from": "e075",
 "st": "word",
-"cam": "close",
+"cam": "push",
 "args": {
 "fig": "her",
 "glow": 1.0,
@@ -954,13 +1165,17 @@
 "at": "e075:鎧",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 81
 },
 {
 "from": "e076",
 "st": "list",
-"cam": "pull",
+"cam": "low",
 "cut": "black",
 "args": {
 "title": "大人の恋愛を制する5つの武器",
@@ -990,13 +1205,17 @@
 "s": "審査員の席を譲る",
 "at": "e076"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "pull",
+"var": 20
 },
 {
 "from": "e077",
 "st": "word",
-"cam": "drift",
+"cam": "orbitR",
 "args": {
 "fig": "hero",
 "words": [
@@ -1009,24 +1228,32 @@
 "at": "e078:社交辞令",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "drift",
+"var": 82
 },
 {
 "from": "e079",
 "st": "folder",
-"cam": "high",
+"cam": "push",
 "args": {
 "word": {
 "s": "都合のいい男製造機",
 "at": "e080:都合"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "high",
+"var": 5
 },
 {
 "from": "e081",
 "st": "signal",
-"cam": "push",
+"cam": "orbitR",
 "cut": "black",
 "args": {
 "on": 0,
@@ -1034,13 +1261,17 @@
 "手応え",
 "メーター",
 "撤退基準"
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 1
 },
 {
 "from": "e083",
 "st": "list",
-"cam": "pull",
+"cam": "push",
 "args": {
 "title": "現場で使うチェックリスト",
 "items": [
@@ -1054,8 +1285,12 @@
 "s": "承認搾取タイプの見分け方",
 "at": "e083:承認搾取"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "pull",
+"var": 21
 }
 ],
 "tels": [

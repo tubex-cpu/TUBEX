@@ -11,19 +11,23 @@
 {
 "from": "c001",
 "st": "mirror",
-"cam": "orbitL",
+"cam": "pull",
 "cut": "black",
 "args": {
 "word": {
 "s": "強烈な関心",
 "at": "c001:強烈"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 6
 },
 {
 "from": "c002",
 "st": "word",
-"cam": "drift",
+"cam": "orbitR",
 "args": {
 "fig": "hero",
 "words": [
@@ -36,13 +40,17 @@
 "at": "c002:ある恋愛",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "drift",
+"var": 28
 },
 {
 "from": "c003",
 "st": "word",
-"cam": "push",
+"cam": "low",
 "cut": "flash",
 "args": {
 "words": [
@@ -51,25 +59,41 @@
 "at": "c003:駆け引き",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 29
 },
 {
 "from": "c004",
 "st": "phone",
-"cam": "push",
+"cam": "pull",
 "args": {
 "at": "c004",
+"msgs": [
+"今日はありがとう！",
+"楽しかったです",
+"また会えますか？",
+"既読",
+"既読",
+"おやすみなさい"
+],
 "word": {
 "s": "返信を半日遅らせろ",
 "at": "c004:返信"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 2
 },
 {
 "from": "c005",
 "st": "word",
-"cam": "orbitR",
+"cam": "high",
 "args": {
 "words": [
 {
@@ -85,13 +109,17 @@
 "at": "c007:追わせ",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitR",
+"var": 30
 },
 {
 "from": "c008",
 "st": "word",
-"cam": "low",
+"cam": "drift",
 "args": {
 "fig": "hero",
 "words": [
@@ -104,22 +132,30 @@
 "at": "c009:恋に",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "low",
+"var": 31
 },
 {
 "from": "c010",
 "st": "bomb",
-"cam": "push",
+"cam": "high",
 "cut": "black",
 "args": {
-"at": "c011:自ら"
-}
+"at": "c011:自ら",
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 2
 },
 {
 "from": "c012",
 "st": "word",
-"cam": "drift",
+"cam": "crane",
 "args": {
 "words": [
 {
@@ -131,8 +167,12 @@
 "at": "c012:一発",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "drift",
+"var": 32
 },
 {
 "from": "c013",
@@ -144,13 +184,15 @@
 "word": {
 "s": "極めて現実的な仕組み",
 "at": "c013:極めて"
-}
-}
+},
+"_tint0": null
+},
+"_cam0": "orbitL"
 },
 {
 "from": "c014",
 "st": "lab",
-"cam": "pull",
+"cam": "high",
 "args": {
 "at": "c015:体重",
 "bars": [
@@ -167,8 +209,12 @@
 "word": {
 "s": "とてつもない大食い臓器",
 "at": "c015:大食い"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "pull",
+"var": 2
 },
 {
 "from": "c016",
@@ -179,13 +225,17 @@
 "word": {
 "s": "節約して生き延びる",
 "at": "c016:節約"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 1
 },
 {
 "from": "c017",
 "st": "battery",
-"cam": "push",
+"cam": "high",
 "args": {
 "from": 0.7,
 "to": 0.25,
@@ -194,13 +244,17 @@
 "word": {
 "s": "一番激しく消耗するのは？",
 "at": "c017:一番"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 2
 },
 {
 "from": "c021",
 "st": "crowd",
-"cam": "wide",
+"cam": "drift",
 "cut": "black",
 "args": {
 "burn": 0.1,
@@ -209,13 +263,17 @@
 "word": {
 "s": "味方か 敵か",
 "at": "c022:こいつ"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "wide",
+"var": 3
 },
 {
 "from": "c022:命",
 "st": "word",
-"cam": "push",
+"cam": "pull",
 "args": {
 "fig": "hero",
 "droop": 0.3,
@@ -229,13 +287,17 @@
 "at": "c022:緊急",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 33
 },
 {
 "from": "c023",
 "st": "battery",
-"cam": "orbitL",
+"cam": "crane",
 "args": {
 "from": 0.6,
 "to": 0.12,
@@ -244,27 +306,43 @@
 "word": {
 "s": "警戒アラーム",
 "at": "c023:警戒"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitL",
+"var": 3
 },
 {
 "from": "c024",
 "st": "phone",
-"cam": "close",
+"cam": "drift",
 "cut": "whip",
 "args": {
 "at": "c024",
 "burst": 1,
+"msgs": [
+"至急確認お願いします",
+"明日の会議資料まだ？",
+"既読スルー？",
+"シフト変更のお願い",
+"請求のお知らせ",
+"今どこ？"
+],
 "word": {
 "s": "バッテリーが真っ赤に",
 "at": "c024:あっという"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "close",
+"var": 3
 },
 {
 "from": "c025",
 "st": "battery",
-"cam": "pull",
+"cam": "close",
 "cut": "black",
 "args": {
 "figX": -2.2,
@@ -277,13 +355,17 @@
 "word": {
 "s": "30代・40代・50代の女性",
 "at": "c026:30代"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "pull",
+"var": 4
 },
 {
 "from": "c027",
 "st": "list",
-"cam": "push",
+"cam": "low",
 "args": {
 "items": [
 {
@@ -306,8 +388,12 @@
 "s": "将来の不安",
 "at": "c027:将来"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 9
 },
 {
 "from": "c028",
@@ -321,13 +407,17 @@
 "word": {
 "s": "残り10パーセント",
 "at": "c028:残り"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 5
 },
 {
 "from": "c029",
 "st": "word",
-"cam": "low",
+"cam": "close",
 "cut": "flash",
 "args": {
 "fig": "hero",
@@ -341,8 +431,12 @@
 "at": "c029:真似",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "low",
+"var": 34
 },
 {
 "from": "c030",
@@ -350,28 +444,51 @@
 "cam": "orbitL",
 "args": {
 "at": "c030:LINE",
+"msgs": [
+"うん",
+"そうだね",
+"了解",
+"ふーん",
+"またね"
+],
 "word": {
 "s": "急にLINEがそっけなくなる",
 "at": "c030:LINE"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 4
 },
 {
 "from": "c031",
 "st": "phone",
-"cam": "push",
+"cam": "orbitR",
 "args": {
 "at": "c031",
+"msgs": [
+"今週末空いてる？",
+"既読",
+"おーい",
+"既読",
+"忙しい？",
+"既読"
+],
 "word": {
 "s": "わざと既読スルー",
 "at": "c031:既読"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 5
 },
 {
 "from": "c032",
 "st": "duo",
-"cam": "orbitR",
+"cam": "crane",
 "args": {
 "says": [
 {
@@ -383,13 +500,17 @@
 "s": "うーん、まだ分からないな",
 "at": "c032:うーん"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 14
 },
 {
 "from": "c033",
 "st": "duo",
-"cam": "orbitL",
+"cam": "pull",
 "args": {
 "talk": 0.6,
 "says": [
@@ -397,13 +518,17 @@
 "s": "他の女性の話をサラッと",
 "at": "c033:他の"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 15
 },
 {
 "from": "c034",
 "st": "word",
-"cam": "drift",
+"cam": "wide",
 "args": {
 "fig": "hero",
 "words": [
@@ -416,20 +541,28 @@
 "at": "c035:追って",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "drift",
+"var": 35
 },
 {
 "from": "c036",
 "st": "battery",
-"cam": "orbitR",
+"cam": "pull",
 "cut": "black",
 "args": {
 "figX": -2.2,
 "fig": "her",
 "level": 0.1,
-"label": "残量10パーセント"
-}
+"label": "残量10パーセント",
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitR",
+"var": 6
 },
 {
 "from": "c037",
@@ -446,26 +579,34 @@
 "thought": {
 "s": "既読スルーとか、何のつもり？",
 "at": "c037:既読"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "close",
+"var": 16
 },
 {
 "from": "c038",
 "st": "duo",
-"cam": "orbitR",
+"cam": "wide",
 "args": {
 "hero": false,
 "droop": 0.5,
 "thought": {
 "s": "いい歳した男の機嫌をうかがって消耗",
 "at": "c038:いい歳"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 17
 },
 {
 "from": "c039",
 "st": "duo",
-"cam": "close",
+"cam": "push",
 "args": {
 "hero": false,
 "droop": 0.8,
@@ -477,26 +618,34 @@
 "thought": {
 "s": "無理。エネルギーの無駄",
 "at": "c039:無理"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 18
 },
 {
 "from": "c040",
 "st": "folder",
-"cam": "high",
+"cam": "crane",
 "cut": "black",
 "args": {
 "shutAt": "c040:終了",
 "word": {
 "s": "チーン、終了",
 "at": "c040"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "high",
+"var": 3
 },
 {
 "from": "c041",
 "st": "word",
-"cam": "low",
+"cam": "push",
 "args": {
 "words": [
 {
@@ -508,13 +657,17 @@
 "at": "c041:1ミリ",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "low",
+"var": 36
 },
 {
 "from": "c043",
 "st": "battery",
-"cam": "orbitL",
+"cam": "drift",
 "cut": "flash",
 "args": {
 "level": 0.95,
@@ -522,13 +675,17 @@
 "word": {
 "s": "ジェットコースターのような恋",
 "at": "c044:ジェット"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitL",
+"var": 7
 },
 {
 "from": "c045",
 "st": "battery",
-"cam": "push",
+"cam": "low",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -537,13 +694,17 @@
 "word": {
 "s": "高コストな恋愛には耐えられない",
 "at": "c045:高コスト"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 8
 },
 {
 "from": "c046",
 "st": "word",
-"cam": "drift",
+"cam": "orbitR",
 "args": {
 "fig": "her",
 "glow": 0.6,
@@ -557,13 +718,17 @@
 "at": "c046:絶対",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "drift",
+"var": 37
 },
 {
 "from": "c047",
 "st": "battery",
-"cam": "crane",
+"cam": "wide",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -571,13 +736,17 @@
 "to": 0.95,
 "at": "c047:脳の燃費",
 "dur": 6,
-"label": "燃費が下がる"
-}
+"label": "燃費が下がる",
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "crane",
+"var": 9
 },
 {
 "from": "c048",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "high",
 "cut": "black",
 "args": {
 "says": [
@@ -592,8 +761,12 @@
 "who": "C"
 }
 ],
-"herGlowAt": "c050:むしろ"
-}
+"herGlowAt": "c050:むしろ",
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitL",
+"var": 12
 },
 {
 "from": "c051",
@@ -612,22 +785,30 @@
 "at": "c051:盛り上がって",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "low",
+"var": 38
 },
 {
 "from": "c052",
 "st": "bomb",
-"cam": "push",
+"cam": "crane",
 "cut": "flash",
 "args": {
-"at": "c052"
-}
+"at": "c052",
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "push",
+"var": 3
 },
 {
 "from": "c053",
 "st": "word",
-"cam": "drift",
+"cam": "high",
 "args": {
 "fig": "her",
 "words": [
@@ -640,13 +821,17 @@
 "at": "c053:絶対に眠く",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "drift",
+"var": 39
 },
 {
 "from": "c054",
 "st": "battery",
-"cam": "orbitR",
+"cam": "orbitL",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -658,13 +843,17 @@
 "word": {
 "s": "究極の省エネモード",
 "at": "c054:究極"
-}
-}
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 10
 },
 {
 "from": "c056",
 "st": "duo",
-"cam": "close",
+"cam": "orbitR",
 "args": {
 "hero": false,
 "focus": [
@@ -676,13 +865,17 @@
 "thought": {
 "s": "否定しない 裏切らない 試してこない",
 "at": "c056:絶対"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "close",
+"var": 19
 },
 {
 "from": "c057",
 "st": "word",
-"cam": "push",
+"cam": "drift",
 "cut": "black",
 "args": {
 "fig": "hero",
@@ -697,13 +890,17 @@
 "at": "c058:低燃費",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 40
 },
 {
 "from": "c059",
 "st": "list",
-"cam": "pull",
+"cam": "high",
 "args": {
 "title": "警戒コストをゼロにする3つの振る舞い",
 "items": [
@@ -722,13 +919,17 @@
 "s": "相手の反応を試さない",
 "at": "c066"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "pull",
+"var": 10
 },
 {
 "from": "c061",
 "st": "battery",
-"cam": "orbitL",
+"cam": "low",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -740,13 +941,17 @@
 "word": {
 "s": "これが一番バッテリーを奪う",
 "at": "c061:これが"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 11
 },
 {
 "from": "c062",
 "st": "word",
-"cam": "drift",
+"cam": "crane",
 "args": {
 "fig": "hero",
 "glow": 0.6,
@@ -760,13 +965,17 @@
 "at": "c062:穏やか",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "drift",
+"var": 41
 },
 {
 "from": "c063",
 "st": "list",
-"cam": "orbitR",
+"cam": "drift",
 "cut": "flash",
 "args": {
 "title": "警戒コストをゼロにする3つの振る舞い",
@@ -786,13 +995,17 @@
 "s": "相手の反応を試さない",
 "at": "c066"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitR",
+"var": 11
 },
 {
 "from": "c064",
 "st": "word",
-"cam": "low",
+"cam": "pull",
 "args": {
 "fig": "hero",
 "words": [
@@ -805,22 +1018,30 @@
 "at": "c064:コスト",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "low",
+"var": 42
 },
 {
 "from": "c065",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "drift",
 "args": {
 "talk": 0.0,
-"herGlowAt": "c065:喋らなくても"
-}
+"herGlowAt": "c065:喋らなくても",
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 13
 },
 {
 "from": "c066",
 "st": "list",
-"cam": "pull",
+"cam": "crane",
 "cut": "flash",
 "args": {
 "title": "警戒コストをゼロにする3つの振る舞い",
@@ -840,26 +1061,40 @@
 "s": "相手の反応を試さない",
 "at": "c066"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "pull",
+"var": 12
 },
 {
 "from": "c067",
 "st": "phone",
-"cam": "orbitR",
+"cam": "drift",
 "args": {
 "at": "c067",
 "burst": 0.2,
+"msgs": [
+"お疲れさま",
+"落ち着いたらで大丈夫",
+"無理しないでね",
+"またゆっくり話そう"
+],
 "word": {
 "s": "追いLINEをしない",
 "at": "c067:追い"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitR",
+"var": 6
 },
 {
 "from": "c068",
 "st": "duo",
-"cam": "close",
+"cam": "low",
 "args": {
 "hero": false,
 "focus": [
@@ -871,8 +1106,12 @@
 "thought": {
 "s": "この人は私をテストしてこない",
 "at": "c068"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "close",
+"var": 20
 },
 {
 "from": "c069",
@@ -886,13 +1125,17 @@
 "at": "c069",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "close",
+"var": 43
 },
 {
 "from": "c070",
 "st": "word",
-"cam": "low",
+"cam": "wide",
 "args": {
 "fig": "hero",
 "words": [
@@ -905,13 +1148,17 @@
 "at": "c071:安心",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "low",
+"var": 44
 },
 {
 "from": "c072",
 "st": "word",
-"cam": "drift",
+"cam": "push",
 "args": {
 "words": [
 {
@@ -923,8 +1170,12 @@
 "at": "c073:いい相談",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "drift",
+"var": 45
 },
 {
 "from": "c074",
@@ -934,8 +1185,10 @@
 "args": {
 "heroAt": 1,
 "seatAt": "c076:境界線",
-"herSeat": "c076:境界線"
-}
+"herSeat": "c076:境界線",
+"_tint0": null
+},
+"_cam0": "push"
 }
 ],
 "tels": [

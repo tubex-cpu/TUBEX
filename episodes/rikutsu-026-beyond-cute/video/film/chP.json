@@ -11,8 +11,10 @@
 "アドラーの受け売り",
 "薄っぺらいモテテク"
 ],
-"rotAt": "p01:いったん"
-}
+"rotAt": "p01:いったん",
+"_tint0": null
+},
+"_cam0": "push"
 },
 {
 "from": "p02",
@@ -20,14 +22,18 @@
 "cam": "crane",
 "cut": "black",
 "args": {
-"l1": "脳科学",
-"l2": "進化生物学",
-"sync": "p02:承認欲求",
+"beams": [
+"脳科学",
+"進化生物学",
+"AI時代の環境変化"
+],
 "word": {
 "s": "承認欲求の最終解答",
 "at": "p02:承認欲求"
-}
-}
+},
+"_tint0": null
+},
+"_cam0": "crane"
 },
 {
 "from": "p03",
@@ -50,8 +56,10 @@
 "s": "心を独占",
 "at": "p03:ある特定"
 }
-]
-}
+],
+"_tint0": null
+},
+"_cam0": "pull"
 },
 {
 "from": "p04",
@@ -62,8 +70,10 @@
 "word": {
 "s": "最悪の自爆パターン",
 "at": "p04:最悪"
-}
-}
+},
+"_tint0": null
+},
+"_cam0": "orbitL"
 },
 {
 "from": "p04:現場で",
@@ -77,8 +87,10 @@
 "反応",
 "判定テスト",
 "本音"
-]
-}
+],
+"_tint0": null
+},
+"_cam0": "push"
 },
 {
 "from": "p05",
@@ -86,22 +98,26 @@
 "cam": "orbitR",
 "cut": "black",
 "args": {
-"tint": "#ffd9a8"
-}
+"tint": "#ffd9a8",
+"_tint0": "#ffd9a8"
+},
+"_cam0": "orbitR"
 },
 {
 "from": "p06",
 "st": "brain",
-"cam": "push",
+"cam": "orbitL",
 "args": {
-"synced": true,
-"l1": "言葉",
-"l2": "態度の裏側",
+"xray": true,
 "word": {
 "s": "レントゲン写真のように",
 "at": "p06:レントゲン"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 1
 }
 ],
 "tels": []

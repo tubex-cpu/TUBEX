@@ -11,7 +11,7 @@
 {
 "from": "g001",
 "st": "word",
-"cam": "push",
+"cam": "orbitR",
 "cut": "black",
 "args": {
 "fig": "hero",
@@ -26,22 +26,29 @@
 "at": "g001:最後",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "push",
+"var": 91
 },
 {
 "from": "g002",
 "st": "cafe",
-"cam": "wide",
+"cam": "drift",
 "args": {
 "tint": "#ffd9a8",
-"talk": 0.0
-}
+"talk": 0.0,
+"_tint0": "#ffd9a8"
+},
+"_cam0": "wide",
+"var": 31
 },
 {
 "from": "g004",
 "st": "word",
-"cam": "drift",
+"cam": "low",
 "args": {
 "fig": "hero",
 "words": [
@@ -49,13 +56,17 @@
 "s": "これまでのあなたは",
 "at": "g004:これまで"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "drift",
+"var": 92
 },
 {
 "from": "g005",
 "st": "word",
-"cam": "low",
+"cam": "high",
 "args": {
 "fig": "hero",
 "droop": 0.2,
@@ -69,13 +80,17 @@
 "at": "g005:いい男",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "low",
+"var": 93
 },
 {
 "from": "g006",
 "st": "word",
-"cam": "orbitL",
+"cam": "drift",
 "args": {
 "fig": "hero",
 "droop": 0.3,
@@ -89,13 +104,17 @@
 "at": "g006:好きに",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitL",
+"var": 94
 },
 {
 "from": "g007",
 "st": "word",
-"cam": "close",
+"cam": "crane",
 "cut": "black",
 "args": {
 "words": [
@@ -104,37 +123,53 @@
 "at": "g007",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 95
 },
 {
 "from": "g008",
 "st": "mirror",
-"cam": "push",
+"cam": "pull",
 "args": {
-"litAt": "g008:矢印"
-}
+"litAt": "g008:矢印",
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 15
 },
 {
 "from": "g009",
 "st": "tabs",
-"cam": "drift",
+"cam": "orbitL",
 "args": {
 "items": [
 "俺をどう見てくれるか",
 "俺を認めてほしい",
 "俺を嫌わないでほしい"
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "drift",
+"var": 4
 },
 {
 "from": "g010",
 "st": "ai",
-"cam": "orbitL",
+"cam": "low",
 "args": {
 "fig": "hero",
-"figX": -1.8
-}
+"figX": -1.8,
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 8
 },
 {
 "from": "g011",
@@ -145,41 +180,56 @@
 "word": {
 "s": "全肯定という壊れた体重計",
 "at": "g011:壊れた"
-}
-}
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 5
 },
 {
 "from": "g012",
 "st": "word",
-"cam": "push",
+"cam": "pull",
 "cut": "flash",
 "args": {
 "fig": "hero",
-"glow": 1.0
-}
+"glow": 1.0,
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 96
 },
 {
 "from": "g013",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "crane",
 "args": {
 "tint": "#ffd9a8",
-"talk": 0.0
-}
+"talk": 0.0,
+"_tint0": "#ffd9a8"
+},
+"_cam0": "orbitL",
+"var": 32
 },
 {
 "from": "g014",
 "st": "duo",
-"cam": "orbitR",
+"cam": "high",
 "args": {
 "hero": false,
-"herGlowAt": "g014:髪型"
-}
+"herGlowAt": "g014:髪型",
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitR",
+"var": 48
 },
 {
 "from": "g015",
 "st": "word",
-"cam": "low",
+"cam": "close",
 "args": {
 "fig": "hero",
 "words": [
@@ -192,13 +242,17 @@
 "at": "g015:投げ",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "low",
+"var": 97
 },
 {
 "from": "g016",
 "st": "word",
-"cam": "drift",
+"cam": "wide",
 "args": {
 "fig": "hero",
 "glow": 0.5,
@@ -212,22 +266,30 @@
 "at": "g016:武勇伝",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "drift",
+"var": 98
 },
 {
 "from": "g017",
 "st": "cafe",
-"cam": "close",
+"cam": "pull",
 "args": {
 "talk": 0.0,
-"herGlowAt": "g017:目を見て"
-}
+"herGlowAt": "g017:目を見て",
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "close",
+"var": 33
 },
 {
 "from": "g018",
 "st": "cafe",
-"cam": "orbitL",
+"cam": "close",
 "args": {
 "talk": 0.3,
 "herGlowAt": "g018:背筋",
@@ -248,21 +310,29 @@
 "s": "すごく綺麗だよ",
 "at": "g018:綺麗"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 34
 },
 {
 "from": "g019",
 "st": "duo",
-"cam": "wide",
+"cam": "drift",
 "args": {
-"talk": 0.0
-}
+"talk": 0.0,
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "wide",
+"var": 49
 },
 {
 "from": "g020",
 "st": "word",
-"cam": "low",
+"cam": "push",
 "args": {
 "fig": "hero",
 "glow": 0.7,
@@ -276,8 +346,12 @@
 "at": "g020:心地",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "low",
+"var": 99
 },
 {
 "from": "g021",
@@ -286,16 +360,26 @@
 "args": {
 "at": "g021:LINE",
 "burst": 0.6,
+"msgs": [
+"今日はありがとうございました",
+"変に力が入らなくて",
+"すごく落ち着きます",
+"また聞いてくださいね"
+],
 "word": {
 "s": "彼女の方から先にLINEが届く",
 "at": "g021:彼女の方"
-}
-}
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 8
 },
 {
 "from": "g022",
 "st": "duo",
-"cam": "orbitR",
+"cam": "crane",
 "args": {
 "hero": false,
 "herPhone": 1,
@@ -316,21 +400,29 @@
 "at": "g022:また進展",
 "who": "C"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 50
 },
 {
 "from": "g023",
 "st": "mirror",
-"cam": "orbitL",
+"cam": "close",
 "args": {
-"litAt": "g023:映す"
-}
+"litAt": "g023:映す",
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitL",
+"var": 16
 },
 {
 "from": "g024",
 "st": "word",
-"cam": "close",
+"cam": "orbitR",
 "cut": "black",
 "args": {
 "words": [
@@ -343,26 +435,34 @@
 "at": "g024:1つだけ",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "close",
+"var": 100
 },
 {
 "from": "g025",
 "st": "crowd",
-"cam": "high",
+"cam": "pull",
 "args": {
 "burn": 0.3,
 "hero": false,
 "word": {
 "s": "20代の若さと勢い",
 "at": "g025:若さ"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "high",
+"var": 13
 },
 {
 "from": "g026",
 "st": "word",
-"cam": "push",
+"cam": "low",
 "args": {
 "fig": "hero",
 "glow": 1.0,
@@ -376,21 +476,29 @@
 "at": "g026:圧倒的",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "push",
+"var": 101
 },
 {
 "from": "g027",
 "st": "mirror",
-"cam": "crane",
+"cam": "wide",
 "args": {
-"litAt": "g027:真っ直ぐ"
-}
+"litAt": "g027:真っ直ぐ",
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "crane",
+"var": 17
 },
 {
 "from": "g028",
 "st": "word",
-"cam": "drift",
+"cam": "high",
 "args": {
 "fig": "hero",
 "glow": 0.6,
@@ -404,13 +512,17 @@
 "at": "g028:弱さ",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "drift",
+"var": 102
 },
 {
 "from": "g029",
 "st": "word",
-"cam": "low",
+"cam": "drift",
 "args": {
 "fig": "hero",
 "glow": 0.8,
@@ -424,8 +536,12 @@
 "at": "g029:まるごと",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "low",
+"var": 103
 },
 {
 "from": "g030",
@@ -435,26 +551,34 @@
 "heroAt": -1,
 "seat": 1,
 "herSeat": "g030:固有",
-"seatLabel": "彼女だけの固有の席"
-}
+"seatLabel": "彼女だけの固有の席",
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 15
 },
 {
 "from": "g031",
 "st": "ai",
-"cam": "orbitL",
+"cam": "wide",
 "args": {
 "fig": "grey",
 "figX": -1.8,
 "word": {
 "s": "薄っぺらい「いいね」",
 "at": "g031:薄っぺら"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitL",
+"var": 9
 },
 {
 "from": "g032",
 "st": "duo",
-"cam": "close",
+"cam": "pull",
 "args": {
 "hero": false,
 "focus": [
@@ -466,22 +590,30 @@
 "thought": {
 "s": "この人の前では、本当の自分でいられる",
 "at": "g032"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "close",
+"var": 51
 },
 {
 "from": "g033",
 "st": "word",
-"cam": "push",
+"cam": "crane",
 "args": {
 "fig": "hero",
-"glow": 1.0
-}
+"glow": 1.0,
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "push",
+"var": 104
 },
 {
 "from": "g034",
 "st": "word",
-"cam": "drift",
+"cam": "pull",
 "cut": "black",
 "args": {
 "fig": "hero",
@@ -491,21 +623,29 @@
 "at": "g034",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "drift",
+"var": 105
 },
 {
 "from": "g035",
 "st": "word",
-"cam": "low",
+"cam": "close",
 "args": {
-"fig": "hero"
-}
+"fig": "hero",
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "low",
+"var": 106
 },
 {
 "from": "g036",
 "st": "list",
-"cam": "pull",
+"cam": "orbitR",
 "args": {
 "title": "たった1つだけ探す",
 "items": [
@@ -524,13 +664,17 @@
 "s": "本当はこうありたい姿",
 "at": "g036:本当は"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "pull",
+"var": 29
 },
 {
 "from": "g037",
 "st": "list",
-"cam": "orbitR",
+"cam": "low",
 "args": {
 "title": "静かに差し出す",
 "items": [
@@ -549,25 +693,33 @@
 "s": "誠実な本音",
 "at": "g037:誠実"
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitR",
+"var": 30
 },
 {
 "from": "g038",
 "st": "mirror",
-"cam": "crane",
+"cam": "push",
 "args": {
 "litAt": "g038:景色",
 "word": {
 "s": "恋愛の景色そのものが変わり始める",
 "at": "g038:景色"
-}
-}
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "crane",
+"var": 18
 },
 {
 "from": "g039",
 "st": "word",
-"cam": "drift",
+"cam": "wide",
 "cut": "black",
 "args": {
 "fig": "hero",
@@ -582,13 +734,17 @@
 "at": "g039:ありがとう",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "drift",
+"var": 107
 },
 {
 "from": "g040",
 "st": "word",
-"cam": "low",
+"cam": "push",
 "args": {
 "fig": "hero",
 "words": [
@@ -601,22 +757,30 @@
 "at": "g040:コメント",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "low",
+"var": 108
 },
 {
 "from": "g041",
 "st": "word",
-"cam": "push",
+"cam": "orbitR",
 "cut": "black",
 "args": {
-"glow": 1.0
-}
+"glow": 1.0,
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "push",
+"var": 109
 },
 {
 "from": "g042",
 "st": "word",
-"cam": "drift",
+"cam": "low",
 "args": {
 "fig": "hero",
 "glow": 0.7,
@@ -630,8 +794,12 @@
 "at": "g042:高評価",
 "key": true
 }
-]
-}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "drift",
+"var": 110
 },
 {
 "from": "g043",

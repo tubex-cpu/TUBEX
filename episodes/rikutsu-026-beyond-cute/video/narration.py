@@ -22,7 +22,7 @@ SCRIPT = [s.strip() for s in (HERE.parent / '03_script_narration.txt').read_text
 CACHE = Path('/tmp/claude-0/rikutsu026_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
 READ = [('労わ', 'いたわ'), ('＝', 'イコール'), ('ある「あるもの」を', 'ある、あるものを'), ('（笑）', ''), ('（', '、'), ('）', '、'), ('」「', '、'), ('「', ''), ('」', ''), ('『', ''), ('』', ''), ('……', ''), ('可愛いね', 'かわいいね'), ('いい人止まり', 'いいひとどまり'), ('いい人', 'いいひと'), ('他の', 'ほかの'), ('微調整', 'びちょうせい'), ('間を置いて', 'まをおいて'), ('表の顔', 'おもてのかお'), ('相手止まり', 'あいてどまり'), ('＋', '、'), ('ハッとした章', 'はっとしたしょう'), ('書き換わりました', 'かきかわりました'),
-        ('LINE', 'ライン'), ('〇〇', 'まるまる'), ('一番力が', 'いちばんちからが'), ('一番', 'いちばん'), ('一発', 'いっぱつ')]
+        ('LINE', 'ライン'), ('〇〇', 'まるまる'), ('一番力が', 'いちばんちからが'), ('一番', 'いちばん'), ('一発', 'いっぱつ'), ('大食い', 'おおぐい'), ('人工甘味料', 'じんこうかんみりょう'), ('辛かった', 'つらかった'), ('何のつもり', 'なんのつもり'), ('チーン、', ''), ('チーン', '')]
 def _query(t):
     q = urllib.parse.urlencode({'text': t, 'speaker': SPEAKER})
     return json.load(urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:50021/audio_query?{q}', method='POST')))
@@ -192,7 +192,7 @@ def subs(text, start, end, maxlen=22, pauses=None):
 
 
 # 効果音のきっかけ：(行ID, 語（空なら行頭）, 種類, 音量)。映像の場面の切り替えに合わせて章ごとに置く
-CUES = {}
+CUES = {'3': [('c040', '', 'chin', 0.7)]}
 try:
     from cues26 import CUES
 except ImportError:
@@ -222,6 +222,8 @@ else:
     k = {'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, 'E': 7}[PART]
     a0, b0 = chap(k)
     CHAPCARD = 5.2  # 章題の場面（声なし）
+    if PART == '3':
+        GAPS = {'「……無理。エネルギーの無駄。めんどくさいから、もう連絡しなくていいや」': 1.7}  # 次の「チーン」の効果音を置く間
     COLD = 0.6
 CHAPTITLE = SCRIPT[HEADS[{'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, 'E': 7}[PART]]] if CHAPCARD else ''
 # 1行が長い段落は、文ごとの間を VOICEVOX の句点の間に任せる。段落の後は少し長めに置く
@@ -288,6 +290,10 @@ def heartbeat():
 def glass():
     tt = tt_(1.8)
     return sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((2093, 3.0), (3136, 4.2), (4186, 5.5), (5274, 7))) * 0.22 * (1 - np.exp(-tt * 400))
+def chin():
+    # 仏壇のおりん：「チーン」（社長 2026-12-18「チーンは効果音を鳴らして読み上げないで」）
+    tt = tt_(3.2)
+    return sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, a, d in ((1046.5, 1.0, 1.1), (2637, 0.45, 2.2), (4186, 0.22, 3.5), (1052, 0.6, 1.0))) * 0.35 * (1 - np.exp(-tt * 600))
 def stamp():
     tt = tt_(0.5)
     return np.tanh((np.sin(2 * np.pi * 70 * tt) * np.exp(-tt * 14) + rng.standard_normal(len(tt)) * np.exp(-tt * 60) * 0.6) * 2) * 0.8
@@ -313,16 +319,12 @@ if PART == 'O':
     put(riser(COLD - 1.6), 0.6, 0.35)
     put(boom(), L['o01']['start'] - 0.05, 0.9)                 # 「承認欲求。」の頭に低い一撃
     put(heartbeat(), L['o01b']['start'] - 0.3, 0.55)
-    put(whoosh(1.0), L['o02']['start'] - 0.55, 0.35)
     put(heartbeat(), L['o03']['end'] - 0.2, 0.45)
     put(glass(), kw('o04', 'いい人止まり'), 0.35)
     put(stamp(), kw('o04', '切り捨て'), 0.6)
-    put(whoosh(1.1), L['o05']['start'] - 0.6, 0.3)
     put(boom(2.6, 46, 28), L['o06']['start'] - 0.02, 0.7)   # 「なぜか。」
     put(riser(2.0), L['o07']['end'] - 1.6, 0.25)
     put(boom(2.2, 64, 36), kw('o08', '腐って'), 0.55)
-    put(whoosh(1.0, False), L['o09']['start'] - 0.5, 0.3)
-    put(whoosh(0.8), L['o10']['start'] - 0.45, 0.3)
     put(stamp(), kw('o10', '押し込まれ'), 0.45)
     put(riser(2.6), L['title']['start'] - 2.45, 0.42)
     put(boom(4.5, 52, 26), L['title']['start'], 1.0)          # タイトルの一撃
@@ -331,10 +333,10 @@ if PART == 'O':
 else:
     if 'chap' in L:
         a = L['chap']['start']
-        put(riser(1.6), max(0, a - 0.2), 0.22)
-        put(boom(3.8, 50, 26), a + 1.2, 0.85)                  # 章題が立ち上がる一撃
-        put(glass(), a + 1.35, 0.22)
-        put(whoosh(1.0), L['chap']['end'] - 0.5, 0.28)
+        # 章題の場面は控えめに（社長 2026-12-18「各章のオープニングの音楽がうるさすぎ」）
+        put(riser(1.6), max(0, a - 0.2), 0.06)
+        put(boom(3.8, 50, 26), a + 1.2, 0.16)
+        put(glass(), a + 1.35, 0.06)
     # 場面の切り替え（film/ch*.json）に合わせて：横に流れるカット＝風切り音、暗転＝低い一撃、強調テロップ＝重い一撃（ガラスの演出には割れる音）
     fj = HERE / 'film' / f'ch{PART}.json'
     if fj.exists():
@@ -342,12 +344,7 @@ else:
         def spec(v):
             i, _, w = v.partition(':')
             return kw(i, w) if w else L[i]['start']
-        for bt in fd['beats'][1:]:
-            at = spec(bt['from']) - 0.3
-            cut = bt.get('cut', 'whip')
-            if cut == 'whip': put(whoosh(0.7), at - 0.3, 0.16, pan=float(rng.uniform(-0.5, 0.5)))
-            elif cut == 'black': put(boom(1.6, 70, 40), at + 0.05, 0.3)
-            elif cut == 'flash': put(glass(), at, 0.16); put(whoosh(0.6), at - 0.3, 0.14)
+        # 場面の切り替えごとの効果音は入れない（社長 2026-12-18「シーンが変わるところで毎回の効果音がいらない」）
         for x in fd['tels']:
             at = spec(x['at']) - 0.1
             put(boom(2.2, 60, 32), at, 0.45)
@@ -356,8 +353,8 @@ else:
     for (lid, w, kind, g) in CUES.get(PART, []):
         at = kw(lid, w) if w else L[lid]['start']
         x = {'boom': lambda: boom(2.4, 58, 30), 'whoosh': lambda: whoosh(0.9), 'whoosh2': lambda: whoosh(0.9, False), 'heart': heartbeat,
-             'glass': glass, 'stamp': stamp, 'riser': lambda: riser(1.8), 'ping': lambda: ping(1318.5, 1760)}[kind]()
-        put(x, at - (0.45 if kind.startswith('whoosh') else 1.6 if kind == 'riser' else 0.02), g)
+             'glass': glass, 'chin': chin, 'stamp': stamp, 'riser': lambda: riser(1.8), 'ping': lambda: ping(1318.5, 1760)}[kind]()
+        put(x, at - (0.45 if kind.startswith('whoosh') else 1.6 if kind == 'riser' else 1.1 if kind == 'chin' else 0.02), g)
 
 
 # ---------------------------------------------------------------- 音楽（自作 MIDI・FluidR3_GM〈MIT〉）
@@ -424,9 +421,9 @@ def score_chapter(sec):
     end = sp(sec)
     if 'chap' in L:
         c = B.chord(prog[0][0], prog[0][1], 4)
-        for p_ in c: s.note(5, p_, t0 + sp(1.2), sp(4.0), 58); s.note(1, p_ - 12, t0 + sp(1.2), sp(4.2), 50)
-        s.note(6, 26 + B.N[key] + 12, t0 + sp(1.2), 3, 115); s.note(6, 26 + B.N[key] + 12, t0 + sp(1.32), 2, 70)
-        s.note(4, 24 + B.N[key], t0 + sp(1.2), sp(4), 70); s.note(9, B.CRASH, t0 + sp(1.2), 4, 60)
+        for p_ in c: s.note(5, p_, t0 + sp(1.2), sp(4.0), 38); s.note(1, p_ - 12, t0 + sp(1.2), sp(4.2), 36)
+        s.note(6, 26 + B.N[key] + 12, t0 + sp(1.2), 3, 55)
+        s.note(4, 24 + B.N[key], t0 + sp(1.2), sp(4), 42)
     b, k, sec_i = tv, 0, 0
     tex = ['A', 'B', 'C', 'B', 'A', 'C']
     while b < end - 1:
@@ -479,7 +476,7 @@ for l in tl:
     if not l['text']: continue
     env[max(0, int((l['start'] - 0.15) * SR)):int((l['end'] + 0.2) * SR)] = 0.1
 if 'title' in L: env[int(L['title']['start'] * SR):] = 0.55
-if 'chap' in L: env[int(L['chap']['start'] * SR):int(L['chap']['end'] * SR)] = 0.6
+if 'chap' in L: env[int(L['chap']['start'] * SR):int(L['chap']['end'] * SR)] = 0.13
 kk = int(0.25 * SR); cs = np.concatenate([[0.0], np.cumsum(env)]); lo = np.clip(np.arange(len(env)) - kk // 2, 0, len(env)); hi = np.clip(lo + kk, 0, len(env))
 env = (cs[hi] - cs[lo]) / np.maximum(hi - lo, 1)
 vmax = np.abs(voice).max()
@@ -489,7 +486,11 @@ mix = np.tanh(mix / max(np.abs(mix).max(), 1e-9) * 1.1) * 0.95
 raw = OUT / f'_mix{PART}.wav'
 with wave.open(str(raw), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', 'loudnorm=I=-15:TP=-1.5:LRA=14', '-ar', str(SR), '-c:a', 'aac', '-b:a', '256k', str(OUT / f'part{PART}.m4a')], check=True)
+# loudnorm は2回通しの linear 方式（1回通しだと静かな場面が持ち上がり、章題の場面がうるさくなる）
+_m = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(raw), '-af', 'loudnorm=I=-15:TP=-1.5:LRA=20:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+_j = json.loads(_m[_m.rindex('{'):_m.rindex('}') + 1])
+_ln = f"loudnorm=I=-15:TP=-1.5:LRA=20:measured_I={_j['input_i']}:measured_TP={_j['input_tp']}:measured_LRA={_j['input_lra']}:measured_thresh={_j['input_thresh']}:offset={_j['target_offset']}:linear=true"
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', _ln, '-ar', str(SR), '-c:a', 'aac', '-b:a', '256k', str(OUT / f'part{PART}.m4a')], check=True)
 raw.unlink()
 fr = 30; hop = SR // fr
 amp = [float(np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2))) for i in range(len(voice) // hop)]
