@@ -319,14 +319,51 @@ export const Burst: React.FC<{t: number; a: number; p: THREE.Vector3; rate: (x: 
 };
 
 // ---------------------------------------------------------------- 浮かぶ言葉の板（ガラスの札）
+/** 台詞の札が長いときは2段に折る（社長 2026-12-18「テロップが見切れているところは全て修正して」）。読点の近くで切る */
+export const PLAQUE_WRAP = 12;
+const WRAP_FIX: Record<string, string> = {"外ではしっかりして見られるけど": "外ではしっかりして|見られるけど", "帰り道にひとりで反省会しちゃうタイプでしょ": "帰り道にひとりで|反省会しちゃうタイプでしょ", "10分喋らなくても気まずくない": "10分喋らなくても|気まずくない", "人から影響受けることって滅多にないんだけどな": "人から影響受けることって|滅多にないんだけどな", "あの距離感の絶妙さは〇〇さんだけ": "あの距離感の絶妙さは|〇〇さんだけ", "自分の芯に合うものを選ぶところが〇〇さんらしい": "自分の芯に合うものを|選ぶところが〇〇さんらしい", "こう動いたほうが絶対にいいよ": "こう動いたほうが|絶対にいいよ", "俺なんかただのおじさんだからさ": "俺なんか|ただのおじさんだからさ", "どうせ若い男のほうがいいんでしょ？": "どうせ若い男のほうが|いいんでしょ？", "本当に仕事できてすごいね！": "本当に仕事できて|すごいね！", "〇〇さんの選ぶものっていつも外れない": "〇〇さんの選ぶものって|いつも外れない", "その視点は俺には1ミリもなかったわ": "その視点は俺には|1ミリもなかったわ", "〇〇さんに聞いて正解だった": "〇〇さんに聞いて|正解だった", "また進展があったら聞いてくださいね": "また進展があったら|聞いてくださいね"};
+export const wrapSay = (s: string): string[] => {
+  if (WRAP_FIX[s]) return WRAP_FIX[s].split('|');
+  const ch = [...s];
+  if (ch.length <= PLAQUE_WRAP) return [s];
+  const mid = ch.length / 2;
+  let best = -1, bd = 1e9;
+  // 折る場所の優先：句読点の後 → 助詞の後（次がひらがなの語尾でない所）。単語の途中では折らない
+  const isHira = (c?: string) => !!c && c >= 'ぁ' && c <= 'ゖ';
+  const score = (i: number) => {
+    const a = ch[i - 1], b = ch[i];
+    if ('、，,！？!?…'.includes(a)) return 0;
+    if ('はがをにでともへや'.includes(a) && !isHira(ch[i - 2]) === false ? false : 'はがをにでともへや'.includes(a)) return isHira(b) && 'るたてだよねなすい'.includes(b) ? 9 : 1;
+    return 9;
+  };
+  for (let i = 2; i < ch.length - 1; i++) { const sc = score(i); if (sc > 1) continue; const d = Math.abs(i - mid) + sc * 1.5; if (d < bd && Math.abs(i - mid) <= ch.length * 0.32) { bd = d; best = i; } }
+  const cut = best > 0 ? best : Math.ceil(mid);
+  return [ch.slice(0, cut).join(''), ch.slice(cut).join('')];
+};
+export const plaqueRows = (s: string) => wrapSay(s).length;
 export const Plaque: React.FC<{s: string; p: THREE.Vector3; hgt?: number; o?: number; col?: string; rot?: [number, number, number]; glow?: string}> = ({s, p, hgt = 0.42, o = 1, col = '#fff5e6', rot = [0, 0, 0], glow = '#ff9a5a'}) => {
-  const {tex, aspect} = useMemo(() => textTex(s, {size: 96, font: SANS_C, col, glow, pad: 40}), [s, col, glow]);
+  const {tex, aspect, rows} = useMemo(() => {
+    const L = wrapSay(s);
+    if (L.length === 1) return {...textTex(s, {size: 96, font: SANS_C, col, glow, pad: 40}), rows: 1};
+    const size = 96, pad = 40, lh = Math.round(size * 1.5);
+    const font = `900 ${size}px ${SANS_C}`;
+    const g0 = document.createElement('canvas').getContext('2d')!; g0.font = font;
+    const tw = Math.ceil(Math.max(...L.map((l) => g0.measureText(l).width)));
+    const w = tw + pad * 2, h = lh * L.length + pad * 2;
+    const t2 = canvasTex(`p2|${s}|${col}|${glow}`, w, h, (g) => {
+      g.font = font; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillStyle = col;
+      g.shadowColor = glow; g.shadowBlur = size * 0.35;
+      L.forEach((l, i) => g.fillText(l, w / 2, pad + lh * (i + 0.5)));
+    });
+    return {tex: t2, aspect: w / h, rows: L.length};
+  }, [s, col, glow]);
   if (o <= 0.01) return null;
-  const w = hgt * aspect;
+  const hh = hgt * (rows === 1 ? 1 : (144 * rows + 80) / 224);
+  const w = hh * aspect;
   return (
     <group position={p} rotation={rot}>
-      <mesh><boxGeometry args={[w * 0.96, hgt * 0.9, 0.03]} /><meshStandardMaterial color="#1a1420" roughness={0.08} metalness={0.3} transparent opacity={0.55 * o} /></mesh>
-      <mesh position={[0, 0, 0.02]}><planeGeometry args={[w, hgt]} /><meshBasicMaterial map={tex} transparent opacity={o} depthWrite={false} toneMapped={false} /></mesh>
+      <mesh><boxGeometry args={[w * 0.96, hh * 0.9, 0.03]} /><meshStandardMaterial color="#1a1420" roughness={0.08} metalness={0.3} transparent opacity={0.55 * o} /></mesh>
+      <mesh position={[0, 0, 0.02]}><planeGeometry args={[w, hh]} /><meshBasicMaterial map={tex} transparent opacity={o} depthWrite={false} toneMapped={false} /></mesh>
     </group>
   );
 };

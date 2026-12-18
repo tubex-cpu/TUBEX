@@ -12,7 +12,7 @@ import {cl, ramp, out3, useFonts, Subs, EndCard} from '../rikutsu10/Kit10';
 import {KEY19B, win, Letterbox, FilmLook, t19win} from '../rikutsu19/Kit19';
 import {T21} from '../rikutsu21/Kit21';
 import {Telop3D, FX3} from '../rikutsu22/Telop3D';
-import {Body26Props, V, mix, sm, rnd, SERIF_C, SANS_C, LQ, Liq, Cam, CamRig, canvasTex, dotTex, TextBoard, Halo, Shaft, Dust, Floor, Flasky3D, Crowd, Phone, Burst, Plaque, Tablet, RuleBook, Orbiters, Archive} from './Open26';
+import {Body26Props, V, mix, sm, rnd, SERIF_C, SANS_C, LQ, Liq, Cam, CamRig, canvasTex, dotTex, TextBoard, Halo, Shaft, Dust, Floor, Flasky3D, Crowd, Phone, Burst, Plaque, plaqueRows, Tablet, RuleBook, Orbiters, Archive} from './Open26';
 
 const W = 1920, H = 1080;
 type V3 = [number, number, number];
@@ -189,7 +189,7 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
             const a = c.at(x.at); const b = x.to ? c.at(x.to) : says[i + 2] ? c.at(says[i + 2].at) - 0.35 : c.b;
             const o = win(t, a - 0.1, b + 0.3, 0.35);
             const p = pos[x.who ?? 'L'];
-            return <Plaque key={i} s={x.s} p={V(mix(p[0], 0, 0.45), 2.75 + (i % 2) * 0.72 + 0.15 * (1 - out3(ramp(t, a - 0.1, a + 0.7))), p[2] + 0.6)} hgt={0.56} o={o} glow={x.who === 'C' ? '#ff6f98' : '#ff9a5a'} />;
+            return <Plaque key={i} s={x.s} p={V(mix(p[0], 0, 0.45), 2.75 + (i % 2) * (says.some((y) => plaqueRows(y.s) > 1) ? 0.98 : 0.72) + 0.15 * (1 - out3(ramp(t, a - 0.1, a + 0.7))), p[2] + 0.6)} hgt={0.56} o={o} glow={x.who === 'C' ? '#ff6f98' : '#ff9a5a'} />;
           })}
           {A.thought && <Word c={c} s={A.thought.s} at={A.thought.at} to={A.thought.to} p={[0.2, 3.0, -0.4]} hgt={0.6} grad={['#fff2e0', '#ffc070']} sweep />}
         </>
@@ -384,7 +384,7 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
             const a = c.at(x.at); const b = x.to ? c.at(x.to) : says[i + 2] ? c.at(says[i + 2].at) - 0.35 : c.b;
             const o = win(t, a - 0.1, b + 0.3, 0.35);
             const px = x.who === 'C' || x.who === 'R' ? 1.3 : -1.3;
-            return <Plaque key={i} s={x.s} p={V(px * 0.6, 2.5 + (i % 2) * 0.62, 0.8)} hgt={0.48} o={o} glow={x.who === 'C' || x.who === 'R' ? '#ff6f98' : '#ff9a5a'} />;
+            return <Plaque key={i} s={x.s} p={V(px * 0.6, 2.4 + (i % 2) * (says.some((y) => plaqueRows(y.s) > 1) ? 0.86 : 0.62), 0.8)} hgt={0.48} o={o} glow={x.who === 'C' || x.who === 'R' ? '#ff6f98' : '#ff9a5a'} />;
           })}
         </>
       );
