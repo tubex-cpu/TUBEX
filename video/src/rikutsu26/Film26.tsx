@@ -580,17 +580,22 @@ const ChapCard: React.FC<{t: number; a: number; b: number; head: string}> = ({t,
   const num = m?.[1] ?? '', tag = m?.[2] ?? '', title = m?.[3] ?? head;
   const o = ramp(u, 0.9, 1.6) * (1 - ramp(t, b - 0.9, b - 0.1));
   const sweep = ramp(u, 1.4, 3.4);
-  const track = mix(30, 8, out3(ramp(u, 1, 4.5)));
-  const sz = title.length > 22 ? 72 : title.length > 16 ? 84 : 98;
+  // 長い題名は「、」で2行に折る（画面の端で切れないように）
+  const cut2 = title.length > 26 ? title.indexOf('、') : -1;
+  const rows = cut2 > 0 ? [title.slice(0, cut2 + 1), title.slice(cut2 + 1)] : [title];
+  const longest = Math.max(...rows.map((r) => r.length));
+  // 字間が開いた登場の瞬間も含めて、横幅 1600px に収まる大きさにする
+  const track0 = longest > 14 ? 14 : 30;
+  const track = mix(track0, 8, out3(ramp(u, 1, 4.5)));
+  const sz = Math.min(98, Math.floor(1600 / longest) - track0);
   return (
     <AbsoluteFill style={{opacity: o, alignItems: 'center', justifyContent: 'center'}}>
       <div style={{textAlign: 'center', transform: `scale(${mix(1.06, 1, out3(ramp(u, 1, 5)))})`}}>
         <div style={{fontFamily: SERIF_C, fontWeight: 700, fontSize: 44, letterSpacing: 22, color: 'rgba(255,214,170,0.9)', marginBottom: 14}}>{num}</div>
         {tag && <div style={{fontFamily: SANS_C, fontWeight: 700, fontSize: 32, letterSpacing: 10, color: 'rgba(255,226,190,0.7)', marginBottom: 26, opacity: ramp(u, 1.3, 2.0)}}>{tag}</div>}
         <div style={{position: 'relative', display: 'inline-block'}}>
-          <div style={{fontFamily: SERIF_C, fontWeight: 900, fontSize: sz, letterSpacing: track, whiteSpace: 'nowrap',
-            background: 'linear-gradient(180deg, #fff3d6 0%, #ffc06a 42%, #e0283c 85%, #6a0a1a 100%)', WebkitBackgroundClip: 'text', color: 'transparent',
-            filter: 'drop-shadow(0 0 24px rgba(255,90,40,0.4)) drop-shadow(0 6px 14px rgba(0,0,0,0.8))'}}>{title}</div>
+          <div style={{fontFamily: SERIF_C, fontWeight: 900, fontSize: sz, letterSpacing: track, whiteSpace: 'nowrap', lineHeight: 1.35,
+            filter: 'drop-shadow(0 0 24px rgba(255,90,40,0.4)) drop-shadow(0 6px 14px rgba(0,0,0,0.8))'}}>{rows.map((r, i) => <div key={i} style={{background: 'linear-gradient(180deg, #fff3d6 0%, #ffc06a 42%, #e0283c 85%, #6a0a1a 100%)', WebkitBackgroundClip: 'text', color: 'transparent'}}>{r}</div>)}</div>
           <div style={{position: 'absolute', inset: 0, background: `linear-gradient(105deg, rgba(255,255,255,0) ${sweep * 140 - 40}%, rgba(255,250,235,0.5) ${sweep * 140 - 25}%, rgba(255,255,255,0) ${sweep * 140 - 10}%)`, mixBlendMode: 'overlay'}} />
         </div>
         <div style={{width: mix(0, 900, out3(ramp(u, 1.6, 3.0))), height: 2, margin: '28px auto 0', background: 'linear-gradient(90deg, rgba(255,180,90,0), rgba(255,200,120,0.9), rgba(255,180,90,0))'}} />
