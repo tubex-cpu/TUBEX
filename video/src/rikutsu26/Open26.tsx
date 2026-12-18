@@ -28,7 +28,7 @@ export const LQ: Record<'hero' | 'her' | 'rival' | 'grey' | 'phone', Liq> = {
   hero: {deep: '#5e0a18', mid: '#e0283c', hi: '#ffb347', glass: '#ffe7c4', body: '#c4162e'},
   her: {deep: '#6a1838', mid: '#ff6f98', hi: '#ffd1de', glass: '#ffe9f0', body: '#e8557f'},
   rival: {deep: '#7a3a08', mid: '#ff9a2e', hi: '#ffe2a0', glass: '#fff1d6', body: '#e0811e'},
-  grey: {deep: '#20242e', mid: '#59616f', hi: '#8f97a6', glass: '#c8cfdb', body: '#4a505c'},
+  grey: {deep: '#3a414f', mid: '#8a93a6', hi: '#c3cad8', glass: '#dde3ee', body: '#7f8797'},
   phone: {deep: '#06203a', mid: '#2f7fd0', hi: '#9fe0ff', glass: '#d6f2ff', body: '#2a5f95'},
 };
 
@@ -210,8 +210,6 @@ export const Flasky3D: React.FC<{t: number; p: THREE.Vector3; q: Liq; rot?: numb
         <group position={[0, hy, 0]} rotation={[0.2 * droop, 0, 0]}>
           <mesh rotation={[0.3, swirl, 0.2]}><sphereGeometry args={[0.37, 48, 32]} /><meshStandardMaterial map={lt} emissiveMap={lt} emissive="#ffffff" emissiveIntensity={0.22 + Math.min(glow, 0.9) * 0.55} roughness={0.35} transparent={o < 1} opacity={o} /></mesh>
           <mesh><sphereGeometry args={[0.43, 48, 32]} /><meshStandardMaterial color={q.glass} roughness={0.04} metalness={0.1} transparent opacity={0.16 * o} depthWrite={false} /></mesh>
-          {/* 映り込みの白い弧 */}
-          <mesh position={[-0.14, 0.18, 0.33]} rotation={[0, -0.35, 0.6]}><torusGeometry args={[0.16, 0.012, 8, 32, 1.4]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.7 * o} toneMapped={false} /></mesh>
           {/* 泡 */}
           {Array.from({length: 5}, (_, i) => {
             const u = (t * (0.3 + i * 0.05) + i * 0.29) % 1;
@@ -448,7 +446,7 @@ export const Archive: React.FC<{t: number; c: THREE.Vector3; open: number; o?: n
       <group position={[0, 0, -1.5 + open * 2.6]}>
         <mesh position={[0, 0.9, 0]}><boxGeometry args={[5.6, 1.8, 4.4]} /><meshStandardMaterial color="#1d2028" roughness={0.45} metalness={0.5} /></mesh>
         <mesh position={[0, 0.95, 2.21]}><planeGeometry args={[2.6, 0.7]} /><meshStandardMaterial color="#d9d3c3" roughness={0.9} /></mesh>
-        <TextBoard s="その他大勢" o={{size: 110, font: SERIF_C, col: '#2a2420', weight: 900, pad: 20}} p={V(0, 0.95, 2.22)} hgt={0.55} />
+        <TextBoard s="その他大勢" o={{size: 110, font: SERIF_C, col: '#e9dfd0', weight: 900, pad: 20}} p={V(0, 0.95, 2.22)} hgt={0.55} />
       </group>
     </group>
   );
@@ -545,7 +543,7 @@ const World: React.FC<{c: Ctx; cam: Cam; stage: keyof typeof O}> = ({c, cam, sta
               return <Plaque key={i} s={s} p={p} hgt={0.36} o={(1 - broke) * ramp(t, st, st + 0.3)} rot={[0, 0.3, broke * (i % 2 ? 1 : -1)]} />;
             })}
             {/* 彼女の心の声 */}
-            <TextBoard s="この人にだけは認められたい" o={{size: 80, font: SERIF_C, grad: ['#fff2e0', '#ffc070'], glow: '#ff9a3a'}} p={V(1.6, 3.4, -0.4)} hgt={0.42} op={ramp(t, kw('o05', 'この人'), kw('o05', 'この人') + 0.8) * (1 - dark)} sweep={ramp(t, kw('o05', 'この人'), kw('o05', 'この人') + 1.6)} />
+            <TextBoard s="この人にだけは認められたい" o={{size: 80, font: SERIF_C, grad: ['#fff2e0', '#ffc070'], glow: '#ff9a3a'}} p={V(1.6, 2.95, -0.4)} hgt={0.42} op={ramp(t, kw('o05', 'この人'), kw('o05', 'この人') + 0.8) * (1 - dark)} sweep={ramp(t, kw('o05', 'この人'), kw('o05', 'この人') + 1.6)} />
           </group>
         );
       })()}
