@@ -147,7 +147,7 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
           {A.her !== false && <Flasky3D t={t} p={V(...pos.C)} q={LQ.her} s={0.94} glow={0.3 + 0.9 * herGlow} rot={mix(-0.7, 0.8, sm(turn)) * (A.rival ? 1 : -1)} ph={1.3} phone={A.herPhone ?? 0} />}
           {A.rival && <Flasky3D t={t} p={V(...pos.R)} q={qOf(A.rival === true ? 'rival' : A.rival)} glow={0.35 + 0.5 * turn} rot={-0.8} ph={2.1} />}
           {says.map((x, i) => {
-            const a = c.at(x.at); const b = x.to ? c.at(x.to) : c.b;
+            const a = c.at(x.at); const b = x.to ? c.at(x.to) : says[i + 2] ? c.at(says[i + 2].at) - 0.35 : c.b;
             const o = win(t, a - 0.1, b + 0.3, 0.35);
             const p = pos[x.who ?? 'L'];
             return <Plaque key={i} s={x.s} p={V(mix(p[0], 0, 0.45), 2.75 + (i % 2) * 0.72 + 0.15 * (1 - out3(ramp(t, a - 0.1, a + 0.7))), p[2] + 0.6)} hgt={0.56} o={o} glow={x.who === 'C' ? '#ff6f98' : '#ff9a5a'} />;
@@ -262,7 +262,7 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
       return (
         <>
           {env()}
-          <group position={[A.figX !== undefined ? 1.4 : 0, 2.0, -0.5]}>
+          <group position={[A.figX !== undefined ? 1.4 : 0, 1.55, -0.8]} scale={0.72}>
             <mesh><boxGeometry args={[2.0, 3.6, 1.2]} /><meshStandardMaterial color="#cfe6ff" roughness={0.05} metalness={0.1} transparent opacity={0.12} depthWrite={false} /></mesh>
             <mesh position={[0, 1.95, 0]}><boxGeometry args={[0.8, 0.3, 0.6]} /><meshStandardMaterial color="#8a8f9c" metalness={0.8} roughness={0.3} /></mesh>
             {Array.from({length: 5}, (_, i) => {
@@ -271,9 +271,9 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
             })}
             <Halo p={V(0, -1.4 + lv * 3.2, 0.6)} col={col} r={0.8} o={0.4} />
           </group>
-          <TextBoard s={A.label ?? '脳のバッテリー'} o={{size: 90, font: SANS_C, col: '#e9eef8'}} p={V(A.figX !== undefined ? 1.4 : 0, 4.1, -0.5)} hgt={0.5} />
+          <TextBoard s={A.label ?? '脳のバッテリー'} o={{size: 90, font: SANS_C, col: '#e9eef8'}} p={V(A.figX !== undefined ? 1.4 : 0, 3.62, -0.6)} hgt={0.48} />
           {A.figX !== undefined && <Flasky3D t={t} p={V(A.figX, 0, 1.0)} q={qOf(A.fig ?? 'her')} s={0.95} glow={lv} droop={(1 - lv) * 1.2} rot={0.5} />}
-          {A.word && <Word c={c} s={A.word.s} at={A.word.at} p={[0, 0.7, 1.4]} hgt={0.5} grad={['#fff3e0', col]} sweep />}
+          {A.word && <Word c={c} s={A.word.s} at={A.word.at} p={[0, 4.3, -0.4]} hgt={0.6} grad={['#fff3e0', col]} sweep />}
         </>
       );
     }
@@ -322,7 +322,7 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
           <Flasky3D t={t} p={V(-1.25, 0, 0.2)} q={qOf(A.heroQ)} s={0.9} glow={0.4} rot={1.2} talk={A.talk ?? 0.4} />
           <Flasky3D t={t} p={V(1.25, 0, 0.1)} q={LQ.her} s={0.86} glow={A.herGlowAt ? 0.3 + 0.9 * ramp(t, c.at(A.herGlowAt), c.at(A.herGlowAt) + 1) : 0.35} rot={-1.2} ph={1.4} />
           {says.map((x, i) => {
-            const a = c.at(x.at); const b = x.to ? c.at(x.to) : c.b;
+            const a = c.at(x.at); const b = x.to ? c.at(x.to) : says[i + 2] ? c.at(says[i + 2].at) - 0.35 : c.b;
             const o = win(t, a - 0.1, b + 0.3, 0.35);
             const px = x.who === 'C' || x.who === 'R' ? 1.3 : -1.3;
             return <Plaque key={i} s={x.s} p={V(px * 0.6, 2.5 + (i % 2) * 0.62, 0.8)} hgt={0.48} o={o} glow={x.who === 'C' || x.who === 'R' ? '#ff6f98' : '#ff9a5a'} />;
@@ -418,15 +418,16 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
     case 'scale': {
       // 体重計：針が暴れて止まらない → 「当てにならない」
       const crazy = A.crazyAt ? ramp(t, c.at(A.crazyAt), c.at(A.crazyAt) + 0.6) : 1;
-      const ang = Math.sin(t * 9) * 1.2 * crazy + Math.sin(t * 23) * 0.4 * crazy;
+      const ang = A.stuck ? 0.35 + Math.sin(t * 30) * 0.004 : Math.sin(t * 9) * 1.2 * crazy + Math.sin(t * 23) * 0.4 * crazy;
       return (
         <>
           {env()}
-          <group position={[0, 0.1, 0]} rotation={[-0.55, 0, 0]}>
+          <group position={[0, 0.1, 0]} rotation={[0.55, 0, 0]}>
             <mesh><boxGeometry args={[3.2, 0.25, 3.2]} /><meshStandardMaterial color="#e8e6e0" roughness={0.3} /></mesh>
             <mesh position={[0, 0.13, 0.6]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.85, 48]} /><meshStandardMaterial color="#fbfaf6" /></mesh>
             <mesh position={[0, 0.14, 0.6]} rotation={[-Math.PI / 2, 0, ang]}><planeGeometry args={[0.04, 1.4]} /><meshBasicMaterial color="#d01a2a" /></mesh>
           </group>
+          {A.stuck && <TextBoard s={A.stuck} o={{size: 140, font: SANS_C, col: '#ff5a4a', glow: '#ff3a2a'}} p={V(0, 1.55, 0.4)} hgt={0.62} />}
           {A.word && <Word c={c} s={A.word.s} at={A.word.at} p={[0, 3.0, -0.6]} hgt={0.62} grad={['#fff3e0', '#ffb070']} sweep />}
         </>
       );
@@ -461,12 +462,12 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
           {env(false)}
           <spotLight position={[0, 9, 6]} angle={0.6} penumbra={1} intensity={35} color="#e8f0ff" />
           {bars.map((b, i) => {
-            const h = Math.max(0.05, b.v * 4 * out3(g));
+            const h = Math.max(0.05, b.v * 2.6 * out3(g));
             const x = (i - (bars.length - 1) / 2) * 2.4;
             return (
               <group key={i} position={[x, 0, 0]}>
                 <mesh position={[0, h / 2, 0]}><boxGeometry args={[1.4, h, 1.4]} /><meshStandardMaterial color={b.col ?? '#ffb347'} emissive={b.col ?? '#ffb347'} emissiveIntensity={0.5} roughness={0.3} /></mesh>
-                <TextBoard s={b.s} o={{size: 90, font: SANS_C, col: '#eef2fa'}} p={V(0, -0.45, 0.8)} hgt={0.4} />
+                <TextBoard s={b.s} o={{size: 90, font: SANS_C, col: '#eef2fa'}} p={V(0, h + 0.4, 0.8)} hgt={0.36} />
               </group>
             );
           })}
@@ -567,7 +568,7 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
   const bt = B[k];
   const c: C = {t, at, end, a, b, u: (t - a) / Math.max(0.1, b - a)};
   const camK: CamK = bt.cam ?? (['push', 'orbitL', 'drift', 'orbitR', 'pull', 'low'] as CamK[])[k % 6];
-  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'fan' ? [0, 2.5, 0] : [0, 2.5, 0]);
+  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'fan' ? [0, 2.5, 0] : [0, 2.5, 0]);
   const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' || bt.st === 'rank' ? 12.5 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : 10);
   const cam = bt.st === 'chap' || bt.st === 'end' ? {pos: V(0, 0, mix(10, 8.8, c.u)), look: V(0, 0, 0), fov: 40} : camOf(camK, c, focus, dist, k);
   const nextCut = k + 1 < B.length ? B[k + 1].cut ?? 'whip' : undefined;
