@@ -8,7 +8,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
-import {cl, ramp, out3, useFonts, Subs} from '../rikutsu10/Kit10';
+import {cl, ramp, out3, useFonts, Subs, EndCard} from '../rikutsu10/Kit10';
 import {KEY19B, win, Letterbox, FilmLook, t19win} from '../rikutsu19/Kit19';
 import {T21} from '../rikutsu21/Kit21';
 import {Telop3D, FX3} from '../rikutsu22/Telop3D';
@@ -621,6 +621,7 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,0.7), rgba(0,0,0,0.3))', opacity: telOn}} />
       {TEL.map((x, i) => <Telop3D key={i} t={t} x={x.x} fx={x.fx} />)}
       {bt.st === 'chap' && def.head && <ChapCard t={t} a={a} b={b} head={def.head} />}
+      {bt.st === 'end' && <EndCard t={t} from={a} endAt={bt.args?.endAt ? c.at(bt.args.endAt) : a + 4} duration={duration} />}
       <AbsoluteFill style={{background: '#fff', opacity: flash * 0.9}} />
       <AbsoluteFill style={{background: '#000', opacity: Math.min(1, black + fade)}} />
       <Letterbox k={1} />
