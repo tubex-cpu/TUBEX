@@ -568,7 +568,7 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
   const bt = B[k];
   const c: C = {t, at, end, a, b, u: (t - a) / Math.max(0.1, b - a)};
   const camK: CamK = bt.cam ?? (['push', 'orbitL', 'drift', 'orbitR', 'pull', 'low'] as CamK[])[k % 6];
-  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'fan' ? [0, 2.5, 0] : [0, 2.5, 0]);
+  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'rank' ? [0.6, 2.3, 0] : bt.st === 'fan' ? [0, 2.5, 0] : [0, 2.5, 0]);
   const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' || bt.st === 'rank' ? 12.5 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : 10);
   const cam = bt.st === 'chap' || bt.st === 'end' ? {pos: V(0, 0, mix(10, 8.8, c.u)), look: V(0, 0, 0), fov: 40} : camOf(camK, c, focus, dist, k);
   const nextCut = k + 1 < B.length ? B[k + 1].cut ?? 'whip' : undefined;
@@ -582,8 +582,12 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
     const ta = at(x.at) - 0.1;
     const tb = x.to ? (x.to.includes(':') ? at(x.to) : end(x.to) + 0.45) : ta + 3.0;
     const text = x.rows.map((r) => r.map((p) => p[0]).join('')).join('');
-    const tx: T21 = {a: ta, b: tb, rows: x.rows, fx: 'cine', size: x.size ?? (text.length > 9 ? 112 : 140), text};
-    return {x: tx, fx: x.fx ?? FXS[i % 4]};
+    const fx = x.fx ?? FXS[i % 4];
+    // 画面幅に収める：glass は全行を1行に並べるので全体の字数、ほかは一番長い行の字数で大きさを決める
+    const longest = Math.max(...x.rows.map((r) => r.map((p) => p[0]).join('').length));
+    const auto = fx === 'glass' ? Math.min(140, Math.floor(1350 / text.length)) : Math.min(140, Math.floor(1500 / longest));
+    const tx: T21 = {a: ta, b: tb, rows: x.rows, fx: 'cine', size: x.size ?? auto, text};
+    return {x: tx, fx};
   }), [def.tels]);
   const telOn = Math.max(0, ...TEL.map((x) => win(t, x.x.a - 0.15, x.x.b + 0.1, 0.3)));
   // 画面の 3D の言葉と同じ文言の字幕は出さない（社長 2026-12-18）
