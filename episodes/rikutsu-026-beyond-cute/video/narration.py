@@ -21,7 +21,7 @@ MINPAUSE = 0.36
 SCRIPT = [s.strip() for s in (HERE.parent / '03_script_narration.txt').read_text(encoding='utf-8').split('\n')]
 CACHE = Path('/tmp/claude-0/rikutsu026_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
-READ = [('」「', '、'), ('「', ''), ('」', ''), ('『', ''), ('』', ''), ('……', ''), ('可愛いね', 'かわいいね'), ('いい人止まり', 'いいひとどまり'), ('書き換わりました', 'かきかわりました'),
+READ = [('労わ', 'いたわ'), ('＝', 'イコール'), ('ある「あるもの」を', 'ある、あるものを'), ('（笑）', ''), ('（', '、'), ('）', '、'), ('」「', '、'), ('「', ''), ('」', ''), ('『', ''), ('』', ''), ('……', ''), ('可愛いね', 'かわいいね'), ('いい人止まり', 'いいひとどまり'), ('書き換わりました', 'かきかわりました'),
         ('LINE', 'ライン'), ('〇〇', 'まるまる'), ('一番', 'いちばん'), ('一発', 'いっぱつ')]
 def _query(t):
     q = urllib.parse.urlencode({'text': t, 'speaker': SPEAKER})
@@ -191,24 +191,53 @@ def subs(text, start, end, maxlen=22, pauses=None):
 
 
 
+# 効果音のきっかけ：(行ID, 語（空なら行頭）, 種類, 音量)。映像の場面の切り替えに合わせて章ごとに置く
+CUES = {}
+try:
+    from cues26 import CUES
+except ImportError:
+    pass
+
 # ---------------------------------------------------------------- 区間
+# 全編（社長 2026-12-18「全編制作に進んで」）：O＝序章の冒頭〜タイトル、P＝序章の残り、1〜6＝各章、E＝終章。
+# 章の頭には章題の場面（#chap）を置く。行の ID は 区間の頭文字＋連番（O＝o、P＝p、1＝a … 6＝f、E＝g）。
+HEADS = [i for i, s in enumerate(SCRIPT) if re.match(r'^(序章|第\d章|終章) ', s)] + [len(SCRIPT)]
+def chap(k):
+    return HEADS[k] + 1, HEADS[k + 1]
+SPLIT, GAPS = {}, {}
+PREFIX = {'O': 'o', 'P': 'p', '1': 'a', '2': 'b', '3': 'c', '4': 'd', '5': 'e', '6': 'f', 'E': 'g'}[PART]
+CHAPCARD = 0.0
 if PART == 'O':
     a0 = SCRIPT.index('承認欲求。現代人の麻薬です。')
     b0 = [i for i, s in enumerate(SCRIPT) if s.endswith('「その他大勢のフォルダ」へ押し込まれているんです。')][0] + 1
     COLD = 6.2  # 声の前のコールドオープン（通知が鳴り続ける暗闇）
+    # 文の途中の「。」で切って、言い切りの後に置く間（秒）
+    SPLIT = {'承認欲求。現代人の麻薬です。': [('承認欲求。', 1.05), ('現代人の麻薬です。', None)]}
+    GAPS = {'なぜか。': 1.15, '答えはシンプルです。': 0.95, '承認欲求。現代人の麻薬です。': 1.35, '実際、今の恋愛市場では、ある残酷な現象が起きています。': 0.95}
+elif PART == 'P':
+    a0 = [i for i, s in enumerate(SCRIPT) if s.endswith('「その他大勢のフォルダ」へ押し込まれているんです。')][0] + 1
+    b0 = HEADS[1]
+    COLD = 0.8
 else:
-    raise SystemExit('part?')
-# 文の途中の「。」で切って、言い切りの後に置く間（秒）
-SPLIT = {'承認欲求。現代人の麻薬です。': [('承認欲求。', 1.05), ('現代人の麻薬です。', None)]}
-GAPS = {'なぜか。': 1.15, '答えはシンプルです。': 0.95, '承認欲求。現代人の麻薬です。': 1.35, '実際、今の恋愛市場では、ある残酷な現象が起きています。': 0.95}
+    k = {'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, 'E': 7}[PART]
+    a0, b0 = chap(k)
+    CHAPCARD = 5.2  # 章題の場面（声なし）
+    COLD = 0.6
+CHAPTITLE = SCRIPT[HEADS[{'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, 'E': 7}[PART]]] if CHAPCARD else ''
+# 1行が長い段落は、文ごとの間を VOICEVOX の句点の間に任せる。段落の後は少し長めに置く
 LINES, n = [], 0
+if CHAPCARD:
+    LINES.append(('#chap', '', CHAPCARD))
 for s in SCRIPT[a0:b0]:
     if not s: continue
-    n += 1; sid = f'o{n:02d}'
+    n += 1; sid = f'{PREFIX}{n:02d}' if PART in 'OP' else f'{PREFIX}{n:03d}'
     for j, (seg, g) in enumerate(SPLIT.get(s, [(s, None)])):
-        gap = g if g is not None else GAPS.get(s, 0.78 if len(s) <= 20 else 0.62)
+        gap = g if g is not None else GAPS.get(s, 0.85 if len(s) <= 20 else 0.7)
         LINES.append((sid if j == 0 else f'{sid}{"abcdef"[j]}', seg, gap))
-LINES.append(('#title', '', 9.0))
+if PART == 'O':
+    LINES.append(('#title', '', 9.0))
+else:
+    LINES.append(('#end', '', 1.6))
 
 t, tl, sb, pcm = COLD, [], [], [np.zeros(int(COLD * SR))]
 for sid, text, gap in LINES:
@@ -299,6 +328,37 @@ if PART == 'O':
     put(boom(4.5, 52, 26), L['title']['start'], 1.0)          # タイトルの一撃
     put(glass(), L['title']['start'] + 0.15, 0.3)
 
+else:
+    if 'chap' in L:
+        a = L['chap']['start']
+        put(riser(1.6), max(0, a - 0.2), 0.22)
+        put(boom(3.8, 50, 26), a + 1.2, 0.85)                  # 章題が立ち上がる一撃
+        put(glass(), a + 1.35, 0.22)
+        put(whoosh(1.0), L['chap']['end'] - 0.5, 0.28)
+    # 場面の切り替え（film/ch*.json）に合わせて：横に流れるカット＝風切り音、暗転＝低い一撃、強調テロップ＝重い一撃（ガラスの演出には割れる音）
+    fj = HERE / 'film' / f'ch{PART}.json'
+    if fj.exists():
+        fd = json.load(open(fj, encoding='utf-8'))
+        def spec(v):
+            i, _, w = v.partition(':')
+            return kw(i, w) if w else L[i]['start']
+        for bt in fd['beats'][1:]:
+            at = spec(bt['from']) - 0.3
+            cut = bt.get('cut', 'whip')
+            if cut == 'whip': put(whoosh(0.7), at - 0.3, 0.16, pan=float(rng.uniform(-0.5, 0.5)))
+            elif cut == 'black': put(boom(1.6, 70, 40), at + 0.05, 0.3)
+            elif cut == 'flash': put(glass(), at, 0.16); put(whoosh(0.6), at - 0.3, 0.14)
+        for x in fd['tels']:
+            at = spec(x['at']) - 0.1
+            put(boom(2.2, 60, 32), at, 0.45)
+            if x.get('fx') == 'glass': put(glass(), at + 0.25, 0.3); put(stamp(), at + 0.3, 0.4)
+            if x.get('fx') == 'dust': put(riser(1.2), at - 1.0, 0.15)
+    for (lid, w, kind, g) in CUES.get(PART, []):
+        at = kw(lid, w) if w else L[lid]['start']
+        x = {'boom': lambda: boom(2.4, 58, 30), 'whoosh': lambda: whoosh(0.9), 'whoosh2': lambda: whoosh(0.9, False), 'heart': heartbeat,
+             'glass': glass, 'stamp': stamp, 'riser': lambda: riser(1.8), 'ping': lambda: ping(1318.5, 1760)}[kind]()
+        put(x, at - (0.45 if kind.startswith('whoosh') else 1.6 if kind == 'riser' else 0.02), g)
+
 
 # ---------------------------------------------------------------- 音楽（自作 MIDI・FluidR3_GM〈MIT〉）
 def score_open(sec, t_title):
@@ -343,6 +403,54 @@ def score_open(sec, t_title):
     s.note(7, 86, tb + 0.6, 2, 50); s.note(7, 93, tb + 0.66, 2, 44); s.note(7, 98, tb + 1.8, 2.5, 38)
     return s
 
+# 章ごとの調・進行・速さ（暗い→明るいへ。終章は長調で開く）
+PAL = {'P': ('D', [('D', 'm'), ('Bb', 'M'), ('F', 'M'), ('C', 'M')], 64),
+       '1': ('E', [('E', 'm'), ('C', 'M'), ('G', 'M'), ('D', 'M')], 66),
+       '2': ('A', [('A', 'm'), ('F', 'M'), ('C', 'M'), ('G', 'M')], 62),
+       '3': ('F', [('F', 'M'), ('D', 'm'), ('Bb', 'M'), ('C', 'M')], 60),
+       '4': ('C', [('C', 'm'), ('Ab', 'M'), ('Eb', 'M'), ('Bb', 'M')], 64),
+       '5': ('B', [('B', 'm'), ('G', 'M'), ('D', 'M'), ('A', 'M')], 66),
+       '6': ('G', [('G', 'm'), ('Eb', 'M'), ('Bb', 'M'), ('F', 'M')], 68),
+       'E': ('D', [('D', 'M'), ('B', 'm'), ('G', 'M'), ('A', 'M')], 60)}
+def score_chapter(sec):
+    """章：章題で合唱とティンパニ → 低いパッドの上で、ピアノの分散和音（A）／弦の刻みと柔らかい心拍（B）／
+    チェレスタとハープの粒（C）を約30秒ごとに入れ替える。語りの邪魔をしない音量で、場面が変わる所で質感が変わる"""
+    key, prog, bpm = PAL[PART]
+    s = B.Song(bpm)
+    for ch, pg in enumerate([B.SYNTHPAD, B.SLOWSTR, B.PIANO, B.STRINGS, B.SYNBASS, B.CHOIR, B.TIMP, B.CELESTA, B.HARP]): s.prog(ch if ch < 9 else 10, pg)
+    sp = lambda x: x * bpm / 60
+    t0 = sp(L['chap']['start']) if 'chap' in L else 0
+    tv = sp(L['chap']['end']) if 'chap' in L else 0
+    end = sp(sec)
+    if 'chap' in L:
+        c = B.chord(prog[0][0], prog[0][1], 4)
+        for p_ in c: s.note(5, p_, t0 + sp(1.2), sp(4.0), 58); s.note(1, p_ - 12, t0 + sp(1.2), sp(4.2), 50)
+        s.note(6, 26 + B.N[key] + 12, t0 + sp(1.2), 3, 115); s.note(6, 26 + B.N[key] + 12, t0 + sp(1.32), 2, 70)
+        s.note(4, 24 + B.N[key], t0 + sp(1.2), sp(4), 70); s.note(9, B.CRASH, t0 + sp(1.2), 4, 60)
+    b, k, sec_i = tv, 0, 0
+    tex = ['A', 'B', 'C', 'B', 'A', 'C']
+    while b < end - 1:
+        blen = 32
+        mode = tex[sec_i % len(tex)]
+        for bar in range(blen // 4):
+            at = b + bar * 4
+            if at >= end - 1: break
+            r, kd = prog[(k + bar) % 4]; c = B.chord(r, kd, 4)
+            for p_ in c: s.note(0, p_ - 12, at, 4, 24)
+            s.note(4, 24 + B.N[r], at, 4, 34)
+            if mode == 'A':
+                for i, p_ in enumerate([c[0], c[1], c[2], c[1] + 12 if len(c) > 1 else c[0], c[2], c[1], c[0] + 12, c[2]]):
+                    s.note(2, p_, at + i * 0.5, 0.9, 22 + (6 if i == 0 else 0))
+            elif mode == 'B':
+                for i in range(8): s.note(3, c[i % 3], at + i * 0.5, 0.45, 20)
+                s.note(9, B.KICK, at, 0.3, 30); s.note(9, B.KICK, at + 0.3, 0.3, 20)
+            else:
+                s.note(7, c[(bar) % 3] + 24, at + 0.5, 1.5, 26); s.note(8, c[0] + 12, at, 2, 22); s.note(8, c[2] + 12, at + 2, 2, 20)
+        b += blen; k += blen // 4; sec_i += 1
+    if PART == 'E':
+        for p_ in B.chord(key, 'add9', 4): s.note(3, p_, end - sp(5), sp(5), 46); s.note(5, p_, end - sp(5), sp(5), 40)
+    return s
+
 music = np.zeros((len(FX), 2))
 if PART == 'O':
     ti = L['title']['start']
@@ -356,6 +464,12 @@ if PART == 'O':
     e = np.ones(len(music)); tt = np.arange(len(music)) / SR
     e *= np.clip((dur - tt) / 3.5, 0, 1) ** 1.3
     music *= e[:, None]
+else:
+    x = B.play(score_chapter(dur + 2), dur + 1, SR)
+    music[:len(x)] += x
+    e = np.ones(len(music)); tt = np.arange(len(music)) / SR
+    e *= np.clip(tt / 1.2, 0, 1) * np.clip((dur - tt) / 3.0, 0, 1) ** 1.3
+    music *= e[:, None]
 board = B.Pedalboard([B.HighpassFilter(30), B.Reverb(room_size=0.82, wet_level=0.26, dry_level=0.85), B.Compressor(threshold_db=-18, ratio=2.0)])
 music = board(music.T.astype(np.float32), SR).T.astype(np.float64)
 music = music / max(np.abs(music).max(), 1e-9) * 0.62
@@ -364,7 +478,8 @@ env = np.full(len(FX), 0.26)
 for l in tl:
     if not l['text']: continue
     env[max(0, int((l['start'] - 0.15) * SR)):int((l['end'] + 0.2) * SR)] = 0.1
-env[int(L['title']['start'] * SR):] = 0.55
+if 'title' in L: env[int(L['title']['start'] * SR):] = 0.55
+if 'chap' in L: env[int(L['chap']['start'] * SR):int(L['chap']['end'] * SR)] = 0.6
 kk = int(0.25 * SR); cs = np.concatenate([[0.0], np.cumsum(env)]); lo = np.clip(np.arange(len(env)) - kk // 2, 0, len(env)); hi = np.clip(lo + kk, 0, len(env))
 env = (cs[hi] - cs[lo]) / np.maximum(hi - lo, 1)
 vmax = np.abs(voice).max()

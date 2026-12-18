@@ -58,6 +58,7 @@ import {Rikutsu22AT, Rikutsu22BT} from './rikutsu22/Parts22';
 import rikutsu22A from '../../episodes/rikutsu-022-stop-chasing/video/partA_timeline.json';
 import rikutsu26O from '../../episodes/rikutsu-026-beyond-cute/video/partO_timeline.json';
 import {Rikutsu26O, Body26Props} from './rikutsu26/Open26';
+import {PARTS26} from './rikutsu26/Parts26';
 import rikutsu22B from '../../episodes/rikutsu-022-stop-chasing/video/partB_timeline.json';
 import rikutsu22C from '../../episodes/rikutsu-022-stop-chasing/video/partC_timeline.json';
 import rikutsu22D from '../../episodes/rikutsu-022-stop-chasing/video/partD_timeline.json';
@@ -341,6 +342,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Rikutsu22E" component={Rikutsu22E} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu22E as Body22Props).duration * 30)} defaultProps={rikutsu22E as Body22Props} />
     <Composition id="Rikutsu22F" component={Rikutsu22F} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu22F as Body22Props).duration * 30)} defaultProps={rikutsu22F as Body22Props} />
     <Composition id="Rikutsu22G" component={Rikutsu22G} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu22G as Body22Props).duration * 30)} defaultProps={rikutsu22G as Body22Props} />
+    {PARTS26.map((x) => <Composition key={x.id} id={x.id} component={x.C} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(x.tl.duration * 30)} defaultProps={x.tl} />)}
     <Composition id="Rikutsu26O" component={Rikutsu26O} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu26O as Body26Props).duration * 30)} defaultProps={rikutsu26O as Body26Props} />
     <Composition id="Rikutsu22A3" component={Rikutsu22A3} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu22A as Body22Props).duration * 30)} defaultProps={rikutsu22A as Body22Props} />
     <Composition id="Rikutsu22B3" component={Rikutsu22B3} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu22B as Body22Props).duration * 30)} defaultProps={rikutsu22B as Body22Props} />

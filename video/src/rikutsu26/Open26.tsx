@@ -16,15 +16,15 @@ import {Telop3D, FX3} from '../rikutsu22/Telop3D';
 
 export type Body26Props = {duration: number; lines: Line[]; subs: Sub[]; amp: {start: number; fps: number; v: number[]}};
 const W = 1920, H = 1080;
-const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-const mix = (a: number, b: number, u: number) => a + (b - a) * u;
-const sm = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); };
-const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-const SERIF_C = '"Noto Serif CJK JP", serif', SANS_C = '"Noto Sans CJK JP", sans-serif';
+export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+export const mix = (a: number, b: number, u: number) => a + (b - a) * u;
+export const sm = (x: number) => { const u = cl(x); return u * u * (3 - 2 * u); };
+export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const SERIF_C = '"Noto Serif CJK JP", serif', SANS_C = '"Noto Sans CJK JP", sans-serif';
 
 // 液体の色（チャンネルのフラスコの液体）
-type Liq = {deep: string; mid: string; hi: string; glass: string; body: string};
-const LQ: Record<'hero' | 'her' | 'rival' | 'grey' | 'phone', Liq> = {
+export type Liq = {deep: string; mid: string; hi: string; glass: string; body: string};
+export const LQ: Record<'hero' | 'her' | 'rival' | 'grey' | 'phone', Liq> = {
   hero: {deep: '#5e0a18', mid: '#e0283c', hi: '#ffb347', glass: '#ffe7c4', body: '#c4162e'},
   her: {deep: '#6a1838', mid: '#ff6f98', hi: '#ffd1de', glass: '#ffe9f0', body: '#e8557f'},
   rival: {deep: '#7a3a08', mid: '#ff9a2e', hi: '#ffe2a0', glass: '#fff1d6', body: '#e0811e'},
@@ -34,17 +34,17 @@ const LQ: Record<'hero' | 'her' | 'rival' | 'grey' | 'phone', Liq> = {
 
 // ---------------------------------------------------------------- 舞台
 const O = {phone: V(0, 0, 0), voidS: V(100, 0, 0), crowd: V(200, 0, 0), trio: V(300, 0, 0), tabs: V(400, 0, 0), rules: V(500, 0, 0), folder: V(600, 0, 0), title: V(700, 0, 0)};
-type Cam = {pos: THREE.Vector3; look: THREE.Vector3; fov: number; roll?: number};
-type Ctx = {t: number; S: (id: string) => number; E: (id: string) => number; kw: (id: string, w: string) => number; amp: (t: number) => number};
+export type Cam = {pos: THREE.Vector3; look: THREE.Vector3; fov: number; roll?: number};
+export type Ctx = {t: number; S: (id: string) => number; E: (id: string) => number; kw: (id: string, w: string) => number; amp: (t: number) => number};
 type Shot = {from: string; stage: keyof typeof O; cam: (c: Ctx, u: number, a: number, b: number) => Cam; html?: (c: Ctx, cam: Cam) => React.ReactNode; cut?: 'black' | 'flash' | 'whip'};
 
-const project = (c: Cam, p: THREE.Vector3): [number, number, number] => {
+export const project = (c: Cam, p: THREE.Vector3): [number, number, number] => {
   const cam = new THREE.PerspectiveCamera(c.fov, W / H, 0.1, 600);
   cam.position.copy(c.pos); cam.lookAt(c.look); cam.updateMatrixWorld();
   const v = p.clone().project(cam);
   return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H, v.z];
 };
-const CamRig: React.FC<{c: Cam}> = ({c}) => {
+export const CamRig: React.FC<{c: Cam}> = ({c}) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   camera.position.copy(c.pos); camera.fov = c.fov; camera.near = 0.1; camera.far = 600;
   camera.up.set(Math.sin(c.roll ?? 0), Math.cos(c.roll ?? 0), 0);
@@ -52,7 +52,7 @@ const CamRig: React.FC<{c: Cam}> = ({c}) => {
   return null;
 };
 /** 舞台 o を基準に p0→p1 へ動くカメラ（e＝緩急）。手持ちの揺れを少しだけ足す */
-const mv = (o: THREE.Vector3, p0: [number, number, number], l0: [number, number, number], p1: [number, number, number], l1: [number, number, number], f0 = 35, f1?: number, shake = 0.012, ease = Easing.inOut(Easing.cubic)) => (c: Ctx, u: number): Cam => {
+export const mv = (o: THREE.Vector3, p0: [number, number, number], l0: [number, number, number], p1: [number, number, number], l1: [number, number, number], f0 = 35, f1?: number, shake = 0.012, ease = Easing.inOut(Easing.cubic)) => (c: Ctx, u: number): Cam => {
   const e = ease(cl(u));
   const sx = (Math.sin(c.t * 0.9) + Math.sin(c.t * 2.3) * 0.4) * shake, sy = (Math.sin(c.t * 1.3 + 1) + Math.sin(c.t * 2.9) * 0.3) * shake;
   return {pos: V(...p0).lerp(V(...p1), e).add(o).add(V(sx, sy, 0)), look: V(...l0).lerp(V(...l1), e).add(o), fov: mix(f0, f1 ?? f0, e)};
@@ -60,7 +60,7 @@ const mv = (o: THREE.Vector3, p0: [number, number, number], l0: [number, number,
 
 // ---------------------------------------------------------------- テクスチャ
 const texCache = new Map<string, THREE.CanvasTexture>();
-const canvasTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
+export const canvasTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
   const hit = texCache.get(key);
   if (hit) return hit;
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
@@ -69,13 +69,13 @@ const canvasTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingC
   texCache.set(key, tx);
   return tx;
 };
-const dotTex = () => canvasTex('dot', 64, 64, (g) => {
+export const dotTex = () => canvasTex('dot', 64, 64, (g) => {
   const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
 });
 /** 頭の中の液体：深紅と金が渦を巻く（球に巻く） */
-const liqTex = (q: Liq) => canvasTex('liq' + q.mid, 512, 256, (g) => {
+export const liqTex = (q: Liq) => canvasTex('liq' + q.mid, 512, 256, (g) => {
   const gr = g.createLinearGradient(0, 0, 0, 256);
   gr.addColorStop(0, q.hi); gr.addColorStop(0.45, q.mid); gr.addColorStop(1, q.deep);
   g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
@@ -90,8 +90,8 @@ const liqTex = (q: Liq) => canvasTex('liq' + q.mid, 512, 256, (g) => {
   g.globalAlpha = 1;
 });
 /** 文字の板（canvas） */
-type TextOpt = {size: number; font?: string; col?: string; grad?: [string, string]; weight?: number; glow?: string; pad?: number; spacing?: number; stroke?: string};
-const textTex = (s: string, o: TextOpt) => {
+export type TextOpt = {size: number; font?: string; col?: string; grad?: [string, string]; weight?: number; glow?: string; pad?: number; spacing?: number; stroke?: string};
+export const textTex = (s: string, o: TextOpt) => {
   const key = `t|${s}|${JSON.stringify(o)}`;
   const font = `${o.weight ?? 900} ${o.size}px ${o.font ?? SERIF_C}`;
   const cv0 = document.createElement('canvas').getContext('2d')!; cv0.font = font;
@@ -112,7 +112,7 @@ const textTex = (s: string, o: TextOpt) => {
   return {tex, aspect: w / h, w, h};
 };
 /** 文字を 3D の板として置く（高さ hgt の世界単位） */
-const TextBoard: React.FC<{s: string; o: TextOpt; p: THREE.Vector3; hgt: number; op?: number; rot?: [number, number, number]; add?: boolean; sweep?: number}> = ({s, o, p, hgt, op = 1, rot = [0, 0, 0], add, sweep}) => {
+export const TextBoard: React.FC<{s: string; o: TextOpt; p: THREE.Vector3; hgt: number; op?: number; rot?: [number, number, number]; add?: boolean; sweep?: number}> = ({s, o, p, hgt, op = 1, rot = [0, 0, 0], add, sweep}) => {
   const {tex, aspect} = useMemo(() => textTex(s, o), [s, JSON.stringify(o)]);
   if (op <= 0.005) return null;
   return (
@@ -129,7 +129,7 @@ const TextBoard: React.FC<{s: string; o: TextOpt; p: THREE.Vector3; hgt: number;
 };
 
 // ---------------------------------------------------------------- 光
-const Halo: React.FC<{p: THREE.Vector3; col: string; r?: number; o?: number}> = ({p, col, r = 0.3, o = 1}) => {
+export const Halo: React.FC<{p: THREE.Vector3; col: string; r?: number; o?: number}> = ({p, col, r = 0.3, o = 1}) => {
   if (o <= 0.01) return null;
   const tx = dotTex();
   return (
@@ -139,7 +139,7 @@ const Halo: React.FC<{p: THREE.Vector3; col: string; r?: number; o?: number}> = 
   );
 };
 /** 上から落ちる光の柱（ボリュームライトの見せかけ） */
-const Shaft: React.FC<{p: THREE.Vector3; h?: number; r?: number; col?: string; o?: number}> = ({p, h = 9, r = 2.2, col = '#ffd9a8', o = 1}) => {
+export const Shaft: React.FC<{p: THREE.Vector3; h?: number; r?: number; col?: string; o?: number}> = ({p, h = 9, r = 2.2, col = '#ffd9a8', o = 1}) => {
   const tx = useMemo(() => canvasTex('shaft', 64, 256, (g) => {
     const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
@@ -153,7 +153,7 @@ const Shaft: React.FC<{p: THREE.Vector3; h?: number; r?: number; col?: string; o
   );
 };
 /** 空気中のちり（光の中で漂う） */
-const Dust: React.FC<{t: number; c: THREE.Vector3; n?: number; spread?: [number, number, number]; col?: string; size?: number; o?: number; seed?: number}> = ({t, c, n = 400, spread = [16, 8, 12], col = '#ffe3b8', size = 0.05, o = 1, seed = 1}) => {
+export const Dust: React.FC<{t: number; c: THREE.Vector3; n?: number; spread?: [number, number, number]; col?: string; size?: number; o?: number; seed?: number}> = ({t, c, n = 400, spread = [16, 8, 12], col = '#ffe3b8', size = 0.05, o = 1, seed = 1}) => {
   const geo = useMemo(() => new THREE.BufferGeometry(), []);
   const pos = useMemo(() => new Float32Array(n * 3), [n]);
   for (let i = 0; i < n; i++) {
@@ -167,7 +167,7 @@ const Dust: React.FC<{t: number; c: THREE.Vector3; n?: number; spread?: [number,
   return <points geometry={geo}><pointsMaterial map={dotTex()} color={col} size={size} transparent opacity={0.8 * o} blending={THREE.AdditiveBlending} depthWrite={false} sizeAttenuation toneMapped={false} /></points>;
 };
 /** 床：黒い艶のある床と、光だまり */
-const Floor: React.FC<{c: THREE.Vector3; r?: number; col?: string; pool?: number}> = ({c, r = 40, col = '#0a0b12', pool = 1}) => (
+export const Floor: React.FC<{c: THREE.Vector3; r?: number; col?: string; pool?: number}> = ({c, r = 40, col = '#0a0b12', pool = 1}) => (
   <group position={c}>
     <mesh rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[r, 64]} /><meshStandardMaterial color={col} roughness={0.32} metalness={0.55} /></mesh>
     {pool > 0 && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}><circleGeometry args={[6, 48]} /><meshBasicMaterial map={dotTex()} color="#ffcf9a" transparent opacity={0.12 * pool} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>}
@@ -175,7 +175,7 @@ const Floor: React.FC<{c: THREE.Vector3; r?: number; col?: string; pool?: number
 );
 
 // ---------------------------------------------------------------- 人：ガラスの頭の2頭身（3D）
-const Flasky3D: React.FC<{t: number; p: THREE.Vector3; q: Liq; rot?: number; s?: number; o?: number; glow?: number; walk?: number; talk?: number; droop?: number; ph?: number; lean?: number; phone?: number}> = ({t, p, q, rot = 0, s = 1, o = 1, glow = 0.4, walk = 0, talk = 0, droop = 0, ph = 0, lean = 0, phone = 0}) => {
+export const Flasky3D: React.FC<{t: number; p: THREE.Vector3; q: Liq; rot?: number; s?: number; o?: number; glow?: number; walk?: number; talk?: number; droop?: number; ph?: number; lean?: number; phone?: number}> = ({t, p, q, rot = 0, s = 1, o = 1, glow = 0.4, walk = 0, talk = 0, droop = 0, ph = 0, lean = 0, phone = 0}) => {
   const lt = useMemo(() => liqTex(q), [q]);
   if (o <= 0.01) return null;
   const sw = Math.sin(t * 6 + ph) * 0.5 * walk;
@@ -225,7 +225,7 @@ const Flasky3D: React.FC<{t: number; p: THREE.Vector3; q: Liq; rot?: number; s?:
 };
 
 // ---------------------------------------------------------------- 群衆（InstancedMesh：数百人を1回で描く）
-const Crowd: React.FC<{t: number; c: THREE.Vector3; n?: number; rows?: number; gap?: number; q: Liq; burn?: number; o?: number; seed?: number; phone?: number; face?: number; dim?: number}> = ({t, c, n = 260, rows = 13, gap = 1.25, q, burn = 0, o = 1, seed = 3, phone = 1, face = 0, dim = 0}) => {
+export const Crowd: React.FC<{t: number; c: THREE.Vector3; n?: number; rows?: number; gap?: number; q: Liq; burn?: number; o?: number; seed?: number; phone?: number; face?: number; dim?: number}> = ({t, c, n = 260, rows = 13, gap = 1.25, q, burn = 0, o = 1, seed = 3, phone = 1, face = 0, dim = 0}) => {
   const lt = useMemo(() => liqTex(q), [q]);
   const heads = useMemo(() => new THREE.InstancedMesh(new THREE.SphereGeometry(0.4, 24, 16), new THREE.MeshStandardMaterial({map: lt, color: new THREE.Color('#8c8c90'), emissiveMap: lt, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.25, roughness: 0.55}), n), [n, lt]);
   const bodies = useMemo(() => new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.2, 0.55, 6, 12), new THREE.MeshStandardMaterial({color: q.body, roughness: 0.3, metalness: 0.2, emissive: new THREE.Color(q.mid), emissiveIntensity: 0.1}), n), [n, q]);
@@ -264,14 +264,14 @@ const Crowd: React.FC<{t: number; c: THREE.Vector3; n?: number; rows?: number; g
 
 // ---------------------------------------------------------------- スマホ（コールドオープン）
 const NOTIFS = ['可愛い！', '素敵ですね！', 'いいね', 'タイプです', '笑顔が素敵ですね', '可愛い！', 'いいね', '素敵ですね！'];
-const notifTex = (s: string, i: number) => canvasTex('nf' + s + i, 640, 150, (g) => {
+export const notifTex = (s: string, i: number) => canvasTex('nf' + s + i, 640, 150, (g) => {
   g.fillStyle = 'rgba(22,26,38,0.92)';
   const r = 34; g.beginPath(); g.moveTo(r, 0); g.arcTo(640, 0, 640, 150, r); g.arcTo(640, 150, 0, 150, r); g.arcTo(0, 150, 0, 0, r); g.arcTo(0, 0, 640, 0, r); g.fill();
   g.fillStyle = '#ff5a7a'; g.beginPath(); g.arc(78, 75, 38, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#fff'; g.font = `900 46px ${SANS_C}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('♥', 78, 78);
   g.textAlign = 'left'; g.font = `700 44px ${SANS_C}`; g.fillText(s, 140, 80);
 });
-const Phone: React.FC<{t: number; p: THREE.Vector3; rot: number; glow: number; n: number}> = ({t, p, rot, glow, n}) => {
+export const Phone: React.FC<{t: number; p: THREE.Vector3; rot: number; glow: number; n: number}> = ({t, p, rot, glow, n}) => {
   const scr = useMemo(() => canvasTex('scr', 360, 760, (g) => {
     const gr = g.createLinearGradient(0, 0, 0, 760); gr.addColorStop(0, '#1b2a4a'); gr.addColorStop(1, '#3a1430');
     g.fillStyle = gr; g.fillRect(0, 0, 360, 760);
@@ -290,7 +290,7 @@ const Phone: React.FC<{t: number; p: THREE.Vector3; rot: number; glow: number; n
   );
 };
 /** 画面から飛び出してくる通知とハート */
-const Burst: React.FC<{t: number; a: number; p: THREE.Vector3; rate: (x: number) => number; o?: number}> = ({t, a, p, rate, o = 1}) => {
+export const Burst: React.FC<{t: number; a: number; p: THREE.Vector3; rate: (x: number) => number; o?: number}> = ({t, a, p, rate, o = 1}) => {
   const items = [];
   // 発射時刻の列（だんだん間隔が詰まる）
   let at = a, gap = 0.55, i = 0;
@@ -316,7 +316,7 @@ const Burst: React.FC<{t: number; a: number; p: THREE.Vector3; rate: (x: number)
 };
 
 // ---------------------------------------------------------------- 浮かぶ言葉の板（ガラスの札）
-const Plaque: React.FC<{s: string; p: THREE.Vector3; hgt?: number; o?: number; col?: string; rot?: [number, number, number]; glow?: string}> = ({s, p, hgt = 0.42, o = 1, col = '#fff5e6', rot = [0, 0, 0], glow = '#ff9a5a'}) => {
+export const Plaque: React.FC<{s: string; p: THREE.Vector3; hgt?: number; o?: number; col?: string; rot?: [number, number, number]; glow?: string}> = ({s, p, hgt = 0.42, o = 1, col = '#fff5e6', rot = [0, 0, 0], glow = '#ff9a5a'}) => {
   const {tex, aspect} = useMemo(() => textTex(s, {size: 96, font: SANS_C, col, glow, pad: 40}), [s, col, glow]);
   if (o <= 0.01) return null;
   const w = hgt * aspect;
@@ -329,7 +329,7 @@ const Plaque: React.FC<{s: string; p: THREE.Vector3; hgt?: number; o?: number; c
 };
 
 /** 割れて落ちる板：同じ文字のテクスチャを格子に切って、破片ごとに落とす */
-const Tablet: React.FC<{t: number; s: string; p: THREE.Vector3; hgt: number; rot?: number; rotAt: number; o?: number; seed?: number}> = ({t, s, p, hgt, rot = 0, rotAt, o = 1, seed = 0}) => {
+export const Tablet: React.FC<{t: number; s: string; p: THREE.Vector3; hgt: number; rot?: number; rotAt: number; o?: number; seed?: number}> = ({t, s, p, hgt, rot = 0, rotAt, o = 1, seed = 0}) => {
   const {tex, aspect} = useMemo(() => textTex(s, {size: 110, font: SERIF_C, grad: ['#f8efe0', '#c9b79a'], pad: 60}), [s]);
   const stone = useMemo(() => canvasTex('stone', 256, 256, (g) => {
     g.fillStyle = '#2b2a2e'; g.fillRect(0, 0, 256, 256);
@@ -375,7 +375,7 @@ const Tablet: React.FC<{t: number; s: string; p: THREE.Vector3; hgt: number; rot
 /** ルールの書（文字が書き換わっていく） */
 const RULES = ['恋愛のルール', '一、女性はとにかく褒めろ', '二、マメに連絡を取れ', '三、優しくすれば選ばれる', '四、可愛いと言い続けろ', '五、気遣いは多いほどいい'];
 const GLYPHS = '承認欲求脳誤差修正固有席低燃費記憶観察危険選消費輪郭鏡映報酬予測現実同期外部感知器';
-const RuleBook: React.FC<{t: number; p: THREE.Vector3; scramble: number; o?: number}> = ({t, p, scramble, o = 1}) => {
+export const RuleBook: React.FC<{t: number; p: THREE.Vector3; scramble: number; o?: number}> = ({t, p, scramble, o = 1}) => {
   const step = Math.floor(t * 12);
   const tex = useMemo(() => {
     const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 900;
@@ -413,7 +413,7 @@ const RuleBook: React.FC<{t: number; p: THREE.Vector3; scramble: number; o?: num
 };
 
 /** 周回する3つの光（スマホ・SNS・AI） */
-const Orbiters: React.FC<{t: number; c: THREE.Vector3; o: number; speed: number}> = ({t, c, o, speed}) => {
+export const Orbiters: React.FC<{t: number; c: THREE.Vector3; o: number; speed: number}> = ({t, c, o, speed}) => {
   if (o <= 0.01) return null;
   const items: [string, string][] = [['スマホ', '#8fd0ff'], ['SNS', '#ff7aa0'], ['AI', '#9dffcf']];
   return (
@@ -436,7 +436,7 @@ const Orbiters: React.FC<{t: number; c: THREE.Vector3; o: number; speed: number}
 };
 
 /** 「その他大勢」の引き出し（巨大な書類棚） */
-const Archive: React.FC<{t: number; c: THREE.Vector3; open: number; o?: number}> = ({c, open, o = 1}) => {
+export const Archive: React.FC<{t: number; c: THREE.Vector3; open: number; o?: number}> = ({c, open, o = 1}) => {
   if (o <= 0.01) return null;
   return (
     <group position={c}>
@@ -637,7 +637,7 @@ const TELS = (c: Ctx): {x: T21; fx: FX3}[] => [
 ];
 
 // ---------------------------------------------------------------- タイトル（HTML：映画の題字）
-const TitleCard: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
+export const TitleCard: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
   const u = t - a;
   if (u < -0.1) return null;
   const o = ramp(u, 0, 0.5) * (1 - ramp(t, b - 1.4, b - 0.2));
