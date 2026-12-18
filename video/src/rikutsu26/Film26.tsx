@@ -180,14 +180,14 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
           {env(false)}
           <spotLight position={[0, 10, 6]} angle={0.7} penumbra={1} intensity={30} color={tint} />
           {items.map((it, i) => {
-            const x = (i - (N - 1) / 2) * (N > 3 ? 3.2 : 3.6);
+            const x = (i - (N - 1) / 2) * (N > 4 ? 2.3 : N > 3 ? 3.2 : 3.6);
             const a = c.at(it.at);
             const up = out3(ramp(t, Math.min(a - 0.4, c.a + i * 0.25), Math.min(a - 0.4, c.a + i * 0.25) + 1.1));
             const on = i === cur ? 1 : 0.35;
             const col = i === cur ? '#ffb347' : '#8a8f9c';
             return (
               <group key={i} position={[x, 0, 0]}>
-                <mesh position={[0, -1.6 + 3.2 * up, 0]}><boxGeometry args={[N > 3 ? 2.9 : 3.3, 3.2, 0.5]} /><meshStandardMaterial color="#15161c" roughness={0.35} metalness={0.6} emissive={col} emissiveIntensity={0.06 * on} /></mesh>
+                <mesh position={[0, -1.6 + 3.2 * up, 0]}><boxGeometry args={[N > 4 ? 2.1 : N > 3 ? 2.9 : 3.3, 3.2, 0.5]} /><meshStandardMaterial color="#15161c" roughness={0.35} metalness={0.6} emissive={col} emissiveIntensity={0.06 * on} /></mesh>
                 <mesh position={[0, 3.25 * up + 0.02, 0.26]}><planeGeometry args={[2.3, 0.02]} /><meshBasicMaterial color={col} toneMapped={false} transparent opacity={up} /></mesh>
                 <TextBoard s={it.n} o={{size: 90, font: SANS_C, col: i === cur ? '#ffcf8a' : '#c9cdd6', glow: i === cur ? '#ff8a3a' : undefined}} p={V(0, -1.6 + 3.2 * up + 0.95, 0.27)} hgt={0.5} op={up} />
                 <TextBoard s={it.s} o={{size: 110, font: SERIF_C, col: i === cur ? '#fff3e0' : '#a7acb8', glow: i === cur ? '#ff7a3a' : undefined}} p={V(0, -1.6 + 3.2 * up + 0.0, 0.27)} hgt={it.s.length > 6 ? 0.44 : 0.62} op={up} />
@@ -568,8 +568,8 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
   const bt = B[k];
   const c: C = {t, at, end, a, b, u: (t - a) / Math.max(0.1, b - a)};
   const camK: CamK = bt.cam ?? (['push', 'orbitL', 'drift', 'orbitR', 'pull', 'low'] as CamK[])[k % 6];
-  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'rank' ? [0.6, 2.3, 0] : bt.st === 'fan' ? [0, 2.5, 0] : [0, 2.5, 0]);
-  const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' || bt.st === 'rank' ? 12.5 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : 10);
+  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'rank' ? [0.6, 2.3, 0] : bt.st === 'tabs' ? [0, -0.6, 0] : bt.st === 'fan' ? [0, 2.5, 0] : [0, 2.5, 0]);
+  const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' || bt.st === 'rank' ? 12.5 : bt.st === 'tabs' ? 13 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : 10);
   const cam = bt.st === 'chap' || bt.st === 'end' ? {pos: V(0, 0, mix(10, 8.8, c.u)), look: V(0, 0, 0), fov: 40} : camOf(camK, c, focus, dist, k);
   const nextCut = k + 1 < B.length ? B[k + 1].cut ?? 'whip' : undefined;
   const cut = k === 0 ? undefined : bt.cut ?? 'whip';
