@@ -14,6 +14,8 @@ import tl4 from '../../../episodes/rikutsu-026-beyond-cute/video/part4_timeline.
 import fd4 from '../../../episodes/rikutsu-026-beyond-cute/video/film/ch4.json';
 import tl5 from '../../../episodes/rikutsu-026-beyond-cute/video/part5_timeline.json';
 import fd5 from '../../../episodes/rikutsu-026-beyond-cute/video/film/ch5.json';
+import tl6 from '../../../episodes/rikutsu-026-beyond-cute/video/part6_timeline.json';
+import fd6 from '../../../episodes/rikutsu-026-beyond-cute/video/film/ch6.json';
 
 const mk = (fd: unknown) => (p: Body26Props) => <Film26 {...p} def={fd as FilmDef} />;
 export const PARTS26: {id: string; tl: Body26Props; C: React.FC<Body26Props>}[] = [
@@ -23,4 +25,5 @@ export const PARTS26: {id: string; tl: Body26Props; C: React.FC<Body26Props>}[] 
   {id: 'Rikutsu26C3', tl: tl3 as Body26Props, C: mk(fd3)},
   {id: 'Rikutsu26C4', tl: tl4 as Body26Props, C: mk(fd4)},
   {id: 'Rikutsu26C5', tl: tl5 as Body26Props, C: mk(fd5)},
+  {id: 'Rikutsu26C6', tl: tl6 as Body26Props, C: mk(fd6)},
 ];
