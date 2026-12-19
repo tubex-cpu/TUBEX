@@ -6,7 +6,7 @@ from pathlib import Path
 H = Path(__file__).parent
 ORDER = 'P123456E'
 CAMS = ['push', 'orbitL', 'orbitR', 'low', 'high', 'drift', 'crane', 'pull', 'close', 'wide']
-WIDE_ONLY = {'list', 'tabs', 'rank', 'signal', 'rules', 'lab', 'crowd', 'fan'}   # 寄りすぎると見切れる舞台
+WIDE_ONLY = {'list', 'tabs', 'rank', 'signal', 'rules', 'lab', 'crowd', 'fan', 'chat', 'games', 'dopa'}   # 寄りすぎると見切れる舞台
 TINTS = ['#ffcf9a', '#9fd8ff', '#ffb3c7', '#c9b3ff', '#ffe08a', '#a8ffd8', '#ffa98a']
 seen = {}   # st → [(cam, tint)]
 for P in ORDER:

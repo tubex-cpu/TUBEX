@@ -48,7 +48,9 @@ B = [
  dict(from_='a097', st='duo', cam='close', args=dict(hero=False, focus=[0.2, 2.3, 0], herGlowAt='a098:覚醒', thought=dict(s='本気で私と向き合ってくれてる', at='a099:本気'))),
  dict(from_='a101', st='list', cam='push', args=dict(title='コストが乗った言葉だけが届く', items=[dict(n='記憶', s='記憶コスト', at='a101'), dict(n='観察', s='観察コスト', at='a101:観察'), dict(n='リスク', s='リスクコスト', at='a101:リスク')])),
  dict(from_='a103', st='ai', cam='pull', args=dict(fig='hero', figX=-1.8, praise=['可愛いね', 'お疲れ様', '無理しないでね'], word=dict(s='辞書から封印', at='a103:辞書'))),
- dict(from_='a104', st='brain', cam='crane', cut='black', args=dict(word=dict(s='承認欲求の本当の正体', at='a108:承認欲求'))),
+ dict(from_='a104', st='brain', cam='crane', cut='black', args=dict()),
+ dict(from_='a106:ドー', st='dopa', cam='pull', args=dict(q='褒められる → ドーパミン → 気持ちいい？', word=dict(s='承認欲求＝ドーパミン（快楽）？', at='a107:承認'))),
+ dict(from_='a108', st='brain', cam='orbitR', args=dict(word=dict(s='承認欲求の本当の正体', at='a108:承認欲求'))),
  dict(from_='a109', st='word', cam='push', args=dict(words=[W('女性の心の奥底にある', 'a109:女性の心'), W('「あるもの」', 'a109:あるもの', True)], fig='her', glow=0.8)),
 ]
 T = [

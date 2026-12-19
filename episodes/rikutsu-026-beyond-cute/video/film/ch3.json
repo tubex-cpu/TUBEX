@@ -68,30 +68,45 @@
 },
 {
 "from": "c004",
-"st": "phone",
-"cam": "pull",
+"st": "chat",
+"cam": "push",
 "args": {
-"at": "c004",
+"panels": [
+{
+"name": "彼女",
 "msgs": [
-"今日はありがとう！",
-"楽しかったです",
-"また会えますか？",
-"既読",
-"既読",
-"おやすみなさい"
-],
-"word": {
-"s": "返信を半日遅らせろ",
-"at": "c004:返信"
-},
-"_tint0": null,
-"tint": "#ffb3c7"
-},
-"_cam0": "push",
-"var": 2
+{
+"s": "今日はありがとう！楽しかった",
+"side": "L",
+"time": "21:03",
+"at": "c004"
 },
 {
-"from": "c005",
+"s": "おはよう！こちらこそ",
+"side": "R",
+"time": "9:05",
+"read": true,
+"at": "c004:遅らせ"
+}
+],
+"clock": {
+"from": 21,
+"to": 33,
+"at": "c004:LINE",
+"dur": 1.4
+}
+}
+],
+"word": {
+"s": "返信をわざと半日遅らせる",
+"at": "c004:返信"
+},
+"_tint0": null
+},
+"_cam0": "push"
+},
+{
+"from": "c005:急に",
 "st": "word",
 "cam": "high",
 "args": {
@@ -315,29 +330,19 @@
 },
 {
 "from": "c024",
-"st": "phone",
-"cam": "drift",
+"st": "games",
+"cam": "push",
 "cut": "whip",
 "args": {
 "at": "c024",
-"burst": 1,
-"msgs": [
-"至急確認お願いします",
-"明日の会議資料まだ？",
-"既読スルー？",
-"シフト変更のお願い",
-"請求のお知らせ",
-"今どこ？"
-],
+"dur": 7,
 "word": {
 "s": "バッテリーが真っ赤に",
 "at": "c024:あっという"
 },
-"_tint0": null,
-"tint": "#c9b3ff"
+"_tint0": null
 },
-"_cam0": "close",
-"var": 3
+"_cam0": "push"
 },
 {
 "from": "c025",
@@ -364,41 +369,46 @@
 },
 {
 "from": "c027",
-"st": "list",
-"cam": "low",
+"st": "battery",
+"cam": "push",
 "args": {
+"from": 0.95,
+"to": 0.12,
+"at": "c027",
+"dur": 7.5,
+"label": "彼女の脳のバッテリー",
 "items": [
 {
-"n": "1",
 "s": "職場のプレッシャー",
 "at": "c027:職場"
 },
 {
-"n": "2",
 "s": "複雑な人間関係",
 "at": "c027:複雑"
 },
 {
-"n": "3",
 "s": "上司や後輩への気遣い",
 "at": "c027:上司"
 },
 {
-"n": "4",
 "s": "将来の不安",
 "at": "c027:将来"
+},
+{
+"s": "家事や自分のメンテナンス",
+"at": "c027:家事"
 }
 ],
 "_tint0": null,
-"tint": "#ffb3c7"
+"tint": "#a8ffd8"
 },
 "_cam0": "push",
-"var": 9
+"var": 5
 },
 {
 "from": "c028",
 "st": "battery",
-"cam": "push",
+"cam": "pull",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -409,10 +419,10 @@
 "at": "c028:残り"
 },
 "_tint0": null,
-"tint": "#a8ffd8"
+"tint": "#ffa98a"
 },
 "_cam0": "push",
-"var": 5
+"var": 6
 },
 {
 "from": "c029",
@@ -440,31 +450,73 @@
 },
 {
 "from": "c030",
-"st": "phone",
-"cam": "orbitL",
+"st": "chat",
+"cam": "orbitR",
 "args": {
-"at": "c030:LINE",
+"panels": [
+{
+"title": "デートの日",
+"x": -2.0,
+"name": "彼女",
 "msgs": [
-"うん",
-"そうだね",
-"了解",
-"ふーん",
-"またね"
+{
+"s": "今日は本当に楽しかった！",
+"side": "R",
+"time": "22:10",
+"read": true
+},
+{
+"s": "また絶対行こうね",
+"side": "R",
+"time": "22:11",
+"read": true
+},
+{
+"s": "うん！ありがとう",
+"side": "L",
+"time": "22:15"
+}
+]
+},
+{
+"title": "翌日",
+"x": 2.0,
+"tagCol": "#ff3a2a",
+"name": "彼女",
+"msgs": [
+{
+"s": "昨日はありがとう！次どこ行く？",
+"side": "L",
+"time": "19:30",
+"at": "c030:翌日"
+},
+{
+"s": "うん",
+"side": "R",
+"time": "23:48",
+"read": true,
+"at": "c030:急に"
+},
+{
+"s": "了解",
+"side": "R",
+"time": "23:49",
+"read": true,
+"at": "c030:そっけ"
+}
+]
+}
 ],
-"word": {
-"s": "急にLINEがそっけなくなる",
-"at": "c030:LINE"
-},
 "_tint0": null,
-"tint": "#ffe08a"
+"tint": "#9fd8ff"
 },
-"_cam0": "orbitL",
-"var": 4
+"_cam0": "pull",
+"var": 1
 },
 {
 "from": "c031",
 "st": "phone",
-"cam": "orbitR",
+"cam": "pull",
 "args": {
 "at": "c031",
 "msgs": [
@@ -480,10 +532,10 @@
 "at": "c031:既読"
 },
 "_tint0": null,
-"tint": "#a8ffd8"
+"tint": "#ffb3c7"
 },
 "_cam0": "push",
-"var": 5
+"var": 2
 },
 {
 "from": "c032",
@@ -551,7 +603,7 @@
 {
 "from": "c036",
 "st": "battery",
-"cam": "pull",
+"cam": "drift",
 "cut": "black",
 "args": {
 "figX": -2.2,
@@ -559,10 +611,10 @@
 "level": 0.1,
 "label": "残量10パーセント",
 "_tint0": null,
-"tint": "#ffa98a"
+"tint": "#ffcf9a"
 },
 "_cam0": "orbitR",
-"var": 6
+"var": 7
 },
 {
 "from": "c037",
@@ -667,7 +719,7 @@
 {
 "from": "c043",
 "st": "battery",
-"cam": "drift",
+"cam": "low",
 "cut": "flash",
 "args": {
 "level": 0.95,
@@ -677,15 +729,15 @@
 "at": "c044:ジェット"
 },
 "_tint0": null,
-"tint": "#ffcf9a"
+"tint": "#9fd8ff"
 },
 "_cam0": "orbitL",
-"var": 7
+"var": 8
 },
 {
 "from": "c045",
 "st": "battery",
-"cam": "low",
+"cam": "wide",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -696,10 +748,10 @@
 "at": "c045:高コスト"
 },
 "_tint0": null,
-"tint": "#9fd8ff"
+"tint": "#ffb3c7"
 },
 "_cam0": "push",
-"var": 8
+"var": 9
 },
 {
 "from": "c046",
@@ -728,7 +780,7 @@
 {
 "from": "c047",
 "st": "battery",
-"cam": "wide",
+"cam": "orbitL",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -738,10 +790,10 @@
 "dur": 6,
 "label": "燃費が下がる",
 "_tint0": null,
-"tint": "#ffb3c7"
+"tint": "#c9b3ff"
 },
 "_cam0": "crane",
-"var": 9
+"var": 10
 },
 {
 "from": "c048",
@@ -831,7 +883,7 @@
 {
 "from": "c054",
 "st": "battery",
-"cam": "orbitL",
+"cam": "low",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -845,10 +897,10 @@
 "at": "c054:究極"
 },
 "_tint0": null,
-"tint": "#c9b3ff"
+"tint": "#ffe08a"
 },
 "_cam0": "orbitR",
-"var": 10
+"var": 11
 },
 {
 "from": "c056",
@@ -900,7 +952,7 @@
 {
 "from": "c059",
 "st": "list",
-"cam": "high",
+"cam": "low",
 "args": {
 "title": "警戒コストをゼロにする3つの振る舞い",
 "items": [
@@ -921,15 +973,15 @@
 }
 ],
 "_tint0": null,
-"tint": "#c9b3ff"
+"tint": "#ffb3c7"
 },
 "_cam0": "pull",
-"var": 10
+"var": 9
 },
 {
 "from": "c061",
 "st": "battery",
-"cam": "low",
+"cam": "high",
 "args": {
 "figX": -2.2,
 "fig": "her",
@@ -943,10 +995,10 @@
 "at": "c061:これが"
 },
 "_tint0": null,
-"tint": "#ffe08a"
+"tint": "#a8ffd8"
 },
 "_cam0": "orbitL",
-"var": 11
+"var": 12
 },
 {
 "from": "c062",
@@ -975,7 +1027,7 @@
 {
 "from": "c063",
 "st": "list",
-"cam": "drift",
+"cam": "high",
 "cut": "flash",
 "args": {
 "title": "警戒コストをゼロにする3つの振る舞い",
@@ -997,10 +1049,10 @@
 }
 ],
 "_tint0": null,
-"tint": "#ffe08a"
+"tint": "#c9b3ff"
 },
 "_cam0": "orbitR",
-"var": 11
+"var": 10
 },
 {
 "from": "c064",
@@ -1041,7 +1093,7 @@
 {
 "from": "c066",
 "st": "list",
-"cam": "crane",
+"cam": "drift",
 "cut": "flash",
 "args": {
 "title": "警戒コストをゼロにする3つの振る舞い",
@@ -1063,10 +1115,10 @@
 }
 ],
 "_tint0": null,
-"tint": "#a8ffd8"
+"tint": "#ffe08a"
 },
 "_cam0": "pull",
-"var": 12
+"var": 11
 },
 {
 "from": "c067",
@@ -1086,10 +1138,10 @@
 "at": "c067:追い"
 },
 "_tint0": null,
-"tint": "#ffa98a"
+"tint": "#c9b3ff"
 },
 "_cam0": "orbitR",
-"var": 6
+"var": 3
 },
 {
 "from": "c068",

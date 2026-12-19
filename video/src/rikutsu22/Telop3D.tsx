@@ -1,5 +1,7 @@
 // 強調テロップの3D演出（022 冒頭3分の試作。社長 2026-12-17「強調テロップのところにそれぞれ異なる3D演出」）
 // 4種：fly＝文字が奥から飛んでくる／flip＝金属の板がめくれる／dust＝光の粒が集まって文字になる／glass＝ガラスを割って判子が刺さる
+// 026 で5種を追加（社長 2026-12-19「強調テロップの演出がいつも同じ」）：drop＝上から落ちて弾む／slice＝行が左右から滑り込み光の線が走る／
+// zoom＝画面いっぱいから叩きつけられ衝撃の輪が広がる／spin＝1文字ずつカードが裏返る／rise＝光の水面から浮かび上がる
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
@@ -10,7 +12,7 @@ import {KEY19, KEY19B} from '../rikutsu19/Kit19';
 import {RED21} from '../rikutsu21/Kit21';
 import type {T21} from '../rikutsu21/Kit21';
 
-export type FX3 = 'fly' | 'flip' | 'dust' | 'glass';
+export type FX3 = 'fly' | 'flip' | 'dust' | 'glass' | 'drop' | 'slice' | 'zoom' | 'spin' | 'rise';
 
 const W = 1920, H = 1080, FOV = 35, CZ = 20;
 const PX = 1 / (H / (2 * CZ * Math.tan((FOV / 2) * Math.PI / 180))); // 1px を世界の長さへ
@@ -374,6 +376,139 @@ const Glass: React.FC<{t: number; x: T21}> = ({t, x}) => {
   );
 };
 
+// ---------- 5. 上から落ちて弾む ----------
+const Drop: React.FC<{t: number; x: T21; L: ReturnType<typeof layout>}> = ({t, x, L}) => {
+  const {a, b} = x;
+  const n = L.chars.length;
+  return (
+    <>
+      <Cam pos={new THREE.Vector3(0, 2.2 - 1.9 * out3(ramp(t, a, a + 1.3)), CZ - 0.8 * ramp(t, a, b))} look={new THREE.Vector3(0, 0.35, 0)} />
+      {L.chars.map((c) => {
+        const s0 = (c.i / Math.max(1, n - 1)) * 0.5;
+        const u = ramp(t, a + s0, a + s0 + 0.55);
+        // 落ちて2回弾む
+        const fall = u < 0.6 ? 1 - Math.pow(u / 0.6, 2) : Math.abs(Math.sin((u - 0.6) / 0.4 * Math.PI * 1.5)) * 0.14 * (1 - (u - 0.6) / 0.4);
+        const pout = ramp(t, b - 0.4 + c.i * 0.01, b + 0.05);
+        const sq = u > 0.55 && u < 0.7 ? 1 - 0.18 * Math.sin((u - 0.55) / 0.15 * Math.PI) : 1;
+        return <Glyph key={c.i} c={c} pos={[c.x, c.y + 9 * fall - 6 * pout * pout, 0]} rot={[0, 0, (rnd(c.i + 3) - 0.5) * 0.5 * fall]} s={sq} o={cl(u * 4) * (1 - pout)} depth={10} sheen={0.5 * sweep(t, a + 0.95, c.x)} />;
+      })}
+      {/* 着地の砂ぼこり */}
+      {L.chars.map((c) => {
+        const s0 = (c.i / Math.max(1, n - 1)) * 0.5;
+        const g = t - (a + s0 + 0.33);
+        if (g < 0 || g > 0.6) return null;
+        return <mesh key={`d${c.i}`} position={[c.x, c.y - c.cell * 0.5, 0.1]} rotation={[-1.35, 0, 0]}><ringGeometry args={[c.cell * 0.15 + g * 1.4, c.cell * 0.18 + g * 1.5, 24]} /><meshBasicMaterial color="#ffe2b8" transparent opacity={0.3 * (1 - g / 0.6)} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>;
+      })}
+    </>
+  );
+};
+
+// ---------- 6. 行が左右から滑り込み、光の線が走る ----------
+const Slice: React.FC<{t: number; x: T21; L: ReturnType<typeof layout>}> = ({t, x, L}) => {
+  const {a, b} = x;
+  const cutAt = a + 0.75;
+  const lineX = -16 + 32 * ramp(t, cutAt - 0.1, cutAt + 0.25);
+  return (
+    <>
+      <Cam pos={new THREE.Vector3(0.8 * Math.sin((t - a) * 0.8), 0.25, CZ - 1.2 * out3(ramp(t, a, b)))} />
+      {L.chars.map((c) => {
+        const dir = c.row % 2 ? 1 : -1;
+        const q = out3(ramp(t, a + c.row * 0.12, a + c.row * 0.12 + 0.6));
+        const pout = ramp(t, b - 0.4, b + 0.05);
+        const dx = dir * 22 * (1 - q) - dir * 18 * pout * pout;
+        return (
+          <React.Fragment key={c.i}>
+            <Glyph c={c} pos={[c.x + dx, c.y, 0]} o={cl(q * 3) * (1 - pout)} depth={8} sheen={0.9 * Math.exp(-Math.pow((c.x - lineX) / 0.9, 2)) * q} />
+            {/* 残像 */}
+            {q < 0.98 && [1, 2, 3].map((k) => <Glyph key={k} c={c} pos={[c.x + dx + dir * k * 1.1 * (1 - q) * 3, c.y, -0.05 * k]} o={0.18 * (1 - q) / k} depth={0} />)}
+          </React.Fragment>
+        );
+      })}
+      {/* 走る光の線 */}
+      {t > cutAt - 0.1 && t < cutAt + 0.45 && L.rowY.map((y, ri) => (
+        <mesh key={ri} position={[lineX - 3, y - L.cell * 0.62, 0.2]}><planeGeometry args={[8, 0.035]} /><meshBasicMaterial color={KEY19B} transparent opacity={0.9 * (1 - ramp(t, cutAt + 0.2, cutAt + 0.45))} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+      ))}
+    </>
+  );
+};
+
+// ---------- 7. 画面いっぱいから叩きつけられる ----------
+const Zoom: React.FC<{t: number; x: T21; L: ReturnType<typeof layout>}> = ({t, x, L}) => {
+  const {a, b} = x;
+  const hit = a + 0.32;
+  const q = ramp(t, a, hit);
+  const ti = Math.max(0, t - hit);
+  const s = 1 + 5 * Math.pow(1 - q, 2.2);
+  const shake = t > hit ? Math.sin(ti * 80) * Math.exp(-ti * 10) * 0.3 : 0;
+  const pout = ramp(t, b - 0.35, b + 0.05);
+  return (
+    <>
+      <Cam pos={new THREE.Vector3(shake, shake * 0.5, CZ - 0.6 * out3(ramp(t, hit, b)))} />
+      <group scale={s * (1 + 0.6 * pout * pout)}>
+        {L.chars.map((c) => <Glyph key={c.i} c={c} pos={[c.x, c.y, 0]} o={cl(q * 2.2) * (1 - pout)} depth={14} sheen={0.7 * Math.exp(-ti * 5) * (t > hit ? 1 : 0)} />)}
+      </group>
+      {/* 衝撃の輪 */}
+      {t > hit && ti < 0.8 && [0, 0.12].map((d, k) => {
+        const g = Math.max(0, ti - d);
+        return <mesh key={k} position={[0, 0.35, -0.5]}><ringGeometry args={[1 + g * 18, 1.15 + g * 18.5, 64]} /><meshBasicMaterial color={k ? KEY19B : '#ffffff'} transparent opacity={0.5 * (1 - g / 0.8)} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>;
+      })}
+    </>
+  );
+};
+
+// ---------- 8. 1文字ずつカードが裏返る ----------
+const Spin: React.FC<{t: number; x: T21; L: ReturnType<typeof layout>}> = ({t, x, L}) => {
+  const {a, b} = x;
+  const n = L.chars.length;
+  return (
+    <>
+      <Cam pos={new THREE.Vector3(2.4 - 2.4 * out3(ramp(t, a, a + 1.6)), 0.4, CZ - 0.5)} />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[-4, 5, 10]} intensity={1.1} />
+      {L.chars.map((c) => {
+        const s0 = (c.i / Math.max(1, n - 1)) * 0.6;
+        const q = backOut(ramp(t, a + s0, a + s0 + 0.5));
+        const pout = ramp(t, b - 0.45 + c.i * 0.015, b + 0.05);
+        const ry = Math.PI * (1 - q) + Math.PI / 2 * pout;
+        return (
+          <group key={c.i} position={[c.x, c.y, 0]} rotation={[0, ry, 0]}>
+            <mesh position={[0, 0, -0.06]}><boxGeometry args={[c.cell * 0.98, c.cell * 1.12, 0.08]} /><meshStandardMaterial color={c.key ? '#3a120a' : '#1a1e28'} metalness={0.6} roughness={0.35} transparent opacity={0.85 * cl(q * 3) * (1 - pout)} /></mesh>
+            <Glyph c={{...c, x: 0, y: 0}} pos={[0, 0, 0.0]} depth={0} o={(Math.cos(ry) > 0 ? 1 : 0) * (1 - pout)} />
+          </group>
+        );
+      })}
+    </>
+  );
+};
+
+// ---------- 9. 光の水面から浮かび上がる ----------
+const Rise: React.FC<{t: number; x: T21; L: ReturnType<typeof layout>}> = ({t, x, L}) => {
+  const {a, b} = x;
+  const n = L.chars.length;
+  const base = Math.min(...L.rowY) - L.cell * 0.62;
+  const pout = ramp(t, b - 0.45, b + 0.05);
+  const w = Math.max(...L.rowW) + L.cell * 2;
+  return (
+    <>
+      <Cam pos={new THREE.Vector3(Math.sin((t - a) * 0.5) * 1.2, -0.6 + 0.9 * out3(ramp(t, a, b)), CZ - 1)} look={new THREE.Vector3(0, 0.2, 0)} />
+      {L.chars.map((c) => {
+        const s0 = (c.i / Math.max(1, n - 1)) * 0.55 + (L.rowY.length - 1 - c.row) * 0.1;
+        const q = out3(ramp(t, a + s0, a + s0 + 0.8));
+        const y = c.y - (1 - q) * (c.y - base + L.cell * 1.1);
+        return <Glyph key={c.i} c={c} pos={[c.x, y + Math.sin(t * 2 + c.i) * 0.02, 0]} o={cl(q * 1.6) * (1 - pout)} depth={6} sheen={0.6 * (1 - q)} />;
+      })}
+      {/* 水面の光の線と波紋 */}
+      <mesh position={[0, base, 0.05]}><planeGeometry args={[w, 0.03]} /><meshBasicMaterial color={KEY19B} transparent opacity={0.8 * ramp(t, a, a + 0.3) * (1 - ramp(t, a + 1.4, a + 2.2)) * (1 - pout)} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+      {L.chars.filter((_, k) => k % 3 === 0).map((c) => {
+        const s0 = (c.i / Math.max(1, n - 1)) * 0.55;
+        const g = t - (a + s0);
+        if (g < 0 || g > 1.0) return null;
+        return <mesh key={`r${c.i}`} position={[c.x, base, 0]} rotation={[-Math.PI / 2.4, 0, 0]}><ringGeometry args={[0.1 + g * 1.4, 0.13 + g * 1.45, 32]} /><meshBasicMaterial color="#ffe6c4" transparent opacity={0.4 * (1 - g)} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} /></mesh>;
+      })}
+    </>
+  );
+};
+
 export const Telop3D: React.FC<{t: number; x: T21; fx: FX3}> = ({t, x, fx}) => {
   const L = useMemo(() => layout(x), [x.a]); // eslint-disable-line react-hooks/exhaustive-deps
   if (t < x.a - 0.05 || t > x.b + 0.05) return null;
@@ -384,6 +519,11 @@ export const Telop3D: React.FC<{t: number; x: T21; fx: FX3}> = ({t, x, fx}) => {
         {fx === 'flip' && <Flip t={t} x={x} L={L} />}
         {fx === 'dust' && <Dust t={t} x={x} L={L} />}
         {fx === 'glass' && <Glass t={t} x={x} />}
+        {fx === 'drop' && <Drop t={t} x={x} L={L} />}
+        {fx === 'slice' && <Slice t={t} x={x} L={L} />}
+        {fx === 'zoom' && <Zoom t={t} x={x} L={L} />}
+        {fx === 'spin' && <Spin t={t} x={x} L={L} />}
+        {fx === 'rise' && <Rise t={t} x={x} L={L} />}
       </ThreeCanvas>
     </AbsoluteFill>
   );

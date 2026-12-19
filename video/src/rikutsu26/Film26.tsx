@@ -2,8 +2,8 @@
 // 冒頭（Open26）の世界観・部品をそのまま使い、章ごとに「場面（Beat）」の並びだけを書けば映像になる作り。
 // ・場面は舞台（st）＋カメラの動き（cam）＋舞台に出す言葉や人（args）。台本の行 ID と語で時刻を指定する（'a012:語'）。
 // ・強調テロップは 3D 演出（fly／flip／dust／glass）を順に使い分ける。
-// ・社長 2026-12-18「テロップと字幕の文章が被るなら、字幕は不要です」→ 強調テロップの間に加え、
-//   画面の 3D の言葉と同じ文言（4文字以上一致）の字幕も出さない。
+// ・字幕は常に出す（社長 2026-12-19「字幕はテロップと重複しているところに限らず出してください」。2026-12-18 の「被るなら字幕は不要」を置き換え）。
+// ・強調テロップの演出は9種（Telop3D）を章ごとにずらして順に使い、同じ演出が続かないようにする（社長 2026-12-19「強調テロップの演出がいつも同じ」）。
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
@@ -12,6 +12,7 @@ import {cl, ramp, out3, useFonts, Subs, EndCard} from '../rikutsu10/Kit10';
 import {KEY19B, win, Letterbox, FilmLook, t19win} from '../rikutsu19/Kit19';
 import {T21} from '../rikutsu21/Kit21';
 import {Telop3D, FX3} from '../rikutsu22/Telop3D';
+import {ChatScene, GamesScene, DopaScene, DrainItems} from './Scenes26b';
 import {Body26Props, V, mix, sm, rnd, SERIF_C, SANS_C, LQ, Liq, Cam, CamRig, canvasTex, dotTex, TextBoard, Halo, Shaft, Dust, Floor, Flasky3D, Crowd, Phone, Burst, Plaque, plaqueRows, Tablet, RuleBook, Orbiters, Archive} from './Open26';
 
 const W = 1920, H = 1080;
@@ -27,8 +28,8 @@ export type Beat = {
   var?: number;
   args?: Record<string, any>;
 };
-type CamK = 'push' | 'pull' | 'orbitL' | 'orbitR' | 'low' | 'high' | 'drift' | 'close' | 'wide' | 'crane';
-export type Stage = 'chap' | 'word' | 'duo' | 'crowd' | 'list' | 'ai' | 'brain' | 'battery' | 'rank' | 'cafe' | 'mirror' | 'bomb' | 'signal' | 'folder' | 'phone' | 'scale' | 'rules' | 'tabs' | 'lab' | 'fan' | 'end';
+type CamK = 'push' | 'pull' | 'orbitL' | 'orbitR' | 'low' | 'high' | 'drift' | 'close' | 'wide' | 'crane' | 'still';
+export type Stage = 'chap' | 'word' | 'duo' | 'crowd' | 'list' | 'ai' | 'brain' | 'battery' | 'rank' | 'cafe' | 'mirror' | 'bomb' | 'signal' | 'folder' | 'phone' | 'scale' | 'rules' | 'tabs' | 'lab' | 'fan' | 'end' | 'chat' | 'games' | 'dopa';
 export type Tel = {at: string; to?: string; rows: [string, boolean][][]; fx?: FX3; size?: number};
 
 // ---------------------------------------------------------------- カメラ
@@ -49,6 +50,7 @@ const camOf = (k: CamK, c: C, f: V3, d: number, ph = 0): Cam => {
     case 'high': return P([0, 7.5, 8], [1.5, 6.2, 7.2], [0, -0.4, 0], [0, -0.2, 0], 36, 33);
     case 'close': return P([0.5, 0.3, 7.6], [0.15, 0.25, 6.9], [0, 0, 0], [0, 0, 0], 32, 30);
     case 'wide': return P([-2.2, 2.2, 15], [2.2, 1.8, 14], [0, 0, 0], [0, 0, 0], 38, 37);
+    case 'still': return P([0.35, 0.15, 10.4], [-0.35, 0.05, 9.7], [0, 0, 0], [0, 0, 0], 33, 33);
     case 'crane': return P([0, -0.3, 9.6], [0, 4.4, 10.5], [0, 0.4, 0], [0, -0.3, 0], 35, 36);
     default: return P([-1.2, 0.8, 10], [1.2, 0.9, 9.6], [0, 0, 0], [0, 0, 0], 34, 34);
   }
@@ -82,7 +84,7 @@ const Word: React.FC<{c: C; s: string; at: string; p: V3; hgt?: number; col?: st
   else if (m === 2) x -= 2.2 * r;                                // 左から流れ込む
   else if (m === 3) rot = [0, r * 1.5, 0];                       // カードがめくれる
   else if (m === 4) h *= 1 + 0.45 * r;                           // 大きく出て締まる
-  else if (m === 5) o = c.t < a + 0.5 ? (Math.sin((c.t - a) * 70) > -0.2 ? ramp(c.t, a - 0.05, a + 0.1) : 0.15) : 1;   // ネオンが点く
+  else if (m === 5) rot = [-1.1 * r, 0, 0];                     // 手前に倒れて起き上がる（点滅は使わない：社長 2026-12-19「点滅するテロップが使いまわされていて飽きる」）
   else if (m === 6) y += 0.6 * r;                                // 上から降りる
   else rot = [0, 0, -0.28 * r];                                  // 傾いて立ち直る
   return <TextBoard s={s} o={{size: 110, font, col: col ?? '#fff3e0', grad, glow}} p={V(x, y, z)} hgt={h} op={o * out} rot={rot} />;
@@ -321,7 +323,8 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
       return (
         <>
           {env()}
-          <group position={[A.figX !== undefined ? 1.4 : 0, 1.55, -0.8]} scale={0.72}>
+          {A.items && <DrainItems c={c} items={A.items} />}
+          <group position={[A.items ? 2.9 : A.figX !== undefined ? 1.4 : 0, 1.55, -0.8]} scale={0.72}>
             <mesh><boxGeometry args={[2.0, 3.6, 1.2]} /><meshStandardMaterial color="#cfe6ff" roughness={0.05} metalness={0.1} transparent opacity={0.12} depthWrite={false} /></mesh>
             <mesh position={[0, 1.95, 0]}><boxGeometry args={[0.8, 0.3, 0.6]} /><meshStandardMaterial color="#8a8f9c" metalness={0.8} roughness={0.3} /></mesh>
             {Array.from({length: 5}, (_, i) => {
@@ -330,7 +333,7 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
             })}
             <Halo p={V(0, -1.4 + lv * 3.2, 0.6)} col={col} r={0.8} o={0.4} />
           </group>
-          <TextBoard s={A.label ?? '脳のバッテリー'} o={{size: 90, font: SANS_C, col: '#e9eef8'}} p={V(A.figX !== undefined ? 1.4 : 0, 3.62, -0.6)} hgt={0.48} />
+          <TextBoard s={A.label ?? '脳のバッテリー'} o={{size: 90, font: SANS_C, col: '#e9eef8'}} p={V(A.items ? 2.9 : A.figX !== undefined ? 1.4 : 0, 3.62, -0.6)} hgt={0.48} />
           {A.figX !== undefined && <Flasky3D t={t} p={V(A.figX, 0, 1.0)} q={qOf(A.fig ?? 'her')} s={0.95} glow={lv} droop={(1 - lv) * 1.2} rot={0.5} />}
           {A.word && <Word c={c} s={A.word.s} at={A.word.at} p={[0, 4.3, -0.4]} hgt={0.6} grad={['#fff3e0', col]} sweep />}
         </>
@@ -462,6 +465,9 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
         </>
       );
     }
+    case 'chat': return <ChatScene c={c} panels={A.panels} word={A.word} />;
+    case 'games': return <GamesScene c={c} at={A.at ?? bt.from} dur={A.dur} word={A.word} />;
+    case 'dopa': return <DopaScene c={c} word={A.word} q={A.q} />;
     case 'phone': {
       const a = c.at(A.at ?? bt.from);
       return (
@@ -606,7 +612,9 @@ const ChapCard: React.FC<{t: number; a: number; b: number; head: string}> = ({t,
 
 // ======================================================================
 export type FilmDef = {beats: Beat[]; tels: Tel[]; head?: string; endCard?: boolean};
-const FXS: FX3[] = ['fly', 'flip', 'dust', 'glass'];
+// 9種を順に。章ごとに始まりをずらす（同じ並びの繰り返しに見えないように）
+const FXS: FX3[] = ['zoom', 'flip', 'drop', 'dust', 'slice', 'spin', 'fly', 'rise', 'glass'];
+const chapOff = (h?: string) => { let x = 0; for (const ch of h ?? '') x = (x * 31 + ch.charCodeAt(0)) >>> 0; return x % FXS.length; };
 export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, duration, def}) => {
   useFonts();
   const f = useCurrentFrame();
@@ -631,9 +639,10 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
   const a = starts[k], b = k + 1 < B.length ? starts[k + 1] : duration;
   const bt = B[k];
   const c: C = {t, at, end, a, b, u: (t - a) / Math.max(0.1, b - a)};
-  const camK: CamK = bt.cam ?? (['push', 'orbitL', 'drift', 'orbitR', 'pull', 'low'] as CamK[])[k % 6];
-  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'phone' ? [0, 0.9, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'rank' ? [0.6, 2.3, 0] : bt.st === 'tabs' ? [0, 1.4 - ((bt.args?.items?.length ?? 1) - 1) / 2 * ((bt.args?.items?.length ?? 0) > 3 ? 1.05 : 1.25) - 0.15, 0] : bt.st === 'fan' ? [0, 2.5, 0] : [0, 2.5, 0]);
-  const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' ? ((bt.args?.items?.length ?? 0) > 4 ? 19 : 12.5) : bt.st === 'rank' ? 12.5 : bt.st === 'phone' ? 12 : bt.st === 'tabs' ? 13 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : 10);
+  // 図解（LINE・化学式・ゲーム）は文字を読ませるので、正面からゆっくり寄るだけにする
+  const camK: CamK = ['chat', 'dopa', 'games'].includes(bt.st) ? 'still' : bt.cam ?? (['push', 'orbitL', 'drift', 'orbitR', 'pull', 'low'] as CamK[])[k % 6];
+  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'phone' ? [0, 0.9, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'rank' ? [0.6, 2.3, 0] : bt.st === 'tabs' ? [0, 1.4 - ((bt.args?.items?.length ?? 1) - 1) / 2 * ((bt.args?.items?.length ?? 0) > 3 ? 1.05 : 1.25) - 0.15, 0] : bt.st === 'fan' ? [0, 2.5, 0] : bt.st === 'chat' ? [0, ((bt.args?.panels?.length ?? 1) > 1 ? 0.55 : 0.75), 0] : bt.st === 'games' ? [0, 1.0, 0] : bt.st === 'dopa' ? [0, 2.4, 0] : bt.st === 'battery' && bt.args?.items ? [-0.2, 1.9, 0] : [0, 2.5, 0]);
+  const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' ? ((bt.args?.items?.length ?? 0) > 4 ? 19 : 12.5) : bt.st === 'rank' ? 12.5 : bt.st === 'phone' ? 12 : bt.st === 'tabs' ? 13 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : bt.st === 'chat' ? ((bt.args?.panels?.length ?? 1) > 1 ? 11 : 10) : bt.st === 'games' ? 11.5 : bt.st === 'dopa' ? 11 : bt.st === 'battery' && bt.args?.items ? 13 : 10);
   const cam = bt.st === 'chap' || bt.st === 'end' ? {pos: V(0, 0, mix(10, 8.8, c.u)), look: V(0, 0, 0), fov: 40} : camOf(camK, c, focus, dist, k);
   const nextCut = k + 1 < B.length ? B[k + 1].cut ?? 'whip' : undefined;
   const cut = k === 0 ? undefined : bt.cut ?? 'whip';
@@ -646,7 +655,7 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
     const ta = at(x.at) - 0.1;
     const tb = x.to ? (x.to.includes(':') ? at(x.to) : end(x.to) + 0.45) : ta + 3.0;
     const text = x.rows.map((r) => r.map((p) => p[0]).join('')).join('');
-    const fx = x.fx ?? FXS[i % 4];
+    const fx = FXS[(chapOff(def.head) + i) % FXS.length];
     // 画面幅に収める：glass は全行を1行に並べるので全体の字数、ほかは一番長い行の字数で大きさを決める
     const longest = Math.max(...x.rows.map((r) => r.map((p) => p[0]).join('').length));
     const auto = fx === 'glass' ? Math.min(140, Math.floor(1350 / text.length)) : Math.min(140, Math.floor(1500 / longest));
@@ -654,19 +663,6 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
     return {x: tx, fx};
   }), [def.tels]);
   const telOn = Math.max(0, ...TEL.map((x) => win(t, x.x.a - 0.15, x.x.b + 0.1, 0.3)));
-  // 画面の 3D の言葉と同じ文言の字幕は出さない（社長 2026-12-18）
-  const hide = useMemo(() => {
-    const out: {a: number; b: number; text: string}[] = TEL.map((x) => t19win(x.x));
-    subs.forEach((s) => {
-      for (let i = 0; i < B.length; i++) {
-        const sa = starts[i], sb = i + 1 < B.length ? starts[i + 1] : duration;
-        if (sa >= s.end || sb <= s.start) continue;
-        const ws = textsOf(B[i].args);
-        if (ws.some((w) => shares(s.text, w) || shares(w, s.text))) { out.push({a: s.start + 0.01, b: s.end - 0.01, text: s.text}); break; }
-      }
-    });
-    return out;
-  }, [subs, TEL, starts]);
   const fade = (1 - ramp(t, 0, 0.5)) + ramp(t, duration - 0.9, duration);
   return (
     <AbsoluteFill style={{background: '#000'}}>
@@ -689,7 +685,7 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
       <AbsoluteFill style={{background: '#fff', opacity: flash * 0.9}} />
       <AbsoluteFill style={{background: '#000', opacity: Math.min(1, black + fade)}} />
       <Letterbox k={1} />
-      <AbsoluteFill style={{transform: 'translateY(16px)'}}><Subs t={t} subs={subs} telops={hide} quoteColor={KEY19B} /></AbsoluteFill>
+      <AbsoluteFill style={{transform: 'translateY(16px)'}}><Subs t={t} subs={subs} telops={[]} quoteColor={KEY19B} /></AbsoluteFill>
     </AbsoluteFill>
   );
 };

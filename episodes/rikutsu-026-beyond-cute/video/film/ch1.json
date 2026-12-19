@@ -963,15 +963,40 @@
 "cam": "drift",
 "cut": "black",
 "args": {
-"word": {
-"s": "承認欲求の本当の正体",
-"at": "a108:承認欲求"
-},
 "_tint0": null,
 "tint": "#c9b3ff"
 },
 "_cam0": "crane",
 "var": 3
+},
+{
+"from": "a106:ドー",
+"st": "dopa",
+"cam": "pull",
+"args": {
+"q": "褒められる → ドーパミン → 気持ちいい？",
+"word": {
+"s": "承認欲求＝ドーパミン（快楽）？",
+"at": "a107:承認"
+},
+"_tint0": null
+},
+"_cam0": "pull"
+},
+{
+"from": "a108",
+"st": "brain",
+"cam": "close",
+"args": {
+"word": {
+"s": "承認欲求の本当の正体",
+"at": "a108:承認欲求"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitR",
+"var": 4
 },
 {
 "from": "a109",

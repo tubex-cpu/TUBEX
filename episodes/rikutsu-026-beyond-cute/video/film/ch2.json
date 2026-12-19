@@ -57,18 +57,18 @@
 },
 {
 "from": "b004",
-"st": "brain",
-"cam": "close",
+"st": "dopa",
+"cam": "orbitL",
 "args": {
 "word": {
 "s": "ドーパミンが出るから？",
 "at": "b004:ドーパミン"
 },
 "_tint0": null,
-"tint": "#ffe08a"
+"tint": "#9fd8ff"
 },
 "_cam0": "orbitL",
-"var": 4
+"var": 1
 },
 {
 "from": "b006",

@@ -6,7 +6,7 @@ B = [
  dict(from_='chap', st='chap', args=dict(tint='#9fd4ff')),
  dict(from_='b001', st='word', cam='push', cut='black', args=dict(words=[W('承認欲求のイメージを', 'b001:承認'), W('根底から書き換える', 'b001:根底', True)], fig='hero')),
  dict(from_='b002', st='word', cam='drift', args=dict(fig='her', words=[W('チヤホヤされたい', 'b003:チヤホヤ'), W('虚栄心？', 'b003:虚栄心', True)])),
- dict(from_='b004', st='brain', cam='orbitL', args=dict(word=dict(s='ドーパミンが出るから？', at='b004:ドーパミン'))),
+ dict(from_='b004', st='dopa', cam='orbitL', args=dict(word=dict(s='ドーパミンが出るから？', at='b004:ドーパミン'))),
  dict(from_='b006', st='word', cam='low', args=dict(fig='hero', words=[W('説明がつかない', 'b006:説明'), W('1つの現象', 'b006:現象', True)])),
  dict(from_='b007', st='word', cam='push', args=dict(words=[W('全肯定する優しい男が', 'b007:自分を'), W('真っ先に飽きられる', 'b007:真っ先', True)])),
  dict(from_='b008', st='duo', cam='orbitR', args=dict(talk=0.5, says=[dict(s='可愛いね', at='b009:可愛い'), dict(s='すごいね', at='b009:すごい'), dict(s='〇〇さんは本当に優しいね', at='b009:本当に'), dict(s='絶対に間違ってないよ', at='b009:絶対')])),

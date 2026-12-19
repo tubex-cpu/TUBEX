@@ -749,7 +749,7 @@ const Body: React.FC<Body26Props> = ({lines, subs, duration, amp}) => {
       <AbsoluteFill style={{background: '#fff', opacity: white * 0.95}} />
       <AbsoluteFill style={{background: '#000', opacity: Math.min(1, black + fade)}} />
       <Letterbox k={1} />
-      <AbsoluteFill style={{transform: 'translateY(16px)'}}><Subs t={t} subs={subs} telops={TEL.map((x) => t19win(x.x))} quoteColor={KEY19B} /></AbsoluteFill>
+      <AbsoluteFill style={{transform: 'translateY(16px)'}}><Subs t={t} subs={subs} telops={[]} quoteColor={KEY19B} /></AbsoluteFill>
     </AbsoluteFill>
   );
 };
