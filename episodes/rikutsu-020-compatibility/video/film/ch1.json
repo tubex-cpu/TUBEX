@@ -1,0 +1,628 @@
+{
+"head": "第1章　「共通点探し」をした瞬間に、恋愛対象外フォルダにぶち込まれる",
+"beats": [
+{
+"from": "chap",
+"st": "chap"
+},
+{
+"from": "a001",
+"st": "word",
+"cam": "orbitR",
+"cut": "black",
+"args": {
+"fig": "hero",
+"words": [
+{
+"s": "ほとんどの男が探すのは",
+"at": "a001"
+},
+{
+"s": "「共通点」",
+"at": "a001:共通点",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 1
+},
+{
+"from": "a002",
+"st": "list",
+"cam": "orbitL",
+"args": {
+"items": [
+{
+"n": "同じ",
+"s": "趣味",
+"at": "a002"
+},
+{
+"n": "近い",
+"s": "出身",
+"at": "a002:出身"
+},
+{
+"n": "同じ",
+"s": "好きな食べ物",
+"at": "a002:好きな"
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "pull",
+"var": 1
+},
+{
+"from": "a003",
+"st": "cafe",
+"cam": "orbitR",
+"args": {
+"talk": 0.7,
+"says": [
+{
+"s": "え、そのバンド好きなの？",
+"at": "a004",
+"who": "L"
+},
+{
+"s": "俺も！",
+"at": "a004:俺も",
+"who": "L"
+}
+],
+"herGlowAt": "a005",
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 1
+},
+{
+"from": "a006",
+"st": "duo",
+"cam": "orbitL",
+"cut": "black",
+"args": {
+"heroPhone": 1,
+"says": [
+{
+"s": "1回目は楽しかった",
+"at": "a008",
+"who": "L"
+},
+{
+"s": "LINEも続いた",
+"at": "a008:LINE",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "drift",
+"var": 1
+},
+{
+"from": "a009",
+"st": "duo",
+"cam": "high",
+"args": {
+"talk": 0.0,
+"droop": 0.5,
+"turnAt": "a010:距離",
+"thought": {
+"s": "話すことがなくなっていく",
+"at": "a009:話す"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "low",
+"var": 2
+},
+{
+"from": "a011",
+"st": "word",
+"cam": "high",
+"cut": "black",
+"args": {
+"words": [
+{
+"s": "共通点の話は",
+"at": "a012:共通点"
+},
+{
+"s": "1回話せば終わる",
+"at": "a012:1回",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "close",
+"var": 2
+},
+{
+"from": "a013",
+"st": "cafe",
+"cam": "high",
+"args": {
+"talk": 0.0,
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "wide",
+"var": 2
+},
+{
+"from": "a014",
+"st": "lab",
+"cam": "orbitR",
+"cut": "flash",
+"args": {
+"word": {
+"s": "300以上の恋愛研究",
+"at": "a014:300"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 1
+},
+{
+"from": "a015",
+"st": "word",
+"cam": "crane",
+"args": {
+"words": [
+{
+"s": "実際に似ているか",
+"at": "a015:実際"
+},
+{
+"s": "好意と関係なし",
+"at": "a015:まったく",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "push",
+"var": 3
+},
+{
+"from": "a016",
+"st": "crowd",
+"cam": "orbitL",
+"args": {
+"burn": 0.2,
+"hero": false,
+"phone": 0,
+"word": {
+"s": "スピードデートの実験",
+"at": "a016"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "high",
+"var": 1
+},
+{
+"from": "a017",
+"st": "mirror",
+"cam": "orbitL",
+"args": {
+"litAt": "a017:似ている",
+"word": {
+"s": "「似ている」と感じるか",
+"at": "a017:似ている"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 1
+},
+{
+"from": "a018",
+"st": "lab",
+"cam": "high",
+"args": {
+"word": {
+"s": "2023年 イギリスの夫婦研究",
+"at": "a018:2023"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "drift",
+"var": 2
+},
+{
+"from": "a019",
+"st": "duo",
+"cam": "crane",
+"args": {
+"hero": true,
+"talk": 0.0,
+"says": [
+{
+"s": "無口な夫",
+"at": "a019",
+"who": "L"
+},
+{
+"s": "おしゃべりな妻",
+"at": "a019:おしゃべり",
+"who": "C"
+},
+{
+"s": "インドア派の夫",
+"at": "a019:インドア",
+"who": "L"
+},
+{
+"s": "旅行好きの妻",
+"at": "a019:旅行",
+"who": "C"
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 3
+},
+{
+"from": "a020",
+"st": "word",
+"cam": "close",
+"args": {
+"fig": "her",
+"glow": 0.8,
+"words": [
+{
+"s": "性格ではなく",
+"at": "a020"
+},
+{
+"s": "「空気」が合っている",
+"at": "a021",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "push",
+"var": 4
+},
+{
+"from": "a022",
+"st": "tabs",
+"cam": "orbitL",
+"cut": "black",
+"args": {
+"items": [
+"価値観マッチ",
+"MBTIの相性診断",
+"プロフィールの条件"
+],
+"rotAt": "a022:プロフィール",
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "drift",
+"var": 1
+},
+{
+"from": "a022:実際に会った",
+"st": "word",
+"cam": "orbitL",
+"args": {
+"words": [
+{
+"s": "会った瞬間の「空気」",
+"at": "a022:実際に会った"
+},
+{
+"s": "合わなければ終わり",
+"at": "a022:その瞬間",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "low",
+"var": 5
+},
+{
+"from": "a023",
+"st": "duo",
+"cam": "close",
+"cut": "black",
+"args": {
+"hero": false,
+"focus": [
+0.2,
+2.2,
+0
+],
+"thought": {
+"s": "女の頭の中の本音",
+"at": "a023:リアル"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 4
+},
+{
+"from": "a024",
+"st": "cafe",
+"cam": "crane",
+"args": {
+"talk": 0.2,
+"says": [
+{
+"s": "最近、陶芸を始めたんです",
+"at": "a024:最近",
+"who": "C"
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitL",
+"var": 3
+},
+{
+"from": "a025",
+"st": "cafe",
+"cam": "close",
+"args": {
+"talk": 0.8,
+"says": [
+{
+"s": "陶芸かあ…",
+"at": "a026",
+"who": "L"
+},
+{
+"s": "焼き物なら好きだよ",
+"at": "a026:焼き物",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitR",
+"var": 4
+},
+{
+"from": "a027",
+"st": "duo",
+"cam": "push",
+"args": {
+"hero": false,
+"focus": [
+0.2,
+2.2,
+0
+],
+"thought": {
+"s": "必死に合わせてきて余裕がない",
+"at": "a028"
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "close",
+"var": 5
+},
+{
+"from": "a029",
+"st": "duo",
+"cam": "pull",
+"args": {
+"hero": false,
+"focus": [
+0.2,
+2.2,
+0
+],
+"thought": {
+"s": "自分の土俵に持っていきたいだけ",
+"at": "a029:自分の"
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 6
+},
+{
+"from": "a030",
+"st": "folder",
+"cam": "high",
+"args": {
+"shutAt": "a030:都合",
+"word": {
+"s": "恋愛対象外フォルダ",
+"at": "a030:恋愛"
+},
+"_tint0": null
+},
+"_cam0": "high"
+},
+{
+"from": "a031",
+"st": "cafe",
+"cam": "push",
+"cut": "black",
+"args": {
+"talk": 0.6,
+"says": [
+{
+"s": "陶芸？意外だね",
+"at": "a032",
+"who": "L"
+},
+{
+"s": "何がきっかけだったの？",
+"at": "a032:何が",
+"who": "L"
+}
+],
+"herGlowAt": "a033",
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 5
+},
+{
+"from": "a034",
+"st": "duo",
+"cam": "drift",
+"args": {
+"herGlowAt": "a034",
+"thought": {
+"s": "もっと話したい",
+"at": "a034:もっと"
+},
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 7
+},
+{
+"from": "a035",
+"st": "word",
+"cam": "pull",
+"args": {
+"fig": "her",
+"glow": 1.0,
+"words": [
+{
+"s": "何一つ",
+"at": "a035"
+},
+{
+"s": "似ていないのに",
+"at": "a035:似て",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "drift",
+"var": 6
+},
+{
+"from": "a036",
+"st": "word",
+"cam": "drift",
+"cut": "flash",
+"args": {
+"words": [
+{
+"s": "似ているから合う",
+"at": "a036"
+},
+{
+"s": "合ったから似ていると感じる",
+"at": "a037",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "push",
+"var": 7
+}
+],
+"tels": [
+{
+"at": "a038",
+"to": "a038",
+"rows": [
+[
+[
+"順番が",
+false
+]
+],
+[
+[
+"完全に逆",
+true
+]
+]
+]
+},
+{
+"at": "a021",
+"to": "a021",
+"rows": [
+[
+[
+"合っているのは",
+false
+]
+],
+[
+[
+"「空気」",
+true
+]
+]
+]
+},
+{
+"at": "a030:都合",
+"to": "a030",
+"rows": [
+[
+[
+"都合のいい",
+false
+]
+],
+[
+[
+"女友達枠",
+true
+]
+]
+]
+},
+{
+"at": "a033",
+"to": "a033",
+"rows": [
+[
+[
+"たったこれだけ",
+true
+]
+]
+]
+}
+]
+}
