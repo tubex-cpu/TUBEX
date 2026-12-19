@@ -13,7 +13,8 @@ import {KEY19B, win, Letterbox, FilmLook, t19win} from '../rikutsu19/Kit19';
 import {T21} from '../rikutsu21/Kit21';
 import {Telop3D, FX3} from '../rikutsu22/Telop3D';
 import {ChatScene, GamesScene, DopaScene, DrainItems} from './Scenes26b';
-import {Body26Props, V, mix, sm, rnd, SERIF_C, SANS_C, LQ, Liq, Cam, CamRig, canvasTex, dotTex, TextBoard, Halo, Shaft, Dust, Floor, Flasky3D, Crowd, Phone, Burst, Plaque, plaqueRows, Tablet, RuleBook, Orbiters, Archive} from './Open26';
+import {TempoScene} from './Scenes20';
+import {Body26Props, V, mix, sm, rnd, SERIF_C, SANS_C, LQ, Liq, Cam, CamRig, canvasTex, dotTex, TextBoard, Halo, Shaft, Dust, Floor, Flasky3D, Crowd, Phone, Burst, Plaque, plaqueRows, Tablet, RuleBook, Orbiters, Archive, TitleCard} from './Open26';
 
 const W = 1920, H = 1080;
 type V3 = [number, number, number];
@@ -29,7 +30,7 @@ export type Beat = {
   args?: Record<string, any>;
 };
 type CamK = 'push' | 'pull' | 'orbitL' | 'orbitR' | 'low' | 'high' | 'drift' | 'close' | 'wide' | 'crane' | 'still';
-export type Stage = 'chap' | 'word' | 'duo' | 'crowd' | 'list' | 'ai' | 'brain' | 'battery' | 'rank' | 'cafe' | 'mirror' | 'bomb' | 'signal' | 'folder' | 'phone' | 'scale' | 'rules' | 'tabs' | 'lab' | 'fan' | 'end' | 'chat' | 'games' | 'dopa';
+export type Stage = 'chap' | 'word' | 'duo' | 'crowd' | 'list' | 'ai' | 'brain' | 'battery' | 'rank' | 'cafe' | 'mirror' | 'bomb' | 'signal' | 'folder' | 'phone' | 'scale' | 'rules' | 'tabs' | 'lab' | 'fan' | 'end' | 'chat' | 'games' | 'dopa' | 'title' | 'tempo';
 export type Tel = {at: string; to?: string; rows: [string, boolean][][]; fx?: FX3; size?: number};
 
 // ---------------------------------------------------------------- カメラ
@@ -532,7 +533,7 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
             return (
               <group key={i} position={[x, 0, 0]}>
                 <mesh position={[0, h / 2, 0]}><boxGeometry args={[1.4, h, 1.4]} /><meshStandardMaterial color={b.col ?? '#ffb347'} emissive={b.col ?? '#ffb347'} emissiveIntensity={0.5} roughness={0.3} /></mesh>
-                <TextBoard s={b.s} o={{size: 90, font: SANS_C, col: '#eef2fa'}} p={V(0, h + 0.4, 0.8)} hgt={0.36} />
+                <TextBoard s={b.s} o={{size: 90, font: SANS_C, col: '#eef2fa'}} p={V(0, h + 0.45, 0.8)} hgt={0.5} />
               </group>
             );
           })}
@@ -566,6 +567,9 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
         </>
       );
     }
+    case 'tempo':
+      return <TempoScene c={c} mode={A.mode ?? 'fast'} at={A.at} word={A.word} label={A.label} delay={A.delay} />;
+    case 'title':
     case 'end': {
       return (
         <>
@@ -582,13 +586,17 @@ const Stage3D: React.FC<{c: C; bt: Beat}> = ({c, bt}) => {
 const ChapCard: React.FC<{t: number; a: number; b: number; head: string}> = ({t, a, b, head}) => {
   const u = t - a;
   if (u < -0.1 || t > b + 0.2) return null;
-  const m = head.match(/^(序章|第\d章|終章)\s*(【[^】]*】)?\s*(.*)$/);
+  const m = head.match(/^(序章|第\d章|終章|冒頭|結び)[\s　]*(【[^】]*】)?\s*(.*)$/);
   const num = m?.[1] ?? '', tag = m?.[2] ?? '', title = m?.[3] ?? head;
   const o = ramp(u, 0.9, 1.6) * (1 - ramp(t, b - 0.9, b - 0.1));
   const sweep = ramp(u, 1.4, 3.4);
   // 長い題名は「、」で2行に折る（画面の端で切れないように）
-  const cut2 = title.length > 26 ? title.indexOf('、') : -1;
-  const rows = cut2 > 0 ? [title.slice(0, cut2 + 1), title.slice(cut2 + 1)] : [title];
+  // 「、」「。」のうち真ん中に近い所で折る。無ければ真ん中で折る
+  const cands = [...title].map((ch, i) => ('、。'.includes(ch) ? i : -1)).filter((i) => i > 0 && i < title.length - 1);
+  const mid = title.length / 2;
+  const best = cands.sort((x, y) => Math.abs(x - mid) - Math.abs(y - mid))[0];
+  const cut2 = title.length > 22 ? (best !== undefined && Math.abs(best - mid) < title.length * 0.3 ? best : Math.ceil(mid) - 1) : -1;
+  const rows = cut2 > 0 ? [title.slice(0, cut2 + 1).replace(/。$/, ''), title.slice(cut2 + 1)] : [title];
   const longest = Math.max(...rows.map((r) => r.length));
   // 字間が開いた登場の瞬間も含めて、横幅 1600px に収まる大きさにする
   const track0 = longest > 14 ? 14 : 30;
@@ -640,10 +648,10 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
   const bt = B[k];
   const c: C = {t, at, end, a, b, u: (t - a) / Math.max(0.1, b - a)};
   // 図解（LINE・化学式・ゲーム）は文字を読ませるので、正面からゆっくり寄るだけにする
-  const camK: CamK = ['chat', 'dopa', 'games'].includes(bt.st) ? 'still' : bt.cam ?? (['push', 'orbitL', 'drift', 'orbitR', 'pull', 'low'] as CamK[])[k % 6];
-  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'phone' ? [0, 0.9, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'rank' ? [0.6, 2.3, 0] : bt.st === 'tabs' ? [0, 1.4 - ((bt.args?.items?.length ?? 1) - 1) / 2 * ((bt.args?.items?.length ?? 0) > 3 ? 1.05 : 1.25) - 0.15, 0] : bt.st === 'fan' ? [0, 2.5, 0] : bt.st === 'chat' ? [0, ((bt.args?.panels?.length ?? 1) > 1 ? 0.55 : 0.75), 0] : bt.st === 'games' ? [0, 1.0, 0] : bt.st === 'dopa' ? [0, 2.4, 0] : bt.st === 'battery' && bt.args?.items ? [-0.2, 1.9, 0] : [0, 2.5, 0]);
-  const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' ? ((bt.args?.items?.length ?? 0) > 4 ? 19 : 12.5) : bt.st === 'rank' ? 12.5 : bt.st === 'phone' ? 12 : bt.st === 'tabs' ? 13 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : bt.st === 'chat' ? ((bt.args?.panels?.length ?? 1) > 1 ? 11 : 10) : bt.st === 'games' ? 11.5 : bt.st === 'dopa' ? 11 : bt.st === 'battery' && bt.args?.items ? 13 : 10);
-  const cam = bt.st === 'chap' || bt.st === 'end' ? {pos: V(0, 0, mix(10, 8.8, c.u)), look: V(0, 0, 0), fov: 40} : camOf(camK, c, focus, dist, k);
+  const camK: CamK = ['chat', 'dopa', 'games', 'tempo'].includes(bt.st) ? 'still' : bt.cam ?? (['push', 'orbitL', 'drift', 'orbitR', 'pull', 'low'] as CamK[])[k % 6];
+  const focus: V3 = bt.args?.focus ?? (bt.st === 'chap' || bt.st === 'end' || bt.st === 'title' ? [0, 0, 0] : bt.st === 'list' || bt.st === 'signal' ? [0, 2.2, 0] : bt.st === 'brain' ? [0, 2.4, 0] : bt.st === 'phone' ? [0, 0.9, 0] : bt.st === 'scale' ? [0, 1.3, 0] : bt.st === 'rank' ? [0.6, 2.3, 0] : bt.st === 'tabs' ? [0, 1.4 - ((bt.args?.items?.length ?? 1) - 1) / 2 * ((bt.args?.items?.length ?? 0) > 3 ? 1.05 : 1.25) - 0.15, 0] : bt.st === 'fan' ? [0, 2.5, 0] : bt.st === 'chat' ? [0, ((bt.args?.panels?.length ?? 1) > 1 ? 0.55 : 0.75), 0] : bt.st === 'games' ? [0, 1.0, 0] : bt.st === 'dopa' ? [0, 2.4, 0] : bt.st === 'tempo' ? [0, 2.2, 0] : bt.st === 'battery' && bt.args?.items ? [-0.2, 1.9, 0] : [0, 2.5, 0]);
+  const dist = bt.args?.dist ?? (bt.st === 'crowd' ? 11 : bt.st === 'list' ? ((bt.args?.items?.length ?? 0) > 4 ? 19 : 12.5) : bt.st === 'rank' ? 12.5 : bt.st === 'phone' ? 12 : bt.st === 'tabs' ? 13 : bt.st === 'brain' ? 12 : bt.st === 'fan' ? 11 : bt.st === 'chap' || bt.st === 'end' ? 10 : bt.st === 'ai' ? 11 : bt.st === 'chat' ? ((bt.args?.panels?.length ?? 1) > 1 ? 11 : 10) : bt.st === 'games' ? 11.5 : bt.st === 'dopa' ? 11 : bt.st === 'tempo' ? 12 : bt.st === 'battery' && bt.args?.items ? 13 : 10);
+  const cam = bt.st === 'chap' || bt.st === 'end' || bt.st === 'title' ? {pos: V(0, 0, mix(10, 8.8, c.u)), look: V(0, 0, 0), fov: 40} : camOf(camK, c, focus, dist, k);
   const nextCut = k + 1 < B.length ? B[k + 1].cut ?? 'whip' : undefined;
   const cut = k === 0 ? undefined : bt.cut ?? 'whip';
   const dIn = t - a, dOut = b - t;
@@ -681,6 +689,7 @@ export const Film26: React.FC<Body26Props & {def: FilmDef}> = ({lines, subs, dur
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,0.7), rgba(0,0,0,0.3))', opacity: telOn}} />
       {TEL.map((x, i) => <Telop3D key={i} t={t} x={x.x} fx={x.fx} />)}
       {bt.st === 'chap' && def.head && <ChapCard t={t} a={a} b={b} head={def.head} />}
+      {bt.st === 'title' && <TitleCard t={t} a={a + 0.2} b={b} main={bt.args?.main} sub={bt.args?.sub} />}
       {bt.st === 'end' && <EndCard t={t} from={a} endAt={bt.args?.endAt ? c.at(bt.args.endAt) : a + 4} duration={duration} />}
       <AbsoluteFill style={{background: '#fff', opacity: flash * 0.9}} />
       <AbsoluteFill style={{background: '#000', opacity: Math.min(1, black + fade)}} />

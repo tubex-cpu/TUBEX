@@ -677,7 +677,9 @@ const TELS = (c: Ctx): {x: T21; fx: FX3}[] => [
 ];
 
 // ---------------------------------------------------------------- タイトル（HTML：映画の題字）
-export const TitleCard: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
+export const TitleCard: React.FC<{t: number; a: number; b: number; main?: string; sub?: string}> = ({t, a, b, main, sub}) => {
+  const mainSz = main ? Math.min(150, Math.floor(1560 / main.length) - 20) : 150;
+  const subSz = sub ? Math.min(40, Math.floor(1500 / sub.length)) : 40;
   const u = t - a;
   if (u < -0.1) return null;
   const o = ramp(u, 0, 0.5) * (1 - ramp(t, b - 1.4, b - 0.2));
@@ -689,15 +691,15 @@ export const TitleCard: React.FC<{t: number; a: number; b: number}> = ({t, a, b}
       <div style={{transform: `scale(${sc})`, textAlign: 'center'}}>
         <div style={{fontFamily: SANS_C, fontWeight: 700, fontSize: 30, letterSpacing: 18, color: 'rgba(255,226,190,0.75)', opacity: ramp(u, 0.6, 1.4), marginBottom: 26}}>恋と欲の化学</div>
         <div style={{position: 'relative', display: 'inline-block'}}>
-          <div style={{fontFamily: SERIF_C, fontWeight: 900, fontSize: 150, letterSpacing: track, lineHeight: 1.1, whiteSpace: 'nowrap',
+          <div style={{fontFamily: SERIF_C, fontWeight: 900, fontSize: mainSz, letterSpacing: main ? Math.min(track, 20) : track, lineHeight: 1.1, whiteSpace: 'nowrap',
             background: 'linear-gradient(180deg, #fff3d6 0%, #ffc06a 38%, #e0283c 78%, #6a0a1a 100%)', WebkitBackgroundClip: 'text', color: 'transparent',
-            filter: 'drop-shadow(0 0 28px rgba(255,90,40,0.45)) drop-shadow(0 6px 14px rgba(0,0,0,0.8))'}}>承認欲求の最終解答</div>
+            filter: 'drop-shadow(0 0 28px rgba(255,90,40,0.45)) drop-shadow(0 6px 14px rgba(0,0,0,0.8))'}}>{main ?? '承認欲求の最終解答'}</div>
           <div style={{position: 'absolute', inset: 0, background: `linear-gradient(105deg, rgba(255,255,255,0) ${sweep * 140 - 40}%, rgba(255,250,235,0.55) ${sweep * 140 - 25}%, rgba(255,255,255,0) ${sweep * 140 - 10}%)`,
             WebkitMaskImage: 'linear-gradient(#000,#000)', mixBlendMode: 'overlay', pointerEvents: 'none'}} />
         </div>
         <div style={{width: mix(0, 980, out3(ramp(u, 0.8, 2.2))), height: 2, margin: '30px auto 26px', background: 'linear-gradient(90deg, rgba(255,180,90,0), rgba(255,200,120,0.9), rgba(255,180,90,0))'}} />
-        <div style={{fontFamily: SERIF_C, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#efe4d2', opacity: ramp(u, 1.4, 2.4), whiteSpace: 'nowrap'}}>
-          AI時代の恋愛で<span style={{color: KEY19B}}>「選ばれる男」</span>と<span style={{color: '#9aa3b8'}}>「消費される男」</span>を分ける脳の設計図
+        <div style={{fontFamily: SERIF_C, fontWeight: 700, fontSize: subSz, letterSpacing: 6, color: '#efe4d2', opacity: ramp(u, 1.4, 2.4), whiteSpace: 'nowrap'}}>
+          {sub ? sub : <>AI時代の恋愛で<span style={{color: KEY19B}}>「選ばれる男」</span>と<span style={{color: '#9aa3b8'}}>「消費される男」</span>を分ける脳の設計図</>}
         </div>
       </div>
     </AbsoluteFill>
