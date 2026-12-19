@@ -32,7 +32,7 @@ B = [
 T = [
  dict(at='a038', to='a038', rows=[[['順番が', False]], [['完全に逆', True]]]),
  dict(at='a021', to='a021', rows=[[['合っているのは', False]], [['「空気」', True]]]),
- dict(at='a030:都合', to='a030', rows=[[['都合のいい', False]], [['女友達枠', True]]]),
+ dict(at='a030:都合', to='a030', rows=[[['都合のいい', False]], [['男友達枠', True]]]),
  dict(at='a033', to='a033', rows=[[['たったこれだけ', True]]]),
 ]
 T.sort(key=lambda x: 0)

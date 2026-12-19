@@ -25,6 +25,5 @@ B = [
  dict(from_='d025', k='crowd', args=dict(hi='d025:ほかの', cap=R('「私を分かってくれる人」', 'd025:私を', True))),
 ]
 T = [
- dict(at='d012', to='d012', rows=[[['面接が', False]], [['楽しい会話に変わる', True]]]),
 ]
 dump(B, T, __file__, flare=['chap', 'd007', 'd013', 'd020'])

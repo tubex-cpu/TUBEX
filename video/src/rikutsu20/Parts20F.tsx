@@ -14,7 +14,11 @@ import fd4 from '../../../episodes/rikutsu-020-compatibility/video/flat/ch4.json
 import tlE from '../../../episodes/rikutsu-020-compatibility/video/partE_timeline.json';
 import fdE from '../../../episodes/rikutsu-020-compatibility/video/flat/chE.json';
 
-const mk = (fd: unknown) => (p: Body20Props) => <Flat20 {...p} def={fd as FlatDef} />;
+// 強調テロップ（Tel20）の通し番号：冒頭から順に、各章の「大きな言葉の場面」と「重ねるテロップ」の数を足していく
+const ORDER = [fdO, fd1, fd2, fd3, fd4, fdE] as unknown as FlatDef[];
+const cnt = (d: FlatDef) => d.beats.filter((b) => b.k === 'word').length + d.tels.length;
+const no0 = (fd: unknown) => ORDER.slice(0, ORDER.indexOf(fd as FlatDef)).reduce((s, d) => s + cnt(d), 0);
+const mk = (fd: unknown) => (p: Body20Props) => <Flat20 {...p} def={fd as FlatDef} no0={no0(fd)} />;
 export const PARTS20F: {id: string; tl: Body20Props; C: React.FC<Body20Props>}[] = [
   {id: 'Rikutsu20FO', tl: tlO as Body20Props, C: mk(fdO)},
   {id: 'Rikutsu20F1', tl: tl1 as Body20Props, C: mk(fd1)},

@@ -19,7 +19,7 @@ B = [
  dict(from_='a024', k='pair', args=dict(bg='izakaya', says=[S('最近、陶芸を始めたんです', 'a024:最近', 'W')], cap=R('初めての食事', 'a024:初めて'))),
  dict(from_='a025', k='pair', args=dict(bg='izakaya', says=[S('陶芸かあ', 'a026'), S('俺はやったことないけど、焼き物なら好きだよ', 'a026:俺は', size=38)], marks=[dict(at='a027', who='M', good=False)])),
  dict(from_='a027', k='solo', args=dict(who='W', glow='rgba(110,170,255,0.18)', says=[S('この人、必死に合わせてきて余裕がないな', 'a028', think=True, size=40), S('自分の土俵に持っていきたいだけだな', 'a029', think=True, size=40)])),
- dict(from_='a030', k='folder', args=dict(at='a030:恋愛対象外', label='恋愛対象外', card='あなた', cap=R('ただの都合のいい女友達枠', 'a030:ただの', True))),
+ dict(from_='a030', k='folder', args=dict(at='a030:恋愛対象外', label='恋愛対象外', card='あなた', cap=R('ただの都合のいい男友達枠', 'a030:ただの', True))),
  dict(from_='a031', k='pair', args=dict(bg='izakaya', manCol='#ffe2a8', glowW='a034', says=[S('陶芸？意外だね', 'a032', stay=True), S('何がきっかけだったの？', 'a032:何が', stay=True, gold=True)], marks=[dict(at='a033', who='M', good=True)], cap=R('共通点がゼロでも', 'a031:共通点'))),
  dict(from_='a034', k='solo', args=dict(who='W', glow='rgba(255,120,170,0.25)', says=[S('もっと話したい', 'a034:もっと', think=True), S('この人とは話が合う', 'a034:この人', gold=True)], cap=R('何一つ似ていないのに', 'a035'))),
  dict(from_='a036', k='word', args=dict(rows=[R('似ているから話が合う', 'a036', col='#8a93a8'), R('話が合ったから、似ていると感じる', 'a037', True)])),

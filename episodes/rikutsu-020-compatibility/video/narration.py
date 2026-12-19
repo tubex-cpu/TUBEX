@@ -1,5 +1,5 @@
 """rikutsu-020「本当に相性のいい男女に起きること」（社長の台本 v2・2026-12-19）のナレーション・音楽・効果音・時間割。
-社長 2026-12-19「ルールに反している1.2.3は修正して動画編集に進んで」。026 の仕組み（映画仕立て）をそのまま使う。
+社長 2026-12-19「ルールに反している1.2.3は修正して動画編集に進んで」。映像は 022 までの2D演出（Flat20）。音楽・効果音は 020 専用（026 と被らせない・静かめ。社長 2026-12-19）。
 声：VOICEVOX:雀松朱司（speaker 52）。読み：全行を audio_query の kana で確認し、誤読は READ で直す（台本の文面は変えない）。
 使い方: python3 narration.py O   （O＝冒頭〜タイトル、1〜4＝各章、E＝結び）"""
 import hashlib, json, re, sys, urllib.request, urllib.parse, wave, subprocess
@@ -18,7 +18,7 @@ MINPAUSE = 0.36
 SCRIPT = [s.strip() for s in (HERE.parent / '03_script_narration.txt').read_text(encoding='utf-8').split('\n')]
 CACHE = Path('/tmp/claude-0/rikutsu020_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
 
-READ = [('数秒の間が空く', 'すうびょうのまがあく'), ('一瞬の間で', 'いっしゅんのまで'), ('入り口に潜る', 'いりぐちにもぐる'), ('「何て返そう…」と', '、なんてかえそう、と'), ('MBTI', 'エムビーティーアイ'), ('95％', 'きゅうじゅうごパーセント'), ('——', '、'), ('〜', ''), ('…', ''), ('1行', 'いちぎょう'), ('2行', 'にぎょう'), ('10行', 'じゅうぎょう'), ('0.25秒', 'れいてんにーごびょう'), ('コンマ2秒', 'コンマにびょう'), ('2か月後', 'にかげつご'), ('何て返そう', 'なんてかえそう'), ('何それ', 'なにそれ'), ('何がきっかけ', 'なにがきっかけ'), ('何食べる', 'なにたべる'), ('何で決まって', 'なにできまって'), ('女友達枠', 'おんなともだちわく'), ('一次報告先', 'いちじほうこくさき'), ('彼女の方から', 'かのじょのほうから'), ('1ミリ', 'いちミリ'), ('2人', 'ふたり'), ('1人で', 'ひとりで'), ('相づち', 'あいづち'), ('格好つける', 'かっこつける'), ('体を預ける', 'からだをあずける'), ('嫌な話', 'いやなはなし'), ('真逆', 'まぎゃく'), ('恋愛対象外', 'れんあいたいしょうがい'), ('NG', 'エヌジー'), ('OK', 'オーケー'), ('一番面白い', 'いちばんおもしろい'), ('上手', 'じょうず'), ('労わ', 'いたわ'), ('＝', 'イコール'), ('ある「あるもの」を', 'ある、あるものを'), ('（笑）', ''), ('（', '、'), ('）', '、'), ('」「', '、'), ('「', ''), ('」', ''), ('『', ''), ('』', ''), ('……', ''), ('可愛いね', 'かわいいね'), ('いい人止まり', 'いいひとどまり'), ('いい人', 'いいひと'), ('他の', 'ほかの'), ('微調整', 'びちょうせい'), ('間を置いて', 'まをおいて'), ('表の顔', 'おもてのかお'), ('相手止まり', 'あいてどまり'), ('＋', '、'), ('ハッとした章', 'はっとしたしょう'), ('書き換わりました', 'かきかわりました'),
+READ = [('数秒の間が空く', 'すうびょうのまがあく'), ('一瞬の間で', 'いっしゅんのまで'), ('入り口に潜る', 'いりぐちにもぐる'), ('「何て返そう…」と', '、なんてかえそう、と'), ('MBTI', 'エムビーティーアイ'), ('95％', 'きゅうじゅうごパーセント'), ('——', '、'), ('〜', ''), ('…', ''), ('1行', 'いちぎょう'), ('2行', 'にぎょう'), ('10行', 'じゅうぎょう'), ('0.25秒', 'れいてんにーごびょう'), ('コンマ2秒', 'コンマにびょう'), ('2か月後', 'にかげつご'), ('何て返そう', 'なんてかえそう'), ('何それ', 'なにそれ'), ('何がきっかけ', 'なにがきっかけ'), ('何食べる', 'なにたべる'), ('何で決まって', 'なにできまって'), ('男友達枠', 'おとこともだちわく'), ('一次報告先', 'いちじほうこくさき'), ('彼女の方から', 'かのじょのほうから'), ('1ミリ', 'いちミリ'), ('2人', 'ふたり'), ('1人で', 'ひとりで'), ('相づち', 'あいづち'), ('格好つける', 'かっこつける'), ('体を預ける', 'からだをあずける'), ('嫌な話', 'いやなはなし'), ('真逆', 'まぎゃく'), ('恋愛対象外', 'れんあいたいしょうがい'), ('NG', 'エヌジー'), ('OK', 'オーケー'), ('一番面白い', 'いちばんおもしろい'), ('上手', 'じょうず'), ('労わ', 'いたわ'), ('＝', 'イコール'), ('ある「あるもの」を', 'ある、あるものを'), ('（笑）', ''), ('（', '、'), ('）', '、'), ('」「', '、'), ('「', ''), ('」', ''), ('『', ''), ('』', ''), ('……', ''), ('可愛いね', 'かわいいね'), ('いい人止まり', 'いいひとどまり'), ('いい人', 'いいひと'), ('他の', 'ほかの'), ('微調整', 'びちょうせい'), ('間を置いて', 'まをおいて'), ('表の顔', 'おもてのかお'), ('相手止まり', 'あいてどまり'), ('＋', '、'), ('ハッとした章', 'はっとしたしょう'), ('書き換わりました', 'かきかわりました'),
         ('マッチングアプリを開けば', 'マッチングアプリをひらけば'), ('優男', 'ヤサオ'), ('LINE', 'ライン'), ('〇〇', 'まるまる'), ('一番力が', 'いちばんちからが'), ('一番', 'いちばん'), ('一発', 'いっぱつ'), ('大食い', 'おおぐい'), ('人工甘味料', 'じんこうかんみりょう'), ('辛かった', 'つらかった'), ('何のつもり', 'なんのつもり'), ('チーン、', ''), ('チーン', '')]
 def _query(t):
     q = urllib.parse.urlencode({'text': t, 'speaker': SPEAKER})
@@ -290,174 +290,130 @@ def kw(id, w, after=False):
     if j < 0: raise SystemExit(f'{id} {w}')
     return l['start'] + (l['end'] - l['start']) * (j + (len(w) if after else 0)) / len(l['text'])
 
-score_hits = []
-if PART == 'O':
-    # コールドオープン：通知がだんだん速く、重なっていく。最後に無音
-    at, gap = 0.4, 0.5
-    while at < COLD - 0.7:
-        f = 1318.5 * (2 ** (rng.integers(-3, 4) / 12))
-        put(ping(f, f * 1.335), at, 0.14 + 0.1 * min(1, at / COLD), pan=float(rng.uniform(-0.7, 0.7)))
-        at += gap; gap = max(0.07, gap * 0.8)
-    put(boom(2.6, 52, 28), L['o01']['start'] - 0.05, 0.55)
-    put(glass(), kw('o01', 'フェードアウト'), 0.3)
-    put(stamp(), kw('o02', 'ほぼ関係'), 0.5)
-    put(heartbeat(), L['o04']['start'] - 0.3, 0.45)
-    put(boom(2.6, 46, 28), L['o05']['start'] - 0.02, 0.6)
-    put(riser(2.0), L['o06']['end'] - 1.6, 0.22)
-    put(riser(2.6), L['title']['start'] - 2.45, 0.4)
-    put(boom(4.5, 52, 26), L['title']['start'], 0.95)
-    put(glass(), L['title']['start'] + 0.15, 0.28)
+# ---- 020 専用の音（社長 2026-12-19「BGMと効果音を026動画と被せないで」「全体的にうるさいので静かめにして」）
+# 効果音は 026 の低い一撃・風切り・ガラス・判子・心拍・せり上がり・通知音を使わず、柔らかい木の音・カリンバ・ビブラフォンの1音・空気の音だけ。
+def kalimba(f=880.0):
+    tt = tt_(1.4)
+    return (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 5) + 0.25 * np.sin(2 * np.pi * f * 3.02 * tt) * np.exp(-tt * 14)) * (1 - np.exp(-tt * 900)) * 0.5
+def vib(f=659.3):
+    tt = tt_(2.6); trem = 1 + 0.18 * np.sin(2 * np.pi * 5.5 * tt)
+    return (np.sin(2 * np.pi * f * tt) + 0.12 * np.sin(2 * np.pi * f * 4 * tt) * np.exp(-tt * 6)) * np.exp(-tt * 1.6) * trem * (1 - np.exp(-tt * 300)) * 0.4
+def wood(f=740.0):
+    tt = tt_(0.25)
+    return (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 38) + lp(rng.standard_normal(len(tt)), 0.25) * np.exp(-tt * 90) * 0.3) * 0.6
+def air(sec=1.6):
+    tt = tt_(sec); env = np.sin(np.pi * np.clip(tt / sec, 0, 1)) ** 2
+    return lp(rng.standard_normal(len(tt)), 0.012) * env * 2.0
 
+PENTA = [523.3, 587.3, 659.3, 784.0, 880.0, 1046.5]
+if PART == 'O':
+    # コールドオープン：通知音を重ねず、カリンバが3つだけ間を空けて鳴る
+    for i, at in enumerate((0.5, 1.4, 2.2)):
+        put(kalimba(PENTA[[4, 2, 5][i]]), at, 0.16, pan=[-0.3, 0.3, 0.0][i])
+    put(wood(620), kw('o02', 'ほぼ関係'), 0.12)
+    put(air(2.2), L['title']['start'] - 1.6, 0.05)
+    put(vib(587.3), L['title']['start'], 0.2); put(vib(880.0), L['title']['start'] + 0.18, 0.14)
 else:
     if 'chap' in L:
         a = L['chap']['start']
-        # 章題の場面は控えめに（社長 2026-12-18「各章のオープニングの音楽がうるさすぎ」）
-        put(riser(1.6), max(0, a - 0.2), 0.06)
-        put(boom(3.8, 50, 26), a + 1.2, 0.16)
-        put(glass(), a + 1.35, 0.06)
-    # 場面の切り替え（film/ch*.json）に合わせて：横に流れるカット＝風切り音、暗転＝低い一撃、強調テロップ＝重い一撃（ガラスの演出には割れる音）
-    fj = HERE / 'film' / f'ch{PART}.json'
+        put(air(1.8), max(0, a), 0.04)
+        put(vib(PENTA[KIDX % len(PENTA)]), a + 1.2, 0.12)
+    fj = HERE / 'flat' / f'ch{PART}.json'
     if fj.exists():
         fd = json.load(open(fj, encoding='utf-8'))
         def spec(v):
             i, _, w = v.partition(':')
             return kw(i, w) if w else L[i]['start']
-        # 場面の切り替えごとの効果音は入れない（社長 2026-12-18「シーンが変わるところで毎回の効果音がいらない」）
-        for x in fd['tels']:
-            at = spec(x['at']) - 0.1
-            put(boom(2.2, 60, 32), at, 0.45)
-            if x.get('fx') == 'glass': put(glass(), at + 0.25, 0.3); put(stamp(), at + 0.3, 0.4)
-            if x.get('fx') == 'dust': put(riser(1.2), at - 1.0, 0.15)
-    for (lid, w, kind, g) in CUES.get(PART, []):
-        at = kw(lid, w) if w else L[lid]['start']
-        x = {'boom': lambda: boom(2.4, 58, 30), 'whoosh': lambda: whoosh(0.9), 'whoosh2': lambda: whoosh(0.9, False), 'heart': heartbeat,
-             'glass': glass, 'chin': chin, 'stamp': stamp, 'riser': lambda: riser(1.8), 'ping': lambda: ping(1318.5, 1760)}[kind]()
-        put(x, at - (0.45 if kind.startswith('whoosh') else 1.6 if kind == 'riser' else 1.1 if kind == 'chin' else 0.02), g)
+        # 強調テロップには小さなカリンバ1音（音の高さを順に変えて同じ音が続かないように）
+        for j, x in enumerate(fd['tels']):
+            put(kalimba(PENTA[(j * 2 + KIDX) % len(PENTA)]), spec(x['at']) - 0.05, 0.13)
 
 
 # ---------------------------------------------------------------- 音楽（自作 MIDI・FluidR3_GM〈MIT〉）
-def score_open(sec, t_title):
-    """冒頭：D 短調。低いパッドとチェロのドローン → 「実際」からピアノの2音モチーフと心拍 →
-    「じゃあ」から弦の刻みが上がり続け、タイトルで合唱とティンパニが D の和音で開く"""
-    bpm = 60; s = B.Song(bpm)
-    for ch, p in enumerate([B.SYNTHPAD, B.SLOWSTR, B.PIANO, B.STRINGS, B.SYNBASS, B.CHOIR, B.TIMP, B.CELESTA]): s.prog(ch, p)
-    sp = lambda x: x * bpm / 60
-    o03, o05 = sp(L['o03']['start']), sp(L['o05']['start'])
-    tb = sp(t_title)
-    prog = [('D', 'm'), ('Bb', 'M'), ('G', 'm'), ('A', 'sus')]
-    for p in (38, 45, 50): s.note(0, p, sp(COLD - 0.4), o03 - sp(COLD - 0.4) + 2, 34)
-    s.note(1, 38, sp(COLD - 0.4), o03 - sp(COLD - 0.4) + 2, 40)
-    b = o03; k = 0
-    while b + 4 <= o05:
-        r, kd = prog[k % 4]; c = B.chord(r, kd, 3)
-        s.note(2, [74, 72, 69, 65][k % 4], b, 1.8, 30); s.note(2, c[0], b, 3.8, 22)
-        for p in c: s.note(0, p, b, 4, 26)
-        s.note(4, 24 + B.N[r], b, 4, 44)
-        s.note(9, B.KICK, b, 0.3, 50); s.note(9, B.KICK, b + 0.3, 0.3, 36); s.note(9, B.KICK, b + 2, 0.3, 46); s.note(9, B.KICK, b + 2.3, 0.3, 32)
-        b += 4; k += 1
-    b = o05; k = 0
-    while b < tb - 0.05:
-        r, kd = prog[k % 4]; c = B.chord(r, kd, 4); g = min(1.0, (b - o05) / max(1, tb - o05))
-        step = 0.5 if g < 0.55 else 0.25
-        for i in range(int(4 / step)):
-            at = b + i * step
-            if at >= tb - 0.05: break
-            s.note(3, c[i % 3], at, step * 0.9, int(26 + 46 * g))
-        for p in c: s.note(0, p - 12, b, 4, int(24 + 20 * g)); s.note(1, p - 12, b, 4, int(20 + 34 * g))
-        s.note(4, 24 + B.N[r], b, 4, int(44 + 22 * g))
-        s.note(9, B.KICK, b, 0.3, int(46 + 40 * g)); s.note(9, B.KICK, b + 2, 0.3, int(40 + 40 * g))
-        if g > 0.5: s.note(9, B.KICK, b + 1, 0.3, int(30 + 40 * g)); s.note(9, B.KICK, b + 3, 0.3, int(30 + 40 * g))
-        b += 4; k += 1
-    for p in B.chord('D', 'add9', 4): s.note(3, p, tb, 8, 70); s.note(5, p, tb + 0.3, 7.5, 54)
-    for p in (26, 38): s.note(4, p, tb, 8, 74)
-    s.note(6, 38, tb, 3, 120); s.note(6, 38, tb + 0.12, 2, 80); s.note(9, B.CRASH, tb, 5, 80)
-    s.note(7, 86, tb + 0.6, 2, 50); s.note(7, 93, tb + 0.66, 2, 44); s.note(7, 98, tb + 1.8, 2.5, 38)
-    return s
-
-# 章ごとの調・進行・速さ（暗い→明るいへ。終章は長調で開く）
-PAL = {       '1': ('E', [('E', 'm'), ('C', 'M'), ('G', 'M'), ('D', 'M')], 66),
-       '2': ('A', [('A', 'm'), ('F', 'M'), ('C', 'M'), ('G', 'M')], 62),
-       '3': ('F', [('F', 'M'), ('D', 'm'), ('Bb', 'M'), ('C', 'M')], 60),
-       '4': ('C', [('C', 'm'), ('Ab', 'M'), ('Eb', 'M'), ('Bb', 'M')], 64),
-       '5': ('B', [('B', 'm'), ('G', 'M'), ('D', 'M'), ('A', 'M')], 66),
-       '6': ('G', [('G', 'm'), ('Eb', 'M'), ('Bb', 'M'), ('F', 'M')], 68),
-       'E': ('D', [('D', 'M'), ('B', 'm'), ('G', 'M'), ('A', 'M')], 60)}
-def score_chapter(sec):
-    """章：章題で合唱とティンパニ → 低いパッドの上で、ピアノの分散和音（A）／弦の刻みと柔らかい心拍（B）／
-    チェレスタとハープの粒（C）を約30秒ごとに入れ替える。語りの邪魔をしない音量で、場面が変わる所で質感が変わる"""
-    key, prog, bpm = PAL[PART]
+# 026 の楽器（パッド・弦・ピアノ・合唱・ティンパニ・チェレスタ・ハープ・キック）は使わず、
+# エレピ（ローズ）・ナイロンギター・アコースティックベース・ビブラフォン・ブラシのハイハットだけの、静かなローファイ調。
+EP, NYLON, ABASS, VIBE, FLUTE = 4, 24, 32, 11, 73
+HAT, STICK = 42, 37
+V7 = {'m9': [0, 3, 7, 10, 14], 'M9': [0, 4, 7, 11, 14], 'd9': [0, 4, 10, 14], 'm7': [0, 3, 7, 10], 'M7': [0, 4, 7, 11]}
+def vo(root, kind, base=52):
+    r = B.N[root]
+    while 12 * 4 + r < base: r += 12
+    return [12 * 4 + r + i for i in V7[kind]]
+PAL20 = {'O': ('D', [('D', 'm9'), ('Bb', 'M9'), ('G', 'm9'), ('A', 'd9')], 70),
+         '1': ('F', [('F', 'M9'), ('D', 'm9'), ('Bb', 'M9'), ('C', 'd9')], 74),
+         '2': ('A', [('A', 'm9'), ('D', 'm9'), ('G', 'd9'), ('C', 'M9')], 76),
+         '3': ('Eb', [('Eb', 'M9'), ('C', 'm9'), ('F', 'm9'), ('Bb', 'd9')], 72),
+         '4': ('G', [('G', 'M9'), ('E', 'm9'), ('A', 'm9'), ('D', 'd9')], 76),
+         'E': ('C', [('C', 'M9'), ('A', 'm9'), ('F', 'M9'), ('G', 'd9')], 70)}
+def score20(sec):
+    key, prog, bpm = PAL20[PART]
     s = B.Song(bpm)
-    for ch, pg in enumerate([B.SYNTHPAD, B.SLOWSTR, B.PIANO, B.STRINGS, B.SYNBASS, B.CHOIR, B.TIMP, B.CELESTA, B.HARP]): s.prog(ch if ch < 9 else 10, pg)
+    for ch, pg in enumerate([EP, NYLON, ABASS, VIBE, FLUTE]): s.prog(ch, pg)
     sp = lambda x: x * bpm / 60
-    t0 = sp(L['chap']['start']) if 'chap' in L else 0
-    tv = sp(L['chap']['end']) if 'chap' in L else 0
+    start = sp(L['chap']['end']) if 'chap' in L else sp(COLD)
     end = sp(sec)
-    if 'chap' in L:
-        c = B.chord(prog[0][0], prog[0][1], 4)
-        for p_ in c: s.note(5, p_, t0 + sp(1.2), sp(4.0), 38); s.note(1, p_ - 12, t0 + sp(1.2), sp(4.2), 36)
-        s.note(6, 26 + B.N[key] + 12, t0 + sp(1.2), 3, 55)
-        s.note(4, 24 + B.N[key], t0 + sp(1.2), sp(4), 42)
-    b, k, sec_i = tv, 0, 0
-    tex = ['A', 'B', 'C', 'B', 'A', 'C']
+    if 'chap' in L:  # 章題：エレピの和音を1つだけ、そっと
+        for p_ in vo(*prog[0]): s.note(0, p_, sp(L['chap']['start'] + 1.0), sp(3.5), 30)
+    tex = ['rhodes', 'guitar', 'vibe', 'guitar', 'rhodes', 'vibe']
+    b, k, si = start, 0, 0
     while b < end - 1:
-        blen = 32
-        mode = tex[sec_i % len(tex)]
-        for bar in range(blen // 4):
+        mode = tex[si % len(tex)]
+        for bar in range(8):
             at = b + bar * 4
             if at >= end - 1: break
-            r, kd = prog[(k + bar) % 4]; c = B.chord(r, kd, 4)
-            for p_ in c: s.note(0, p_ - 12, at, 4, 24)
-            s.note(4, 24 + B.N[r], at, 4, 34)
-            if mode == 'A':
-                for i, p_ in enumerate([c[0], c[1], c[2], c[1] + 12 if len(c) > 1 else c[0], c[2], c[1], c[0] + 12, c[2]]):
-                    s.note(2, p_, at + i * 0.5, 0.9, 22 + (6 if i == 0 else 0))
-            elif mode == 'B':
-                for i in range(8): s.note(3, c[i % 3], at + i * 0.5, 0.45, 20)
-                s.note(9, B.KICK, at, 0.3, 30); s.note(9, B.KICK, at + 0.3, 0.3, 20)
+            r, kd = prog[(k + bar) % 4]; c = vo(r, kd)
+            s.note(2, 36 + B.N[r] % 12 if B.N[r] % 12 < 8 else 24 + B.N[r] % 12, at, 1.8, 34); s.note(2, (36 + B.N[r] % 12 if B.N[r] % 12 < 8 else 24 + B.N[r] % 12) + 7, at + 2, 1.8, 28)
+            if mode == 'rhodes':
+                for p_ in c: s.note(0, p_, at, 1.9, 26)
+                for p_ in c[1:]: s.note(0, p_, at + 2.5, 1.4, 20)
+            elif mode == 'guitar':
+                for i, p_ in enumerate([c[0], c[2], c[1], c[3] if len(c) > 3 else c[2], c[2], c[1]]):
+                    s.note(1, p_, at + i * 0.666, 1.2, 30)
+                for p_ in c[:3]: s.note(0, p_, at, 3.8, 14)
             else:
-                s.note(7, c[(bar) % 3] + 24, at + 0.5, 1.5, 26); s.note(8, c[0] + 12, at, 2, 22); s.note(8, c[2] + 12, at + 2, 2, 20)
-        b += blen; k += blen // 4; sec_i += 1
+                for p_ in c: s.note(0, p_, at, 3.8, 18)
+                if bar % 2 == 0: s.note(3, c[-1] + 12, at + 1, 1.5, 24); s.note(3, c[2] + 12, at + 2.5, 2, 20)
+            for i in range(4): s.note(9, HAT, at + i + 0.5, 0.2, 14 + (4 if i % 2 else 0))
+            if mode != 'vibe': s.note(9, STICK, at + 2, 0.2, 16)
+        b += 32; k += 8; si += 1
+    if PART == 'O':
+        tb = sp(L['title']['start'])
+        for p_ in vo('D', 'M9'): s.note(0, p_, tb, 6, 40)
+        s.note(3, 74, tb + 0.2, 3, 30); s.note(3, 81, tb + 0.9, 3, 26)
     if PART == 'E':
-        for p_ in B.chord(key, 'add9', 4): s.note(3, p_, end - sp(5), sp(5), 46); s.note(5, p_, end - sp(5), sp(5), 40)
+        for p_ in vo(key, 'M9'): s.note(0, p_, end - sp(5), sp(5), 34)
+        s.note(4, vo(key, 'M9')[-1] + 12, end - sp(4.5), sp(4), 26)
     return s
 
 music = np.zeros((len(FX), 2))
-if PART == 'O':
-    ti = L['title']['start']
-    x = B.play(score_open(dur + 2, ti), dur + 1, SR)
-    music[:len(x)] += x
-    e = np.ones(len(music)); tt = np.arange(len(music)) / SR
-    e *= np.clip((dur - tt) / 3.5, 0, 1) ** 1.3
-    music *= e[:, None]
-else:
-    x = B.play(score_chapter(dur + 2), dur + 1, SR)
-    music[:len(x)] += x
-    e = np.ones(len(music)); tt = np.arange(len(music)) / SR
-    e *= np.clip(tt / 1.2, 0, 1) * np.clip((dur - tt) / 3.0, 0, 1) ** 1.3
-    music *= e[:, None]
-board = B.Pedalboard([B.HighpassFilter(30), B.Reverb(room_size=0.82, wet_level=0.26, dry_level=0.85), B.Compressor(threshold_db=-18, ratio=2.0)])
+x = B.play(score20(dur + 2), dur + 1, SR)
+music[:len(x)] += x
+e = np.ones(len(music)); tt = np.arange(len(music)) / SR
+e *= np.clip(tt / 1.5, 0, 1) * np.clip((dur - tt) / 3.5, 0, 1) ** 1.3
+music *= e[:, None]
+board = B.Pedalboard([B.HighpassFilter(30), B.Reverb(room_size=0.6, wet_level=0.18, dry_level=0.9), B.Compressor(threshold_db=-18, ratio=2.0)])
 music = board(music.T.astype(np.float32), SR).T.astype(np.float64)
 music = music / max(np.abs(music).max(), 1e-9) * 0.62
 voice2 = np.zeros(len(FX)); voice2[:len(voice)] = voice
-env = np.full(len(FX), 0.26)
+env = np.full(len(FX), 0.13)
 for l in tl:
     if not l['text']: continue
-    env[max(0, int((l['start'] - 0.15) * SR)):int((l['end'] + 0.2) * SR)] = 0.1
-if 'title' in L: env[int(L['title']['start'] * SR):] = 0.55
-if 'chap' in L: env[int(L['chap']['start'] * SR):int(L['chap']['end'] * SR)] = 0.13
+    env[max(0, int((l['start'] - 0.15) * SR)):int((l['end'] + 0.2) * SR)] = 0.055
+if 'title' in L: env[int(L['title']['start'] * SR):] = 0.24
+if 'chap' in L: env[int(L['chap']['start'] * SR):int(L['chap']['end'] * SR)] = 0.09
 kk = int(0.25 * SR); cs = np.concatenate([[0.0], np.cumsum(env)]); lo = np.clip(np.arange(len(env)) - kk // 2, 0, len(env)); hi = np.clip(lo + kk, 0, len(env))
 env = (cs[hi] - cs[lo]) / np.maximum(hi - lo, 1)
 vmax = np.abs(voice).max()
-mix = np.stack([voice2, voice2], 1) * 0.92 + music * env[:, None] + FX * vmax * 0.9
+mix = np.stack([voice2, voice2], 1) * 0.92 + music * env[:, None] + FX * vmax * 0.55
 mix = mix[:int(dur * SR)]
-mix = np.tanh(mix / max(np.abs(mix).max(), 1e-9) * 1.1) * 0.95
+mix = mix / max(np.abs(mix).max(), 1e-9) * 0.95
 raw = OUT / f'_mix{PART}.wav'
 with wave.open(str(raw), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
 # loudnorm は2回通しの linear 方式（1回通しだと静かな場面が持ち上がり、章題の場面がうるさくなる）
-_m = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(raw), '-af', 'loudnorm=I=-15:TP=-1.5:LRA=20:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+_m = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(raw), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=20:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 _j = json.loads(_m[_m.rindex('{'):_m.rindex('}') + 1])
-_ln = f"loudnorm=I=-15:TP=-1.5:LRA=20:measured_I={_j['input_i']}:measured_TP={_j['input_tp']}:measured_LRA={_j['input_lra']}:measured_thresh={_j['input_thresh']}:offset={_j['target_offset']}:linear=true"
+_ln = f"loudnorm=I=-16:TP=-1.5:LRA=20:measured_I={_j['input_i']}:measured_TP={_j['input_tp']}:measured_LRA={_j['input_lra']}:measured_thresh={_j['input_thresh']}:offset={_j['target_offset']}:linear=true"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', _ln, '-ar', str(SR), '-c:a', 'aac', '-b:a', '256k', str(OUT / f'part{PART}.m4a')], check=True)
 raw.unlink()
 fr = 30; hop = SR // fr

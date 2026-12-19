@@ -7,7 +7,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, SANS, SERIF, SERIFB, cl, ramp, out3, useFonts, Subs, Line, Sub, Fig, MAN, WOMAN} from '../rikutsu10/Kit10';
 import {Shot19, AMBER, TEAL, KEY19, KEY19B, SILVER, win, Letterbox, FilmLook, Flare, Flasky, t19win} from '../rikutsu19/Kit19';
 import {FLOOR, Lab19, Txt, ChapterCard, HostBoard, StudyTag, Bub, Phone, Versus} from '../rikutsu19/Scenes19';
-import {Telop3D, FX3} from '../rikutsu22/Telop3D';
+import {Tel20} from './Tel20';
 import {Office, Izakaya, Stamp, Folder, Mark, T21, GOOD21, RED21} from '../rikutsu21/Kit21';
 import {Rhythm, Checks, Glow, PINK22} from '../rikutsu22/Kit22';
 
@@ -18,7 +18,7 @@ type A = Record<string, any>;
 export type FBeat = {from: string; k: string; en?: Enter; ex?: Exit; cam?: [number, number]; args?: A};
 export type FTel = {at: string; to?: string; rows: [string, boolean][][]; size?: number};
 export type FlatDef = {beats: FBeat[]; tels: FTel[]; flare?: string[]; end?: boolean};
-type Cx = {t: number; at: (s: string) => number; end: (id: string) => number; amp: (t: number) => number; a: number; b: number; from: string};
+type Cx = {t: number; at: (s: string) => number; end: (id: string) => number; amp: (t: number) => number; a: number; b: number; from: string; no: number};
 
 const svg = (children: React.ReactNode, o = 1) => <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: o}}>{children}</svg>;
 const q = (c: Cx, s?: string, d = 0.5) => (s ? out3(ramp(c.t, c.at(s), c.at(s) + d)) : out3(ramp(c.t, c.a + 0.3, c.a + 0.3 + d)));
@@ -117,7 +117,8 @@ const Scene: React.FC<{c: Cx; k: string; A: A}> = ({c, k, A}) => {
         <>
           <AbsoluteFill style={{background: '#030409'}} />
           {A.glow && <Glow col={A.glow} />}
-          {rows.map((r, i) => <Txt key={i} x={960} y={480 + (i - (n - 1) / 2) * (r.size ?? 96) * 1.5} size={r.size ?? Math.min(100, Math.floor(1600 / r.s.length))} hot={r.hot} col={r.hot ? undefined : r.col ?? C.ink} o={q(c, r.at, 0.5)}>{r.s}</Txt>)}
+          {/* 強調の言葉は Tel20：動画全体の通し番号 c.no で演出と置き方を変える（026 とも動画内でも重ならない） */}
+          <Tel20 t={t} no={c.no} b={c.b - 0.2} rows={rows.map((r) => ({parts: [[r.s, !!r.hot]] as [string, boolean][], at: r.at ? c.at(r.at) : c.a + 0.3, size: r.size ?? Math.min(100, Math.floor(1600 / r.s.length))}))} />
         </>
       );
     }
@@ -270,10 +271,9 @@ const Scene: React.FC<{c: Cx; k: string; A: A}> = ({c, k, A}) => {
 };
 
 const ENTERS: Enter[] = ['whipR', 'zoom', 'blur', 'rise', 'whipL', 'iris', 'drop', 'flip', 'fade', 'punch'];
-const FX3S: FX3[] = ['fly', 'flip', 'dust', 'glass'];
 const FXS19 = ['etch', 'flare', 'rack', 'bond', 'shutter', 'cine'] as const;
 
-export const Flat20: React.FC<Body20Props & {def: FlatDef}> = ({lines, subs, amp, duration, def}) => {
+export const Flat20: React.FC<Body20Props & {def: FlatDef; no0?: number}> = ({lines, subs, amp, duration, def, no0 = 0}) => {
   useFonts();
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -296,13 +296,14 @@ export const Flat20: React.FC<Body20Props & {def: FlatDef}> = ({lines, subs, amp
     const e = i + 1 < bs.length ? at(bs[i + 1].from) + 0.15 : duration + 0.1;
     return [a, e] as const;
   }), [bs]);
+  const nWord = bs.filter((x) => x.k === 'word').length;
   const TEL = useMemo(() => def.tels.map((x, i) => {
     const a = at(x.at) - 0.1;
     const b = x.to ? (x.to.includes(':') ? at(x.to) : end(x.to) + 0.4) : a + 3.0;
     const text = x.rows.map((r) => r.map((p) => p[0]).join('')).join('');
     const longest = Math.max(...x.rows.map((r) => r.map((p) => p[0]).join('').length));
     const tx: T21 = {a, b, rows: x.rows, fx: FXS19[i % FXS19.length], size: x.size ?? Math.min(110, Math.floor(1500 / longest)), text};
-    return {x: tx, fx: FX3S[(i + bs.length) % FX3S.length]};
+    return {x: tx};
   }), [def.tels]);
   const telOn = Math.max(0, ...TEL.map((x) => win(t, x.x.a - 0.15, x.x.b + 0.1, 0.3)));
   return (
@@ -310,7 +311,7 @@ export const Flat20: React.FC<Body20Props & {def: FlatDef}> = ({lines, subs, amp
       <AbsoluteFill style={{opacity: 1 - 0.78 * telOn, filter: telOn > 0.01 ? `blur(${6 * telOn}px)` : undefined}}>
         {bs.map((b, i) => {
           if (!(t >= wins[i][0] && t <= wins[i][1])) return null;
-          const c: Cx = {t, at, end, amp: ampF, a: Math.max(0, wins[i][0] + 0.45 * (i > 0 ? 1 : 0)), b: wins[i][1], from: b.from};
+          const c: Cx = {t, at, end, amp: ampF, a: Math.max(0, wins[i][0] + 0.45 * (i > 0 ? 1 : 0)), b: wins[i][1], from: b.from, no: no0 + bs.slice(0, i).filter((x) => x.k === 'word').length};
           const en = b.en ?? (b.k === 'chap' || b.k === 'title' ? 'fade' : ENTERS[i % ENTERS.length]);
           return <Shot19 key={i} t={t} w={wins[i]} enter={en} exit={b.ex ?? 'fade'} cam={b.cam ?? (i % 3 === 0 ? [1.0, 1.06] : i % 3 === 1 ? [1.06, 1.0] : [1.02, 1.05])}><Scene c={c} k={b.k} A={b.args ?? {}} /></Shot19>;
         })}
@@ -318,7 +319,7 @@ export const Flat20: React.FC<Body20Props & {def: FlatDef}> = ({lines, subs, amp
       {(def.flare ?? []).map((id, i) => <Flare key={i} t={t} at={at(id) - 0.4} y={460 + (i % 3) * 60} col={i % 2 ? TEAL : AMBER} />)}
       <FilmLook f={f} warm={0.25} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,0.72), rgba(0,0,0,0.35))', opacity: telOn}} />
-      {TEL.map((x, i) => <Telop3D key={i} t={t} x={x.x} fx={x.fx} />)}
+      {TEL.map((x, i) => <Tel20 key={i} t={t} no={no0 + nWord + i} b={x.x.b} panel rows={x.x.rows.map((r, j) => ({parts: r, at: x.x.a + j * 0.3, size: x.x.size ?? 96}))} />)}
       <Letterbox k={0} />
       <Subs t={t} subs={subs} telops={[]} quoteColor={KEY19B} />
       <AbsoluteFill style={{background: '#000', opacity: (1 - ramp(t, 0, 0.5)) * 0.9 + (def.end ? ramp(t, duration - 2.5, duration) : 0), pointerEvents: 'none'}} />
