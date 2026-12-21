@@ -19,7 +19,8 @@ CACHE = Path('/tmp/claude-0/rikutsu029_vv_cache'); CACHE.mkdir(parents=True, exi
 _raw = (HERE.parent / '03_script_source.txt').read_text(encoding='utf-8-sig').replace('\r', '')
 SRC = [l.strip() for l in _raw.split('\n')]
 
-READ = [('（', '、'), ('）', '、'), ('」「', '、'), ('「', ''), ('」', ''), ('——', '、'), ('…', ''),
+READ = [('いい人', 'いいひと'), ('脂臭', 'ししゅう'), ('水か緑茶', 'みずか緑茶'), ('℃', '度'), ('消臭', 'しょうしゅう'), ('顔写真', 'かおしゃしん'), ('午後から', 'ごごから'), ('紙タバコ', 'かみたばこ'), ('体の中に入れる', 'からだのなかにいれる'), ('腸壁', 'ちょうへき'), ('として消えます', 'としてきえます'), ('微糖', 'びとう'), ('人工甘味料', 'じんこうかんみりょう'), ('早歩き', 'はやあるき'), ('肩甲骨', 'けんこうこつ'), ('一目で', 'ひとめで'), ('HIIT', 'ヒット'), ('AGA', 'エージーエー'), ('予洗い', 'よあらい'), ('白髪', 'しらが'),
+        ('（', '、'), ('）', '、'), ('」「', '、'), ('「', ''), ('」', ''), ('——', '、'), ('…', ''),
         ('後から', 'あとから'), ('垂れて', 'たれて'), ('額・', 'ひたい・'), ('・首の', '・くびの'), ('家慶', 'いえよし'), ('何十万年もの間', 'なんじゅうまんねんものあいだ'), ('お腹', 'おなか'), ('弾きます', 'はじきます'), ('0.02ミリ', 'れいてんれいにミリ'),
         ('臭い', 'におい'), ('点の努力', 'てんのどりょく'), ('寝だめ', 'ねだめ'), ('全設計図', 'ぜんせっけいず'),
         ('0.2秒', 'れいてんにびょう'), ('週8分', 'しゅうはっぷん'), ('何歳', 'なんさい'), ('最小の労力', 'さいしょうのろうりょく'),
@@ -31,7 +32,7 @@ def _query(t):
 
 
 def reading(text):
-    t = text
+    t = re.sub(r'^(\d+)\.\s*', r'\1、', text)   # 「9. 靴は」が「きゅうくつ」に聞こえないよう番号の後に間
     for a, b in sorted(READ, key=lambda r: -len(r[0])):
         t = t.replace(a, b)
     return t
@@ -212,14 +213,14 @@ HEADS = [i for i, s in enumerate(SRC) if s.startswith('序章（') or re.match(r
 k = int(PART)
 a0, b0 = HEADS[k] + 1, HEADS[k + 1]
 CHAPTITLE = SRC[HEADS[k]]
-SUBHEAD = re.compile(r'^\d\.\s+\S.{0,40}$')   # 章の中の小見出し（「1. 人間の脳に刻まれた…」）は読まない
+SUBHEAD = re.compile(r'^\d\.\s+\S.{0,60}$')   # 章の中の小見出し（「1. 人間の脳に刻まれた…」）は読まない
 COLD = 1.2 if k == 0 else 0.6
 CHAPCARD = 0.0 if k == 0 else 5.0
 LINES, n = [], 0
 if CHAPCARD:
     LINES.append(('#chap', '', CHAPCARD))
 for s in SRC[a0:b0]:
-    if not s or (k > 0 and SUBHEAD.match(s) and '。' not in s and '：' not in s):
+    if not s or (k > 0 and SUBHEAD.match(s) and '：' not in s):   # 小見出し（「3. …6分の1。休日の…」のように句点入りも）は読まない
         continue
     for sen in sentences(s):
         n += 1
@@ -346,6 +347,12 @@ def clean_subs(sb):
         if out and _re.fullmatch(r'\d\.', out[-1]['text']):
             x['text'] = out[-1]['text'] + ' ' + x['text']; x['start'] = out[-1]['start']; out[-1] = x; continue
         out.append(x)
+    # 括弧の中に句点があって文が割れた行（「（休日もズレは1時間以内。」「規則正しさが老化を止める）」）は、片方だけ残る括弧を字幕から消す
+    for l in tl:
+        if l['text'] and l['text'].count('（') != l['text'].count('）'):
+            for x in out:
+                if l['start'] - 0.01 <= x['start'] < l['end']:
+                    x['text'] = x['text'].replace('（', '').replace('）', '')
     return out
 sb = clean_subs(sb)
 json.dump({'duration': round(dur, 3), 'chapter': CHAPTITLE, 'lines': tl, 'subs': sb, 'amp': {'start': 0.0, 'fps': fr, 'v': amp}}, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)

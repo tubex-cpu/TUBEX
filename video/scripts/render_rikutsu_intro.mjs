@@ -12,6 +12,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = '/opt/pw-browsers';
 const be = fs.readdirSync(base).filter((d) => d.startsWith('chromium_headless_shell-')).flatMap((d) => ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell'].map((f) => path.join(base, d, f))).find((p) => fs.existsSync(p));
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.ts'), publicDir: process.env.V6_FONTS});
+// 終わったら自分の bundle（約600MB）を消す。消し忘れで容量が尽きたため（2026-12-21）
+const cleanup = () => { try { fs.rmSync(serveUrl, {recursive: true, force: true}); } catch {} };
+process.on('exit', cleanup);
 const comp = await selectComposition({serveUrl, id: process.env.COMP ?? 'RikutsuIntro', browserExecutable: be, chromiumOptions: {gl: process.env.GL}});  // COMP=RikutsuPart1 で全編・前半
 const [mode, out, secs] = process.argv.slice(2);
 if (mode === 'still') {

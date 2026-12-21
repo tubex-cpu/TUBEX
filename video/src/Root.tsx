@@ -58,7 +58,7 @@ import {Rikutsu22AT, Rikutsu22BT} from './rikutsu22/Parts22';
 import rikutsu22A from '../../episodes/rikutsu-022-stop-chasing/video/partA_timeline.json';
 import rikutsu26O from '../../episodes/rikutsu-026-beyond-cute/video/partO_timeline.json';
 import {Rikutsu26O, Body26Props} from './rikutsu26/Open26';
-import {Rikutsu29Ch0, Rikutsu29Ch1, rikutsu29Frames} from './rikutsu29/Chapter29';
+import {Chapter29, RIKUTSU29_KEYS, rikutsu29Frames} from './rikutsu29/Chapter29';
 import {PARTS26} from './rikutsu26/Parts26';
 import {PARTS20} from './rikutsu26/Parts20';
 import {PARTS20F} from './rikutsu20/Parts20F';
@@ -553,8 +553,7 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={rikutsu8C as Body8CProps}
     />
     {/* 恋と欲の化学 rikutsu-008 パートD（第6章・結び・エンドカード）。社長 2026-12-08「台本OK、動画制作に進んで」（台本 v2.3） */}
-    <Composition id="Rikutsu29Ch0" component={Rikutsu29Ch0} width={1920} height={1080} fps={30} durationInFrames={rikutsu29Frames(0)} />
-    <Composition id="Rikutsu29Ch1" component={Rikutsu29Ch1} width={1920} height={1080} fps={30} durationInFrames={rikutsu29Frames(1)} />
+    {RIKUTSU29_KEYS.map((k) => <Composition key={k} id={`Rikutsu29Ch${k}`} component={Chapter29} defaultProps={{k}} width={1920} height={1080} fps={30} durationInFrames={rikutsu29Frames(k)} />)}
     <Composition
       id="Rikutsu8D"
       component={Rikutsu8D}

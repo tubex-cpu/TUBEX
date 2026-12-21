@@ -10,10 +10,16 @@ import {ChapterLabel, LabBackground, SourceTag, Subtitles} from './components/co
 import {PROLOGUE_SCENES} from './scenes/Prologue';
 import {CH1_SCENES} from './scenes/Chapter1';
 import {FIXED_SCENES} from './scenes/Fixed';
+import {CH2_SCENES} from './scenes/Chapter2';
+import {CH3_SCENES} from './scenes/Chapter3';
+import {CH4_SCENES} from './scenes/Chapter4';
+import {CH5_SCENES} from './scenes/Chapter5';
+import {CH6_SCENES} from './scenes/Chapter6';
+import {CH7_SCENES} from './scenes/Chapter7';
 
 const FPS = 30;
 const T = 18; // 場面転換の重なり（0.6秒）
-const SCENES: Record<string, React.FC<{o: number}>> = {...PROLOGUE_SCENES, ...CH1_SCENES, ...FIXED_SCENES};
+const SCENES: Record<string, React.FC<{o: number}>> = {...PROLOGUE_SCENES, ...CH1_SCENES, ...CH2_SCENES, ...CH3_SCENES, ...CH4_SCENES, ...CH5_SCENES, ...CH6_SCENES, ...CH7_SCENES, ...FIXED_SCENES};
 
 export const Chapter29: React.FC<{k: number}> = ({k}) => {
   const {spec, tl} = CHAPTERS[k];
@@ -55,6 +61,5 @@ export const Chapter29: React.FC<{k: number}> = ({k}) => {
   );
 };
 
-export const Rikutsu29Ch0: React.FC = () => <Chapter29 k={0} />;
-export const Rikutsu29Ch1: React.FC = () => <Chapter29 k={1} />;
+export const RIKUTSU29_KEYS = CHAPTERS.map((_, i) => i);
 export const rikutsu29Frames = (k: number) => Math.ceil(CHAPTERS[k].tl.duration * FPS);
