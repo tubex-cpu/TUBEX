@@ -37,7 +37,7 @@ export const P01Sign: React.FC<P> = ({o}) => {
   const xs = Array.from({length: 10}, (_, i) => 330 + i * 140);
   return (
     <AbsoluteFill>
-      <Label t={t} at={0.4} y={120} size={40} color={C.gray}>日本の40代・50代男性</Label>
+      <Label t={t} at={0.4} y={120} size={40} color={C.gray}>日本の40代以上の男性</Label>
       <div style={{position: 'absolute', top: 175, width: '100%', textAlign: 'center', opacity: lin(t, 2.2, 2.6)}}>
         <span style={{fontFamily: F.sans, fontWeight: 700, fontSize: 56, color: C.white}}>およそ </span>
         <CountUp to={2} at={2.4} dur={0.8} suffix="人に" size={150} color={C.white} />
