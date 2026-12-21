@@ -7,5 +7,5 @@
 | 企画 | v1（2026-12-21、見た目以外＝慎重な同世代の女と「2つ目の質問」を軸に）。**ゲートA通過**（2026-12-21 社長「027と028どちらも承認」） | `03_plan.md` |
 | タイトル・サムネのコピー | 3組 v1（3組とも配信、推奨なし）。ゲートA待ち | `04_titles.md` |
 | 経験則の質問 | 未（質問案を `01_research.md`「経験則」に用意。ゲートA通過後、台本前に社長へ質問） | `01_research.md` |
-| 台本 | 未着手（ゲートA・経験則の回答待ち） | — |
+| 台本 | v1（2026-12-21、経験則は社長の答えを反映、約1万500字＝約22分）。Google ドキュメント https://docs.google.com/document/d/1ckfssOFDG61m-y4H-DQxtmxksF8u9qoRJM5xkBOVUgA/edit | `03_script_narration.txt`・`03_script.md` |
 | 動画 | 未着手 | — |
