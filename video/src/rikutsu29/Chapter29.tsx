@@ -21,7 +21,7 @@ export const Chapter29: React.FC<{k: number}> = ({k}) => {
   const total = Math.ceil(tl.duration * FPS);
   const fr = starts.map((s) => Math.round(s * FPS));
   return (
-    <AbsoluteFill style={{background: '#070B14'}}>
+    <AbsoluteFill style={{background: '#03050b'}}>
       <LabBackground />
       <TransitionSeries>
         {spec.scenes.map((s, i) => {

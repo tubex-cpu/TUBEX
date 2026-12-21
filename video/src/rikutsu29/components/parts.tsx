@@ -60,7 +60,7 @@ export const StudyCard: React.FC<{who: string; target: string; found: string; at
   const k0 = useIn(at);
   const t = useSec();
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, padding: '40px 56px', border: `2px solid ${C.cyan}`, borderRadius: 18, background: 'rgba(15,23,42,0.72)', opacity: k0, boxShadow: `0 0 40px rgba(6,182,212,0.15)`}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, padding: '40px 56px', border: `2px solid ${C.cyan}`, borderRadius: 18, background: 'rgba(14,12,20,0.72)', opacity: k0, boxShadow: `0 0 40px rgba(255,217,138,0.15)`}}>
       {rows.map(([h, v], i) => {
         const r0 = rowAt?.[i] ?? at + 0.5 + i * 0.9;
         const k = lin(t, r0, r0 + 0.7);
@@ -124,7 +124,7 @@ export const MythVsFact: React.FC<{myths: string[]; fact?: React.ReactNode; at: 
           const k = lin(t, a0, a0 + 0.7);
           const x = lin(t, crossAt[i] ?? 999, (crossAt[i] ?? 999) + 0.5);
           return (
-            <div key={m} style={{position: 'relative', width: n >= 3 ? 480 : 560, height: icons ? 300 : 180, border: `2px solid ${x > 0 ? C.rose : C.line}`, borderRadius: 16, background: 'rgba(15,23,42,0.6)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, opacity: k, transform: `translateY(${(1 - k) * 20}px)`}}>
+            <div key={m} style={{position: 'relative', width: n >= 3 ? 480 : 560, height: icons ? 300 : 180, border: `2px solid ${x > 0 ? C.rose : C.line}`, borderRadius: 16, background: 'rgba(14,12,20,0.6)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, opacity: k, transform: `translateY(${(1 - k) * 20}px)`}}>
               {icons && <Icon name={icons[i]} size={120} color={x > 0 ? C.rose : C.gray} draw={k} />}
               <div style={{fontFamily: F.sans, fontWeight: 700, fontSize: n >= 3 ? 36 : 40, color: x > 0 ? C.gray : C.white, textAlign: 'center', padding: '0 16px', whiteSpace: 'nowrap'}}>{m}</div>
               <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position: 'absolute', inset: 0}}>
@@ -135,7 +135,7 @@ export const MythVsFact: React.FC<{myths: string[]; fact?: React.ReactNode; at: 
         })}
       </div>
       {fact && (
-        <div style={{opacity: factK, transform: `translateY(${(1 - factK) * 24}px)`, padding: '30px 64px', border: `2px solid ${C.cyan}`, borderRadius: 18, background: 'rgba(6,182,212,0.08)', boxShadow: `0 0 40px rgba(6,182,212,${0.25 * factK})`}}>
+        <div style={{opacity: factK, transform: `translateY(${(1 - factK) * 24}px)`, padding: '30px 64px', border: `2px solid ${C.cyan}`, borderRadius: 18, background: 'rgba(255,217,138,0.08)', boxShadow: `0 0 40px rgba(255,217,138,${0.25 * factK})`}}>
           {fact}
         </div>
       )}
@@ -151,7 +151,7 @@ export const ChapterTitle: React.FC<{no: string; title: string; at?: number}> = 
   return (
     <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26}}>
       <div style={{fontFamily: F.sans, fontSize: 32, letterSpacing: 10, color: C.cyan, opacity: k}}>{no}</div>
-      <div style={{fontFamily: F.serif, fontWeight: 700, fontSize: 76, color: C.white, letterSpacing: 4, opacity: k, transform: `translateY(${(1 - k) * 16}px)`, textAlign: 'center', lineHeight: 1.4}}>{title}</div>
+      <div style={{fontFamily: F.serif, fontWeight: 900, fontSize: 76, color: C.white, letterSpacing: 4, opacity: k, transform: `translateY(${(1 - k) * 16}px)`, textAlign: 'center', lineHeight: 1.4}}>{title}</div>
       <div style={{width: 680 * ln, height: 2, background: `linear-gradient(90deg, transparent, ${C.cyan}, transparent)`}} />
     </div>
   );
@@ -162,10 +162,10 @@ export const SelfCheckCard: React.FC<{no: number; title: string; items: string[]
   const t = useSec();
   const k = useIn(at);
   return (
-    <div style={{position: 'absolute', left: 260, top: 170, width: 1400, padding: '48px 64px', borderRadius: 22, border: `2px solid ${C.rose}`, background: 'rgba(15,23,42,0.8)', opacity: k, boxShadow: '0 0 50px rgba(244,63,94,0.15)'}}>
+    <div style={{position: 'absolute', left: 260, top: 170, width: 1400, padding: '48px 64px', borderRadius: 22, border: `2px solid ${C.rose}`, background: 'rgba(14,12,20,0.8)', opacity: k, boxShadow: '0 0 50px rgba(255,59,85,0.15)'}}>
       <div style={{position: 'absolute', right: 40, top: -22, padding: '6px 22px', background: C.rose, borderRadius: 30, fontFamily: F.sans, fontWeight: 900, fontSize: 26, color: C.white}}>10秒チェック</div>
       <div style={{fontFamily: F.sans, fontSize: 28, color: C.rose, letterSpacing: 4}}>SELF CHECK {String(no).padStart(2, '0')}</div>
-      <div style={{fontFamily: F.serif, fontWeight: 700, fontSize: 56, color: C.white, margin: '10px 0 30px'}}>{title}</div>
+      <div style={{fontFamily: F.serif, fontWeight: 900, fontSize: 56, color: C.white, margin: '10px 0 30px'}}>{title}</div>
       {items.map((it, i) => {
         const on = lin(t, itemAt[i], itemAt[i] + 0.5);
         return (

@@ -1,16 +1,21 @@
 // rikutsu-029「選ばれる体を作る科学」の見た目のルール（社長の指示書 2026-12-21）
 // 世界観は「夜の実験室」。色は4系統（背景の紺〜黒／ローズ＝恋・本能／シアン＝科学・知性／白とグレー＝文字）まで。
+// 2026-12-21 社長「序章だけ色・書体・背景を既存動画に合わせて」→ チャンネルの配色（video/src/rikutsu/Intro.tsx の C）に合わせる。
+// 役割はそのまま：rose＝本能・危険（深紅）、cyan＝科学・正解（金）、white＝本文（クリーム）。字幕の強調はオレンジ（key）。
+// 「夜の実験室」版の配色は git の履歴（コミット 6f2d73e の theme.ts）に残っている。
 export const C = {
-  bg0: '#070B14',
-  bg1: '#0F172A',
-  rose: '#F43F5E',
-  roseSoft: 'rgba(244,63,94,0.18)',
-  cyan: '#06B6D4',
-  cyanSoft: 'rgba(6,182,212,0.18)',
-  white: '#F8FAFC',
-  gray: '#94A3B8',
-  dim: '#334155',
-  line: 'rgba(148,163,184,0.28)',
+  bg0: '#03050b',
+  bg1: '#0b1122',
+  rose: '#ff3b55',
+  roseSoft: 'rgba(255,59,85,0.16)',
+  cyan: '#ffd98a',
+  cyanSoft: 'rgba(255,217,138,0.14)',
+  white: '#f3ece0',
+  gray: 'rgba(243,236,224,0.6)',
+  dim: '#3a3540',
+  line: 'rgba(243,236,224,0.2)',
+  key: '#ff7a2e',
+  gold: '#d9b36a',
 } as const;
 
 export const F = {

@@ -21,30 +21,25 @@ export const useIn = (at: number, damping = SPRING.damping) => {
 export const lin = (t: number, a: number, b: number, from = 0, to = 1) =>
   interpolate(t, [a, b], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-// 背景：深い紺〜黒、ごく薄い方眼と、ゆっくり漂う光の粒（長尺でも目が疲れない量）
+// 背景：チャンネル共通の、紺黒の闇に暖色のぼけ（ボケ玉）がゆっくり漂う背景（2026-12-21 既存動画に合わせる）
 export const LabBackground: React.FC<{tint?: 'rose' | 'cyan' | 'none'}> = ({tint = 'none'}) => {
   const t = useSec();
-  const glow = tint === 'rose' ? C.roseSoft : tint === 'cyan' ? C.cyanSoft : 'rgba(6,182,212,0.07)';
-  const dots = Array.from({length: 26}, (_, i) => {
-    const x = (i * 337) % 1920;
-    const y = (i * 911) % 1080;
-    const dy = ((t * (6 + (i % 5) * 2) + y) % 1180) - 50;
-    const o = 0.12 + 0.18 * (0.5 + 0.5 * Math.sin(t * 0.6 + i));
-    return <circle key={i} cx={x + Math.sin(t * 0.2 + i) * 18} cy={1080 - dy} r={1.4 + (i % 3)} fill={i % 4 === 0 ? C.rose : C.cyan} opacity={o} />;
+  const glow = tint === 'rose' ? 'rgba(255,59,85,0.10)' : 'rgba(255,170,90,0.08)';
+  const bokeh = Array.from({length: 18}, (_, i) => {
+    const x = (i * 431 + 120) % 1920;
+    const y = (i * 677 + 90) % 1080;
+    const r = 40 + ((i * 37) % 90);
+    const dx = Math.sin(t * 0.07 + i) * 40;
+    const dy = Math.cos(t * 0.05 + i * 1.7) * 26;
+    const o = 0.05 + 0.07 * (0.5 + 0.5 * Math.sin(t * 0.35 + i * 2.1));
+    const col = i % 5 === 0 ? '255,90,60' : i % 3 === 0 ? '120,150,220' : '255,180,110';
+    return <div key={i} style={{position: 'absolute', left: x + dx - r, top: y + dy - r, width: r * 2, height: r * 2, borderRadius: '50%', background: `radial-gradient(circle, rgba(${col},${o * 1.6}) 0%, rgba(${col},${o}) 45%, rgba(${col},0) 72%)`, filter: 'blur(6px)'}} />;
   });
   return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 42%, ${C.bg1} 0%, ${C.bg0} 72%)`}}>
-      <AbsoluteFill style={{background: `radial-gradient(circle at 50% 45%, ${glow} 0%, transparent 55%)`}} />
-      <svg width={1920} height={1080} style={{position: 'absolute'}}>
-        <defs>
-          <pattern id="grid29" width={80} height={80} patternUnits="userSpaceOnUse">
-            <path d="M80 0H0V80" fill="none" stroke={C.line} strokeWidth={1} opacity={0.22} />
-          </pattern>
-        </defs>
-        <rect width={1920} height={1080} fill="url(#grid29)" />
-        {dots}
-      </svg>
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)'}} />
+    <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, ${C.bg1} 0%, ${C.bg0} 75%)`}}>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 30%, ${glow} 0%, transparent 60%)`}} />
+      {bokeh}
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%)'}} />
     </AbsoluteFill>
   );
 };
@@ -77,7 +72,7 @@ export const Subtitles: React.FC<{subs: Sub[]}> = ({subs}) => {
   const parts = cur.text.split(SUB_HIGHLIGHT);
   return (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 58, textAlign: 'center', fontFamily: F.sans, fontWeight: 700, fontSize: 48, letterSpacing: 2, color: C.white}}>
-      {parts.map((p, i) => (i % 2 === 1 ? <span key={i} style={{color: C.cyan, fontWeight: 900}}>{p}</span> : <span key={i}>{p}</span>))}
+      {parts.map((p, i) => (i % 2 === 1 ? <span key={i} style={{color: C.key, fontWeight: 900}}>{p}</span> : <span key={i}>{p}</span>))}
     </div>
   );
 };
@@ -123,5 +118,5 @@ export const Icon: React.FC<{name: string; size?: number; color?: string; draw?:
 
 // 文字を光で浮かせる見出し（明朝体）
 export const Title: React.FC<{children: React.ReactNode; size?: number; color?: string; k?: number; style?: React.CSSProperties}> = ({children, size = 72, color = C.white, k = 1, style}) => (
-  <div style={{fontFamily: F.serif, fontWeight: 700, fontSize: size, color, letterSpacing: 4, opacity: k, transform: `translateY(${(1 - k) * 18}px)`, textShadow: `0 0 24px rgba(6,182,212,0.25)`, ...style}}>{children}</div>
+  <div style={{fontFamily: F.serif, fontWeight: 900, fontSize: size, color, letterSpacing: 4, opacity: k, transform: `translateY(${(1 - k) * 18}px)`, textShadow: `0 0 24px rgba(255,214,150,0.3)`, ...style}}>{children}</div>
 );

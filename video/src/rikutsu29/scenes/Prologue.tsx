@@ -12,7 +12,7 @@ const useT = (o: number) => useSec() + o; // シーン内でも絶対秒で書�
 export const Label: React.FC<{t: number; at: number; until?: number; children: React.ReactNode; color?: string; size?: number; x?: number; y?: number; w?: number; serif?: boolean}> = ({t, at, until, children, color = C.white, size = 44, x = 0, y = 0, w = 1920, serif}) => {
   const k = lin(t, at, at + 0.6) * (until ? 1 - lin(t, until, until + 0.5) : 1);
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, textAlign: 'center', fontFamily: serif ? F.serif : F.sans, fontWeight: serif ? 700 : 900, fontSize: size, color, opacity: k, transform: `translateY(${(1 - k) * 14}px)`, letterSpacing: 2}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, textAlign: 'center', fontFamily: F.serif, fontWeight: serif ? 900 : 700, fontSize: size, color, opacity: k, transform: `translateY(${(1 - k) * 14}px)`, letterSpacing: 3, textShadow: '0 0 24px rgba(255,214,150,0.25)'}}>
       {children}
     </div>
   );
@@ -119,7 +119,7 @@ export const P03Myth: React.FC<P> = ({o}) => {
                 <circle cx={55} cy={55} r={40 + 6 * Math.sin(loc * 3)} fill={C.roseSoft} stroke={C.rose} strokeWidth={3} />
                 <text x={55} y={74} textAnchor="middle" fontFamily={F.sans} fontWeight={900} fontSize={54} fill={C.white}>？</text>
               </svg>
-              <div style={{fontFamily: F.serif, fontWeight: 700, fontSize: 64, color: C.white}}>体の内側の<span style={{color: C.rose}}>「ある異変」</span></div>
+              <div style={{fontFamily: F.serif, fontWeight: 900, fontSize: 64, color: C.white}}>体の内側の<span style={{color: C.rose}}>「ある異変」</span></div>
             </div>
           }
         />
@@ -135,7 +135,7 @@ export const P04Patch: React.FC<P> = ({o}) => {
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', top: 120, width: '100%', textAlign: 'center', opacity: lin(t, 39.2, 39.8) * (1 - lin(t, 44.6, 45.2) * 0.6)}}>
-        <span style={{fontFamily: F.serif, fontWeight: 700, fontSize: 64, color: C.white}}>「まあ年だから仕方ない」</span>
+        <span style={{fontFamily: F.serif, fontWeight: 900, fontSize: 64, color: C.white}}>「まあ年だから仕方ない」</span>
       </div>
       <Label t={t} at={42.6} y={210} size={36} color={C.gray}>疲れやすさ・見た目の変化を流してしまう</Label>
       <div style={{position: 'absolute', inset: 0, top: 120}}>
@@ -193,8 +193,8 @@ export const P06Relief: React.FC<P> = ({o}) => {
   const x = lin(t, 84.6, 85.1);
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: 260, top: 300, width: 1400, padding: '48px 40px', borderRadius: 22, border: `2px solid ${x > 0 ? C.rose : C.line}`, background: 'rgba(15,23,42,0.6)', textAlign: 'center', opacity: lin(t, 79.0, 79.6) * (1 - x * 0.5)}}>
-        <div style={{fontFamily: F.serif, fontWeight: 700, fontSize: 58, color: C.white, lineHeight: 1.6}}>今の生活をすべて我慢して<br />ストイックに完璧な管理？</div>
+      <div style={{position: 'absolute', left: 260, top: 300, width: 1400, padding: '48px 40px', borderRadius: 22, border: `2px solid ${x > 0 ? C.rose : C.line}`, background: 'rgba(14,12,20,0.6)', textAlign: 'center', opacity: lin(t, 79.0, 79.6) * (1 - x * 0.5)}}>
+        <div style={{fontFamily: F.serif, fontWeight: 900, fontSize: 58, color: C.white, lineHeight: 1.6}}>今の生活をすべて我慢して<br />ストイックに完璧な管理？</div>
         <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position: 'absolute', inset: 0}}>
           <path d="M10 12L90 88M90 12L10 88" stroke={C.rose} strokeWidth={2.2} fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - x} vectorEffect="non-scaling-stroke" />
         </svg>
@@ -284,7 +284,7 @@ export const P09Save: React.FC<P> = ({o}) => {
       <div style={{position: 'absolute', inset: 0, opacity: 1 - out}}>
         <div style={{position: 'absolute', top: 260, width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 40, opacity: lin(t, 148.3, 148.9)}}>
           <Icon name="radio" size={170} color={C.cyan} draw={lin(t, 148.3, 149.5)} />
-          <div style={{padding: '18px 48px', border: `3px solid ${C.cyan}`, borderRadius: 16, fontFamily: F.serif, fontWeight: 700, fontSize: 90, color: C.white, boxShadow: `0 0 40px rgba(6,182,212,0.3)`}}>保存版</div>
+          <div style={{padding: '18px 48px', border: `3px solid ${C.cyan}`, borderRadius: 16, fontFamily: F.serif, fontWeight: 900, fontSize: 90, color: C.white, boxShadow: `0 0 40px rgba(255,217,138,0.3)`}}>保存版</div>
         </div>
         <Label t={t} at={150.6} y={560} size={44} color={C.gray}>移動中・作業の合間に</Label>
         <Label t={t} at={151.8} y={640} size={56} color={C.cyan}>ラジオ感覚で</Label>

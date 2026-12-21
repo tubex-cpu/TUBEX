@@ -26,7 +26,7 @@ const Card: React.FC<{t: number; at: number; until?: number; x: number; y: numbe
   const k = lin(t, at, at + 0.6) * (until ? 1 - lin(t, until, until + 0.5) : 1);
   const xk = cross !== undefined ? lin(t, cross, cross + 0.5) : 0;
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, border: `2px solid ${xk > 0 ? C.rose : color}`, borderRadius: 16, background: 'rgba(15,23,42,0.7)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, opacity: k, transform: `translateY(${(1 - k) * 16}px)`}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, border: `2px solid ${xk > 0 ? C.rose : color}`, borderRadius: 16, background: 'rgba(14,12,20,0.7)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, opacity: k, transform: `translateY(${(1 - k) * 16}px)`}}>
       {icon && <Icon name={icon} size={96} color={xk > 0 ? C.gray : color} draw={k} />}
       <div style={{fontFamily: F.sans, fontWeight: 700, fontSize: size, color: xk > 0 ? C.gray : C.white, textAlign: 'center', padding: '0 16px', lineHeight: 1.3}}>{text}</div>
       {cross !== undefined && (
@@ -41,7 +41,7 @@ const Card: React.FC<{t: number; at: number; until?: number; x: number; y: numbe
 const Bubble: React.FC<{t: number; at: number; until?: number; x: number; y: number; text: string; color?: string}> = ({t, at, until, x, y, text, color = C.rose}) => {
   const k = lin(t, at, at + 0.5) * (until ? 1 - lin(t, until, until + 0.5) : 1);
   return (
-    <div style={{position: 'absolute', left: x, top: y, padding: '16px 30px', borderRadius: 30, border: `2px solid ${color}`, background: 'rgba(15,23,42,0.85)', fontFamily: F.sans, fontWeight: 700, fontSize: 38, color: C.white, opacity: k, transform: `scale(${0.9 + 0.1 * k})`, whiteSpace: 'nowrap'}}>
+    <div style={{position: 'absolute', left: x, top: y, padding: '16px 30px', borderRadius: 30, border: `2px solid ${color}`, background: 'rgba(14,12,20,0.85)', fontFamily: F.sans, fontWeight: 700, fontSize: 38, color: C.white, opacity: k, transform: `scale(${0.9 + 0.1 * k})`, whiteSpace: 'nowrap'}}>
       {text}
     </div>
   );
@@ -257,7 +257,7 @@ export const C1London: React.FC<P> = ({o}) => {
             const at = K(30, '7枚の画像') + i * 0.35;
             const win = lin(t, K(30, '7枚すべて') + i * 0.25, K(30, '7枚すべて') + i * 0.25 + 0.4);
             return (
-              <div key={i} style={{width: 186, height: 150, borderRadius: 12, border: `2px solid ${win > 0 ? C.rose : C.line}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', opacity: lin(t, at, at + 0.4), background: 'rgba(15,23,42,0.6)'}}>
+              <div key={i} style={{width: 186, height: 150, borderRadius: 12, border: `2px solid ${win > 0 ? C.rose : C.line}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', opacity: lin(t, at, at + 0.4), background: 'rgba(14,12,20,0.6)'}}>
                 <div style={{fontFamily: F.sans, fontSize: 26, color: C.gray}}>画像 {i + 1}</div>
                 <div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 28, color: C.rose, opacity: win, whiteSpace: 'nowrap'}}>女性＞男性</div>
               </div>
@@ -670,7 +670,7 @@ export const C1Exits: React.FC<P> = ({o}) => {
             <span key={w} style={{display: 'inline-block', margin: '10px 10px 0', fontFamily: F.sans, fontWeight: 700, fontSize: 30, color: C.gray, opacity: lin(t, K(85, w), K(85, w) + 0.4)}}>{w}</span>
           ))}
         </div>
-        <div style={{position: 'absolute', left: 1040, top: 220, width: 620, height: 560, borderRadius: 20, border: `${2 + 2 * nose}px solid ${C.rose}`, opacity: lin(t, L(87), L(87) + 0.5), padding: 30, textAlign: 'center', boxShadow: `0 0 ${60 * nose}px rgba(244,63,94,0.45)`}}>
+        <div style={{position: 'absolute', left: 1040, top: 220, width: 620, height: 560, borderRadius: 20, border: `${2 + 2 * nose}px solid ${C.rose}`, opacity: lin(t, L(87), L(87) + 0.5), padding: 30, textAlign: 'center', boxShadow: `0 0 ${60 * nose}px rgba(255,59,85,0.45)`}}>
           <div style={{fontFamily: F.sans, fontSize: 30, color: C.rose, letterSpacing: 4}}>EXIT 2</div>
           <Icon name="nose" size={150} color={C.rose} draw={lin(t, L(87), L(87) + 1)} />
           <div style={{fontFamily: F.serif, fontWeight: 700, fontSize: 52, color: C.white}}>嗅覚の出口</div>
