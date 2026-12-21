@@ -92,7 +92,31 @@ export const P02TwoMen: React.FC<P> = ({o}) => {
       <div style={{position: 'absolute', left: 1050, width: 500, top: 215, textAlign: 'center', opacity: stamp, transform: `scale(${1.4 - 0.4 * stamp}) rotate(-6deg)`}}>
         <span style={{display: 'inline-block', padding: '10px 30px', border: `4px solid ${C.rose}`, borderRadius: 10, fontFamily: F.sans, fontWeight: 900, fontSize: 60, color: C.rose}}>生理的に無理</span>
       </div>
-      <Label t={t} at={21.5} x={1050} w={500} y={140} size={36} color={C.gray}>出会って数秒</Label>
+      <Label t={t} at={21.5} until={25.2} x={1050} w={500} y={140} size={36} color={C.gray}>出会って数秒</Label>
+      {/* 2026-12-21 台本修正：「後者は第一印象で、男としてナシと一瞬で判定され、女性から入場券も渡してもらえないんです。」 */}
+      <Label t={t} at={25.6} x={1050} w={500} y={140} size={36} color={C.gray}>第一印象で</Label>
+      <Label t={t} at={27.9} x={1480} w={400} y={430} size={32} color={C.gray}>一瞬で判定</Label>
+      <div style={{position: 'absolute', left: 1480, width: 400, top: 480, textAlign: 'center', opacity: lin(t, 26.6, 27.0), transform: `scale(${1.3 - 0.3 * lin(t, 26.6, 27.0)})`}}>
+        <span style={{fontFamily: F.serif, fontWeight: 900, fontSize: 60, color: C.rose, letterSpacing: 4, borderBottom: `3px solid ${C.rose}`, paddingBottom: 6}}>男としてナシ</span>
+      </div>
+      {(() => {
+        const come = lin(t, 29.3, 30.0);
+        const deny = lin(t, 30.4, 30.8);
+        const back = lin(t, 31.0, 31.6);
+        const x = 950 + 30 * come - 80 * back;
+        return (
+          <div style={{position: 'absolute', left: x - 140, top: 520, width: 280, height: 150, opacity: come * (1 - back * 0.85), transform: `rotate(${-4 + 4 * come}deg)`}}>
+            <div style={{width: '100%', height: '100%', boxSizing: 'border-box', border: `3px dashed ${C.gold}`, borderRadius: 14, background: 'rgba(255,200,120,0.08)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6}}>
+              <span style={{fontFamily: F.sans, fontWeight: 700, fontSize: 22, letterSpacing: 6, color: C.gold}}>ADMISSION</span>
+              <span style={{fontFamily: F.serif, fontWeight: 900, fontSize: 52, color: C.white, letterSpacing: 6}}>入場券</span>
+            </div>
+            <svg width={280} height={150} style={{position: 'absolute', left: 0, top: 0}}>
+              <line x1={40} y1={20} x2={40 + 200 * deny} y2={20 + 110 * deny} stroke={C.rose} strokeWidth={10} strokeLinecap="round" />
+              <line x1={240} y1={20} x2={240 - 200 * lin(t, 30.6, 31.0)} y2={20 + 110 * lin(t, 30.6, 31.0)} stroke={C.rose} strokeWidth={10} strokeLinecap="round" />
+            </svg>
+          </div>
+        );
+      })()}
     </AbsoluteFill>
   );
 };
@@ -304,4 +328,7 @@ export const P09Save: React.FC<P> = ({o}) => {
   );
 };
 
-export const PROLOGUE_SCENES: Record<string, React.FC<P>> = {P01Sign, P02TwoMen, P03Myth, P04Patch, P05Dots, P06Relief, P07OneCause, P08Map, P09Save};
+// 2026-12-21 台本修正で 0004 の1文が増え、P03 以降の音声が 6.76 秒後ろへずれた。P03〜P09 は元の秒のまま書いてあるので、o を戻して渡す
+const SHIFT = 6.76;
+const shifted = (Comp: React.FC<P>): React.FC<P> => ({o}) => <Comp o={o - SHIFT} />;
+export const PROLOGUE_SCENES: Record<string, React.FC<P>> = {P01Sign, P02TwoMen, P03Myth: shifted(P03Myth), P04Patch: shifted(P04Patch), P05Dots: shifted(P05Dots), P06Relief: shifted(P06Relief), P07OneCause: shifted(P07OneCause), P08Map: shifted(P08Map), P09Save: shifted(P09Save)};
