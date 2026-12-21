@@ -45,12 +45,16 @@ export const LabBackground: React.FC<{tint?: 'rose' | 'cyan' | 'none'}> = ({tint
 };
 
 // 左上：今どの章かを常に出す（控えめに）
-export const ChapterLabel: React.FC<{label: string}> = ({label}) => (
-  <div style={{position: 'absolute', left: 56, top: 44, display: 'flex', alignItems: 'center', gap: 14, fontFamily: F.sans, fontSize: 24, letterSpacing: 3, color: C.gray}}>
+export const ChapterLabel: React.FC<{label: string; hide?: [number, number]}> = ({label, hide}) => {
+  const t = useSec();
+  const o = hide ? 1 - Math.min(lin(t, hide[0] - 0.3, hide[0] + 0.3), 1 - lin(t, hide[1] - 0.3, hide[1])) : 1;
+  return (
+  <div style={{position: 'absolute', left: 56, top: 44, display: 'flex', alignItems: 'center', gap: 14, fontFamily: F.sans, fontSize: 24, letterSpacing: 3, color: C.gray, opacity: o}}>
     <div style={{width: 10, height: 10, borderRadius: 5, background: C.cyan, boxShadow: `0 0 12px ${C.cyan}`}} />
     {label}
   </div>
-);
+  );
+};
 
 // 右下：そのシーンの根拠になる研究（根拠のないシーンには出さない）
 export const SourceTag: React.FC<{text?: string}> = ({text}) => {

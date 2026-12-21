@@ -225,7 +225,14 @@ for s in SRC[a0:b0]:
         n += 1
         gap = 0.95 if len(sen) <= 14 else (0.8 if len(sen) <= 30 else 0.7)
         LINES.append((f'{k}{n:03d}', sen, gap))
-LINES.append(('#end', '', 1.8))
+# 恋と欲の化学の固定演出（社長 2026-12-21）：序章の最後に題字の 7.5 秒、最終章の最後に固定の締めの3文
+if k == 0:
+    LINES.append(('#title', '', 7.5))
+else:
+    if k == 7:
+        for j, sen in enumerate(['恋にも欲にも、理屈があります。', '役に立ったと思ったら、高評価で応援してください。', '恋愛と欲望の理屈を、これからも解き明かしていきます。チャンネル登録をして、次の動画でお会いしましょう。']):
+            LINES.append((f'790{j + 1}', sen, 0.9))
+    LINES.append(('#end', '', 1.8))
 
 t, tl, sb, pcm = COLD, [], [], [np.zeros(int(COLD * SR))]
 for sid, text, gap in LINES:
@@ -272,6 +279,9 @@ try:
     cues(k, L, put, kw, glow, swell, tick)
 except ImportError:
     pass
+if 'title' in L:   # 題字が出る瞬間：低いうねり＋柔らかいベル（静かめ）
+    a_ = L['title']['start']
+    put(swell(2.5), a_ - 1.0, 0.5); put(glow(587.3), a_ + 0.4, 0.45); put(glow(880.0), a_ + 0.6, 0.3)
 
 # 音楽：夜の実験室。低いパッド＋柔らかいピアノの和音＋チェレスタの粒。打楽器なし、テンポ 60
 def score(sec):
@@ -308,6 +318,7 @@ for l in tl:
     if not l['text']: continue
     env[max(0, int((l['start'] - 0.15) * SR)):int((l['end'] + 0.2) * SR)] = 0.08
 if 'chap' in L: env[int(L['chap']['start'] * SR):int(L['chap']['end'] * SR)] = 0.16
+if 'title' in L: env[int(L['title']['start'] * SR):] = 0.3   # 題字の間は音楽を上げる（020 と同じ）
 kk = int(0.3 * SR); cs = np.concatenate([[0.0], np.cumsum(env)]); lo = np.clip(np.arange(len(env)) - kk // 2, 0, len(env)); hi = np.clip(lo + kk, 0, len(env))
 env = (cs[hi] - cs[lo]) / np.maximum(hi - lo, 1)
 vmax = np.abs(voice).max()

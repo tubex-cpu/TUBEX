@@ -9,10 +9,11 @@ import {CHAPTERS} from './data';
 import {ChapterLabel, LabBackground, SourceTag, Subtitles} from './components/core';
 import {PROLOGUE_SCENES} from './scenes/Prologue';
 import {CH1_SCENES} from './scenes/Chapter1';
+import {FIXED_SCENES} from './scenes/Fixed';
 
 const FPS = 30;
 const T = 18; // 場面転換の重なり（0.6秒）
-const SCENES: Record<string, React.FC<{o: number}>> = {...PROLOGUE_SCENES, ...CH1_SCENES};
+const SCENES: Record<string, React.FC<{o: number}>> = {...PROLOGUE_SCENES, ...CH1_SCENES, ...FIXED_SCENES};
 
 export const Chapter29: React.FC<{k: number}> = ({k}) => {
   const {spec, tl} = CHAPTERS[k];
@@ -20,6 +21,7 @@ export const Chapter29: React.FC<{k: number}> = ({k}) => {
   const starts = spec.scenes.map((s, i) => (i === 0 ? 0 : startOf(s.from)));
   const total = Math.ceil(tl.duration * FPS);
   const fr = starts.map((s) => Math.round(s * FPS));
+  const fixedWin = spec.scenes.map((s, i) => (s.scene === 'P10Title' || s.scene === 'EndFixed' ? [starts[i], tl.duration] as [number, number] : null)).find(Boolean) ?? undefined;
   return (
     <AbsoluteFill style={{background: '#03050b'}}>
       <LabBackground />
@@ -45,7 +47,8 @@ export const Chapter29: React.FC<{k: number}> = ({k}) => {
           );
         })}
       </TransitionSeries>
-      <ChapterLabel label={spec.label} />
+      {/* 固定のオープニング／エンディングの間は章ラベルを出さない */}
+      <ChapterLabel label={spec.label} hide={fixedWin} />
       <Subtitles subs={tl.subs} />
       <Audio src={staticFile(`episodes/rikutsu-029/part${spec.key}.m4a`)} />
     </AbsoluteFill>

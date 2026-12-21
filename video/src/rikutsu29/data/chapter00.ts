@@ -15,5 +15,7 @@ export const chapter00: ChapterSpec = {
     {id: 'P07', from: '0014', scene: 'P07OneCause', parts: ['BodyScanMap'], transition: 'fade'},
     {id: 'P08', from: '0018', scene: 'P08Map', parts: ['ProtocolList'], transition: 'slide'},
     {id: 'P09', from: '0021', scene: 'P09Save', parts: ['ChapterTitle'], transition: 'fade'},
+    // 固定のオープニング（020・022 と同じ題字）
+    {id: 'P10', from: 'title', scene: 'P10Title', parts: [], transition: 'fade'},
   ],
 };
