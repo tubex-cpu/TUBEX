@@ -15,7 +15,7 @@ type P = {o: number};
 const useT = (o: number) => useSec() + o;
 
 // 題字（3行目は小さめの副題）
-const ROWS: [string, boolean][] = [['40代・50代が', false], ['選ばれる体を作る科学', true], ['臭い・炎症・睡眠・食事・運動・毛髪', false]];
+const ROWS: [string, boolean][] = [['40代以上が', false], ['選ばれる体を作る科学', true], ['臭い・炎症・睡眠・食事・運動・毛髪', false]];
 
 export const P10Title: React.FC<P> = ({o}) => {
   useFonts();

@@ -1022,7 +1022,7 @@ export const C6Salon: React.FC<P> = ({o}) => {
         </svg>
         <Tag t={t} at={K(46, '薄毛気味')} x={160} y={690} w={260} text="薄毛気味" color={C.gray} size={30} />
         <Tag t={t} at={K(46, '白髪')} x={440} y={690} w={320} text="白髪が混じり始め" color={C.gray} size={30} />
-        <Label t={t} at={K(46, '垢抜け')} x={1080} w={640} y={760} size={46} color={C.key}>40代・50代は一気に垢抜ける</Label>
+        <Label t={t} at={K(46, '垢抜け')} x={1080} w={640} y={760} size={46} color={C.key}>40代以上は一気に垢抜ける</Label>
       </div>
       <div style={{position: 'absolute', inset: 0, opacity: p2}}>
         <div style={{position: 'absolute', left: 260, top: 250, width: 600, height: 400, borderRadius: 18, border: `2px solid ${C.gray}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, opacity: lin(t, K(47, '1,000円'), K(47, '1,000円') + 0.5)}}>

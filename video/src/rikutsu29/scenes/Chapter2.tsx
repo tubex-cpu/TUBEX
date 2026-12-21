@@ -845,7 +845,7 @@ export const C2Gap: React.FC<P> = ({o}) => {
         {gauge(560, f, C.rose)}
       </svg>
       <Label t={t} at={L(31)} x={150} w={290} y={640} size={30} color={C.white}>男性の嗅覚</Label>
-      <Label t={t} at={L(31)} x={150} w={290} y={686} size={26} color={C.gray}>（40代・50代）</Label>
+      <Label t={t} at={L(31)} x={150} w={290} y={686} size={26} color={C.gray}>（40代以上）</Label>
       <Label t={t} at={K(31, '女性の嗅覚')} x={460} w={290} y={640} size={30} color={C.white}>女性の嗅覚</Label>
       <Label t={t} at={K(31, '鈍る')} x={150} w={290} y={150} size={32} color={C.cyan}>どんどん鈍る</Label>
       <Label t={t} at={K(31, '鋭敏')} x={460} w={290} y={150} size={32} color={C.rose}>はるかに鋭敏</Label>
@@ -953,7 +953,7 @@ export const C2Four: React.FC<P> = ({o}) => {
         </div>
       </div>
       <Label t={t} at={K(41, 'ひとくくり')} until={K(41, '潰すべき') - 0.5} y={480} size={40} color={C.gray}>とひとくくりにされるけれど</Label>
-      <Label t={t} at={K(41, '潰すべき')} y={300} size={42} color={C.cyan}>40代・50代が潰すべきは、発生源が異なる4つ</Label>
+      <Label t={t} at={K(41, '潰すべき')} y={300} size={42} color={C.cyan}>40代以上が潰すべきは、発生源が異なる4つ</Label>
       {items.map((s, i) => {
         const at = K(41, '発生源') + i * 0.35;
         const k = lin(t, at, at + 0.5);

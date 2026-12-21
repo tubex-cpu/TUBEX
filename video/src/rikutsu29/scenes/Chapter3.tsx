@@ -279,7 +279,7 @@ export const C3Order: React.FC<P> = ({o}) => {
           <Label t={t} at={E(1) - 0.4} y={680} size={40} color={C.gray}>努力しているのに、変わらない</Label>
         </div>
         <div style={{position: 'absolute', inset: 0, opacity: p2}}>
-          <Label t={t} at={L(2)} y={120} size={40} color={C.gray}>40代・50代男性に共通している優先順位</Label>
+          <Label t={t} at={L(2)} y={120} size={40} color={C.gray}>40代以上の男性に共通している優先順位</Label>
           {[['睡眠', 0], ['食事', 1], ['運動', 2]].map(([w, i]) => {
             const n = i as number;
             const isS = w === '睡眠';

@@ -476,7 +476,7 @@ export const C7Perfect: React.FC<P> = ({o}) => {
       <div style={{position: 'absolute', inset: 0, opacity: 1 - p2}}>
         <Telop t={t} at={L(28)} until={L(29) + 1} mode="spread" text="帳消しリカバリー術" y={360} size={92} />
         <Label t={t} at={L(28) + 0.6} until={L(29) + 1} y={500} size={40} color={C.gray}>飲み会や残業で崩れた翌日に</Label>
-        <Label t={t} at={K(29, '一番多い')} y={110} size={40} color={C.gray}>40代・50代の習慣化で一番多い失敗パターン</Label>
+        <Label t={t} at={K(29, '一番多い')} y={110} size={40} color={C.gray}>40代以上の習慣化で一番多い失敗パターン</Label>
         <div style={{position: 'absolute', left: 360, top: 250, width: 1200, display: 'flex', justifyContent: 'space-between', opacity: lin(t, L(29) + 1.2, L(29) + 1.8)}}>
           {Array.from({length: 7}, (_, i) => {
             const isBad = i === 3;
@@ -900,7 +900,7 @@ export const C7Life: React.FC<P> = ({o}) => {
     <AbsoluteFill>
       <div style={{position: 'absolute', inset: 0, opacity: 1 - p2}}>
         <Label t={t} at={L(63)} y={110} size={40} color={C.gray}>単なる恋愛の話にとどまらない</Label>
-        <div style={{position: 'absolute', left: 260, top: 200, fontFamily: F.sans, fontSize: 30, color: C.cyan, letterSpacing: 3, opacity: lin(t, L(64), L(64) + 0.4)}}>厚生労働省のデータ　40代・50代の男性</div>
+        <div style={{position: 'absolute', left: 260, top: 200, fontFamily: F.sans, fontSize: 30, color: C.cyan, letterSpacing: 3, opacity: lin(t, L(64), L(64) + 0.4)}}>厚生労働省のデータ　40代以上の男性</div>
         <div style={{position: 'absolute', left: 260, top: 260, width: 1200, opacity: lin(t, K(64, 'パートナー'), K(64, 'パートナー') + 0.4)}}>
           <div style={{display: 'flex', fontFamily: F.sans, fontWeight: 700, fontSize: 34}}>
             <div style={{width: 560}} />

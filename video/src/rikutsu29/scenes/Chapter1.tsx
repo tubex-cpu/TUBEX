@@ -277,7 +277,7 @@ export const C1Lamp: React.FC<P> = ({o}) => {
   const lit = lin(t, K(33, '区別しません'), K(33, '区別しません') + 0.6);
   return (
     <AbsoluteFill>
-      <Label t={t} at={L(32)} until={L(33) - 0.2} y={380} size={46} color={C.gray}>40代・50代の男性にとって</Label>
+      <Label t={t} at={L(32)} until={L(33) - 0.2} y={380} size={46} color={C.gray}>40代以上の男性にとって</Label>
       <Label t={t} at={K(32, '一番残酷')} until={L(33) - 0.2} y={460} size={64} color={C.rose} serif>一番残酷な話</Label>
       <div style={{position: 'absolute', inset: 0, opacity: lin(t, L(33) - 0.2, L(33) + 0.3)}}>
         <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -404,7 +404,7 @@ export const C1Boya: React.FC<P> = ({o}) => {
   const embers = [[960, 470], [900, 560], [1020, 540], [960, 640], [930, 720], [990, 760], [880, 660], [1040, 650]];
   return (
     <AbsoluteFill>
-      <Label t={t} at={L(53)} until={L(54) - 0.2} y={360} size={48} color={C.gray}>なぜ40代・50代になると</Label>
+      <Label t={t} at={L(53)} until={L(54) - 0.2} y={360} size={48} color={C.gray}>なぜ40代以上になると</Label>
       <Label t={t} at={K(53, '病気でもない')} until={L(54) - 0.2} y={440} size={60} serif>病気でもないのに「慢性炎症」が起きるのか</Label>
       <div style={{position: 'absolute', inset: 0, opacity: lin(t, L(54) - 0.2, L(54) + 0.3) * (1 - p2)}}>
         <svg width={1920} height={1080} style={{position: 'absolute'}}>
@@ -429,7 +429,7 @@ export const C1Boya: React.FC<P> = ({o}) => {
   );
 };
 
-// C1-14 最大の着火剤は内臓脂肪：170cmなら72kg超で肥満、40〜50代の2人に1人がメタボと予備軍
+// C1-14 最大の着火剤は内臓脂肪：170cmなら72kg超で肥満、40代以上の2人に1人がメタボと予備軍
 export const C1Fat: React.FC<P> = ({o}) => {
   const t = useT(o);
   const p2 = lin(t, L(59) - 0.3, L(59) + 0.3);
@@ -457,7 +457,7 @@ export const C1Fat: React.FC<P> = ({o}) => {
         </div>
       </div>
       <div style={{position: 'absolute', inset: 0, opacity: p3}}>
-        <Label t={t} at={L(60)} y={140} size={40} color={C.gray}>40代・50代の男性</Label>
+        <Label t={t} at={L(60)} y={140} size={40} color={C.gray}>40代以上の男性</Label>
         <div style={{position: 'absolute', top: 200, width: '100%', textAlign: 'center'}}>
           <CountUp to={2} at={K(60, '2人') - o} dur={0.6} suffix="人に" size={150} />
           <CountUp to={1} at={K(60, '1人') - o} dur={0.5} suffix="人" size={150} color={C.rose} />

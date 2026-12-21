@@ -318,7 +318,7 @@ export const C4Intro: React.FC<P> = ({o}) => {
         </div>
       </Layer>
       <Layer op={b}>
-        <Label t={t} at={L(2)} y={120} size={40} color={C.gray}>40代・50代の体を内側から老けさせる原因</Label>
+        <Label t={t} at={L(2)} y={120} size={40} color={C.gray}>40代以上の体を内側から老けさせる原因</Label>
         <Chip t={t} at={K(2, 'たるみ')} until={K(2, '3つ') - 0.3} x={620} y={240} text="顔のたるみ" color={C.rose} size={40} />
         <Chip t={t} at={K(2, '臭い')} until={K(2, '3つ') - 0.3} x={1020} y={240} text="臭い" color={C.rose} size={40} />
         <Stamp t={t} at={K(2, '3つ')} y={200} size={76} color={C.key}>突き詰めると3つだけ</Stamp>
@@ -577,7 +577,7 @@ export const C4Switch: React.FC<P> = ({o}) => {
   );
 };
 
-// C4-07 40代・50代は1日おにぎり2個分（約350キロカロリー）も基礎代謝が落ちる
+// C4-07 40代以上は1日おにぎり2個分（約350キロカロリー）も基礎代謝が落ちる
 export const C4Onigiri: React.FC<P> = ({o}) => {
   const t = useT(o);
   const d = lin(t, L(14) + 0.3, K(14, '40代') + 0.8);
@@ -591,7 +591,7 @@ export const C4Onigiri: React.FC<P> = ({o}) => {
         <line x1={0} y1={460} x2={820} y2={460} stroke={C.gray} strokeWidth={2} />
         <path d={path} transform="translate(30,0)" fill="none" stroke={C.cyan} strokeWidth={6} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - d} style={{filter: `drop-shadow(0 0 10px ${C.cyan})`}} />
         <text x={290} y={510} textAnchor="middle" fill={C.gray} fontFamily={F.sans} fontWeight={700} fontSize={32} opacity={lin(t, K(14, '30代'), K(14, '30代') + 0.4)}>30代</text>
-        <text x={700} y={510} textAnchor="middle" fill={C.white} fontFamily={F.sans} fontWeight={700} fontSize={32} opacity={lin(t, K(14, '40代'), K(14, '40代') + 0.4)}>40代・50代</text>
+        <text x={700} y={510} textAnchor="middle" fill={C.white} fontFamily={F.sans} fontWeight={700} fontSize={32} opacity={lin(t, K(14, '40代'), K(14, '40代') + 0.4)}>40代以上</text>
         <circle cx={790} cy={380} r={14} fill={C.rose} opacity={lin(t, K(14, '40代'), K(14, '40代') + 0.4)} style={{filter: `drop-shadow(0 0 10px ${C.rose})`}} />
       </svg>
       <Chip t={t} at={K(14, '70キロ')} x={1140} y={200} text="体重70キロの男性" color={C.cyan} size={36} />
@@ -1161,7 +1161,7 @@ export const C4NgIntro: React.FC<P> = ({o}) => {
   const slash = lin(t, K(43, '切り捨て'), K(43, '切り捨て') + 0.5);
   return (
     <Cam t={t} o={o} mode="out">
-      <Label t={t} at={L(43)} y={120} size={40} color={C.gray}>健康に気を使っているつもりの40代・50代が真っ先に引っかかる</Label>
+      <Label t={t} at={L(43)} y={120} size={40} color={C.gray}>健康に気を使っているつもりの40代以上が真っ先に引っかかる</Label>
       {[0, 1, 2].map((i) => {
         const k = lin(t, L(43) + 0.6 + i * 0.4, L(43) + 1.1 + i * 0.4);
         const split = slash * (i - 1) * 14;

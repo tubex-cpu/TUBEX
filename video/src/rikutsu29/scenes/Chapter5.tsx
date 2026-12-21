@@ -389,7 +389,7 @@ export const C5Metab: React.FC<P> = ({o}) => {
         </div>
       </div>
       <div style={{position: 'absolute', inset: 0, opacity: pB}}>
-        <Label t={t} at={L(8)} y={180} size={46} color={C.gray}>40代・50代で太りやすくなるのは</Label>
+        <Label t={t} at={L(8)} y={180} size={46} color={C.gray}>40代以上で太りやすくなるのは</Label>
         <Card t={t} at={K(8, '年のせい')} x={280} y={320} w={560} h={220} text="年のせい" size={66} cross={K(8, 'ではなく') + 0.2} />
         <svg width={1920} height={1080} style={{position: 'absolute', opacity: lin(t, K(8, 'ではなく'), K(8, 'ではなく') + 0.4)}}>
           <path d="M880 430H990M960 400L990 430L960 460" fill="none" stroke={C.gray} strokeWidth={5} strokeLinecap="round" />
@@ -638,7 +638,7 @@ export const C5Rule: React.FC<P> = ({o}) => {
         </svg>
       </div>
       <div style={{position: 'absolute', inset: 0, opacity: pB}}>
-        <Label t={t} at={L(19)} y={240} size={44} color={C.gray}>忙しい40代・50代が最短で体の中身を巻き戻す</Label>
+        <Label t={t} at={L(19)} y={240} size={44} color={C.gray}>忙しい40代以上が最短で体の中身を巻き戻す</Label>
         <Label t={t} at={K(19, '最強')} y={320} size={44} color={C.cyan}>最強のメソッド</Label>
         <Hit t={t} at={K(19, '田畑式')} mode="split" text="田畑式HIIT" y={430} size={170} color={C.white} serif />
         <div style={{position: 'absolute', left: 560, width: 800, top: 680, height: 4, background: `linear-gradient(90deg, transparent, ${C.key}, transparent)`, transform: `scaleX(${lin(t, K(19, '田畑式') + 0.5, K(19, '田畑式') + 1.3)})`}} />
@@ -967,7 +967,7 @@ export const C5NoMacho: React.FC<P> = ({o}) => {
           <path d="M700 260L1220 720M1220 260L700 720" stroke={C.rose} strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - xk} style={{filter: `drop-shadow(0 0 10px ${C.rose})`}} />
         </svg>
         <Hit t={t} at={K(35, '答えはノー')} mode="focus" text="答えはノー" x={1260} w={600} y={400} size={84} color={C.rose} serif />
-        <Label t={t} at={L(36)} x={80} w={560} y={330} size={38} color={C.gray}>女性が本能レベルで惹かれる40代・50代の体型は</Label>
+        <Label t={t} at={L(36)} x={80} w={560} y={330} size={38} color={C.gray}>女性が本能レベルで惹かれる40代以上の体型は</Label>
         <Label t={t} at={K(36, 'ゴリマッチョ')} x={80} w={560} y={520} size={50} color={C.rose}>ゴリマッチョではない</Label>
       </div>
       <div style={{position: 'absolute', inset: 0, opacity: pB}}>
@@ -1138,7 +1138,7 @@ export const C5BackLegs: React.FC<P> = ({o}) => {
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', inset: 0, opacity: 1 - pB}}>
-        <Label t={t} at={L(46)} y={120} size={40} color={C.gray}>だから40代・50代が最優先で鍛えるべきは</Label>
+        <Label t={t} at={L(46)} y={120} size={40} color={C.gray}>だから40代以上が最優先で鍛えるべきは</Label>
         <Card t={t} at={K(46, '胸や腕')} x={160} y={250} w={260} h={180} text="胸" size={64} color={C.gray} cross={K(46, 'ではなく')} />
         <Card t={t} at={K(46, '胸や腕') + 0.2} x={470} y={250} w={260} h={180} text="腕" size={64} color={C.gray} cross={K(46, 'ではなく') + 0.2} />
         <Hit t={t} at={K(46, '背中と下半身')} mode="pop" text="背中と下半身" x={100} w={720} y={520} size={86} color={C.key} serif />

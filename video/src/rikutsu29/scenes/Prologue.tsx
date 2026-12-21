@@ -31,7 +31,7 @@ export const Waves: React.FC<{t: number; at: number; cx: number; cy: number; r?:
   );
 };
 
-// P01 0〜10.7秒：40代・50代のおよそ2人に1人が、気づかないままサインを出している
+// P01 0〜10.7秒：40代以上のおよそ2人に1人が、気づかないままサインを出している
 export const P01Sign: React.FC<P> = ({o}) => {
   const t = useT(o);
   const xs = Array.from({length: 10}, (_, i) => 330 + i * 140);
