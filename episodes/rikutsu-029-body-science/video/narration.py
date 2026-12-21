@@ -20,6 +20,7 @@ _raw = (HERE.parent / '03_script_source.txt').read_text(encoding='utf-8-sig').re
 SRC = [l.strip() for l in _raw.split('\n')]
 
 READ = [('（', '、'), ('）', '、'), ('」「', '、'), ('「', ''), ('」', ''), ('——', '、'), ('…', ''),
+        ('後から', 'あとから'), ('垂れて', 'たれて'), ('額・', 'ひたい・'), ('・首の', '・くびの'), ('家慶', 'いえよし'), ('何十万年もの間', 'なんじゅうまんねんものあいだ'), ('お腹', 'おなか'), ('弾きます', 'はじきます'), ('0.02ミリ', 'れいてんれいにミリ'),
         ('臭い', 'におい'), ('点の努力', 'てんのどりょく'), ('寝だめ', 'ねだめ'), ('全設計図', 'ぜんせっけいず'),
         ('0.2秒', 'れいてんにびょう'), ('週8分', 'しゅうはっぷん'), ('何歳', 'なんさい'), ('最小の労力', 'さいしょうのろうりょく'),
         ('一見', 'いっけん'), ('数秒', 'すうびょう'), ('人並み', 'ひとなみ'), ('芋づる式', 'いもづるしき'), ('一切', 'いっさい'),
@@ -325,5 +326,16 @@ fr = 30; hop = SR // fr
 amp = [float(np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2))) for i in range(len(voice) // hop)]
 mx = max(amp) or 1
 amp = [round(min(1.0, (v / mx) ** 0.7 * 1.25), 3) for v in amp]
+def clean_subs(sb):
+    """字幕の表示を整える：先頭の「* 」を消し、「3. 」だけの字幕は次の字幕とつなぐ。"""
+    import re as _re
+    out = []
+    for x in sb:
+        x = dict(x); x['text'] = _re.sub(r'^\*\s*', '', x['text']).strip()
+        if out and _re.fullmatch(r'\d\.', out[-1]['text']):
+            x['text'] = out[-1]['text'] + ' ' + x['text']; x['start'] = out[-1]['start']; out[-1] = x; continue
+        out.append(x)
+    return out
+sb = clean_subs(sb)
 json.dump({'duration': round(dur, 3), 'chapter': CHAPTITLE, 'lines': tl, 'subs': sb, 'amp': {'start': 0.0, 'fps': fr, 'v': amp}}, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)
 print('part' + PART, round(dur, 2))

@@ -8,10 +8,11 @@ import {slide} from '@remotion/transitions/slide';
 import {CHAPTERS} from './data';
 import {ChapterLabel, LabBackground, SourceTag, Subtitles} from './components/core';
 import {PROLOGUE_SCENES} from './scenes/Prologue';
+import {CH1_SCENES} from './scenes/Chapter1';
 
 const FPS = 30;
 const T = 18; // 場面転換の重なり（0.6秒）
-const SCENES: Record<string, React.FC<{o: number}>> = {...PROLOGUE_SCENES};
+const SCENES: Record<string, React.FC<{o: number}>> = {...PROLOGUE_SCENES, ...CH1_SCENES};
 
 export const Chapter29: React.FC<{k: number}> = ({k}) => {
   const {spec, tl} = CHAPTERS[k];
@@ -52,4 +53,5 @@ export const Chapter29: React.FC<{k: number}> = ({k}) => {
 };
 
 export const Rikutsu29Ch0: React.FC = () => <Chapter29 k={0} />;
+export const Rikutsu29Ch1: React.FC = () => <Chapter29 k={1} />;
 export const rikutsu29Frames = (k: number) => Math.ceil(CHAPTERS[k].tl.duration * FPS);

@@ -55,18 +55,19 @@ export const BrainMap: React.FC<{lit: {name: string; at: number}[]; x?: number; 
 };
 
 // 3. StudyCard：誰が・何人を対象に・何がわかったかを3行で
-export const StudyCard: React.FC<{who: string; target: string; found: string; at?: number; x?: number; y?: number; w?: number}> = ({who, target, found, at = 0, x = 160, y = 260, w = 1600}) => {
+export const StudyCard: React.FC<{who: string; target: string; found: string; at?: number; x?: number; y?: number; w?: number; rowAt?: number[]; size?: number}> = ({who, target, found, at = 0, x = 160, y = 260, w = 1600, rowAt, size = 42}) => {
   const rows: [string, string][] = [['誰が', who], ['対象', target], ['わかったこと', found]];
   const k0 = useIn(at);
   const t = useSec();
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, padding: '40px 56px', border: `2px solid ${C.cyan}`, borderRadius: 18, background: 'rgba(15,23,42,0.72)', opacity: k0, boxShadow: `0 0 40px rgba(6,182,212,0.15)`}}>
       {rows.map(([h, v], i) => {
-        const k = lin(t, at + 0.5 + i * 0.9, at + 1.2 + i * 0.9);
+        const r0 = rowAt?.[i] ?? at + 0.5 + i * 0.9;
+        const k = lin(t, r0, r0 + 0.7);
         return (
           <div key={h} style={{display: 'flex', gap: 40, alignItems: 'baseline', margin: '14px 0', opacity: k, transform: `translateX(${(1 - k) * 16}px)`}}>
             <div style={{width: 240, fontFamily: F.sans, fontSize: 30, color: C.cyan, letterSpacing: 2}}>{h}</div>
-            <div style={{flex: 1, fontFamily: F.sans, fontWeight: 700, fontSize: 42, color: C.white, lineHeight: 1.4}}>{v}</div>
+            <div style={{flex: 1, fontFamily: F.sans, fontWeight: 700, fontSize: size, color: C.white, lineHeight: 1.4}}>{v}</div>
           </div>
         );
       })}

@@ -9,7 +9,7 @@ import {ChapterTitle, CountUp, MythVsFact, ProtocolList, Silhouette} from '../co
 type P = {o: number};
 const useT = (o: number) => useSec() + o; // シーン内でも絶対秒で書く
 
-const Label: React.FC<{t: number; at: number; until?: number; children: React.ReactNode; color?: string; size?: number; x?: number; y?: number; w?: number; serif?: boolean}> = ({t, at, until, children, color = C.white, size = 44, x = 0, y = 0, w = 1920, serif}) => {
+export const Label: React.FC<{t: number; at: number; until?: number; children: React.ReactNode; color?: string; size?: number; x?: number; y?: number; w?: number; serif?: boolean}> = ({t, at, until, children, color = C.white, size = 44, x = 0, y = 0, w = 1920, serif}) => {
   const k = lin(t, at, at + 0.6) * (until ? 1 - lin(t, until, until + 0.5) : 1);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, textAlign: 'center', fontFamily: serif ? F.serif : F.sans, fontWeight: serif ? 700 : 900, fontSize: size, color, opacity: k, transform: `translateY(${(1 - k) * 14}px)`, letterSpacing: 2}}>
@@ -19,7 +19,7 @@ const Label: React.FC<{t: number; at: number; until?: number; children: React.Re
 };
 
 // 体から出るサイン（ローズの波紋）
-const Waves: React.FC<{t: number; at: number; cx: number; cy: number; r?: number}> = ({t, at, cx, cy, r = 160}) => {
+export const Waves: React.FC<{t: number; at: number; cx: number; cy: number; r?: number}> = ({t, at, cx, cy, r = 160}) => {
   if (t < at) return null;
   return (
     <g>
