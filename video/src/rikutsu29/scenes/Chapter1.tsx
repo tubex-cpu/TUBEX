@@ -508,7 +508,7 @@ export const C1Cell: React.FC<P> = ({o}) => {
 export const C1Nhanes: React.FC<P> = ({o}) => {
   const t = useT(o);
   const g = lin(t, K(64, '少し太り'), K(64, '跳ね上がって'));
-  const pts: [number, number][] = [[620, 760], [980, 700], [1340, 520]];
+  const pts: [number, number][] = [[620, 690], [980, 630], [1340, 450]];
   const px = (u: number) => {
     const seg = u * 2;
     const i = Math.min(1, Math.floor(seg));
@@ -520,16 +520,16 @@ export const C1Nhanes: React.FC<P> = ({o}) => {
     <AbsoluteFill>
       <StudyCard who="アメリカ" target="1万6,000人以上の血液データ" found="少し太り始めた段階から炎症の数値が上がる" at={L(64) - o} rowAt={[L(64) - o + 0.2, K(64, '1万') - o, K(64, '少し太り') - o]} x={260} y={110} w={1400} size={38} />
       <svg width={1920} height={1080} style={{position: 'absolute', opacity: lin(t, K(64, '少し太り'), K(64, '少し太り') + 0.4)}}>
-        <line x1={560} y1={800} x2={1460} y2={800} stroke={C.gray} strokeWidth={2} />
+        <line x1={560} y1={730} x2={1460} y2={730} stroke={C.gray} strokeWidth={2} />
         <path d={`M${pts[0][0]} ${pts[0][1]}L${g > 0.5 ? `${pts[1][0]} ${pts[1][1]}L` : ''}${ex} ${ey}`} fill="none" stroke={C.rose} strokeWidth={5} style={{filter: `drop-shadow(0 0 8px ${C.rose})`}} />
         <circle cx={ex} cy={ey} r={10} fill={C.rose} />
-        {['標準', '少し太り始め', '肥満'].map((s, i) => <text key={s} x={pts[i][0]} y={850} textAnchor="middle" fill={C.gray} fontFamily={F.sans} fontWeight={700} fontSize={30}>{s}</text>)}
+        {['標準', '少し太り始め', '肥満'].map((s, i) => <text key={s} x={pts[i][0]} y={780} textAnchor="middle" fill={C.gray} fontFamily={F.sans} fontWeight={700} fontSize={30}>{s}</text>)}
       </svg>
       <div style={{position: 'absolute', left: 1420, top: 420, opacity: lin(t, K(64, '約2倍'), K(64, '約2倍') + 0.4)}}>
         <span style={{fontFamily: F.sans, fontSize: 40, color: C.gray}}>約</span>
         <CountUp to={2} at={K(64, '約2倍') - o} dur={1} suffix="倍" size={130} color={C.rose} />
       </div>
-      <Label t={t} at={L(65)} x={0} w={1920} y={880 - 60} size={40} color={C.white}>太っていること自体が「ずっと風邪を引いている状態」</Label>
+      <Label t={t} at={L(65)} x={0} w={1920} y={840} size={40} color={C.white}>太っていること自体が「ずっと風邪を引いている状態」</Label>
     </AbsoluteFill>
   );
 };
