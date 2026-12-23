@@ -8,3 +8,5 @@
 | 企画・タイトル | v1。**ゲートA待ち** | `03_plan.md`・`04_titles.md` |
 | 経験則 | たたき台6つ。社長の確認待ち | `01_research.md`「経験則」 |
 | 台本・動画・サムネ画像 | 未着手 | — |
+
+- 企画リストのタブ「032 クリスマスの夜」：https://docs.google.com/document/d/1MH6YpYNAk4cFn5K3Cx68sEVho5XK35ACIbBzxKR6pgE/edit?tab=t.rgelixbi0mox
