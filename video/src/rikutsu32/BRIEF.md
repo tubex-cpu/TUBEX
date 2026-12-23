@@ -1,24 +1,25 @@
-# 032「クリスマスの夜、女性が会いたくなる男」場面づくりの共通ルール
+# 032「クリスマス当日の誘い方」場面づくりの共通ルール（社長の台本。文面は変えない）
 
-作るのは担当の `scenes/*.tsx` だけ（`export const SCENES: Scene[]`）。今あるのは仮の中身なので全部書き換える。core.tsx・set.tsx・Chapter32.tsx・Fixed.tsx・Root.tsx・台本・音声・時間割は変えない（直すべき点は報告する）。git の commit／push はしない（親がまとめて行う）。
+作るのは担当の `scenes/*.tsx` だけ（`export const SCENES: Scene[]`）。今あるのは仮の中身なので全部書き換える。core.tsx・set.tsx・cast.tsx・theme.ts・Chapter32.tsx・Fixed.tsx・Root.tsx・台本・音声・時間割は変えない（直すべき点は報告する）。git の commit／push はしない（親がまとめて行う）。
 
 ## 読むもの
 - `episodes/rikutsu-032-christmas-night/03_script_source.txt`（台本の全体）と `video/partK_timeline.json`（K＝章。行の id・開始・終了・字幕）
-- `video/src/rikutsu32/core.tsx`（clock・Label・Telop32・Dim32・Cam）、`set.tsx`（Town・Room・Cafe・Tree・Cake・Chicken・Mug・Phone・Snow・Person・Talk・Bubble・HeadView・Foot）、`../rikutsu28/cast.tsx`（Person・Talk・Bubble28・HeadView の引数）
+- `video/src/rikutsu32/core.tsx`（色は theme.ts。clock・Label・Telop32・Dim32・Cam）、`set.tsx`（Town・Room・Cafe・Tree・Cake・Chicken・Mug・Phone・Snow・Person・Talk・Bubble・HeadView・Foot）、`cast.tsx`（Person・Talk・Bubble28・HeadView の引数。set.tsx から Bubble の名前で使える）
 - 書き方の見本：`../rikutsu28/scenes/Part5.tsx`（先頭170行ほど）、章の扉の見本も同じ
 
 ## 映像
 - 1920×1080・30fps。動きは `useT(o)` の秒だけから計算する（CSSアニメーション・乱数・Date 禁止）。時刻は `clock(K)` の L／E／K で台本の言葉から引き、秒の直書きはしない
 - 場面は6〜14秒ごとに切り替える。同じ構図・同じ背景の使い回しは続けない。4秒以上なにも動かない時間を作らない
 - 絵は台本の「誰が・どこで・何をして・何が起きるか」をそのまま見せる。抽象的な記号だけで済ませない。音を消しても内容が分かること
-- 人物は棒人間（Person）だけ。顔・口・髪型などを足さない。男＝MAN28、女＝WOMAN28。選ばれる男だけ金色（#ffe2a8）にしてよい
+- 人物は棒人間（Person）だけ。顔・口・髪型などを足さない。男＝MAN28、女＝WOMAN28。喜ばれる男だけ金色（C.cyan）、引かれる男は灰（#8a978f）にしてよい
 - LINE の画面は Talk か Phone で、台本の文をそのまま読める大きさで出す（自分＝男が送る側なら me: true。誰のスマホかを name で正しく）
 - 字幕（下から y 960〜1040）と左上の章ラベル（y 40〜80）に、絵の要素や文字を重ねない。文字どうし・人物の顔と文字も重ねない。文字は画面からはみ出させない
-- 明るい絵が字幕の後ろに来るときは Foot を最後に置く。色は theme の C（紺・深紅・金・クリーム・橙）の範囲
+- 明るい絵が字幕の後ろに来るときは Foot を最後に置く。色は theme.ts の C だけ：**緑と赤が主役のクリスマスカラー**、差し色は金と雪の白。紺・青・紫・橙の面は使わない。緑の場面と赤の場面を交互に見せ、ツリー・ひいらぎ・リボン・オーナメント・雪・プレゼント箱・キャンドルなどを場面の役に立つ形で入れる。赤い背景に赤い文字、緑の背景に緑の文字を置かない
 - 強調テロップ Telop32 は1分に2〜3回、1回3秒前後、2行まで。同じ章で同じ fx を2度使わない。後ろは Dim32。字幕と一字一句同じ長文にせず、短い要点にする。点滅は禁止
-- 台本にない数字・研究名・事実を画面に足さない。「概念図」などのラベルは付けない。研究の場面だけ Scene の source に指定の出典を入れる
-- 言葉の例：断定を避ける言い方（〜かもしれません）は書かない
-- 章の扉（id 'chap'、4.6秒）は、章の内容を1枚の動く絵で見せ、PART 番号と短い章題を出す
+- 台本にない数字・割合・研究名・事実を画面に足さない（「圧倒的に多い」などは、数字や目盛りを付けず、人の数や大きさの違いで見せる）。「概念図」などのラベルは付けない
+- 「sec1」などの id は、読み上げのない2.8秒の札（台本の「## パターン1…」の見出し。文は timeline の head）
+- 台本の誘い文・返し文は、そのまま真似できるよう、読み終わりまで全文を大きく出しておく
+- 章の扉（id 'chap'、4.6秒）は、章の内容を1枚の動く絵で見せ、「第1章」のような章番号と短い章題（台本の見出しに沿う）を出す
 
 ## 確認（必ず自分の目で）
 1. `cd /home/user/TUBEX/video && npx tsc --noEmit 2>&1 | grep 担当ファイル名`

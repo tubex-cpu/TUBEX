@@ -14,11 +14,11 @@ const Title: React.FC<P> = ({o}) => {
   return <AbsoluteFill>
     <Lab19 t={t} warm={0.45} dark={0.6} />
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 55% at 50% 50%, rgba(15,90,55,0.55), rgba(110,12,28,0.72))'}} />
-    {svg(<><Snow t={t} n={80} /><Tree t={t} x={1700} y={930} s={0.9} /></>)}
+    {svg(<><Snow t={t} n={80} /><Tree t={t} x={1730} y={960} s={0.7} /></>)}
     {svg(<Flasky t={t} x={170} y={FLOOR} s={0.8} id="ti32" amp={0} wave={0} o={ramp(t, a + 1.2, a + 2)} />)}
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
       <div style={{fontFamily: SANS, fontSize: 34, color: C.goldHi, letterSpacing: 18, opacity: ramp(t, a + 1, a + 1.8), marginBottom: 30}}>恋と欲の化学</div>
-      {ROWS.map(([s, hot], i) => <div key={i} style={{fontFamily: SERIF, fontSize: hot ? 132 : 84, letterSpacing: hot ? 2 : 10, lineHeight: 1.25, whiteSpace: 'nowrap', marginTop: i === 2 ? 18 : 0, clipPath: `inset(0 ${(1 - out3(cl(p * 1.6 - i * 0.3))) * 100}% 0 0)`,
+      {ROWS.map(([s, hot], i) => <div key={i} style={{fontFamily: SERIF, fontSize: hot ? 112 : 80, letterSpacing: hot ? 2 : 10, lineHeight: 1.25, whiteSpace: 'nowrap', marginTop: i === 2 ? 18 : 0, clipPath: `inset(0 ${(1 - out3(cl(p * 1.6 - i * 0.3))) * 100}% 0 0)`,
         ...(hot ? {background: 'linear-gradient(180deg, #ff8a86, #e8283c)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'} : {color: C.ink}), filter: 'drop-shadow(0 8px 26px rgba(0,0,0,0.8))'}}>{s}</div>)}
       <div style={{marginTop: 26, height: 3, width: 900 * out3(p), background: `linear-gradient(90deg, rgba(0,0,0,0), ${C.goldHi}, rgba(0,0,0,0))`}} />
     </AbsoluteFill>
