@@ -25,7 +25,7 @@ READ = [('（笑）', ''), ('（', '、'), ('）', '、'), ('」「', '、'), ('
         ('〇〇', 'まるまる'), ('OK', 'オーケー'), ('LINE', 'ライン'), ('SNS', 'エスエヌエス'),
         ('2人きり', 'ふたりきり'), ('あの2人', 'あのふたり'), ('2人の', 'ふたりの'), ('1人', 'ひとり'), ('一人', 'ひとり'), ('1つ', 'ひとつ'), ('2つ', 'ふたつ'), ('3つ', 'みっつ'), ('4つ', 'よっつ'), ('5つ', 'いつつ'),
         ('どんな人か', 'どんなひとか'), ('素の開示', 'すの開示'), ('他の', 'ほかの'), ('角を立てる', 'かどを立てる'), ('少し間が空いて', 'すこし、まが空いて'), ('この辺で', 'このへんで'), ('品よく', 'ひんよく'), ('この前', 'このまえ'), ('90〜120分', '90から120分'), ('翌日〜3日', '翌日からみっか'),
-        ('いい人', 'いいひと'), ('一切', 'いっさい'), ('何歳', 'なんさい'), ('大人', 'おとな')]
+        ('数日後', 'すうじつご'), ('足切り', 'あしきり'), ('グラスが空に', 'グラスがからに'), ('いい人', 'いいひと'), ('一切', 'いっさい'), ('何歳', 'なんさい'), ('大人', 'おとな')]
 def _query(t):
     q = urllib.parse.urlencode({'text': t, 'speaker': SPEAKER})
     return json.load(urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:50021/audio_query?{q}', method='POST')))
@@ -38,7 +38,7 @@ def reading(text):
     return t
 
 
-def vv(text):
+def vv(text, SPEED=SPEED):
     """音声と、文の中の「間」（読点・句点などの pause_mora）の終わりの時刻（秒）を返す"""
     t = reading(text)
     key = CACHE / hashlib.sha1(f'{SPEAKER}|{SPEED}|{MINPAUSE}|{t}'.encode()).hexdigest()
@@ -238,12 +238,21 @@ if '--kana' in sys.argv:
         aq = _query(reading(tx)); print(sid, tx); print('    ', ''.join(''.join(m['text'] for m in ap['moras']) + ('、' if ap.get('pause_mora') else '') for ap in aq['accent_phrases']))
     sys.exit()
 
+KEEP = '--keep' in sys.argv
+OLD = {l['id']: l for l in json.load(open(HERE / f'part{PART}_timeline.json'))['lines']} if KEEP else {}
 t, tl, sb, pcm = COLD, [], [], [np.zeros(int(COLD * SR))]
 for sid, text, gap in LINES:
     if sid.startswith('#'):
         tl.append({'id': sid[1:], 'text': '', 'head': text, 'start': round(t, 3), 'end': round(t + gap, 3)})
         pcm.append(np.zeros(int(gap * SR))); t += gap; continue
     x, ps = vv(text)
+    if KEEP:   # 映像と字幕の時刻を変えずに声だけ差し替える：読みを直した行は、元の長さに合う速さで読み直す
+        d0 = OLD[sid]['end'] - OLD[sid]['start']
+        if abs(len(x) / SR - d0) > 0.002:
+            print('refit', sid, round(len(x) / SR, 3), '->', round(d0, 3))
+            x, ps = vv(text, SPEED * (len(x) / SR - 0.13 / SPEED) / (d0 - 0.13 / SPEED))
+        n0 = int(round(d0 * SR)); print('  residual', sid, len(x) - n0) if abs(len(x) - n0) > 2000 else None
+        x = np.pad(x, (0, max(0, n0 - len(x))))[:n0]
     d = len(x) / SR
     tl.append({'id': sid, 'text': text, 'start': round(t, 3), 'end': round(t + d, 3)})
     sb += subs(text, t, t + d, pauses=ps)
@@ -287,34 +296,9 @@ if 'title' in L:   # 題字が出る瞬間：低いうねり＋柔らかいベ�
     a_ = L['title']['start']
     put(swell(2.5), a_ - 1.0, 0.5); put(glow(587.3), a_ + 0.4, 0.45); put(glow(880.0), a_ + 0.6, 0.3)
 
-# 音楽：夜のレストラン。エレピの7度の和音＋ビブラフォンの粒＋低いベース（打楽器なし、テンポ66）。029・020・026 と別の曲
-def score(sec):
-    bpm = 66; s = B.Song(bpm)
-    for ch, pg in enumerate([4, 11, 32, 89]): s.prog(ch, pg)   # エレピ・ビブラフォン・ウッドベース・柔らかいパッド
-    base = [(2, (0, 3, 7, 10)), (7, (0, 4, 7, 10)), (0, (0, 4, 7, 11)), (9, (0, 3, 7, 10))]
-    if k % 2: base = [(5, (0, 4, 7, 11)), (4, (0, 3, 7, 10)), (2, (0, 3, 7, 10)), (7, (0, 4, 7, 10))]
-    end = sec * bpm / 60; at, bar = 0.0, 0
-    while at < end - 1:
-        r, iv = base[bar % 4]; c = [48 + r + x for x in iv]
-        s.note(2, 36 + r if r < 8 else 24 + r, at, 2.6, 34); s.note(2, (36 + r if r < 8 else 24 + r) + 7, at + 3, 0.9, 24)
-        for n_, p_ in enumerate(c[1:]): s.note(0, p_ + 12, at + (0.0 if bar % 2 else 0.5) + n_ * 0.03, 2.8, 24)
-        s.note(3, c[2], at, 4, 16)
-        if (bar // 4) % 3 != 2:
-            m = [c[3] + 24, c[1] + 24, c[2] + 24][bar % 3]
-            s.note(1, m, at + 1.5, 1.4, 20)
-            if bar % 4 == 3: s.note(1, m - 2 if (m - 2) % 12 in (0, 2, 4, 5, 7, 9, 11) else m - 3, at + 2.5, 1.2, 16)
-        at += 4; bar += 1
-    return s
-
-music = np.zeros((len(FX), 2))
-x = B.play(score(dur + 2), dur + 1, SR)
-music[:len(x)] += x
-e = np.ones(len(music)); tt = np.arange(len(music)) / SR
-e *= np.clip(tt / 1.5, 0, 1) * np.clip((dur - tt) / 3.0, 0, 1) ** 1.3
-music *= e[:, None]
-board = B.Pedalboard([B.HighpassFilter(40), B.Reverb(room_size=0.9, wet_level=0.3, dry_level=0.8), B.Compressor(threshold_db=-20, ratio=2.0)])
-music = board(music.T.astype(np.float32), SR).T.astype(np.float64)
-music = music / max(np.abs(music).max(), 1e-9) * 0.55
+# 音楽：前半・中盤・後半の3曲（songs3.py）
+from songs3 import music as music3
+music = np.zeros((len(FX), 2)); x = music3(k, dur, SR); music[:len(x)] = x
 voice2 = np.zeros(len(FX)); voice2[:len(voice)] = voice
 # ナレーション中は BGM を下げる（指示書）。静かめ（020 の社長指示「全体的にうるさいので静かめに」も踏襲）
 env = np.full(len(FX), 0.2)
@@ -336,6 +320,11 @@ _m = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(raw), '-af', 'loudnorm=
 _j = json.loads(_m[_m.rindex('{'):_m.rindex('}') + 1])
 _ln = f"loudnorm=I=-16:TP=-1.5:LRA=18:measured_I={_j['input_i']}:measured_TP={_j['input_tp']}:measured_LRA={_j['input_lra']}:measured_thresh={_j['input_thresh']}:offset={_j['target_offset']}:linear=true"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', _ln, '-ar', str(SR), '-c:a', 'aac', '-b:a', '256k', str(OUT / f'part{PART}.m4a')], check=True)
+if KEEP:
+    for l in tl:
+        assert abs(l['start'] - OLD[l['id']]['start']) < 0.01, (l['id'], l['start'], OLD[l['id']]['start'])
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', _ln, '-ar', str(SR), str(CACHE / f'mix{PART}.wav')], check=True)
+    raw.unlink(); print('part' + PART, 'keep', round(dur, 3)); sys.exit()
 raw.unlink()
 fr = 30; hop = SR // fr
 amp = [float(np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2))) for i in range(len(voice) // hop)]

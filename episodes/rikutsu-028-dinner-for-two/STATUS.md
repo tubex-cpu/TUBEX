@@ -8,7 +8,7 @@
 | タイトル・サムネのコピー | **v2 で決定**（2026-12-23 社長「このサムネ・タイトル3組で進めて」）。3組とも配信 | `04_titles.md` |
 | 経験則の質問 | 未（質問は `01_research.md`「経験則」に用意。ゲートA通過後、台本の前に社長へ聞く） | `01_research.md`「経験則」 |
 | 台本 | **社長の台本（2026-12-23）**。https://docs.google.com/document/d/15N16Crc2Q6Nk6E3cXccJgTSQd6nr9ZYRK0tUnGmCZq8/edit 。文は直していない。Claude の v1（`03_script_narration.txt`・`03_script.md`）は使わない | `03_script_source.txt` |
-| 動画 | **完成（2026-12-23）・ゲートB（社長の確認）待ち**。36分20秒・1080p。序章＋パート1〜5＋終章。人物は棒人間（社長 2026-12-23）。未公開 | `video/`・`preview_ch*.mp4`・映像のコード `video/src/rikutsu28/` |
+| 動画 | **完成（2026-12-23）・ゲートB（社長の確認）待ち**。36分20秒・1080p。社長の修正（読み3か所・BGM 3曲）を反映。序章＋パート1〜5＋終章。人物は棒人間（社長 2026-12-23）。未公開 | `video/`・`preview_ch*.mp4`・映像のコード `video/src/rikutsu28/` |
 | 概要欄 | v1（2026-12-23） | `07_description.md` |
 
 - 起点：社長 2026-12-21、`channels/new-romance/21_trend_20261219.md` の候補1を次の企画に指定
