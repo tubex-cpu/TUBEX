@@ -147,6 +147,7 @@ const B5: React.FC<P> = ({o}) => {
   const t = useT(o), a = L('5009'), up = on(t, K('5009', '今日は'), 0.9), q = K('5009', '今日は');
   return <AbsoluteFill><Cam t={t} a={o} b={E('5009') + 0.6} from={[1.02, 0, 0]} to={[1.1, -30, 10]}>
     <DinnerStage t={t} eaten={1} wine={[0.05, 0.12]} man={{y: 600 - 110 * up, talk: 0.5, col: GO, arm: 0.15 + 0.3 * up, look: 0.8} as Face} woman={{smile: 0.6, nod: Math.sin(t * 3) * 5, surprise: io(t, q + 0.3, q + 1, 0.2)}} /></Cam>
+    <Foot from={835} />
     <Say t={t} end={E('5009') + 0.5} x={450} y={150} size={58} tone="gold" list={[[a, ['いや、あっという間だったね。']], [K('5009', '名残惜しい'), ['名残惜しいくらいだけど、']], [K('5009', '明日も'), ['明日も仕事だし、']], [q, ['今日はこの辺で出ようか']]]} />
   </AbsoluteFill>;
 };
@@ -447,7 +448,7 @@ const B27: React.FC<P> = ({o}) => {
   return <AbsoluteFill><Svg>
     {Array.from({length: 7}, (_, i) => { const x = ((t * 700 + i * 380) % 2500) - 300; return <path key={i} d={`M${x} ${220 + i * 80}q80 -26 160 0t160 0`} stroke="rgba(143,176,232,0.35)" strokeWidth={7} fill="none" strokeLinecap="round" opacity={1 - p} />; })}
     {[380, 660, 1260, 1540].map((x, i) => <g key={x} opacity={(1 - p) * 0.8}><Person t={t} who="m" x={x} y={455} s={0.76} ph={i} col={GR} lean={wind + i * 2} droop={on(t, kb)} /></g>)}
-    <g transform={`translate(${-330 * p},0)`}><path d="M960 160V806" stroke={C.key} strokeWidth={14} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - on(t, ax, 0.6)} opacity={1 - p} /><ellipse cx={960} cy={806} rx={150} ry={22} fill={C.key} opacity={0.5 * on(t, ax)} /><Person t={t} who="m" x={960} y={430} s={0.84} col={GO} nod={p * 14 * Math.max(0, Math.sin(t * 7))} lean={p * 5 * Math.sin(t * 7)} /></g>
+    <g transform={`translate(${-330 * p},0)`}><ellipse cx={960} cy={806} rx={150} ry={22} fill={C.key} opacity={0.5 * on(t, ax)} /><Person t={t} who="m" x={960} y={430} s={0.84} col={GO} nod={p * 14 * Math.max(0, Math.sin(t * 7))} lean={p * 5 * Math.sin(t * 7)} /><path d="M960 790V470" stroke={C.key} strokeWidth={14} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - on(t, ax, 0.6)} opacity={1 - p} /></g>
     <g opacity={p}><Person t={t} who="w" x={1290} y={430} s={0.84} look={-0.6} talk={0.8} arm={0.5 + 0.3 * Math.sin(t * 4)} />{[0, 1, 2, 3].map((i) => { const u = ((t * 0.9 + i * 0.5) % 2) / 2; return <g key={i} transform={`translate(${1180 - u * 420},${360 - Math.sin(u * Math.PI) * 90}) rotate(${u * 200})`} opacity={io(u, 0, 1, 0.2)}><path d="M0 -34L10 -11L34 -8L16 9L21 33L0 20L-21 33L-16 9L-34 -8L-10 -11z" fill={[C.key, C.cyan, C.rose, '#8fc47a'][i]} /></g>; })}</g>
   </Svg><Foot from={850} /><Label t={t} at={ax} until={b} x={1010} y={140} w={700} size={62} serif align="left" color={C.key}>自分の軸</Label><Label t={t} at={kb} until={b} x={1010} y={225} w={700} size={50} align="left">媚びてこない</Label>
     <Label t={t} at={K('5039', 'おもしろ')} y={112} size={60} serif color={C.cyan}>自分の話をおもしろがってくれる</Label></AbsoluteFill>;
@@ -508,7 +509,7 @@ const B31: React.FC<P> = ({o}) => {
     <g opacity={c} transform={`translate(1590,${560 + 30 * (1 - c)})`}><circle r={210} fill="#3a2620" stroke={C.gold} strokeWidth={7} /><path d="M-210 0A210 210 0 0 1 210 0" fill="none" /><Cup x={0} y={40} s={1.5} t={t} /></g>
   </Svg><Foot from={840} />
     <Label t={t} at={o + 0.2} until={pay} x={0} y={170} size={64} serif color={C.cyan}>会計の場面</Label>
-    <Say t={t} end={th} x={560} y={170} size={56} tone="gold" list={[[pay, ['ここは僕が出すよ']]]} /><Say t={t} end={a} x={1000} y={170} size={52} tone="rose" list={[[th, ['すみません、', 'ありがとうございます！']]]} />
+    <Say t={t} end={th} x={560} y={170} size={56} tone="gold" list={[[pay, ['ここは僕が出すよ']]]} /><Say t={t} end={a} x={1000} y={95} size={52} tone="rose" list={[[th, ['すみません、', 'ありがとうございます！']]]} />
     <Say t={t} end={end + 0.5} x={560} y={112} size={52} tone="gold" list={[[a, ['いやいや、誘ったのは僕だしね。']], [ex, ['……じゃあその代わり、']], [K('5047', 'もしまた'), ['もしまた今度会えるなら、']], [cf, ['〇〇さんが好きなカフェの', 'コーヒーだけごちそうしてくれる？']]]} /></AbsoluteFill>;
 };
 
