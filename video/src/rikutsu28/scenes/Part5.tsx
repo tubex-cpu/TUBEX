@@ -295,7 +295,7 @@ const B16: React.FC<P> = ({o}) => {
     <defs><clipPath id="p5-fr"><path d="M0 0H1920V600H0z" /></clipPath></defs>
     <g opacity={on(t, n + 0.5)}><rect x={710} y={165} width={500} height={435} fill="#1a2138" stroke="#8d95ab" strokeWidth={22} /><rect x={690} y={145} width={540} height={475} fill="none" stroke="#4d556d" strokeWidth={6} /></g>
     <g clipPath="url(#p5-fr)"><g transform={`translate(${h * 235},0)`}><Person t={t} who="m" x={960} y={360} s={0.92} col={hexMix(GR, GO, Math.min(1, h))} lean={h * 9} arm={h * 0.9} o={on(t, n + 0.7)} /></g></g>
-    <g opacity={1 - on(t, n)}><path d="M560 760Q960 600 1360 760z" fill="#6a4a34" /><Heart x={960} y={mix(130, 660, lin(t, o + 0.4, o + 1.8) ** 2)} s={0.55} /><path d="M560 760Q960 600 1360 760z" fill="#5a3e2c" transform="translate(0,26)" /></g>
+    <g opacity={1 - on(t, n)} transform="translate(0,-70)"><path d="M560 760Q960 600 1360 760z" fill="#6a4a34" /><Heart x={960} y={mix(130, 660, lin(t, o + 0.4, o + 1.8) ** 2)} s={0.55} /><path d="M560 760Q960 600 1360 760z" fill="#5a3e2c" transform="translate(0,26)" /></g>
     {Array.from({length: 10}, (_, i) => { const l = i === 9, at = l ? one : n + i * 0.1, k = back(lin(t, at, at + 0.4)); return <rect key={i} x={210 + i * 150 + (l ? h * 12 : 0)} y={705 - (l ? 14 * Math.abs(Math.sin(t * 3)) : 0)} width={138} height={92} rx={12} fill={l ? C.key : '#5b6a92'} opacity={Math.max(0, k)} transform={l ? `rotate(${h * 6} 1630 750)` : undefined} />; })}
     <Tx x={880} y={768} s={48} o={on(t, K('5023', '落ち着いた'))}>9割　落ち着いた安心感</Tx><Tx x={1629} y={768} s={46} c={INK} o={on(t, one + 0.2)}>1割</Tx>
   </Svg>
@@ -397,11 +397,11 @@ const B23: React.FC<P> = ({o}) => {
 const B24: React.FC<P> = ({o}) => {
   const t = useT(o), a = K('5035', '「偉い'), no = K('5035', 'のではなく'), eq = K('5035', '対等'), mj = K('5035', '「真面目'), in1 = K('5035', 'その裏側'), st = K('5035', '一歩'), d = on(t, eq - 0.2, 0.7), s = lin(t, st, st + 0.8), op = on(t, in1, 0.9);
   return <AbsoluteFill><Svg>
-    <path d="M110 806H1810" stroke={C.gold} strokeWidth={8} /><g opacity={1 - d} transform={`translate(0,${d * 260})`}><rect x={300} y={560} width={300} height={250} fill="#4d3a2c" /><rect x={280} y={545} width={340} height={26} fill={C.gold} /></g>
+    <path d="M110 806H1810" stroke={C.gold} strokeWidth={8} /><g opacity={1 - d} transform={`translate(0,${d * 260})`}><rect x={300} y={592} width={300} height={214} fill="#4d3a2c" /><rect x={280} y={577} width={340} height={26} fill={C.gold} /></g>
     <rect x={1150} y={230} width={620} height={572} fill="#3a2620" opacity={op} /><circle cx={1460} cy={470} r={230} fill="#ffcf7d" opacity={0.25 * op} style={{filter: 'blur(30px)'}} />
     <Person t={t} who="w" x={1460} y={430} s={0.82} look={-0.6} arm={op * 0.3} nod={op * 8 * Math.sin(t * 5)} blush={op} />
     {[0, 1].map((i) => <path key={i} d={Array.from({length: 7}, (_, j) => { const w = mix(52, 15, op); return `${j ? 'L' : 'M'}${(i ? 1770 : 1150) + (i ? -1 : 1) * j * w} ${222}`; }).join('') + `L${(i ? 1770 - 6 * mix(52, 15, op) : 1150 + 6 * mix(52, 15, op))} 802H${i ? 1770 : 1150}z`} fill="#7d2f3c" stroke="#a5505c" strokeWidth={4} opacity={0.93} />)}{[0, 1].flatMap((i) => [1, 2, 3, 4, 5].map((j) => <path key={`${i}${j}`} d={`M${(i ? 1770 : 1150) + (i ? -1 : 1) * j * mix(52, 15, op)} 226V800`} stroke="#5a1f2a" strokeWidth={5} />))}<rect x={1110} y={206} width={700} height={18} rx={9} fill={C.gold} />
-    <Person t={t} who="m" x={450 + s * 480 + d * 150} y={mix(185, 430, d)} s={0.82} col={hexMix(GR, GO, d)} walk={(d > 0.05 && d < 0.95) || (s > 0 && s < 1) ? 1 : 0} arm={d < 0.5 ? 0.35 : 0.2} talk={t < no || (t > mj && t < in1) ? 0.6 : 0} />
+    <Person t={t} who="m" x={450 + s * 480 + d * 150} y={mix(217, 430, d)} s={0.82} col={hexMix(GR, GO, d)} walk={(d > 0.05 && d < 0.95) || (s > 0 && s < 1) ? 1 : 0} arm={d < 0.5 ? 0.35 : 0.2} talk={t < no || (t > mj && t < in1) ? 0.6 : 0} />
   </Svg><Foot from={850} />
     <Bubble28 t={t} at={a} until={eq} x={560} y={150} size={56} rows={['偉いね']} />{t > no && t < eq && <Svg><Cross x={690} y={200} r={60} t={t} at={no} w={18} /></Svg>}
     <Bubble28 t={t} at={mj} until={in1 + 0.3} x={620} y={190} size={56} tone="gold" rows={['真面目だね']} /><Label t={t} at={eq} x={110} y={330} w={420} size={56} serif color={C.cyan} align="left">対等な目線</Label><Label t={t} at={K('5035', '彼女の素顔')} x={1200} y={115} w={520} size={60} serif color={C.key}>彼女の素顔</Label></AbsoluteFill>;
@@ -544,7 +544,7 @@ const B34: React.FC<P> = ({o}) => {
   const leaf = (yy: number, s: number, at: number) => { const k = Math.max(0, back(lin(g, at, at + 0.2))); return <path d="M0 0C30 -60 110 -60 130 -20C90 20 40 20 0 0z" fill="#8fc47a" transform={`translate(0,${yy}) scale(${s * k},${k}) rotate(${Math.sin(t * 2 + yy) * 4})`} />; };
   return <AbsoluteFill><Svg><Person t={t} who="w" x={560} y={420} s={0.88} arm={0.9} blush={g} nod={t > ch ? 5 * Math.sin(t * 4) : 0} />
     {[0, 1, 2, 3, 4, 5].map((i) => { const at = y + i * 0.4, k = lin(t, at, at + 1.1); return t > at && k < 1 && <g key={i} transform={`translate(${mix(hx, 1240, k)},${mix(hy, 660, k * k) - Math.sin(k * Math.PI) * 160})`}><ellipse rx={34 * Math.abs(Math.cos(t * 6 + i)) + 5} ry={34} fill={k > 0.6 ? '#8fb0e8' : C.key} stroke={C.cyan} strokeWidth={4} /></g>; })}
-    <g transform="translate(1240,700)"><path d={`M0 0Q${14 * Math.sin(t)} ${-160 * g} 0 ${-20 - 380 * g}`} stroke="#6fae5a" strokeWidth={16} fill="none" strokeLinecap="round" />{leaf(-70, 1, 0.1)}{leaf(-130, -1, 0.25)}{leaf(-210, 1.1, 0.42)}{leaf(-280, -1.1, 0.58)}<Heart x={0} y={-30 - 400 * g} s={0.3 + 1.5 * lin(g, 0.6, 1)} o={lin(g, 0.55, 0.7)} /><path d="M-130 0H130L100 130H-100z" fill="#9c4a2c" /><rect x={-146} y={-16} width={292} height={36} rx={8} fill="#b8613c" /></g>
+    <g transform="translate(1240,700)"><path d={`M0 0Q${14 * Math.sin(t)} ${-160 * g} 0 ${-20 - 380 * g}`} stroke="#6fae5a" strokeWidth={16} fill="none" strokeLinecap="round" />{leaf(-70, 1, 0.1)}{leaf(-130, -1, 0.25)}{leaf(-210, 1.1, 0.42)}{leaf(-280, -1.1, 0.58)}<Heart x={0} y={-30 - 400 * g} s={0.3 + 1.5 * on(t, gr, 1.4)} o={on(t, gr, 0.3)} /><path d="M-130 0H130L100 130H-100z" fill="#9c4a2c" /><rect x={-146} y={-16} width={292} height={36} rx={8} fill="#b8613c" /></g>
   </Svg><Foot from={850} />
     <Label t={t} at={o + 0.1} x={110} y={125} w={300} size={64} serif align="left" color={C.key}>2つ目</Label>
     <Say t={t} end={inv} x={620} y={140} size={48} tone="rose" list={[[ch, ['私がこの人のために', '選んだ・払った']]]} /><Label t={t} at={inv} until={gr + 0.2} x={640} y={150} w={620} size={62} serif align="left">小さな投資</Label><Label t={t} at={gr} x={1390} y={330} w={440} size={62} serif color={C.rose} align="left">彼女の<br />好意が育つ</Label></AbsoluteFill>;
@@ -674,7 +674,7 @@ const B43: React.FC<P> = ({o}) => {
     <g opacity={p}><g transform={`translate(960,560) rotate(${rot})`}><circle r={250} fill="#101830" stroke={C.gold} strokeWidth={9} /><path d="M-177 -177L177 177M177 -177L-177 177" stroke={C.gold} strokeWidth={5} />{[0, 1, 2, 3].map((i) => <g key={i} transform={`rotate(${i * 90}) translate(0,-160) rotate(${-i * 90 - rot})`}>{S(i)}</g>)}<circle r={26} fill={C.gold} /></g>
       <Person t={t} who="m" x={400} y={430} s={0.88} col={GO} arm={0.7} talk={t < e ? 0.5 : 0} /><Person t={t} who="w" x={1520} y={430} s={0.88} look={-0.6} nod={7 * Math.max(0, Math.sin(t * 5))} blush={0.8} talk={t > e ? 0.6 : 0} /></g>
   </Svg><Foot from={840} />
-    <Label t={t} at={a} until={j} y={300} size={54} color={C.gray}>照れ隠しの長い補足</Label><Label t={t} at={j} until={b - 0.2} y={160} size={60} serif color={C.rose}>反応をジロジロ見る</Label>
+    <Label t={t} at={a} until={j} y={300} size={54} color={C.gray}>照れ隠しの長い補足</Label><Label t={t} at={j} until={b - 0.2} y={690} size={60} serif color={C.rose}>反応をジロジロ見る</Label>
     <Say t={t} end={e} x={350} y={112} size={52} tone="gold" list={[[b, ['で、その旅行って', 'どの季節に行ったの？']]]} /><Label t={t} at={e} y={150} size={72} serif><span style={{color: C.key}}>さらっと</span>話題を戻す</Label></AbsoluteFill>;
 };
 
@@ -686,7 +686,7 @@ const B44: React.FC<P> = ({o}) => {
     <g opacity={p}><Person t={t} who="m" x={250} y={430} s={0.86} col={GO} talk={0.6} /><Person t={t} who="w" x={1670} y={430} s={0.86} look={-0.6} talk={Math.sin(t * 2) > 0 ? 0.6 : 0} blush={1} />
       {Array.from({length: 6}, (_, i) => { const u = ((t * 0.28 + i / 6) % 1); return <g key={i} transform={`translate(${mix(440, 1480, u)},${650 + 30 * Math.sin(u * 9 + i)})`} opacity={io(u, 0, 1, 0.12) * 0.85}><rect x={-76} y={-32} width={152} height={64} rx={26} fill={i % 2 ? '#ffd3d8' : PAPER} /><path d="M-46 0q12 -12 24 0t24 0t24 0t20 0" stroke="#8a7d78" strokeWidth={7} fill="none" /></g>; })}
       <g transform={`translate(${960 + 150 * try1 * (1 - Math.min(1, Math.max(0, bn)))},${350 + 100 * try1 * (1 - Math.min(1, Math.max(0, bn))) + Math.sin(t * 2) * 6})`}><circle r={210} fill={C.key} opacity={0.22} style={{filter: 'blur(26px)'}} /><rect x={-230} y={-70} width={460} height={140} rx={18} fill={C.cyan} stroke={C.key} strokeWidth={7} /><Tx x={0} y={20} s={58} c={INK}>雰囲気違うね</Tx></g>
-      <g opacity={on(t, ose)}><path d="M1240 440H1420L1400 590H1260z" fill="#39435f" stroke="#8d95ab" strokeWidth={6} /><Tx x={1330} y={530} s={34}>お世辞</Tx><Cross x={1330} y={515} r={70} t={t} at={no + 0.2} w={18} /></g></g>
+      <g opacity={on(t, ose)}><path d="M1240 440H1420L1400 590H1260z" fill="#39435f" stroke="#8d95ab" strokeWidth={6} /><Tx x={1330} y={424} s={40}>お世辞</Tx><Cross x={1330} y={515} r={70} t={t} at={no + 0.2} w={18} /></g></g>
   </Svg><Foot from={850} /><Label t={t} at={dk} until={b} x={160} y={170} w={700} size={110} serif color={C.rose} align="left">ドキッ</Label><Label t={t} at={K('5068', '普通に会話')} until={ose} y={140} size={54}>普通に会話が続く</Label><Label t={t} at={no} y={140} size={60} serif color={C.key}>ただのお世辞として流せない</Label></AbsoluteFill>;
 };
 
@@ -707,7 +707,7 @@ const B45: React.FC<P> = ({o}) => {
 // 5070 4つの設計を1画面に
 const B46: React.FC<P> = ({o}) => {
   const t = useT(o), at = [L('5070'), K('5070', '「9割'), K('5070', '「小さく'), K('5070', '「ギャップ')], cap = ['90〜120分で未完了を残す', '9割の安心感に1割の意外性', '小さく投資させる余白', 'ギャップの一言を置いて引く'];
-  return <AbsoluteFill>{at.map((a, i) => { const k = on(t, a, 0.6), cur = t >= a && (i === 3 || t < at[i + 1]); return <div key={i} style={{position: 'absolute', left: 130 + (i % 2) * 845, top: 118 + Math.floor(i / 2) * 366 + (1 - k) * 50, width: 815, height: 346, borderRadius: 24, overflow: 'hidden', background: '#101830', border: `4px solid ${cur ? C.key : C.line}`, opacity: k}}>
+  return <AbsoluteFill>{at.map((_, i) => <div key={`f${i}`} style={{position: 'absolute', left: 130 + (i % 2) * 845, top: 118 + Math.floor(i / 2) * 366, width: 815, height: 346, borderRadius: 24, border: `3px dashed ${C.line}`, boxSizing: 'border-box', textAlign: 'center', lineHeight: '340px', fontFamily: F.serif, fontWeight: 900, fontSize: 130, color: 'rgba(243,236,224,0.16)', opacity: 1 - on(t, at[i], 0.4)}}>{i + 1}</div>)}{at.map((a, i) => { const k = on(t, a, 0.6), cur = t >= a && (i === 3 || t < at[i + 1]); return <div key={i} style={{position: 'absolute', left: 130 + (i % 2) * 845, top: 118 + Math.floor(i / 2) * 366 + (1 - k) * 50, width: 815, height: 346, borderRadius: 24, overflow: 'hidden', background: '#101830', border: `4px solid ${cur ? C.key : C.line}`, opacity: k}}>
     <svg width={815} height={262} viewBox="-407 -131 815 262" style={{position: 'absolute', top: 0}}>
       {i === 0 && <><path d={'M-360 100' + Array.from({length: 37}, (_, j) => `L${-360 + j * 20} ${100 - 180 * Math.exp(-(((-360 + j * 20 - 40) / 150) ** 2))}`).join('')} stroke={C.key} strokeWidth={9} fill="none" /><path d={`M-50 ${100 - 180 * Math.exp(-((90 / 150) ** 2))}V-112H80L58 -88L80 -64H-50`} fill={C.cyan} stroke={C.cyan} strokeWidth={6} /><Person t={t} who="m" x={mix(-300, -110, lin(t, a, a + 1.6))} y={mix(40, -46, lin(t, a, a + 1.6) ** 2)} s={0.2} col={GO} walk={t < a + 1.6 ? 1 : 0} /><g transform="translate(290,-20)"><circle r={66} fill="none" stroke={C.gold} strokeWidth={8} /><path d="M0 0V-46" stroke={C.white} strokeWidth={8} strokeLinecap="round" transform={`rotate(${(t - a) * 60})`} /></g></>}
       {i === 1 && Array.from({length: 10}, (_, j) => { const h = j === 7, q = on(t, a + j * 0.06, 0.3); return <rect key={j} x={-352 + j * 71} y={-40 - (h ? 34 * Math.abs(Math.sin(t * 3)) : 0)} width={62} height={100} rx={10} fill={h ? C.key : '#5b6a92'} opacity={q} transform={h ? `rotate(8 ${-320 + j * 71} 10)` : undefined} />; })}
@@ -719,7 +719,7 @@ const B46: React.FC<P> = ({o}) => {
 
 // 5071 派手な衣装を脱ぐと、いつもの上着がぴたりと合う。彼女が並んで歩き出す
 const B47: React.FC<P> = ({o}) => {
-  const t = useT(o), ch = K('5071', '無理に'), no = K('5071', '必要がなく'), ad = K('5071', '落ち着いた'), hm = K('5071', '自然に'), f = lin(t, no, no + 0.8), g = on(t, ad, 0.8), w = on(t, hm, 0.9), dz = lin(t, hm + 0.6, E('5071') + 1);
+  const t = useT(o), ch = K('5071', '無理に'), no = K('5071', '必要がなく'), ad = K('5071', '落ち着いた'), hm = K('5071', 'もっとも'), f = lin(t, no, no + 0.8), g = on(t, ad, 0.8), w = on(t, hm, 0.9), dz = lin(t, hm + 0.6, E('5071') + 1);
   const mx = 960 - 210 * w;
   return <AbsoluteFill><Svg><circle cx={mx} cy={480} r={380} fill="#ffcf7d" opacity={0.2 * g} style={{filter: 'blur(50px)'}} /><path d="M250 806H1670" stroke={C.gold} strokeWidth={7} opacity={0.6} />
     <Person t={t} who="m" x={mx} y={420} s={0.86} col={hexMix('#aab3c8', GO, g)} walk={0.7 * lin(dz, 0, 0.05)} droop={0.5 * (1 - g)} arm={0.1} />
@@ -727,7 +727,7 @@ const B47: React.FC<P> = ({o}) => {
     <g transform={`translate(${mx + f * 420},${420 + f * f * 420}) rotate(${f * 70})`} opacity={on(t, ch) * (1 - lin(f, 0.75, 1))}><path d="M-104 -124H104M-62 -124L-54 -226H54L62 -124" fill="#7d2fa0" stroke="#e9c06a" strokeWidth={10} strokeLinejoin="round" /><path d="M-70 20L-190 330H190L70 20Q0 60 -70 20z" fill="#a3182f" stroke="#e9c06a" strokeWidth={8} opacity={0.92} />{[[-90, 180], [20, 240], [96, 160], [-20, 120]].map(([x, y], i) => <path key={i} d="M0 -26Q3 -3 26 0Q3 3 0 26Q-3 3 -26 0Q-3 -3 0 -26z" fill={C.cyan} transform={`translate(${x},${y}) scale(${0.7 + 0.4 * Math.sin(t * 5 + i)})`} />)}</g>
   </Svg><Foot from={850} />
     <Label t={t} at={ch} until={ad} x={1250} y={300} w={580} size={58} serif align="left" color={t > no ? C.gray : C.white}>無理にキャラを作る<br />必要はない</Label><Label t={t} at={ad} until={hm - 0.1} y={125} size={64} serif color={C.cyan}>落ち着いた大人の男性だからこそ</Label>
-    <Telop28 t={t} at={hm - 0.1} until={E('5071') + 0.6} fx="thread" y={120} size={96} rows={[[['もっとも', false], ['自然にハマる', true], ['設計', false]]]} /></AbsoluteFill>;
+    <Telop28 t={t} at={hm - 0.1} until={E('5071') + 1.5} fx="thread" y={120} size={96} rows={[[['もっとも', false], ['自然にハマる', true], ['設計', false]]]} /></AbsoluteFill>;
 };
 
 export const SCENES: Scene[] = [
