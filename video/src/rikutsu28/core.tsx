@@ -53,8 +53,10 @@ export const Subtitles28: React.FC<{subs: Sub[]}> = ({subs}) => {
   const t = useSec();
   const cur = subs.find((s) => t >= s.start && t < s.end);
   if (!cur) return null;
+  // 字幕の切れ目で片方だけ残ったかっこは出さない
+  const raw = cur.text.includes('（') === cur.text.includes('）') ? cur.text : cur.text.replace(/（/g, '　').replace(/）/g, '');
   const parts: {s: string; q: boolean}[] = []; let q = false, b = '';
-  for (const ch of cur.text) {
+  for (const ch of raw.replace(/」「/g, '」　「')) {
     if (ch === '「' || ch === '」') { if (b) parts.push({s: b, q}); b = ''; q = ch === '「'; if (ch === '」' ) b = ''; } else b += ch;
   }
   if (b) parts.push({s: b, q});
