@@ -7,8 +7,10 @@
 | 企画 | v1（2026-12-21）。**ゲートA通過**（2026-12-21 社長「027と028どちらも承認」） | `03_plan.md` |
 | タイトル・サムネのコピー | v1（3組、3組とも配信・推奨なし）。ゲートA待ち | `04_titles.md` |
 | 経験則の質問 | 未（質問は `01_research.md`「経験則」に用意。ゲートA通過後、台本の前に社長へ聞く） | `01_research.md`「経験則」 |
-| 台本 | v1（2026-12-21、経験則は社長の答えを反映、約1万400字＝約22分）。Google ドキュメント https://docs.google.com/document/d/1I5ovm130vsFfC4UfQyxWG3WgDOlfh3ldYVMdSC5gd_M/edit | `03_script_narration.txt`・`03_script.md` |
+| 台本 | **社長の台本（2026-12-23）**。https://docs.google.com/document/d/15N16Crc2Q6Nk6E3cXccJgTSQd6nr9ZYRK0tUnGmCZq8/edit 。文は直していない。Claude の v1（`03_script_narration.txt`・`03_script.md`）は使わない | `03_script_source.txt` |
+| 動画 | 制作中（2026-12-23〜）。序章＋パート1〜5＋終章、約36分20秒。人物は 020〜022 と同じ棒人間（社長 2026-12-23） | `video/`・`preview_ch*.mp4`・映像のコード `video/src/rikutsu28/` |
+| 概要欄 | v1（2026-12-23） | `07_description.md` |
 
 - 起点：社長 2026-12-21、`channels/new-romance/21_trend_20261219.md` の候補1を次の企画に指定
 - 既存回との違い：021（誘い方＝OKの前）、006（脈ありの読み違い）、007（駆け引き・食事後のLINE）、018（両想い）。この回は「OKの後、当日の食卓と帰り道」
-- 未コミット（作業ツリーのみ。2026-12-21 時点）
+- タイトル3組は Claude の台本 v1 に合わせたもの。社長の新しい台本で〇〇・約束が回収されるか、要確認
