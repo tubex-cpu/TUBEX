@@ -1,4 +1,4 @@
-"""rikutsu-032「クリスマスの夜、女性が会いたくなる男」（台本 v1 2026-12-23）のナレーション・音楽・効果音・時間割。
+"""rikutsu-032「クリスマスの夜、女性が会いたくなる男」（社長の台本 2026-12-23）のナレーション・音楽・効果音・時間割。
 声：VOICEVOX:雀松朱司（speaker 52、1.22倍。026・029 と同じ）。台本の文面は変えない。誤読は READ で直す。
 使い方: python3 narration.py 0   （0＝序章、1〜4＝各パート、5＝終章）／ --kana で読みだけを出す"""
 import hashlib, json, re, sys, urllib.request, urllib.parse, wave, subprocess
@@ -26,7 +26,7 @@ READ = [('（笑）', ''), ('（', '、'), ('）', '、'), ('」「', '、'), ('
         ('2人きり', 'ふたりきり'), ('あの2人', 'あのふたり'), ('2人の', 'ふたりの'), ('1人', 'ひとり'), ('一人', 'ひとり'), ('1つ', 'ひとつ'), ('2つ', 'ふたつ'), ('3つ', 'みっつ'), ('4つ', 'よっつ'), ('5つ', 'いつつ'),
         ('どんな人か', 'どんなひとか'), ('素の開示', 'すの開示'), ('他の', 'ほかの'), ('角を立てる', 'かどを立てる'), ('少し間が空いて', 'すこし、まが空いて'), ('この辺で', 'このへんで'), ('品よく', 'ひんよく'), ('この前', 'このまえ'), ('90〜120分', '90から120分'), ('翌日〜3日', '翌日からみっか'),
         ('数日後', 'すうじつご'), ('足切り', 'あしきり'), ('グラスが空に', 'グラスがからに'), ('いい人', 'いいひと'), ('一切', 'いっさい'), ('何歳', 'なんさい'), ('大人', 'おとな'),
-        ('1日おつかれ', 'いちにちおつかれ'), ('一通', 'いっつう'), ('1通', 'いっつう'), ('2人組', 'ふたりぐみ'), ('2人', 'ふたり'), ('空いて', 'あいて'), ('空いた', 'あいた'), ('何してる', 'なにしてる'), ('何してた', 'なにしてた'), ('止めてください', 'とめてください'), ('行けます', 'いけます'), ('1年で', 'いちねんで'), ('風呂', 'ふろ'), ('何週間', 'なんしゅうかん'), ('何度', 'なんど'), ('動き方', 'うごきかた')]
+        ('3日〜5日', 'みっかからいつか'), ('〇〇駅', 'まるまる駅'), ('1杯', 'いっぱい'), ('一杯', 'いっぱい'), ('1日おつかれ', 'いちにちおつかれ'), ('一通', 'いっつう'), ('1通', 'いっつう'), ('2人組', 'ふたりぐみ'), ('2人', 'ふたり'), ('空いて', 'あいて'), ('空いた', 'あいた'), ('何してる', 'なにしてる'), ('何してた', 'なにしてた'), ('止めてください', 'とめてください'), ('行けます', 'いけます'), ('1年で', 'いちねんで'), ('風呂', 'ふろ'), ('何週間', 'なんしゅうかん'), ('何度', 'なんど'), ('動き方', 'うごきかた'), ('誘い方', 'さそいかた'), ('入り方', 'はいりかた'), ('疑っている方に', '疑っているかたに'), ('思う方もいますよね', '思うかたもいますよね')]
 def _query(t):
     q = urllib.parse.urlencode({'text': t, 'speaker': SPEAKER})
     return json.load(urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:50021/audio_query?{q}', method='POST')))
@@ -302,10 +302,10 @@ from songs32 import music as music3
 music = np.zeros((len(FX), 2)); x = music3(k, dur, SR); music[:len(x)] = x
 voice2 = np.zeros(len(FX)); voice2[:len(voice)] = voice
 # ナレーション中は BGM を下げる（指示書）。静かめ（020 の社長指示「全体的にうるさいので静かめに」も踏襲）
-env = np.full(len(FX), 0.2)
+env = np.full(len(FX), 0.22)
 for l in tl:
     if not l['text']: continue
-    env[max(0, int((l['start'] - 0.15) * SR)):int((l['end'] + 0.2) * SR)] = 0.08
+    env[max(0, int((l['start'] - 0.15) * SR)):int((l['end'] + 0.2) * SR)] = 0.095
 if 'chap' in L: env[int(L['chap']['start'] * SR):int(L['chap']['end'] * SR)] = 0.16
 if 'title' in L: env[int(L['title']['start'] * SR):] = 0.3   # 題字の間は音楽を上げる（020 と同じ）
 kk = int(0.3 * SR); cs = np.concatenate([[0.0], np.cumsum(env)]); lo = np.clip(np.arange(len(env)) - kk // 2, 0, len(env)); hi = np.clip(lo + kk, 0, len(env))
@@ -348,6 +348,13 @@ def clean_subs(sb):
                     x['text'] = x['text'].replace('（', '').replace('）', '')
     return out
 sb = clean_subs(sb)
+# 語の途中や意味のつながる所で切れた字幕を、左の語から次の行へ送る（032）
+MOVE = ['滅多に', '答えに', '聞き方を', '損を', '短いひと', '開放感が', '開放感に', '希望を']
+for x, y in zip(sb, sb[1:]):
+    for w in MOVE:
+        if x['text'].endswith(w) and len(w + y['text']) <= 27 and y['start'] - x['end'] < 0.05:
+            c = round(x['end'] - (x['end'] - x['start']) * len(w) / len(x['text']), 3)
+            x['text'] = x['text'][:-len(w)]; y['text'] = w + y['text']; x['end'] = y['start'] = c; break
 _miss = [x['text'] for x in sb if len(x['text']) > 27]
 if _miss: print('LONG SUBS', _miss)
 json.dump({'duration': round(dur, 3), 'chapter': CHAPTITLE, 'lines': tl, 'subs': sb, 'amp': {'start': 0.0, 'fps': fr, 'v': amp}}, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)

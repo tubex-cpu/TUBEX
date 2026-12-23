@@ -1,6 +1,7 @@
-"""効果音は最小限：章の扉のベルと、LINE が届く場面の小さな通知音だけ（静かめ）"""
-MSG = ['急だけど、明日の夜', '今日って何してる', '駅前のツリー', '「今日、寒かったね', 'ケーキ食べすぎました', '「この前はありがとう']
+"""効果音は最小限：章の扉と型の札のベル、LINE の文面が出る所の小さな通知音だけ（静かめ）"""
 def cues(k, L, put, kw, glow, swell, tick):
-    if 'chap' in L: put(glow(784.0), L['chap']['start'] + 0.4, 0.28); put(glow(1174.7), L['chap']['start'] + 0.75, 0.16)
-    for l in L.values():
-        if any(m in l['text'] for m in MSG): put(glow(1318.5, 1.2), max(0, l['start'] - 0.35), 0.16)
+    for i, l in L.items():
+        if i == 'chap' or i.startswith('sec'): put(glow(784.0), l['start'] + 0.3, 0.26); put(glow(1174.7), l['start'] + 0.6, 0.15)
+        x = l['text']
+        if x.startswith('「メリークリスマス') or x.startswith('「街がカップル') or x.startswith('「チキンも') or x.startswith('「お疲れ様です。') or x.startswith('「あけまして') or x.startswith('「そっか') or x.startswith('「そうなんですね'):
+            put(glow(1318.5, 1.2), max(0, l['start'] - 0.35), 0.15)
