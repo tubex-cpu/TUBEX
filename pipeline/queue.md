@@ -37,7 +37,7 @@
 | rikutsu-024-appearance | 恋と欲の化学（`channels/new-romance/`） | 外見・老け見え（おじさんに見える男と、男として見られる男）。社長 2026-12-17「①と②で進める」の① | 企画 v1、ゲートA待ち（2026-12-17） |
 | rikutsu-025-crush-revealed | 恋と欲の化学（`channels/new-romance/`） | 好きバレ（好意がバレた年上の男を、女性はどう見ているのか）。社長 2026-12-17「①と②で進める」の② | 企画 v1、ゲートA待ち（2026-12-17） |
 | rikutsu-031-unhurried-ojisan | 恋と欲の化学（`channels/new-romance/`） | 下心があるのに急がないおじさん（女性が離れられなくなるおじさんの正体）。社長 2026-12-22「おじさんの題材にする」 | 台本 v1 完成、動画制作へ（2026-12-23） |
-| rikutsu-032-christmas-night | 恋と欲の化学（`channels/new-romance/`） | クリスマス当日の誘い方（公開予定 2026-12-24。動画完成・ゲートB待ち） | |
+| rikutsu-032-christmas-night | 恋と欲の化学（`channels/new-romance/`） | クリスマス当日の誘い方（公開予定 2026-12-24。動画完成・ゲートB合格。サムネ画像と公開が残り） | |
 | shoku-karakuri-week1 | 新規チャンネル「食のからくり帳」（`channels/shoku-karakuri/`） | 初週の企画。案は `channels/shoku-karakuri/week1_plan.md` | **制作中止**（2026-11-13 社長）。新規着手しない。既存の成果物・PR は記録として残す |
 | habi-001-sumer | ① ハビ判事（`channels/habi-judge/`） | 日本人とシュメール判決（社長作の台本あり） | **納品済み・重複制作しない**（2026-10-25 指示）。公開実績は別途URLで確認し、未確認でも再制作しない |
 | habi-002-mu | ① ハビ判事 | ムー大陸（社長選択 2026-10-26）。約60分 | ゲートA 承認済み（2026-10-26）。台本初稿 `episodes/habi-002-mu/05_script.md`（約53分で確定）。一次資料の確認・Codex 監査・タイトル（工程4）が残る |
