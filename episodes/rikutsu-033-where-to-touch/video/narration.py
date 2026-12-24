@@ -202,6 +202,9 @@ if '--kana' in sys.argv:
     with ThreadPoolExecutor(4) as ex: rows = [r for r in ex.map(kana, LINES) if r]
     json.dump(rows, open(CACHE / f'kana{k}.json', 'w'), ensure_ascii=False); print(k, len(rows)); sys.exit()
 
+if '--subs' in sys.argv:   # 音声・時刻はそのままで、字幕の切れ目だけ作り直す
+    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = [s for l in _o['lines'] if l['text'] for s in make_subs(l['text'], l['start'], l['end'], mora_cut)]
+    json.dump(_o, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1); print('part' + PART, 'subs', len(_o['subs'])); sys.exit()
 KEEP = '--keep' in sys.argv
 OLD = {l['id']: l for l in json.load(open(HERE / f'part{PART}_timeline.json'))['lines']} if KEEP else {}
 t, tl, sb, pcm = COLD, [], [], [np.zeros(int(COLD * SR))]

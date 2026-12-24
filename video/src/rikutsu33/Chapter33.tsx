@@ -25,7 +25,7 @@ import * as S12 from './scenes/S12';
 import * as S13 from './scenes/S13';
 
 export type Scene = {from: string; comp: React.FC<P>; in?: 'fade' | 'slide' | 'up' | 'wipe' | 'cut'; fixed?: boolean};
-const LB = ['導入', '第1章　無害な人の罠', '第2章　採点シートの違い', '第3章　5つの防衛ブレーキ', '第3章　5つの防衛ブレーキ', '第3章　5つの防衛ブレーキ', '第4章　領域1　自分の本音', '第4章　領域2　仕事と生き方', '第4章　領域3　家族の話', '第4章　領域4　過去の恋愛', '第5章　追われる男の技術', '第5章　追われる男の技術', '第6章　確定サイン', '結び'];
+const LB = ['導入', '第1章　無害な人の罠', '第2章　採点シートの違い', '第3章　なぜ踏み込めないのか', '第3章　なぜ踏み込めないのか', '第3章　なぜ踏み込めないのか', '第4章　領域1　自分の本音', '第4章　領域2　幼少期と学生時代', '第4章　領域3　家族の話', '第4章　領域4　過去の恋愛', '第5章　追われる男の技術', '第5章　追われる男の技術', '第6章　確定サイン', '結び'];
 const FPS = 30, T = 14;
 const SC: Scene[][] = [[...S0.SCENES, {from: 'title', comp: FIXED.Title, fixed: true}], S1.SCENES, S2.SCENES, S3.SCENES, S4.SCENES, S5.SCENES, S6.SCENES, S7.SCENES, S8.SCENES, S9.SCENES, S10.SCENES, S11.SCENES, S12.SCENES, [...S13.SCENES, {from: 'end0', comp: FIXED.End, fixed: true}]];
 export const frames33 = (k: number) => Math.ceil(TLS[k].duration * FPS);

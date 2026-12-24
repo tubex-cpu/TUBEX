@@ -6,7 +6,7 @@ from sudachipy import dictionary
 _tk = dictionary.Dictionary().create()
 MAX = 24
 HEAD = ('名詞', '動詞', '形容詞', '副詞', '連体詞', '接続詞', '感動詞', '代名詞', '接頭辞', '形状詞')
-SUB_V = {'いる', '居る', 'ある', '有る', 'する', '為る', 'しまう', '仕舞う', 'くれる', '呉れる', 'くる', '来る', 'いく', '行く', 'みる', '見る', 'おく', '置く', 'もらう', '貰う', 'なる', '成る', 'できる', '出来る', 'やる', 'ない', '無い', 'いい', '良い', 'ちゃう', 'こと', '事', 'もの', '物', 'ため', '為', 'とき', '時', 'よう', '様', 'ところ', '所', 'まま', '侭', 'ほう', '方', 'わけ', '訳', 'はず', '筈', 'うち', '内'}
+SUB_V = {'目', 'いる', '居る', 'ある', '有る', 'する', '為る', 'しまう', '仕舞う', 'くれる', '呉れる', 'くる', '来る', 'いく', '行く', 'みる', '見る', 'おく', '置く', 'もらう', '貰う', 'なる', '成る', 'できる', '出来る', 'やる', 'ない', '無い', 'いい', '良い', 'ちゃう', 'こと', '事', 'もの', '物', 'ため', '為', 'とき', '時', 'よう', '様', 'ところ', '所', 'まま', '侭', 'ほう', '方', 'わけ', '訳', 'はず', '筈', 'うち', '内'}
 
 
 def vis(s): return len(re.sub('[「」]', '', s))
@@ -28,6 +28,8 @@ def breaks(text):
             elif pv in '」）』': c = 2.5 if p[0] in HEAD else 9
             elif p[0] in HEAD and prev.part_of_speech()[0] in ('助詞', '助動詞', '副詞', '接続詞', '動詞', '形容詞', '連体詞', '感動詞') and not (m.dictionary_form() in SUB_V or p[1] == '非自立可能' and prev.surface() in ('て', 'で')):
                 c = 9 if prev.part_of_speech()[0] in ('連体詞',) else 9 if m.dictionary_form() in ('いう', '言う') and pv == 'と' else 6 if pv == 'の' else 3.2
+            if pv == '】': c = 0.3
+            elif c is not None and text[:pos].count('【') > text[:pos].count('】'): c += 6   # 見出しの【】の中では切らない
             if c is not None: out[pos] = c + (0.8 if depth else 0)
         depth += s.count('「') - s.count('」'); pos += len(s); prev = m
     return out
@@ -42,6 +44,8 @@ def chunks(text):
                 v = vis(text[a:b].rstrip('。'))
                 if v > lim: continue
                 short = 6 if v < 5 else 0
+                seg = text[a:b]; j = seg.rfind('「')
+                if j > 0 and '」' not in seg[j:] and len(seg) - j - 1 < 6: short += 6   # セリフの頭だけを前の行に残さない
                 c = best[a][0] + br[b] + 1.0 + short + 0.012 * max(0, 15 - v) ** 2
                 if b not in best or c < best[b][0]: best[b] = (c, a)
         if n in best: break
@@ -55,6 +59,6 @@ def make(text, start, end, mora_cut):
     for i, c in enumerate(cs):
         pos += len(c); e = end if i == len(cs) - 1 else min(end, max(t + 0.3, start + mora_cut(text, pos, end - start)))
         tx = ('「' if op else '') + c.rstrip('。'); op = tx.count('「') > tx.count('」'); tx += '」' if op else ''
-        tx = re.sub(r'^——|——$', '', tx)
+        tx = re.sub(r'[【】]', '', re.sub(r'】(?=.)', '　', re.sub(r'^——|——$', '', tx)))
         res.append({'text': tx, 'start': round(t, 3), 'end': round(e, 3)}); t = e
     return res
