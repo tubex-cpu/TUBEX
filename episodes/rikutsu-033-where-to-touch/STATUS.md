@@ -1,5 +1,7 @@
 # STATUS — rikutsu-033 40代以上の恋愛は「触る場所」で9割決まる
 
+> **この回は rikutsu-031 の動画**（社長 2026-12-24「033は031の台本です」）。別企画ではない。企画・タイトル・サムネは `../rikutsu-031-unhurried-ojisan/` が正。ここは映像の作業フォルダ。
+
 | 工程 | 状態 | ファイル |
 |---|---|---|
 | 台本 | **社長の台本（2026-12-24）**。https://docs.google.com/document/d/1k-deftjWg9HyCzOFFDQzKt811UF3hz1Vz-B_WfVj2_Y/edit 。文は直していない（最後に固定の締めの言葉だけ足す） | `03_script_source.txt` |
