@@ -36,7 +36,7 @@
 | rikutsu-022-stop-chasing | 恋と欲の化学（`channels/new-romance/`） | 追うのをやめる（彼女からLINEが来た夜に差がつく男の返し方）。社長 2026-12-15「ABC全部扱う、順番はC→B→A」の B | 企画 v1、ゲートA待ち（2026-12-15） |
 | rikutsu-024-appearance | 恋と欲の化学（`channels/new-romance/`） | 外見・老け見え（おじさんに見える男と、男として見られる男）。社長 2026-12-17「①と②で進める」の① | 企画 v1、ゲートA待ち（2026-12-17） |
 | rikutsu-025-crush-revealed | 恋と欲の化学（`channels/new-romance/`） | 好きバレ（好意がバレた年上の男を、女性はどう見ているのか）。社長 2026-12-17「①と②で進める」の② | 企画 v1、ゲートA待ち（2026-12-17） |
-| rikutsu-031-unhurried-ojisan | 恋と欲の化学（`channels/new-romance/`） | 下心があるのに急がないおじさん（女性が離れられなくなるおじさんの正体）。社長 2026-12-22「おじさんの題材にする」 | 社長の台本（2026-12-24「触る場所」）で動画制作中。映像の作業フォルダは `episodes/rikutsu-033-where-to-touch/` |
+| rikutsu-031-unhurried-ojisan | 恋と欲の化学（`channels/new-romance/`） | 下心があるのに急がないおじさん（女性が離れられなくなるおじさんの正体）。社長 2026-12-22「おじさんの題材にする」 | 社長の台本（2026-12-24「触る場所」）で動画完成（約60分）。社長の確認待ち（ゲートB）。サムネ画像は未。映像の作業フォルダは `episodes/rikutsu-033-where-to-touch/` |
 | rikutsu-032-christmas-night | 恋と欲の化学（`channels/new-romance/`） | クリスマス当日の誘い方（公開予定 2026-12-24。動画完成・ゲートB合格。サムネ画像と公開が残り） | |
 | shoku-karakuri-week1 | 新規チャンネル「食のからくり帳」（`channels/shoku-karakuri/`） | 初週の企画。案は `channels/shoku-karakuri/week1_plan.md` | **制作中止**（2026-11-13 社長）。新規着手しない。既存の成果物・PR は記録として残す |
 | habi-001-sumer | ① ハビ判事（`channels/habi-judge/`） | 日本人とシュメール判決（社長作の台本あり） | **納品済み・重複制作しない**（2026-10-25 指示）。公開実績は別途URLで確認し、未確認でも再制作しない |
