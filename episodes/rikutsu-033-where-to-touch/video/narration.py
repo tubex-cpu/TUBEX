@@ -9,6 +9,7 @@ ROOT = HERE.resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'video/kit/audio'))
 from voice_polish import polish
 import bgm as B
+from subs33 import make as make_subs   # 字幕は文節で切る
 
 PART = sys.argv[1]
 OUT = ROOT / 'video/public/episodes/rikutsu-033'; OUT.mkdir(parents=True, exist_ok=True)
@@ -107,95 +108,6 @@ def mora_cut(text, prefix_len, dur):
     if n >= len(full['st']):
         return dur
     return full['st'][n] * k
-
-
-def subs(text, start, end, maxlen=22, pauses=None):
-    """字幕：下に1行（22字目安）。かぎ括弧の中で切らない、3字以下の切れ端は前へ寄せる（rikutsu-006 と同じ）"""
-    def split(p):
-        if len(p) <= maxlen + 2:
-            return [p]
-        cands = []
-        for i in range(4, len(p) - 3):
-            prev, nxt = p[i - 1], p[i]
-            ok = nxt == '「' or prev == '」' or (prev in 'のをにがはでともへ' and nxt not in '、。」をにがはでともの')
-            inside = p[:i].count('「') > p[:i].count('」')
-            if ok and not inside:
-                cands.append(i)
-        cut = min(cands, key=lambda i: abs(i - len(p) / 2) + (5 if p[i - 1] == 'の' else 0)) if cands else len(p) // 2  # 候補なしは稀（下で確認）
-        return split(p[:cut]) + split(p[cut:])
-    # 2026-12-13 社長「「」自体は消さないでください。改行して不自然に切れてしまうのが問題です」：
-    # かぎ括弧の台詞は1つの塊として扱い、1行に収まる長さ（maxlen+4字まで）なら途中で切らない。
-    # 収まらない長い台詞だけ、台詞の中の読点・？・空白の後で切る。語の途中（「時｜短」など）では切らない
-    def clauses(p):
-        return [c for c in re.findall(r'[^、。？！ ]*[、。？！ ]*', p) if c]
-    units, i = [], 0
-    while i < len(text):
-        if text[i] == '「' and '」' in text[i:]:
-            j = text.index('」', i) + 1
-            q = text[i:j]
-            if len(q) <= maxlen + 4:
-                units.append(q)
-            else:
-                pieces = []
-                for c in clauses(q):
-                    pieces += split(c)
-                if len(pieces) > 1 and pieces[-1] == '」':  # 「？」の後の閉じ括弧だけが残ると「「」と…」になるので前へ付ける
-                    last = pieces.pop(); pieces[-1] += last
-                units.append('\x00' + pieces[0]); units += pieces[1:]  # 長い台詞は前の文とつなげず、行頭から始める
-            i = j
-        else:
-            j = text.find('「', i)
-            j = len(text) if j < 0 else j
-            for c in clauses(text[i:j]):
-                units += split(c)
-            i = j
-    def tail_at(cur):
-        # 行が溢れるとき、行の中の最後の読点・句点（台詞の外）で切って、残りを次の行へ回す位置
-        depth, k = max(cur.count('」') - cur.count('「'), 0), -1  # 前の行から続く台詞の中は、閉じ括弧までを台詞の中として数える
-        for n, ch in enumerate(cur[:-1]):
-            depth += (ch == '「') - (ch == '」')
-            if depth == 0 and ch in '、。？':
-                k = n + 1
-        return k
-    chunks, cur = [], ''
-    for c in units:
-        force = c.startswith('\x00'); c = c.lstrip('\x00')
-        if cur and (force or len(cur + c) > maxlen + (4 if cur.endswith('」') else 0)):
-            k = -1 if force else tail_at(cur)
-            if k > 0 and len(cur[k:] + c) <= maxlen:
-                chunks.append(cur[:k]); cur = cur[k:] + c
-            else:
-                chunks.append(cur); cur = c
-        else:
-            cur += c
-    if cur: chunks.append(cur)
-    merged = []
-    for c in chunks:
-        if merged and len(c.rstrip('。')) <= 3 and len(merged[-1] + c) <= maxlen + 4:
-            merged[-1] += c
-        else:
-            merged.append(c)
-    # 今回の工夫：字幕の切れ目が読点・？の直後なら、その「間」の実際の時刻で切り替える。それ以外は区間内の文字数で比例配分
-    # 2026-12-14 修正：文の途中の「。」でも VOICEVOX は間（pause_mora）を入れるので、句点も数える。
-    # 数が合わないとき（読み替えで句読点が増減した行）は、ずれた時刻で切り替えないよう比例配分に戻す
-    ends, pos = [], 0
-    for c in merged:
-        pos += len(c); ends.append(pos)
-    res, t, last = [], start, start
-    for n, c in enumerate(merged):
-        e = end if n == len(merged) - 1 else start + mora_cut(text, ends[n], end - start)
-        e = min(max(e, t + 0.3), end)
-        res.append({'text': c.rstrip('。'), 'start': round(t, 3), 'end': round(e, 3)}); t = e
-    # 台詞が2行にまたがるときは、各行でかぎ括弧を閉じ直す（画面では括弧を消して、中の文字を色で強調する）
-    op = False
-    for x in res:
-        tx = ('「' if op else '') + x['text']
-        d = tx.count('「') - tx.count('」')
-        op = d > 0
-        x['text'] = tx + ('」' if op else '')
-    return res
-
-
 
 
 # 効果音のきっかけ：(行ID, 語（空なら行頭）, 種類, 音量)。映像の場面の切り替えに合わせて章ごとに置く
@@ -308,7 +220,7 @@ for sid, text, gap in LINES:
         x = np.pad(x, (0, max(0, n0 - len(x))))[:n0]
     d = len(x) / SR
     tl.append({'id': sid, 'text': text, 'who': WHO[sid][0], 'kind': WHO[sid][1], 'start': round(t, 3), 'end': round(t + d, 3)})
-    sb += subs(text, t, t + d, pauses=ps)
+    sb += make_subs(text, t, t + d, mora_cut)
     pcm += [x, np.zeros(int(gap * SR))]; t += d + gap
 voice = polish(np.concatenate(pcm), SR)
 dur = len(voice) / SR
@@ -378,7 +290,9 @@ if KEEP:
     for l in tl:
         assert abs(l['start'] - OLD[l['id']]['start']) < 0.01, (l['id'], l['start'], OLD[l['id']]['start'])
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', _ln, '-ar', str(SR), str(CACHE / f'mix{PART}.wav')], check=True)
-    raw.unlink(); print('part' + PART, 'keep', round(dur, 3)); sys.exit()
+    raw.unlink()
+    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = sb; json.dump(_o, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)
+    print('part' + PART, 'keep', round(dur, 3)); sys.exit()
 raw.unlink()
 fr = 30; hop = SR // fr
 amp = [float(np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2))) for i in range(len(voice) // hop)]

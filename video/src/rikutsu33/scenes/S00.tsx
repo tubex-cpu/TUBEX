@@ -73,7 +73,7 @@ const H: React.FC<P> = ({o}) => {
     <Label t={t} at={s + 2.6} until={v - 0.2} x={0} w={960} y={150} size={50} color={C.cyan}>「今日は盛り上がったな」</Label>
     <Bubble t={t} at={v} x={1330} y={170} rows={['……ああ、疲れた。', 'もう二度と会わない']} size={46} tone="rose" side="l" />
     <Foot from={880} />
-    <Telop33 t={t} at={L('00011')} until={s + 1.3} fx="deep" rows={[[['その夜、彼女は', true]]]} y={210} size={96} /></AbsoluteFill>;
+    <Telop33 t={t} at={L('00011')} until={s + 1.3} fx="deep" rows={[[['その夜、彼女は', true]]]} y={110} size={96} /></AbsoluteFill>;
 };
 
 // 14-15 温度差：2本の温度計。男だけが赤く上がり、女は下がったまま
@@ -94,7 +94,7 @@ const J: React.FC<P> = ({o}) => {
       {[['本音', 1000, 300], ['素顔', 1360, 300]].map(([s, x, y], i) => <g key={s as string} opacity={on(t, r + 0.5 + i * 0.9)} transform={`translate(${x},${(y as number) + 8 * Math.sin(t * 1.6 + i * 2)})`}><circle r={74} fill={C.rose} opacity={0.9} /><text y={16} textAnchor="middle" fontFamily={F.serif} fontWeight={900} fontSize={46} fill="#fff">{s}</text></g>)}
       <g transform={`translate(${-420 * out3(lin(t, z + 0.6, z + 2.4))},0)`}><Person t={t} who="m" x={470} y={430} s={0.8} look={t > z + 0.5 ? -0.5 : 0.5} walk={t > z + 0.6 ? 1 : 0} col={GRAY} /></g></Svg></AbsoluteFill>
     <Label t={t} at={L('00016')} until={a - 0.1} y={96} size={72} serif>体には、触れない</Label><Label t={t} at={L('00017') + 0.4} until={a - 0.1} y={196} size={40} color={C.cyan}>大人の男性として、当然のこと</Label>
-    <Telop33 t={t} at={z - 0.1} until={L('00019') - 0.05} fx="peel" rows={[[['心にも', false]], [['1ミリも触れず', true]]]} x={60} w={900} y={150} size={92} /><Foot from={870} /></AbsoluteFill>;
+    <Telop33 t={t} at={z - 0.1} until={L('00019') - 0.05} fx="peel" rows={[[['心にも', false]], [['1ミリも触れず', true]]]} x={60} w={900} y={56} size={84} /><Foot from={870} /></AbsoluteFill>;
 };
 
 // 19 手を出さないだけの男が、だんだん透けていく。女のスマホで名前が灰色になる
@@ -136,7 +136,7 @@ const Q: React.FC<P> = ({o}) => {
 const R: React.FC<P> = ({o}) => {
   const t = useT(o), ks = [K('00023', '「なぜ'), K('00023', '「男だけ')], b = K('00023', '暴き');
   return <AbsoluteFill><AbsoluteFill style={{background: 'linear-gradient(#10142a,#080a14)'}} /><Svg>{ks.map((a, i) => { const q = on(t, a - 0.2), op = on(t, b - 0.2 + i * 0.12, 0.8), x = 260 + i * 760; return <g key={i} opacity={0.25 + 0.75 * q}><rect x={x} y={180} width={640} height={650} rx={16} fill="#3b2632" /><rect x={x + 26} y={206} width={588} height={624} fill={`rgba(255,207,125,${0.25 + 0.6 * op})`} /><g transform={`translate(${x + 26},0) scale(${1 - 0.86 * op},1)`}><rect y={206} width={588} height={624} fill="#5d2434" /><rect x={36} y={246} width={516} height={544} fill="none" stroke={C.gold} strokeWidth={5} /><circle cx={540} cy={540} r={16} fill={C.gold} /></g></g>; })}<rect y={828} width={1920} height={260} fill="#07080f" /></Svg>
-    {[['第1章', 'なぜ紳士ほど', '切られるのか'], ['第2章', '男だけが', '盛り上がる正体']].map((r, i) => <div key={i} style={{position: 'absolute', left: 260 + i * 760, width: 640, top: 330, textAlign: 'center', opacity: on(t, ks[i]) * (1 - on(t, b)), fontFamily: F.serif, fontWeight: 900, color: '#fff'}}><div style={{fontSize: 44, color: C.cyan, marginBottom: 20}}>{r[0]}</div><div style={{fontSize: 56, lineHeight: 1.4}}>{r[1]}<br />{r[2]}</div></div>)}<Foot from={880} /></AbsoluteFill>;
+    {[['第1章', 'なぜ紳士ほど', '切られるのか'], ['第2章', '男だけが', '盛り上がる正体']].map((r, i) => <div key={i} style={{position: 'absolute', left: 260 + i * 760, width: 640, top: 330, textAlign: 'center', opacity: on(t, ks[i]) * (1 - on(t, b - 0.55, 0.35)), fontFamily: F.serif, fontWeight: 900, color: '#fff'}}><div style={{fontSize: 44, color: C.cyan, marginBottom: 20}}>{r[0]}</div><div style={{fontSize: 56, lineHeight: 1.4}}>{r[1]}<br />{r[2]}</div></div>)}<Foot from={880} /></AbsoluteFill>;
 };
 
 // 24-25 地図②：深さメーターを降りていく。止まるたびに道具が1つずつ手に入る
