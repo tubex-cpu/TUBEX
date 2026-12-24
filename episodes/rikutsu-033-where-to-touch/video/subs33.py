@@ -54,8 +54,21 @@ def chunks(text):
     return cut[::-1]
 
 
+FIX = ['お姉ちゃんだから|我慢しなさい', 'この歳になってようやく|『まあ、']   # 自動では自然に切れない所の切れ目
+def fixed(text):
+    cs = chunks(text)
+    for f in FIX:
+        a, b = f.split('|'); i = text.find(a + b)
+        if i < 0: continue
+        q, br = i + len(a), []; n = 0
+        for c in cs[:-1]: n += len(c); br.append(n)
+        br = [0] + sorted({x for x in br if abs(x - q) > 8} | {q}) + [len(text)]
+        cs = [text[x:y] for x, y in zip(br, br[1:])]
+    return cs
+
+
 def make(text, start, end, mora_cut):
-    cs, res, t, pos, op = chunks(text), [], start, 0, False
+    cs, res, t, pos, op = fixed(text), [], start, 0, False
     for i, c in enumerate(cs):
         pos += len(c); e = end if i == len(cs) - 1 else min(end, max(t + 0.3, start + mora_cut(text, pos, end - start)))
         tx = ('「' if op else '') + c.rstrip('。'); op = tx.count('「') > tx.count('」'); tx += '」' if op else ''

@@ -63,7 +63,8 @@ export const Subtitles33: React.FC<{subs: Sub[]; lines: Line[]}> = ({subs, lines
   const who = lines.find((l) => cur.start >= l.start - 0.02 && cur.start < l.end)?.who;
   const spoken = who === 'w' || who === 'm';
   // 字幕の切れ目で片方だけ残ったかっこは出さない
-  const raw = cur.text.includes('（') === cur.text.includes('）') ? cur.text : cur.text.replace(/（/g, '　').replace(/）/g, '');
+  const raw0 = cur.text.includes('（') === cur.text.includes('）') ? cur.text : cur.text.replace(/（/g, '　').replace(/）/g, '');
+  const raw = raw0.includes('『') === raw0.includes('』') ? raw0 : raw0.replace(/[『』]/g, '');
   const parts: {s: string; q: boolean}[] = []; let q = spoken, b = '';
   for (const ch of raw.replace(/」「/g, '」　「')) {
     if (ch === '「' || ch === '」') { if (b) parts.push({s: b, q}); b = ''; q = ch === '「' || spoken; } else b += ch;
