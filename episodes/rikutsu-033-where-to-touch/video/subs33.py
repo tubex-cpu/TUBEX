@@ -17,6 +17,7 @@ def breaks(text):
     ms = _tk.tokenize(text); pos, out, prev, depth = 0, {}, None, 0
     for m in ms:
         s, p = m.surface(), m.part_of_speech()
+        if not s: continue
         if prev is not None and pos > 0:
             pv = text[pos - 1]; c = None
             if s[0] in '、。？！」）』…―—：' : c = None

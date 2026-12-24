@@ -245,7 +245,7 @@ def tick():
 FX = np.zeros((int(dur * SR) + SR * 4, 2))
 def put(x, at, g=1.0, pan=0.0):
     if x.ndim == 1: x = st(x, pan)
-    i0 = int(at * SR); m = min(len(x), len(FX) - i0); FX[i0:i0 + m] += x[:m] * g
+    i0 = max(0, int(at * SR)); m = min(len(x), len(FX) - i0); FX[i0:i0 + m] += x[:m] * g
 
 def kw(id, w, after=False):
     l = L[id]; j = l['text'].find(w)
