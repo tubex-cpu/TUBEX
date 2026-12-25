@@ -45,11 +45,18 @@ export const clock = (k: number) => {
     let j = -1; for (let n = 0; n <= nth; n++) j = l.text.indexOf(w, j + 1);
     if (j < 0) throw new Error(`033 part${k}: "${w}" not in ${id}: ${l.text}`);
     const strip = (s: string) => s.replace(/[「」。]/g, '');
-    const pos = strip(l.text.slice(0, j)).length;
+    // 読み上げない（）：文末なら声のあとの間（hold）の中で、文の途中ならその場所の時刻で出す
+    const said = (l as {spoken?: string}).spoken, hold = (l as {hold?: number}).hold ?? 0; let pre = l.text.slice(0, j);
+    if (said !== undefined) {
+      const PAREN = /（(?!笑）|そとづら）|たんりょく）)[^（）]*）/g;
+      for (const m of l.text.matchAll(PAREN)) { const a = m.index!, e = a + m[0].length; if (j >= a && j < e) { if (/^[：。]?$/.test(l.text.slice(e))) return l.end + (hold * (j - a)) / m[0].length; pre = l.text.slice(0, a); } }
+      pre = pre.replace(PAREN, '');
+    }
+    const pos = strip(pre).length;
     const rows = tl.subs.filter((s) => s.start >= l.start - 0.01 && s.start < l.end);
     let c = 0;
     for (const r of rows) { const n = strip(r.text).length; if (pos < c + n) return r.start + ((pos - c) / n) * (r.end - r.start); c += n; }
-    return l.start + ((l.end - l.start) * j) / l.text.length;
+    return l.start + ((l.end - l.start) * pre.length) / Math.max(1, (said ?? l.text).length);
   };
   const amp = (t: number) => tl.amp.v[Math.max(0, Math.min(tl.amp.v.length - 1, Math.round(t * tl.amp.fps)))] ?? 0; // 声の大きさ（口の動きに使う）
   return {L, E, K, amp, tl};

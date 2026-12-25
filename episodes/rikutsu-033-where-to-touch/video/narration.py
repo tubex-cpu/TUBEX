@@ -1,5 +1,5 @@
 """rikutsu-033「40代以上の恋愛は『触る場所』で9割決まる」（社長の台本 2026-12-24）のナレーション・音楽・効果音・時間割。
-声：語りと男＝VOICEVOX:雀松朱司（52、1.22倍）、女性のせりふと心の声＝VOICEVOX:九州そら。台本の文面は変えない。誤読は READ で直す。
+声：語りと男＝VOICEVOX:雀松朱司（52、1.22倍）、女性のせりふと心の声＝VOICEVOX:冥鳴ひまり。台本の文面は変えない。誤読は READ で直す。
 使い方: python3 narration.py <0-13>  ／ --list 文の一覧 ／ --kana 読みだけ"""
 import hashlib, json, threading, re, sys, urllib.request, urllib.parse, wave, subprocess
 from pathlib import Path
@@ -46,6 +46,27 @@ def _query(t, sp=SPEAKER):
     return json.load(urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:50021/audio_query?{q}', method='POST')))
 
 
+PAREN = re.compile(r'（(?!笑）|そとづら）|たんりょく）)[^（）]*）')   # （）の中は読み上げない（社長 2026-12-25）。字幕にも出さず、画面の文字で見せる
+LONGP = {}     # 長い（）が文の途中にある行：その場所の間の長さ（画面の文字を読む時間）
+def spoken(text): return PAREN.sub('', text)
+def hold(text):
+    """文の終わりの（）を画面で読む時間（秒）"""
+    m = re.search(r'（(?!笑）|そとづら）|たんりょく）)([^（）]*)）[：。]?$', text)
+    if not m: return 0.0
+    return 5.0 if m.start() == 0 else round(min(2.6, max(0.5, len(m[1]) * 0.09)), 2)
+def longpause(text):
+    """文の途中の長い（）は「、」を置いて間を取る。読ませる文を返す"""
+    ms = [m for m in PAREN.finditer(text) if len(m[0]) >= 14 and not re.fullmatch('[：。]?', text[m.end():])]
+    if not ms: return spoken(text)
+    out, p, idx = '', 0, []
+    for m in ms:
+        e = m.end(); q = '」' if text[e:e + 1] == '」' else ''
+        out += spoken(text[p:m.start()]) + q + '、'; p = e + len(q)
+        idx.append(sum(1 for a in _query(reading(out + 'あ'))['accent_phrases'] if a.get('pause_mora')) - 1)
+    out += spoken(text[p:]); LONGP[reading(out)] = {str(i): 1.5 for i in idx}
+    return out
+
+
 def reading(text):
     t = re.sub(r'^(\d+)\.\s*', r'\1、', text)   # 「9. 靴は」が「きゅうくつ」に聞こえないよう番号の後に間
     for a, b in sorted(READ, key=lambda r: -len(r[0])):
@@ -56,13 +77,13 @@ def reading(text):
 def vv(text, SPEED=SPEED, SPEAKER=SPEAKER):
     """音声と、文の中の「間」（読点・句点などの pause_mora）の終わりの時刻（秒）を返す"""
     t = reading(text)
-    key = CACHE / hashlib.sha1(f'{SPEAKER}|{SPEED}|{MINPAUSE}|{t}'.encode()).hexdigest()
+    lp = LONGP.get(t, {}); key = CACHE / hashlib.sha1((f'{SPEAKER}|{SPEED}|{MINPAUSE}|{t}' + (str(lp) if lp else '')).encode()).hexdigest()
     if key.with_suffix('.npy').exists():
         return np.load(key.with_suffix('.npy')), json.load(open(key.with_suffix('.json')))
-    aq = _query(t, SPEAKER)
+    aq = _query(t, SPEAKER); np_ = 0
     for ap in aq['accent_phrases']:
         if ap.get('pause_mora'):
-            ap['pause_mora']['vowel_length'] = max(ap['pause_mora']['vowel_length'], MINPAUSE)
+            ap['pause_mora']['vowel_length'] = max(ap['pause_mora']['vowel_length'], MINPAUSE, lp.get(str(np_), 0) * SPEED); np_ += 1
     aq.update(speedScale=SPEED, outputSamplingRate=SR, prePhonemeLength=0.05, postPhonemeLength=0.08, intonationScale=1.12)
     req = urllib.request.Request(f'http://127.0.0.1:50021/synthesis?speaker={SPEAKER}', data=json.dumps(aq).encode(), headers={'Content-Type': 'application/json'})
     tmp = OUT / f'_p33{PART}_{threading.get_ident()}.wav'; tmp.write_bytes(urllib.request.urlopen(req).read())
@@ -85,7 +106,7 @@ def vv(text, SPEED=SPEED, SPEAKER=SPEAKER):
 
 def _moras(t):
     """読み（reading 済み）の文の、モーラごとの開始時刻（speedScale 前の秒）と全体の長さ"""
-    key = CACHE / ('m_' + hashlib.sha1(f'{SPEAKER}|{MINPAUSE}|{t}'.encode()).hexdigest() + '.json')
+    lp = LONGP.get(t, {}); np_ = 0; key = CACHE / ('m_' + hashlib.sha1((f'{SPEAKER}|{MINPAUSE}|{t}' + (str(lp) if lp else '')).encode()).hexdigest() + '.json')
     if key.exists():
         return json.load(open(key))
     aq = _query(t)
@@ -94,7 +115,7 @@ def _moras(t):
         for m in ap['moras']:
             st.append(tt); tt += (m.get('consonant_length') or 0) + m['vowel_length']
         if ap.get('pause_mora'):
-            tt += max(ap['pause_mora']['vowel_length'], MINPAUSE)
+            tt += max(ap['pause_mora']['vowel_length'], MINPAUSE, lp.get(str(np_), 0) * SPEED); np_ += 1
     r = {'st': st, 'tot': tt + 0.08}
     json.dump(r, open(key, 'w')); return r
 
@@ -136,7 +157,7 @@ def sentences(p):
 
 
 
-FEMALE = 16          # 女性のせりふ・心の声＝VOICEVOX:九州そら（033 の工夫。男と語りは雀松朱司のまま）
+FEMALE = 14          # 女性のせりふ・心の声＝VOICEVOX:冥鳴ひまり（社長 2026-12-25「１番に女性の声を変更して」。それまでは九州そら 16）
 PARTS = [(1, 25), (25, 43), (43, 73), (73, 98), (98, 117), (117, 130), (130, 153), (153, 182), (182, 206), (206, 235), (235, 267), (267, 301), (301, 350), (350, len(SRC))]   # 2026-12-25 の改稿版の行番号
 k = int(PART)
 a0, b0 = PARTS[k]
@@ -208,12 +229,13 @@ if '--kana' in sys.argv:
     from concurrent.futures import ThreadPoolExecutor
     def kana(l):
         if l[0].startswith('#'): return None
-        aq = _query(reading(l[1])); return [l[0], l[1], reading(l[1]), ''.join(''.join(m['text'] for m in ap['moras']) + ('、' if ap.get('pause_mora') else '') for ap in aq['accent_phrases'])]
+        if not spoken(l[1]): return None
+        aq = _query(reading(spoken(l[1]))); return [l[0], l[1], reading(spoken(l[1])), ''.join(''.join(m['text'] for m in ap['moras']) + ('、' if ap.get('pause_mora') else '') for ap in aq['accent_phrases'])]
     with ThreadPoolExecutor(4) as ex: rows = [r for r in ex.map(kana, LINES) if r]
     json.dump(rows, open(CACHE / f'kana{k}.json', 'w'), ensure_ascii=False); print(k, len(rows)); sys.exit()
 
 if '--subs' in sys.argv:   # 音声・時刻はそのままで、字幕の切れ目だけ作り直す
-    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = [s for l in _o['lines'] if l['text'] for s in make_subs(l['text'], l['start'], l['end'], mora_cut)]
+    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = [s for l in _o['lines'] if l['text'] for s in make_subs(l.get('spoken', l['text']), l['start'], l['end'], mora_cut)]
     json.dump(_o, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1); print('part' + PART, 'subs', len(_o['subs'])); sys.exit()
 KEEP = '--keep' in sys.argv
 OLD = {l['id']: l for l in json.load(open(HERE / f'part{PART}_timeline.json'))['lines']} if KEEP else {}
@@ -223,18 +245,26 @@ for sid, text, gap in LINES:
         tl.append({'id': sid[1:], 'text': '', 'head': text, 'start': round(t, 3), 'end': round(t + gap, 3)})
         pcm.append(np.zeros(int(gap * SR))); t += gap; continue
     SPK = FEMALE if WHO.get(sid, ('n',))[0] == 'w' else SPEAKER
-    x, ps = vv(text, SPEED, SPK)
+    say, hd = longpause(text), hold(text)
+    if not say:   # 行まるごと（）：声は出さず、画面の文字だけで見せる
+        tl.append({'id': sid, 'text': text, 'spoken': '', 'hold': hd, 'who': WHO[sid][0], 'kind': WHO[sid][1], 'start': round(t, 3), 'end': round(t, 3)})
+        pcm.append(np.zeros(int((hd + gap) * SR))); t += hd + gap; continue
+    x, ps = vv(say, SPEED, SPK)
     if KEEP:   # 映像と字幕の時刻を変えずに声だけ差し替える：読みを直した行は、元の長さに合う速さで読み直す
         d0 = OLD[sid]['end'] - OLD[sid]['start']
         if abs(len(x) / SR - d0) > 0.002:
             print('refit', sid, round(len(x) / SR, 3), '->', round(d0, 3))
-            x, ps = vv(text, SPEED * max(0.95, (len(x) / SR - 0.13 / SPEED) / (d0 - 0.13 / SPEED)), SPK)   # 遅くするのは5%まで。残りは無音で埋める
+            x, ps = vv(say, SPEED * max(0.95, (len(x) / SR - 0.13 / SPEED) / (d0 - 0.13 / SPEED)), SPK)   # 遅くするのは5%まで。残りは無音で埋める
         n0 = int(round(d0 * SR)); print('  residual', sid, len(x) - n0) if abs(len(x) - n0) > 2000 else None
         x = np.pad(x, (0, max(0, n0 - len(x))))[:n0]
     d = len(x) / SR
     tl.append({'id': sid, 'text': text, 'who': WHO[sid][0], 'kind': WHO[sid][1], 'start': round(t, 3), 'end': round(t + d, 3)})
-    sb += make_subs(text, t, t + d, mora_cut)
-    pcm += [x, np.zeros(int(gap * SR))]; t += d + gap
+    if say != text: tl[-1].update(spoken=say, hold=hd)
+    if LONGP.get(reading(say)):   # 間を置いた所で字幕も切る
+        cp = [0] + [m.end() for m in re.finditer('」、', say)] + [len(say)]; ct = [0.0] + [mora_cut(say, p, d) for p in cp[1:-1]] + [d]
+        for i in range(len(cp) - 1): sb += [{**r, 'text': re.sub('」、$', '」', r['text'])} for r in make_subs(say[cp[i]:cp[i + 1]], t + ct[i], t + ct[i + 1], mora_cut)]
+    else: sb += make_subs(say, t, t + d, mora_cut)
+    gap += hd; pcm += [x, np.zeros(int(gap * SR))]; t += d + gap
 voice = polish(np.concatenate(pcm), SR)
 dur = len(voice) / SR
 L = {l['id']: l for l in tl}
@@ -263,7 +293,10 @@ def put(x, at, g=1.0, pan=0.0):
 def kw(id, w, after=False):
     l = L[id]; j = l['text'].find(w)
     if j < 0: raise SystemExit(f'{id} {w}')
-    return l['start'] + mora_cut(l['text'], j + (len(w) if after else 0), l['end'] - l['start'])
+    say = l.get('spoken', l['text']); q = l['text'][:j + (len(w) if after else 0)]
+    for m in PAREN.finditer(l['text']):
+        if m.start() <= j < m.end() and l.get('hold') and re.fullmatch('[：。]?', l['text'][m.end():]): return l['end'] + l['hold'] * (j - m.start()) / len(m[0])
+    return l['start'] + mora_cut(say, len(re.sub('（[^）]*$', '', spoken(q))), l['end'] - l['start'])
 
 try:
     from cues33 import cues

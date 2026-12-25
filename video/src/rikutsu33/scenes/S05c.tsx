@@ -29,7 +29,7 @@ const T15: React.FC<P> = ({o}) => {
       <Clk x={1750} y={230} m={15 * on(t, o + 0.1, 1.4)} label="開始15分" /><Person t={t} who="m" x={620} y={545} s={1} nod={5 * Math.max(0, Math.sin(t * 2))} arm={0.25 + 0.15 * Math.sin(t)} /><Person t={t} who="w" x={1310} y={545} s={1} look={-0.5} lean={5 * io(t, b, c)} nod={6 * io(t, b, c) * Math.sin(t * 3)} />
       {mk > 0 && <Mask t={t} x={1296} y={mix(650, 478, mk)} s={mix(0.5, 1, mk)} o={lin(mk, 0, 0.2)} />}</Restaurant>
     <Svg><Monitor t={t} x={60} y={110} w={520} h={230} level={(q) => (q < c ? 0.55 : 0.4)} note="動いている" label="心の動き" /></Svg>
-    <Bubble t={t} at={L('02039')} until={b} x={870} y={170} rows={['落ち着いた感じの', 'いい人だな']} think side="r" size={46} /><Bubble t={t} at={b} until={c} x={890} y={100} rows={['年上の大人の男性だし、', '同世代の男とは違う', '深い話ができるのかな']} think side="r" size={42} /><Bubble t={t} at={c} until={L('02042')} x={890} y={150} rows={['まずは失礼がないように', '丁寧に対応しよう']} think side="r" size={42} /></AbsoluteFill>;
+    <Label t={t} at={K('02038', '（') - 0.25} until={L('02039') + 0.15} serif y={150} size={92} color={C.gold}>期待と観察</Label><Bubble t={t} at={L('02039')} until={b} x={870} y={170} rows={['落ち着いた感じの', 'いい人だな']} think side="r" size={46} /><Bubble t={t} at={b} until={c} x={890} y={100} rows={['年上の大人の男性だし、', '同世代の男とは違う', '深い話ができるのかな']} think side="r" size={42} /><Bubble t={t} at={c} until={L('02042')} x={890} y={150} rows={['まずは失礼がないように', '丁寧に対応しよう']} think side="r" size={42} /></AbsoluteFill>;
 };
 
 // 8-9 開始45分：男の口から出た「仕事」「食べ物」の札だけが、2人の間に積み上がる
@@ -41,7 +41,7 @@ const T45: React.FC<P> = ({o}) => {
       {Array.from({length: 8}, (_, i) => { const s0 = o + 0.5 + i * 0.68, k = lin(t, s0, s0 + 0.75), row = Math.floor(i / 2), X = 850 + (i % 2) * 230 + [6, -14, 10, -4][row], Y = 756 - row * 96; return k > 0 ? <Card key={i} x={mix(470, X, k)} y={mix(430, Y, k) - 10 * Math.sin(Math.PI * k)} r={mix(-24, [3, -4, -2, 5, 4, -3, -4, 3][i], k)} w={222} bg={i % 2 ? '#f3dcc0' : '#dbe5f4'} s={44}>{i % 2 ? '食べ物' : '仕事'}</Card> : null; })}
       <Dish x={1330} y={850} s={1.2} eaten={0.6} /><Dish x={560} y={850} s={1.2} eaten={0.5} /></Svg></Cam>
     <Svg><Clk x={650} y={200} m={mix(15, 45, on(t, o, 1.6))} label="開始45分" /></Svg>
-    <Bubble t={t} at={a} until={nx} x={880} y={96} rows={['あれ……', 'ずっと仕事の話と食べ物の話', 'しかしてこないな']} think side="r" size={42} /><Foot from={890} /></AbsoluteFill>;
+    <Label t={t} at={K('02042', '（') - 0.25} until={L('02043') + 0.15} serif x={860} w={960} y={130} size={92}>違和感と退屈</Label><Bubble t={t} at={a} until={nx} x={880} y={96} rows={['あれ……', 'ずっと仕事の話と食べ物の話', 'しかしてこないな']} think side="r" size={42} /><Foot from={890} /></AbsoluteFill>;
 };
 
 // 10 男の質問が、プロフィール欄の項目へ1つずつ重なる。もう載っていることばかり
@@ -73,7 +73,7 @@ const T90: React.FC<P> = ({o}) => {
   return <AbsoluteFill><Bg a="#241a30" b="#06070e" at="72% 40%" /><Svg><g opacity={0.3}><City t={t} x={0} y={160} w={1920} h={660} px={-k} /></g><Person t={t} who="w" x={1360} y={500} s={1.45} look={-0.5} droop={0.95 * on(t, a - 0.2, 1)} dim={0.25} /><Mask t={t} x={1340} y={406 + 6 * on(t, a)} s={1.45} />
       <rect y={820} width={1920} height={260} fill="#1c1420" /><rect y={816} width={1920} height={8} fill="#7a5a4a" /><Dish x={1080} y={870} s={1.5} eaten={1} /><path d="M1010 866L1150 850" stroke="#c9cfdf" strokeWidth={10} strokeLinecap="round" />
       <Wax x={420} y={860} t={t} h={mix(118, 14, k)} s={2.3} fire={mix(1, 0.62, k)} /><path d={`M${420 - 60 - 40 * k} 866q${60 + 40 * k} -30 ${120 + 80 * k} 0z`} fill="#f4e8cf" /><Clk x={800} y={230} m={mix(45, 90, on(t, o, 1.8))} label="開始90分" /></Svg>
-    <Bubble t={t} at={a} until={nx} x={1010} y={130} rows={['ああ、分かった']} think side="r" size={56} tone="rose" /><Foot from={900} /></AbsoluteFill>;
+    <Label t={t} at={K('02046', '（') - 0.25} until={L('02047') + 0.15} serif x={900} w={980} y={110} size={80}>諦めと接客モード完了</Label><Bubble t={t} at={a} until={nx} x={1010} y={130} rows={['ああ、分かった']} think side="r" size={56} tone="rose" /><Foot from={900} /></AbsoluteFill>;
 };
 
 // 15 女の頭の中：男が見ているのは私ではなく、鏡に映った「いい人」の自分
@@ -101,7 +101,7 @@ const K1: React.FC<P> = ({o}) => {
   return <AbsoluteFill><Street t={t} station ground={850}><g opacity={1 - lin(w, 0.85, 1)}><Person t={t} who="m" x={mix(1010, 1540, w)} y={850 - 450 * mix(0.8, 0.56, w)} s={mix(0.8, 0.56, w)} walk={1} /></g>
       <Person t={t} who="w" x={560} y={400} s={1} look={t < h - 0.5 ? 0.5 : -0.5} arm={0.9 * io(t, o, h - 0.6)} nod={14 * io(t, a, h - 0.4) * Math.abs(Math.sin(t * 4))} droop={off} lean={9 * off} /><Mask t={t} x={off > 0 ? 548 : 574} y={330} s={1.02} off={off} /></Street>
     <Svg><rect x={90} y={104} width={330} height={96} rx={16} fill={PAPER} /><Tx x={255} y={172} s={58} serif c="#a8182f">解散直後</Tx></Svg>
-    <Bubble t={t} at={h} until={nx} x={640} y={130} rows={['はあ、愛想笑いしすぎて', '顔が痛い']} think side="l" size={52} tone="rose" /><Foot from={890} /></AbsoluteFill>;
+    <Label t={t} at={K('02050', '（') - 0.25} until={L('02051') + 0.15} serif x={700} w={1100} y={130} size={92}>完全な疲労と切り捨て</Label><Bubble t={t} at={h} until={nx} x={640} y={130} rows={['はあ、愛想笑いしすぎて', '顔が痛い']} think side="l" size={52} tone="rose" /><Foot from={890} /></AbsoluteFill>;
 };
 
 // 19 電車の中。「会う意味」を物差しで測っても、針は0から動かない
