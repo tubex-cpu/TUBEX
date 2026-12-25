@@ -264,6 +264,8 @@ for sid, text, gap in LINES:
         cp = [0] + [m.end() for m in re.finditer('」、', say)] + [len(say)]; ct = [0.0] + [mora_cut(say, p, d) for p in cp[1:-1]] + [d]
         for i in range(len(cp) - 1): sb += [{**r, 'text': re.sub('」、$', '」', r['text'])} for r in make_subs(say[cp[i]:cp[i + 1]], t + ct[i], t + ct[i + 1], mora_cut)]
     else: sb += make_subs(say, t, t + d, mora_cut)
+    if sid == '04011':   # 「か「100」」だけの字幕にしない：『「0」か「100」の二択しか…』を1つにつなぐ
+        q = t + 2.95; sb = [r for r in sb if r['start'] < t - 0.001] + [{**sb[-1], 'text': 'それは、多くの大人の男性の頭の中に、', 'start': round(t, 3), 'end': round(q, 3)}, {**sb[-1], 'text': '「0」か「100」の二択しか見えていないことです', 'start': round(q, 3), 'end': round(t + d, 3)}]
     gap += hd; pcm += [x, np.zeros(int(gap * SR))]; t += d + gap
 voice = polish(np.concatenate(pcm), SR)
 dur = len(voice) / SR
