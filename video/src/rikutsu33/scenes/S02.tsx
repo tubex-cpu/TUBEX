@@ -5,6 +5,7 @@ import type {Scene} from '../Chapter33';
 import {C, F, Cam, Label, P, Telop33, back, clock, io, lin, mix, out3, useT} from '../core';
 import {Bar, Bed, Bubble, City, Foot, Glow, GOLDMAN, GRAY, Head, Heart, Lamp, Mask, Monitor, Person, Restaurant, Room, Street, Svg, Wine, Dish, Candle} from '../kit';
 import {Clock, Masked, Tx, on} from './S01';
+import * as Ev from './S05c';
 
 const {L, E, K, amp} = clock(2);
 const wave = (t: number) => 0.55 + 0.12 * Math.sin(t * 1.3);
@@ -21,7 +22,7 @@ const Door: React.FC<P> = ({o}) => {
   const sheet = (d: number, s: string, c: string, k: number) => <g transform={`translate(${960 + d * mix(0, 330, q)},640) rotate(${d * mix(0, 4, q) + Math.sin(t * 1.1 + d) * 0.7})`}><Paper x={-250} y={-240} w={500} h={450} col={c}><Tx x={250} y={74} size={36}>今日のデート</Tx><path d="M50 100H450" stroke="#c9bfa8" strokeWidth={4} /></Paper>{d < 0 ? <Hana x={0} y={-42} s={0.78} k={m} /> : null}<Tx x={d < 0 ? 0 : 0} y={d < 0 ? 180 : 96} size={d < 0 ? 132 : 230} serif fill="#d8223c" o={k}>{s}</Tx></g>;
   return <AbsoluteFill><AbsoluteFill style={{background: 'linear-gradient(90deg,#5a2015,#140c18 50%,#122a52)'}} /><Svg><Glow x={420} y={560} r={560} o={0.45} color="#ff9a5a" /><Glow x={1520} y={560} r={560} o={0.35} color="#7fa2e8" />
       <rect y={880} width={1920} height={200} fill="#08070e" /><Person t={t} who="m" x={190} y={880 - 438 * 0.9} s={0.9} arm={0.7 * m} surprise={m * (0.5 + 0.5 * Math.sin(t * 7))} /><Person t={t} who="w" x={1735} y={880 - 438 * 0.9} s={0.9} look={-0.5} droop={0.9 * z} />{sheet(1, '0点', '#7fa2e8', z)}{sheet(-1, '100点', C.rose, lin(t, a + 2, a + 2.4))}</Svg>
-    <Label t={t} at={a + 0.1} y={96} size={52} color={C.cyan}>第2章</Label><Label t={t} at={a + 0.4} y={172} size={122} serif>採点シートの違い</Label></AbsoluteFill>;
+    <Label t={t} at={a + 0.1} y={96} size={52} color={C.cyan}>男だけの幻想</Label><Label t={t} at={a + 0.4} y={172} size={122} serif>採点シートの違い</Label></AbsoluteFill>;
 };
 
 // 02001-02 男の頭からふくらむ思い出の泡。「盛り上がった」と満ちたところで割れる
@@ -97,7 +98,7 @@ const J: React.FC<P> = ({o}) => {
 
 // 02011 感情の心電図の初登場。同じ会話を浴びて、男の線は跳ね、女の線は一本のまま。後半は上下2段の大写し
 const M: React.FC<P> = ({o}) => {
-  const t = useT(o), ks = [K('02011', '「仕事'), K('02011', '「休日'), K('02011', '「好きな'), K('02011', '「最近')], z = K('02011', '女性の感情'), d = K('02011', '死亡'), fl = K('02011', '心電図'), q = on(t, z - 0.4, 0.8), nm = ['仕事', '休日の過ごし方', '好きな食べ物', '最近観た映画'];
+  const t = useT(o), ks = [K('02011', '「仕事'), K('02011', '「休日'), K('02011', '「好きな'), K('02011', '「最近')], z = K('02011', '女性の心'), d = K('02011', 'ずっと冷め'), fl = K('02011', '1ミリも'), q = on(t, z - 0.4, 0.8), nm = ['仕事', '休日の過ごし方', '好きな食べ物', '最近観た映画'];
   return <AbsoluteFill><AbsoluteFill style={{background: 'linear-gradient(#0c1226,#1c1424)'}} /><AbsoluteFill style={{opacity: 1 - q, transform: `scale(${1 + 0.12 * q})`}}><Svg><Glow x={960} y={760} r={700} o={0.3} />
       <Monitor t={t} x={90} y={104} w={820} h={290} level={wave} label="男の心の動き" note="動いている" /><Monitor t={t} x={1010} y={104} w={820} h={290} level={() => 0} label="彼女の心の動き" note="動いていない" />
       <path d="M440 398V440M1480 398V440" stroke="#46557e" strokeWidth={8} strokeDasharray="8 10" />
@@ -106,7 +107,7 @@ const M: React.FC<P> = ({o}) => {
       {nm.map((s, i) => { const u = lin(t, ks[i] - 0.1, ks[i] + 1.5), w = s.length * 40 + 56, f = lin(t, ks[i] + 1.5, ks[i] + 2.1); return u > 0 && f < 1 && <g key={s} transform={`translate(${mix(620, 1230, out3(u))},${560 + (i % 2) * 96 - 50 * Math.sin(u * Math.PI) + f * f * 180}) rotate(${f * 24})`} opacity={Math.min(lin(u, 0, 0.1), 1 - f)}><rect x={-w / 2} y={-38} width={w} height={76} rx={14} fill="#fbf6ea" /><Tx x={0} y={15} size={40}>{s}</Tx></g>; })}</Svg></AbsoluteFill>
     <AbsoluteFill style={{opacity: q}}><Svg><Glow x={200} y={250} r={320} o={0.4} color="#ff8a5a" />
       <clipPath id="pf1"><circle cx={196} cy={250} r={112} /></clipPath><clipPath id="pf2"><circle cx={196} cy={612} r={112} /></clipPath><circle cx={196} cy={250} r={112} fill="#4a2030" /><g clipPath="url(#pf1)"><Person t={t} who="m" x={184} y={304} s={0.9} surprise={0.5 + 0.5 * Math.sin(t * 7)} /></g><circle cx={196} cy={250} r={112} fill="none" stroke={C.rose} strokeWidth={6} /><Monitor t={t} x={340} y={104} w={1480} h={290} level={wave} label="男の心の動き" note="動いている" />
-      <circle cx={196} cy={612} r={112} fill="#1a2440" /><g clipPath="url(#pf2)"><Masked t={t} x={216} y={666} s={0.9} /></g><circle cx={196} cy={612} r={112} fill="none" stroke="#a9b6d8" strokeWidth={6} /><Monitor t={t} x={340} y={430} w={1480} h={360} level={() => 0} label="彼女の心の動き" note={t > d ? '死亡状態' : 'ずっと動いていない'} color="#a9b6d8" />
+      <circle cx={196} cy={612} r={112} fill="#1a2440" /><g clipPath="url(#pf2)"><Masked t={t} x={216} y={666} s={0.9} /></g><circle cx={196} cy={612} r={112} fill="none" stroke="#a9b6d8" strokeWidth={6} /><Monitor t={t} x={340} y={430} w={1480} h={360} level={() => 0} label="彼女の心の動き" note={t > d ? '冷めきったまま' : 'ずっと動いていない'} color="#a9b6d8" />
       <Tx x={366} y={850} size={42} fill={C.white} a="start" o={on(t, K('02011', '開始1分'))}>開始1分</Tx><Tx x={1794} y={850} size={42} fill={C.white} a="end" o={on(t, K('02011', '解散'))}>解散</Tx><path d="M550 836H1680" stroke={C.gold} strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - lin(t, K('02011', '開始1分'), K('02011', '解散') + 0.3)} /></Svg>
       <Label t={t} at={fl} x={340} w={1480} y={530} size={74} serif color={C.white}>何を聞かれても、一本線のまま</Label></AbsoluteFill><Foot from={890} /></AbsoluteFill>;
 };
@@ -280,7 +281,7 @@ const S3c: React.FC<P> = ({o}) => {
 // 02036 巨大な仮面にはしごをかけ、のみを打つ男。2時間たっても、ひび一つ入らない
 const S3d: React.FC<P> = ({o}) => {
   const t = useT(o), z = K('02036', 'ヒビ'), u = ((t * 1.7) % 1), hit = u > 0.5 ? 1 - lin(u, 0.5, 0.62) : lin(u, 0, 0.5), sp = t < z + 0.6 ? 1 - lin(u, 0.55, 0.95) : 0, wk = 1 - on(t, z + 0.6), h = lin(t, o, z) * 2;
-  return <AbsoluteFill><AbsoluteFill style={{background: 'radial-gradient(ellipse at 66% 45%,#33405f,#0a0c18 70%)'}} /><Cam t={t} a={o} b={L('02037')} from={[1.12, -60, 0]} to={[1, 0, 0]}><Svg><Glow x={1300} y={420} r={720} o={0.3} /><rect y={862} width={1920} height={220} fill="#080910" /><circle cx={1330} cy={492} r={366} fill="#8a5a22" /><circle cx={1314} cy={488} r={364} fill="#d9b36a" /><Mask t={0} x={1296} y={484} s={4.7} />
+  return <AbsoluteFill><AbsoluteFill style={{background: 'radial-gradient(ellipse at 66% 45%,#33405f,#0a0c18 70%)'}} /><Cam t={t} a={o} b={L('02055')} from={[1.12, -60, 0]} to={[1, 0, 0]}><Svg><Glow x={1300} y={420} r={720} o={0.3} /><rect y={862} width={1920} height={220} fill="#080910" /><circle cx={1330} cy={492} r={366} fill="#8a5a22" /><circle cx={1314} cy={488} r={364} fill="#d9b36a" /><Mask t={0} x={1296} y={484} s={4.7} />
       <path d="M770 870L880 330M860 870L956 330" stroke="#a87a3c" strokeWidth={14} strokeLinecap="round" />{[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M${788 + i * 15} ${800 - i * 72}H${873 + i * 13}`} stroke="#a87a3c" strokeWidth={11} />)}
       <Person t={t} who="m" x={822} y={662 - 438 * 0.66} s={0.66} arm={0.8 + 0.5 * hit * wk} droop={1 - wk} lean={5} /><g transform={`translate(${925},${430 - 62 * hit * wk + 60 * (1 - wk)}) rotate(${-50 * hit * wk})`}><rect x={-6} y={-8} width={12} height={76} rx={5} fill="#c98a3c" /><rect x={-34} y={-30} width={68} height={32} rx={6} fill="#aeb7cf" /></g>
       {sp > 0 && [-60, -25, 10, 45].map((r) => <path key={r} d={`M${-30 - 40 * (1 - sp)} 0h-26`} stroke={C.cyan} strokeWidth={8} strokeLinecap="round" transform={`translate(966,440) rotate(${r})`} opacity={sp} />)}
@@ -289,8 +290,8 @@ const S3d: React.FC<P> = ({o}) => {
 
 // 02037 夜の部屋。先週を思い出した男の背すじが凍る
 const Z: React.FC<P> = ({o}) => {
-  const t = useT(o), a = K('02037', '「うわ'), s = K('02037', '冷や汗'), m = on(t, o + 0.4);
-  return <AbsoluteFill><Cam t={t} a={o} b={L('02038')} from={[1, 0, 0]} to={[1.1, 60, 0]}><Room t={t} who="m" win={false} lamp={0.8}><Bed x={980} y={840} w={800} col="#33456b" /><Person t={t} who="m" x={620} y={830 - 438} s={1} arm={1.25 * on(t, a)} surprise={0.7 * io(t, a, a + 0.6, 0.2) + 0.25 * Math.sin(t * 30) * on(t, s)} droop={0.5 * on(t, s)} />
+  const t = useT(o), a = K('02055', '「うわ'), s = K('02055', '冷や汗'), m = on(t, o + 0.4);
+  return <AbsoluteFill><Cam t={t} a={o} b={L('02056')} from={[1, 0, 0]} to={[1.1, 60, 0]}><Room t={t} who="m" win={false} lamp={0.8}><Bed x={980} y={840} w={800} col="#33456b" /><Person t={t} who="m" x={620} y={830 - 438} s={1} arm={1.25 * on(t, a)} surprise={0.7 * io(t, a, a + 0.6, 0.2) + 0.25 * Math.sin(t * 30) * on(t, s)} droop={0.5 * on(t, s)} />
       {[0, 1, 2, 3].map((i) => { const u = (t * 0.8 + i * 0.27) % 1; return <path key={i} transform={`translate(${[545, 560, 690, 575][i]},${285 + i * 22 + u * 110}) scale(1.2)`} d="M0 -20C13 0 15 9 0 17C-15 9 -13 0 0 -20z" fill="#9cc8ff" opacity={on(t, a + 0.3) * (1 - u)} />; })}
       <g opacity={m} transform="translate(1380,330)"><path d="M-330 120C-440 110 -440 -60 -320 -80C-310 -200 -120 -240 -40 -170C60 -250 260 -210 280 -90C410 -80 410 110 300 120z" fill="#0c1430" stroke="#8fa3d8" strokeWidth={7} /><circle cx={-400} cy={150} r={24} fill="#8fa3d8" /><circle cx={-480} cy={150} r={14} fill="#8fa3d8" /><Person t={t} who="m" x={-190} y={-40} s={0.36} talk={0.7} /><Masked t={t} x={190} y={-40} s={0.36} /><path d="M-290 48H290L302 119H-302z" fill="#e9ddc9" /><path d="M-90 -60H100" stroke="#a9b6d8" strokeWidth={7} strokeLinecap="round" /></g></Room></Cam>
     <Bubble t={t} at={a} x={840} y={540} rows={['うわ、先週の', 'デートこれだった']} size={60} tone="gold" side="l" /><Foot from={890} /></AbsoluteFill>;
@@ -298,19 +299,19 @@ const Z: React.FC<P> = ({o}) => {
 
 // 02038 本丸：城の大手門が開き、灯りがあふれる
 const Ca: React.FC<P> = ({o}) => {
-  const t = useT(o), z = K('02038', '本丸'), g = on(t, o + 0.6, 1.8), roof = (y: number, w: number, h: number) => <path d={`M${960 - w / 2 - 50} ${y}Q${960 - w / 2 + 20} ${y - 14} ${960 - w / 2 + 70} ${y - h}H${960 + w / 2 - 70}Q${960 + w / 2 - 20} ${y - 14} ${960 + w / 2 + 50} ${y}z`} fill="#26324f" stroke="#d9b36a" strokeWidth={5} />;
-  return <AbsoluteFill><AbsoluteFill style={{background: 'linear-gradient(#0a1026,#3a1c34 80%)'}} /><Cam t={t} a={o} b={L('02039')} from={[1, 0, 0]} to={[1.1, -140, -20]}><Svg style={{overflow: 'visible'}}><circle cx={1560} cy={230} r={90} fill="#f6e6bd" opacity={0.9} /><Glow x={1560} y={230} r={340} o={0.4} />
+  const t = useT(o), z = K('02056', '本丸'), g = on(t, o + 0.6, 1.8), roof = (y: number, w: number, h: number) => <path d={`M${960 - w / 2 - 50} ${y}Q${960 - w / 2 + 20} ${y - 14} ${960 - w / 2 + 70} ${y - h}H${960 + w / 2 - 70}Q${960 + w / 2 - 20} ${y - 14} ${960 + w / 2 + 50} ${y}z`} fill="#26324f" stroke="#d9b36a" strokeWidth={5} />;
+  return <AbsoluteFill><AbsoluteFill style={{background: 'linear-gradient(#0a1026,#3a1c34 80%)'}} /><Cam t={t} a={o} b={L('02057')} from={[1, 0, 0]} to={[1.1, -140, -20]}><Svg style={{overflow: 'visible'}}><circle cx={1560} cy={230} r={90} fill="#f6e6bd" opacity={0.9} /><Glow x={1560} y={230} r={340} o={0.4} />
       <path d="M560 860L640 640H1280L1360 860z" fill="#4a4a5e" />{Array.from({length: 18}, (_, i) => <rect key={i} x={640 + (i % 6) * 108 - (Math.floor(i / 6) % 2) * 30} y={656 + Math.floor(i / 6) * 68} width={96} height={56} rx={10} fill="#5a5a70" />)}
       <rect x={700} y={480} width={520} height={166} fill="#efe6d8" />{roof(486, 540, 66)}<rect x={770} y={320} width={380} height={104} fill="#efe6d8" />{roof(326, 400, 60)}<rect x={840} y={196} width={240} height={74} fill="#efe6d8" />{roof(202, 250, 74)}{[[740, 530], [1120, 530], [810, 350], [1050, 350]].map(([x, y], i) => <rect key={i} x={x} y={y} width={60} height={42} fill="#ffcf7d" opacity={0.85} />)}
       <rect x={840} y={580} width={240} height={282} fill="#ffdf9e" /><Glow x={960} y={740} r={200 + 260 * g} o={0.8 * g} /><g transform={`translate(840,0) scale(${1 - 0.86 * g},1)`}><rect y={580} width={120} height={282} fill="#5b3420" stroke="#d9b36a" strokeWidth={5} /></g><g transform={`translate(1080,0) scale(${-(1 - 0.86 * g)},1)`}><rect y={580} width={120} height={282} fill="#5b3420" stroke="#d9b36a" strokeWidth={5} /></g><rect x={816} y={562} width={288} height={26} fill="#3a2418" />
       <rect x={-200} y={858} width={2500} height={260} fill="#0a0814" /><path d={`M860 862H1060L${1060 + 260 * g} 1080H${860 - 260 * g}z`} fill="#ffcf7d" opacity={0.25 * g} /><Person t={t} who="m" x={mix(380, 700, lin(t, o, z + 0.8))} y={866 - 438 * 0.46} s={0.46} walk={t < z + 0.8 ? 1 : 0} /></Svg></Cam>
-    <Telop33 t={t} at={K('02038', 'いよいよ') - 0.2} until={L('02039') - 0.05} fx="beam" rows={[[['いよいよ', false]], [['本丸', true]]]} x={1170} w={720} y={350} size={124} /><Foot from={890} /></AbsoluteFill>;
+    <Telop33 t={t} at={K('02056', 'いよいよ') - 0.2} until={L('02057') - 0.05} fx="beam" rows={[[['いよいよ', false]], [['本丸', true]]]} x={1170} w={720} y={350} size={124} /><Foot from={890} /></AbsoluteFill>;
 };
 
 // 02039 壁いっぱいの心電図。どれだけ話しても一本線。2人は手前の影になる
 const Fb: React.FC<P> = ({o}) => {
-  const t = useT(o), a = K('02039', '1ミリも'), m = K('02039', '仮面を');
-  return <AbsoluteFill><AbsoluteFill style={{background: '#060a16'}} /><Cam t={t} a={o} b={L('02040')} from={[1, 0, 0]} to={[1.05, 0, 20]}><Svg><Monitor t={t} x={90} y={96} w={1740} h={500} level={() => 0} label="彼女の心の動き" note="1ミリも動いていない" color="#a9b6d8" sec={6} /><Glow x={960} y={420} r={620} o={0.2} color="#8fb4ff" />
+  const t = useT(o), a = K('02057', '1ミリも'), m = K('02057', '仮面を');
+  return <AbsoluteFill><AbsoluteFill style={{background: '#060a16'}} /><Cam t={t} a={o} b={L('02058')} from={[1, 0, 0]} to={[1.05, 0, 20]}><Svg><Monitor t={t} x={90} y={96} w={1740} h={500} level={() => 0} label="彼女の心の動き" note="1ミリも動いていない" color="#a9b6d8" sec={6} /><Glow x={960} y={420} r={620} o={0.2} color="#8fb4ff" />
       <Person t={t} who="m" x={520} y={600} s={0.9} talk={0.8} arm={0.5 + 0.3 * Math.sin(t * 3)} dim={0.4} /><Masked t={t} x={1400} y={600} s={0.9} nod={6 * Math.max(0, Math.sin(t * 2.4))} /><path d="M260 830Q960 790 1660 830L1740 1080H180z" fill="#3a3448" /><Wine x={760} y={866} t={t} /><Wine x={1170} y={866} t={t} />
       {[0, 1, 2, 3].map((i) => { const u = ((t - o) * 0.5 + i / 4) % 1; return <rect key={i} x={mix(640, 1210, u) - 30} y={560 - 40 * Math.sin(u * Math.PI)} width={60 - 30 * u} height={14} rx={7} fill="#cfd8ea" opacity={Math.min(1, u * 5) * (1 - u)} />; })}</Svg></Cam>
     <Label t={t} at={a} until={m} x={90} w={1740} y={236} size={110} serif color={C.white}>なぜ、動かない？</Label><Label t={t} at={m} x={90} w={1740} y={236} size={110} serif color={C.white}>なぜ、外れない？</Label><Foot from={870} /></AbsoluteFill>;
@@ -318,7 +319,7 @@ const Fb: React.FC<P> = ({o}) => {
 
 // 02040 城の地下へ。灯りを持って階段を降り、体に触れない距離のまま、奥の「心」の錠が開く
 const Fc: React.FC<P> = ({o}) => {
-  const t = useT(o), a = K('02040', '根本原因'), b = K('02040', '体には'), h = K('02040', '女性の心'), w = K('02040', '具体的'), z = K('02040', '一切'), p = lin(t, o + 0.2, h), st = Math.min(5, p * 6), n = Math.floor(st), f = st - n, px = 330 + st * 130, py = 430 + (n + Math.min(1, f * 2)) * 72, op = on(t, h, 1.4), sx = (i: number) => 260 + i * 130;
+  const t = useT(o), a = K('02058', '根本原因'), b = K('02058', '体には'), h = K('02058', '女性の心'), w = K('02058', '具体的'), z = K('02058', '具体的'), p = lin(t, o + 0.2, h), st = Math.min(5, p * 6), n = Math.floor(st), f = st - n, px = 330 + st * 130, py = 430 + (n + Math.min(1, f * 2)) * 72, op = on(t, h, 1.4), sx = (i: number) => 260 + i * 130;
   return <AbsoluteFill><AbsoluteFill style={{background: `linear-gradient(115deg,#0c1024,#2a0f20 60%,#5b1530)`}} /><Cam t={t} a={o} b={E('tail')} from={[1.14, 90, 30]} to={[1, 0, 0]}><Svg>
       {Array.from({length: 40}, (_, i) => <rect key={i} x={(i % 8) * 250 - (Math.floor(i / 8) % 2) * 120} y={90 + Math.floor(i / 8) * 150} width={236} height={136} rx={10} fill="#fff" opacity={0.025} />)}
       <Glow x={1500} y={480} r={420 + 300 * op} o={0.35 + 0.5 * op} color="#ff5a70" /><path d={`M-40 430H${sx(0)}${Array.from({length: 6}, (_, i) => `V${430 + i * 72}H${sx(i + 1)}`).join('')}V862H1960V1100H-40z`} fill="#17101e" /><path d={`M-40 430H${sx(0)}${Array.from({length: 6}, (_, i) => `V${430 + i * 72}H${sx(i + 1)}`).join('')}V862H1960`} fill="none" stroke="#8a5a50" strokeWidth={6} />
@@ -327,7 +328,16 @@ const Fc: React.FC<P> = ({o}) => {
       <Heart t={t} x={1555} y={600} s={0.35 + 0.45 * op} warm={op > 0.3 ? 1 : 0.2} beat={0.4 + op} o={0.4 + 0.6 * op} />
       <Glow x={px + 90} y={py - 190} r={260} o={0.6} /><Person t={t} who="m" x={px} y={py - 438 * 0.66} s={0.66} col={GOLDMAN} walk={p < 1 ? 1 : 0} arm={0.8} /><g transform={`translate(${px + 118},${py - 228})`}><rect x={-6} y={0} width={12} height={70} rx={4} fill="#8a5a22" /><path d={`M0 ${-52 - 6 * Math.sin(t * 11)}C22 -22 20 0 0 6C-20 0 -22 -22 0 ${-52 - 6 * Math.sin(t * 11)}z`} fill="#ffb84a" /></g>
       <g opacity={io(t, b, w)}><path d="M1140 560H1420" stroke={C.cyan} strokeWidth={7} strokeDasharray="4 18" strokeLinecap="round" /><path d="M1140 530v60M1420 530v60" stroke={C.cyan} strokeWidth={7} strokeLinecap="round" /></g></Svg></Cam>
-    <Label t={t} at={o + 0.1} x={90} w={700} y={110} size={76} align="left" serif color={C.cyan}>第3章から</Label>{([['根本原因', a], ['具体的なやり方', w]] as [string, number][]).map(([s, at], i) => <Label key={s} t={t} at={at} x={470} w={760} y={[110, 230][i]} size={76} align="left" serif>{s}</Label>)}<Label t={t} at={b} until={w} x={1140} w={390} y={486} size={40} color={C.cyan}>指一本 触れない</Label><Foot from={885} /><AbsoluteFill style={{background: '#03050b', opacity: lin(t, E('tail') - 0.7, E('tail'))}} /></AbsoluteFill>;
+    <Label t={t} at={o + 0.1} x={90} w={700} y={110} size={76} align="left" serif color={C.cyan}>ここから</Label>{([['根本原因', a], ['具体的なやり方', w]] as [string, number][]).map(([s, at], i) => <Label key={s} t={t} at={at} x={470} w={760} y={[110, 230][i]} size={76} align="left" serif>{s}</Label>)}<Label t={t} at={b} until={w} x={1140} w={390} y={486} size={40} color={C.cyan}>指一本 触れない</Label><Foot from={885} /><AbsoluteFill style={{background: '#03050b', opacity: lin(t, E('tail') - 0.7, E('tail'))}} /></AbsoluteFill>;
 };
-export const SCENES: Scene[] = [{from: 'chap', comp: Door}, {from: '02001', comp: A}, {from: '02003', comp: B}, {from: '02004', comp: D}, {from: '02005', comp: G, in: 'up'}, {from: '02006', comp: H}, {from: '02007', comp: I}, {from: '02009', comp: J}, {from: '02011', comp: M}, {from: '02012', comp: N}, {from: '02013', comp: Q}, {from: '02019', comp: R}, {from: '02020', comp: U}, {from: '02021', comp: V, in: 'up'}, {from: '02022', comp: W}, {from: '02023', comp: S1}, {from: '02024', comp: S1b, in: 'slide'}, {from: '02025', comp: S1c}, {from: '02026', comp: S1d}, {from: '02027', comp: S2}, {from: '02028', comp: S2b, in: 'slide'}, {from: '02029', comp: S2c}, {from: '02030', comp: S2d}, {from: '02031', comp: S3}, {from: '02032', comp: S3b}, {from: '02034', comp: S3c, in: 'wipe'}, {from: '02036', comp: S3d}, {from: '02037', comp: Z}, {from: '02038', comp: Ca, in: 'up'}, {from: '02039', comp: Fb}, {from: '02040', comp: Fc}];
+// 02037 4つの駅。灯った心を乗せた線が進むたび、熱が抜けて石になっていく
+const Tl: React.FC<P> = ({o}) => {
+  const t = useT(o), a = K('02037', '「波風'), z = K('02037', '静かに'), p = lin(t, a + 0.3, z + 0.8), st = ['開始15分', '開始45分', '開始90分', '解散直後'], X = (i: number) => 330 + i * 420, hx = mix(X(0), X(3), p);
+  return <AbsoluteFill><AbsoluteFill style={{background: `linear-gradient(90deg,#4a1c34,#1a1630 55%,#070a14)`}} /><Cam t={t} a={o} b={L('02038')} from={[1.08, 60, 0]} to={[1, 0, 0]}><Svg><path d={`M${X(0)} 620H${X(3)}`} stroke="#4a5578" strokeWidth={14} strokeLinecap="round" /><path d={`M${X(0)} 620H${hx}`} stroke={C.rose} strokeWidth={14} strokeLinecap="round" opacity={1 - 0.7 * p} />
+      {st.map((s, i) => { const q = on(t, mix(a + 0.3, z + 0.8, i / 3) - 0.3); return <g key={s} opacity={0.3 + 0.7 * q}><circle cx={X(i)} cy={620} r={26} fill="#0c1024" stroke={i < 3 ? C.gold : '#8fa3c8'} strokeWidth={9} /><Tx x={X(i)} y={720} size={48} serif fill={i < 3 ? C.white : '#a9b6d8'}>{s}</Tx></g>; })}
+      <Glow x={hx} y={430} r={360} o={0.75 * (1 - p)} color="#ff6a7a" /><Heart t={t} x={hx} y={430} s={1.15 - 0.3 * p} warm={1 - p} beat={1.3 * (1 - p)} o={1} /></Svg></Cam>
+    <Telop33 t={t} at={z} until={L('02038') - 0.05} fx="rise" rows={[[['静かに', false], ['恋が死ぬ', true]]]} y={130} size={112} /><Foot from={890} /></AbsoluteFill>;
+};
+
+export const SCENES: Scene[] = [{from: 'chap', comp: Door}, {from: '02001', comp: A}, {from: '02003', comp: B}, {from: '02004', comp: D}, {from: '02005', comp: G, in: 'up'}, {from: '02006', comp: H}, {from: '02007', comp: I}, {from: '02009', comp: J}, {from: '02011', comp: M}, {from: '02012', comp: N}, {from: '02013', comp: Q}, {from: '02019', comp: R}, {from: '02020', comp: U}, {from: '02021', comp: V, in: 'up'}, {from: '02022', comp: W}, {from: '02023', comp: S1}, {from: '02024', comp: S1b, in: 'slide'}, {from: '02025', comp: S1c}, {from: '02026', comp: S1d}, {from: '02027', comp: S2}, {from: '02028', comp: S2b, in: 'slide'}, {from: '02029', comp: S2c}, {from: '02030', comp: S2d}, {from: '02031', comp: S3}, {from: '02032', comp: S3b}, {from: '02034', comp: S3c, in: 'wipe'}, {from: '02036', comp: S3d}, {from: '02037', comp: Tl}, ...Ev.SCENES, {from: '02055', comp: Z}, {from: '02056', comp: Ca, in: 'up'}, {from: '02057', comp: Fb}, {from: '02058', comp: Fc}];
 

@@ -32,7 +32,7 @@ const Door: React.FC<P> = ({o}) => {
       <rect y={862} width={1920} height={220} fill="#080710" /><rect y={858} width={1920} height={6} fill="#7a4458" />
       <ellipse cx={860} cy={872} rx={mix(190, 62, tr)} ry={mix(30, 12, tr)} fill="none" stroke="#d9b36a" strokeWidth={11} strokeDasharray="20 5" /><path d={`M${860 - mix(190, 62, tr)} 872Q600 930 -40 ${mix(1000, 900, tr)}`} stroke="#d9b36a" strokeWidth={11} strokeDasharray="20 5" fill="none" />
       <Person t={t} who="m" x={860} y={594} s={0.62} lean={22 * bow} nod={30 * bow} surprise={0.8 * io(t, a + 2.6, a + 3.4, 0.2)} /></Svg></Cam>
-    <Label t={t} at={a + 0.1} x={120} w={760} y={250} size={60} align="left" color={C.cyan}>第1章</Label>
+    <Label t={t} at={a + 0.1} x={120} w={760} y={250} size={60} align="left" color={C.cyan}>紳士が切られる理由</Label>
     <Label t={t} at={a + 0.4} x={114} w={800} y={345} size={116} align="left" serif>無害な人の</Label><Label t={t} at={a + 0.8} x={114} w={800} y={490} size={190} align="left" serif color={C.key}>罠</Label></AbsoluteFill>;
 };
 
@@ -215,6 +215,6 @@ const Y: React.FC<P> = ({o}) => {
       <path d={`M-40 640H${960 - g}L${900 - g * 0.8} 1100H-40z`} fill="#3a1512" /><path d={`M-40 640H${960 - g}`} stroke="#ff9a4a" strokeWidth={10} /><path d={`M1960 640H${960 + g}L${1020 + g * 0.8} 1100H1960z`} fill="#16305a" /><path d={`M1960 640H${960 + g}`} stroke="#dcecff" strokeWidth={12} />{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${1000 + g + i * 110} 646l16 ${70 + (i * 37) % 60} 16 -${70 + (i * 37) % 60}z`} fill="#cfe4ff" opacity={0.85} />)}
       {Array.from({length: 22}, (_, i) => <circle key={i} cx={1180 + ((i * 97 + t * 26) % 740)} cy={(i * 131 + t * 90) % 640} r={4 + i % 4} fill="#fff" opacity={0.7} />)}
       <Person t={t} who="m" x={470 - g * 0.1} y={y} s={0.76} arm={0.6 + 0.3 * Math.sin(t * 5)} surprise={0.5 + 0.5 * Math.sin(t * 7)} /><g transform={`translate(${Math.sin(t * 34) * 2.4},0)`}><Masked t={t} x={1500 + g * 0.1} y={y} s={0.76} droop={0.3} /></g></Svg></Cam>
-    <Label t={t} at={o + 0.2} y={96} size={52} color={C.cyan}>次の第2章</Label><Dim33 t={t} at={a} until={E('tail') + 1} k={0.25} /><Telop33 t={t} at={a} until={E('tail') + 0.6} fx="cut" rows={[[['地獄の', false], ['温度差', true]]]} y={176} size={124} /><Foot from={870} /></AbsoluteFill>;
+    <Label t={t} at={o + 0.2} y={96} size={52} color={C.cyan}>この先で</Label><Dim33 t={t} at={a} until={E('tail') + 1} k={0.25} /><Telop33 t={t} at={a} until={E('tail') + 0.6} fx="cut" rows={[[['地獄の', false], ['温度差', true]]]} y={176} size={124} /><Foot from={870} /></AbsoluteFill>;
 };
 export const SCENES: Scene[] = [{from: 'chap', comp: Door}, {from: '01001', comp: A}, {from: '01003', comp: B}, {from: '01004', comp: D, in: 'up'}, {from: '01005', comp: G, in: 'slide'}, {from: '01006', comp: H}, {from: '01007', comp: I}, {from: '01008', comp: J}, {from: '01009', comp: M}, {from: '01012', comp: N}, {from: '01013', comp: Q, in: 'slide'}, {from: '01014', comp: R}, {from: '01015', comp: U}, {from: '01016', comp: V}, {from: '01017', comp: X}, {from: '01018', comp: Y, in: 'wipe'}];
