@@ -199,7 +199,7 @@ const C5: React.FC<P> = ({o}) => {
 const C6: React.FC<P> = ({o}) => {
   const t = useT(o), a = L('10034'), b = L('10035'), e = L('10036'), q = K('10035', '嫌われ');
   return <VS t={t} at={o} bl="ビフォー" al="アフター：8割の受容 ＋ 2割の摩擦" cb={930} ca={960} before={<Bar2 t={t} warm={0.7} m={{col: GRAY, lean: 9, arm: 0.6}} w={{look: 0.5, droop: 0.5}} />} after={<><Bar2 t={t} m={{col: GOLDMAN, talk: amp(t) * (t > a ? 1 : 0), nod: 14 * io(t, a, a + 1.6), arm: 0.3 * on(t, b)}} w={{droop: 0.6 * (1 - on(t, q)), surprise: io(t, q + 0.6, e), lean: 6 * on(t, q)}} front={<g>{Array.from({length: 10}, (_, i) => { const k = i < 8 ? on(t, a + i * 0.12, 0.3) : on(t, b + 1 + (i - 8) * 0.5, 0.4); return <rect key={i} x={700 + i * 58} y={790} width={50} height={44} rx={8} fill={i < 8 ? '#e9b45c' : C.rose} opacity={0.15 + 0.85 * k} />; })}</g>} />
-      <Say t={t} at={a} until={b - 0.02} ax={640} ay={382} x={520} rows={['それはしんどかったね']} size={54} tone="gold" /><Say t={t} at={b} ax={640} ay={382} x={440} rows={['……でもさ、〇〇さん自身も、『嫌われ', 'たくないから』って最初からいい顔', 'しすぎちゃった部分、ちょっとだけない？']} size={43} tone="gold" /></>} />;
+      <Say t={t} at={a} until={b - 0.02} ax={640} ay={382} x={520} rows={['それはしんどかったね']} size={54} tone="gold" /><Say t={t} at={b} ax={640} ay={382} x={440} rows={['……でもさ、〇〇さん自身も、', '『嫌われたくないから』って', '最初からいい顔しすぎちゃった部分、', 'ちょっとだけない？']} size={41} tone="gold" /></>} />;
 };
 // 女の頭の中：図星の矢が刺さり、冷めた青が熱に変わる
 const C7: React.FC<P> = ({o}) => {

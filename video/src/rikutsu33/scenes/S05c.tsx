@@ -41,7 +41,7 @@ const T45: React.FC<P> = ({o}) => {
       {Array.from({length: 8}, (_, i) => { const s0 = o + 0.5 + i * 0.68, k = lin(t, s0, s0 + 0.75), row = Math.floor(i / 2), X = 850 + (i % 2) * 230 + [6, -14, 10, -4][row], Y = 756 - row * 96; return k > 0 ? <Card key={i} x={mix(470, X, k)} y={mix(430, Y, k) - 10 * Math.sin(Math.PI * k)} r={mix(-24, [3, -4, -2, 5, 4, -3, -4, 3][i], k)} w={222} bg={i % 2 ? '#f3dcc0' : '#dbe5f4'} s={44}>{i % 2 ? '食べ物' : '仕事'}</Card> : null; })}
       <Dish x={1330} y={850} s={1.2} eaten={0.6} /><Dish x={560} y={850} s={1.2} eaten={0.5} /></Svg></Cam>
     <Svg><Clk x={650} y={200} m={mix(15, 45, on(t, o, 1.6))} label="開始45分" /></Svg>
-    <Label t={t} at={K('02042', '（') - 0.25} until={L('02043') + 0.15} serif x={860} w={960} y={130} size={92}>違和感と退屈</Label><Bubble t={t} at={a} until={nx} x={880} y={96} rows={['あれ……', 'ずっと仕事の話と食べ物の話', 'しかしてこないな']} think side="r" size={42} /><Foot from={890} /></AbsoluteFill>;
+    <Label t={t} at={K('02042', '（') - 0.25} until={L('02043') + 0.15} serif x={860} w={960} y={130} size={92}>違和感と退屈</Label><Bubble t={t} at={a} until={nx} x={880} y={96} rows={['あれ……', 'ずっと仕事の話と', '食べ物の話しかしてこないな']} think side="r" size={42} /><Foot from={890} /></AbsoluteFill>;
 };
 
 // 10 男の質問が、プロフィール欄の項目へ1つずつ重なる。もう載っていることばかり
