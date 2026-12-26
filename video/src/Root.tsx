@@ -60,6 +60,7 @@ import rikutsu26O from '../../episodes/rikutsu-026-beyond-cute/video/partO_timel
 import {Rikutsu26O, Body26Props} from './rikutsu26/Open26';
 import {Chapter29, RIKUTSU29_KEYS, rikutsu29Frames} from './rikutsu29/Chapter29';
 import {Chapter32, KEYS32, frames32} from './rikutsu32/Chapter32';
+import {Chapter33w, KEYS33w, frames33w} from './rikutsu33w/Chapter33w';
 import {Chapter33, KEYS33, frames33} from './rikutsu33/Chapter33';
 import {Chapter28, KEYS28, frames28} from './rikutsu28/Chapter28';
 import {PARTS26} from './rikutsu26/Parts26';
@@ -559,6 +560,7 @@ export const RemotionRoot: React.FC = () => (
     {/* 恋と欲の化学 rikutsu-028（2人きりの食事）。社長 2026-12-23「動画編集をお願い」 */}
     {KEYS28.map((k) => <Composition key={k} id={`Rikutsu28Ch${k}`} component={Chapter28} defaultProps={{k}} width={1920} height={1080} fps={30} durationInFrames={frames28(k)} />)}
     {KEYS32.map((k) => <Composition key={k} id={`Rikutsu32Ch${k}`} component={Chapter32} defaultProps={{k}} width={1920} height={1080} fps={30} durationInFrames={frames32(k)} />)}
+    {KEYS33w.map((k) => <Composition key={k} id={`Rikutsu33wCh${k}`} component={Chapter33w} defaultProps={{k}} width={1920} height={1080} fps={30} durationInFrames={frames33w(k)} />)}
     {KEYS33.map((k) => <Composition key={k} id={`Rikutsu33Ch${k}`} component={Chapter33} defaultProps={{k}} width={1920} height={1080} fps={30} durationInFrames={frames33(k)} />)}
     {RIKUTSU29_KEYS.map((k) => <Composition key={k} id={`Rikutsu29Ch${k}`} component={Chapter29} defaultProps={{k}} width={1920} height={1080} fps={30} durationInFrames={rikutsu29Frames(k)} />)}
     <Composition
