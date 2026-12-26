@@ -1,0 +1,276 @@
+{
+"head": "",
+"beats": [
+{
+"from": "#0",
+"st": "chat",
+"args": {
+"panels": [
+{
+"title": "マッチング成立",
+"name": "彼女",
+"msgs": [
+{
+"s": "価値観マッチ95％",
+"side": "L",
+"at": "o01"
+},
+{
+"s": "趣味もドンピシャ！",
+"side": "L",
+"at": "o01:趣味"
+},
+{
+"s": "MBTIの相性も最高",
+"side": "L",
+"at": "o01:MBTI"
+}
+]
+}
+]
+}
+},
+{
+"from": "o01:それなのに",
+"st": "cafe",
+"cam": "orbitL",
+"cut": "black",
+"args": {
+"talk": 0.6,
+"says": [
+{
+"s": "…",
+"at": "o01:会話",
+"who": "L"
+}
+],
+"_tint0": null
+},
+"_cam0": "orbitL"
+},
+{
+"from": "o01:2回目",
+"st": "chat",
+"cut": "flash",
+"args": {
+"panels": [
+{
+"title": "2回目のデートのあと",
+"name": "彼女",
+"msgs": [
+{
+"s": "また行きましょう！",
+"side": "R",
+"at": "o01:2回目",
+"read": true
+},
+{
+"s": "今週末どうかな？",
+"side": "R",
+"at": "o01:フェード"
+}
+]
+}
+],
+"word": {
+"s": "フェードアウト",
+"at": "o01:フェード"
+}
+}
+},
+{
+"from": "o02",
+"st": "tabs",
+"cam": "drift",
+"cut": "black",
+"args": {
+"items": [
+"価値観マッチ機能",
+"MBTI相性診断"
+],
+"rotAt": "o02:ほぼ",
+"_tint0": null
+},
+"_cam0": "drift"
+},
+{
+"from": "o03",
+"st": "duo",
+"cam": "orbitR",
+"args": {
+"rival": "grey",
+"turnAt": "o03:あっさり",
+"greyAt": "o03:落とされ",
+"says": [
+{
+"s": "プロフィール相性 抜群",
+"at": "o03",
+"who": "L"
+},
+{
+"s": "共通点ゼロ",
+"at": "o03:趣味",
+"who": "R"
+}
+],
+"_tint0": null
+},
+"_cam0": "orbitR"
+},
+{
+"from": "o04",
+"st": "crowd",
+"cam": "wide",
+"cut": "black",
+"args": {
+"burnAt": "o04:いい女",
+"hero": true,
+"dim": 0.4,
+"_tint0": null
+},
+"_cam0": "wide"
+},
+{
+"from": "o05",
+"st": "word",
+"cam": "push",
+"args": {
+"fig": "her",
+"glow": 0.9,
+"words": [
+{
+"s": "なぜか合う",
+"at": "o05:なぜか",
+"key": true
+},
+{
+"s": "何で決まっているのか",
+"at": "o05:いったい"
+}
+],
+"_tint0": null
+},
+"_cam0": "push"
+},
+{
+"from": "o06",
+"st": "lab",
+"cam": "orbitL",
+"cut": "flash",
+"args": {
+"word": {
+"s": "300以上の恋愛研究",
+"at": "o06:300"
+},
+"_tint0": null
+},
+"_cam0": "orbitL"
+},
+{
+"from": "o07",
+"st": "list",
+"cam": "pull",
+"args": {
+"items": [
+{
+"n": "×",
+"s": "才能",
+"at": "o07:生まれ"
+},
+{
+"n": "×",
+"s": "顔",
+"at": "o07:顔"
+},
+{
+"n": "×",
+"s": "年収",
+"at": "o07:年収"
+},
+{
+"n": "○",
+"s": "今日の会話",
+"at": "o07:今日"
+}
+],
+"_tint0": null
+},
+"_cam0": "pull"
+},
+{
+"from": "o08",
+"st": "mirror",
+"cam": "orbitR",
+"args": {
+"litAt": "o08:なんか",
+"_tint0": null
+},
+"_cam0": "orbitR"
+},
+{
+"from": "title",
+"st": "title",
+"cut": "flash",
+"args": {
+"main": "本当に相性のいい男女に起きること",
+"sub": "価値観マッチもMBTIも 恋愛では意味がない"
+}
+}
+],
+"tels": [
+{
+"at": "o02:ほぼ",
+"to": "o02",
+"rows": [
+[
+[
+"ほぼ",
+false
+]
+],
+[
+[
+"関係ありません",
+true
+]
+]
+]
+},
+{
+"at": "o04:あとから",
+"to": "o04",
+"rows": [
+[
+[
+"あとから必ず",
+false
+]
+],
+[
+[
+"後悔します",
+true
+]
+]
+]
+},
+{
+"at": "o07:今日の",
+"to": "o07",
+"rows": [
+[
+[
+"今日の会話から",
+false
+]
+],
+[
+[
+"男が作れる",
+true
+]
+]
+]
+}
+]
+}

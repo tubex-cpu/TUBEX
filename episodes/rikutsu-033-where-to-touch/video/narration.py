@@ -1,0 +1,369 @@
+"""rikutsu-033「40代以上の恋愛は『触る場所』で9割決まる」（社長の台本 2026-12-24）のナレーション・音楽・効果音・時間割。
+声：語りと男＝VOICEVOX:雀松朱司（52、1.22倍）、女性のせりふと心の声＝VOICEVOX:冥鳴ひまり。台本の文面は変えない。誤読は READ で直す。
+使い方: python3 narration.py <0-13>  ／ --list 文の一覧 ／ --kana 読みだけ"""
+import hashlib, json, threading, re, sys, urllib.request, urllib.parse, wave, subprocess
+from pathlib import Path
+import numpy as np
+HERE = Path(__file__).parent
+ROOT = HERE.resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'video/kit/audio'))
+from voice_polish import polish
+import bgm as B
+from subs33 import make as make_subs   # 字幕は文節で切る
+
+PART = sys.argv[1]
+OUT = ROOT / 'video/public/episodes/rikutsu-033'; OUT.mkdir(parents=True, exist_ok=True)
+SPEAKER, SPEED, SR = 52, 1.22, 48000
+MINPAUSE = 0.36
+CACHE = Path('/tmp/claude-0/rikutsu033_vv_cache'); CACHE.mkdir(parents=True, exist_ok=True)
+_raw = (HERE.parent / '03_script_source.txt').read_text(encoding='utf-8-sig').replace('\r', '')
+def _clean(l):
+    l = l.replace('\\"', '"').replace('**', '').strip()
+    return re.sub(r'"([^"]+)"', r'「\1」', l)   # 半角の引用符は、画面ではかぎ括弧にそろえる
+SRC = [_clean(l) for l in _raw.split('\n')]
+
+READ = [('外面（そとづら）', 'そとづら'), ('胆力（たんりょく）', 'たんりょく'), ('30・50・70', '30、50、70'), ('〜', 'から'), ('→', '、'), ('／', '、'), ('弾けます', 'はじけます'), ('心を預け', 'こころを預け'), ('気持ち悪が', '気持ちわるが'),
+        ('無力感', 'むりょくかん'), ('疑問形', 'ぎもんけい'), ('進行形', 'しんこうけい'), ('深い話', 'ふかいはなし'), ('気を遣', '気をつか'), ('避けがち', 'さけがち'), ('仮面を被', '仮面をかぶ'), ('を被', 'をかぶ'), ('世間話', 'せけんばなし'), ('観察眼', 'かんさつがん'),
+        ('誤変換', 'ごへんかん'), ('生の感情', 'なまの感情'), ('潜る', 'もぐる'), ('立ち振る舞い', 'たちふるまい'), ('あの時', 'あのとき'), ('じゃあ次これ', 'じゃあつぎ、これ'), ('かいた方も', 'かいたかたも'), ('思った方も', 'おもったかたも'), ('されて疲れた', 'されて、つかれた'),
+        ('タメ口', 'ためぐち'), ('今お話し', 'いまお話し'), ('下がる', 'さがる'), ('の箱', 'のはこ'),
+        ('（笑）', ''), ('（', '、'), ('）', '、'), ('」「', '、'), ('「', ''), ('」', ''), ('『', ''), ('』', ''), ('――', '、'), ('……', '、'), ('…', '、'), ('＝', '、イコール、'),
+        ('〇〇', 'まるまる'), ('OK', 'オーケー'), ('LINE', 'ライン'), ('SNS', 'エスエヌエス'),
+        ('2人きり', 'ふたりきり'), ('あの2人', 'あのふたり'), ('2人の', 'ふたりの'), ('1人', 'ひとり'), ('一人', 'ひとり'), ('1つ', 'ひとつ'), ('2つ', 'ふたつ'), ('3つ', 'みっつ'), ('4つ', 'よっつ'), ('5つ', 'いつつ'),
+        ('どんな人か', 'どんなひとか'), ('素の開示', 'すの開示'), ('他の', 'ほかの'), ('角を立てる', 'かどを立てる'), ('少し間が空いて', 'すこし、まが空いて'), ('この辺で', 'このへんで'), ('品よく', 'ひんよく'), ('この前', 'このまえ'), ('90〜120分', '90から120分'), ('翌日〜3日', '翌日からみっか'),
+        ('数日後', 'すうじつご'), ('足切り', 'あしきり'), ('グラスが空に', 'グラスがからに'), ('いい人', 'いいひと'), ('一切', 'いっさい'), ('何歳', 'なんさい'), ('大人', 'おとな')]
+DICT = {'メンヘラ': ('メンヘラ', 0)}   # 途中で切れて読まれる語は、音声エンジンの辞書に1語として登録する（社長 2026-12-25）
+_dict_done = False
+def _dict():
+    global _dict_done
+    if _dict_done: return
+    U = 'http://127.0.0.1:50021/user_dict'; have = {v['pronunciation'] for v in json.load(urllib.request.urlopen(U)).values()}
+    for w, (p, a) in DICT.items():
+        if p not in have: urllib.request.urlopen(urllib.request.Request(U + '_word?' + urllib.parse.urlencode({'surface': w, 'pronunciation': p, 'accent_type': a, 'word_type': 'COMMON_NOUN', 'priority': 9}), method='POST'))
+    _dict_done = True
+def _query(t, sp=SPEAKER):
+    _dict()
+    q = urllib.parse.urlencode({'text': t, 'speaker': sp})
+    return json.load(urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:50021/audio_query?{q}', method='POST')))
+
+
+PAREN = re.compile(r'（(?!笑）|そとづら）|たんりょく）)[^（）]*）')   # （）の中は読み上げない（社長 2026-12-25）。字幕にも出さず、画面の文字で見せる
+LONGP = {}     # 長い（）が文の途中にある行：その場所の間の長さ（画面の文字を読む時間）
+def spoken(text): return PAREN.sub('', text)
+def hold(text):
+    """文の終わりの（）を画面で読む時間（秒）"""
+    m = re.search(r'（(?!笑）|そとづら）|たんりょく）)([^（）]*)）[：。]?$', text)
+    if not m: return 0.0
+    return 5.0 if m.start() == 0 else round(min(2.6, max(0.5, len(m[1]) * 0.09)), 2)
+def longpause(text):
+    """文の途中の長い（）は「、」を置いて間を取る。読ませる文を返す"""
+    ms = [m for m in PAREN.finditer(text) if len(m[0]) >= 14 and not re.fullmatch('[：。]?', text[m.end():])]
+    if not ms: return spoken(text)
+    out, p, idx = '', 0, []
+    for m in ms:
+        e = m.end(); q = '」' if text[e:e + 1] == '」' else ''
+        out += spoken(text[p:m.start()]) + q + '、'; p = e + len(q)
+        idx.append(sum(1 for a in _query(reading(out + 'あ'))['accent_phrases'] if a.get('pause_mora')) - 1)
+    out += spoken(text[p:]); LONGP[reading(out)] = {str(i): 1.5 for i in idx}
+    return out
+
+
+def reading(text):
+    t = re.sub(r'^(\d+)\.\s*', r'\1、', text)   # 「9. 靴は」が「きゅうくつ」に聞こえないよう番号の後に間
+    for a, b in sorted(READ, key=lambda r: -len(r[0])):
+        t = t.replace(a, b)
+    return t
+
+
+def vv(text, SPEED=SPEED, SPEAKER=SPEAKER):
+    """音声と、文の中の「間」（読点・句点などの pause_mora）の終わりの時刻（秒）を返す"""
+    t = reading(text)
+    lp = LONGP.get(t, {}); key = CACHE / hashlib.sha1((f'{SPEAKER}|{SPEED}|{MINPAUSE}|{t}' + (str(lp) if lp else '')).encode()).hexdigest()
+    if key.with_suffix('.npy').exists():
+        return np.load(key.with_suffix('.npy')), json.load(open(key.with_suffix('.json')))
+    aq = _query(t, SPEAKER); np_ = 0
+    for ap in aq['accent_phrases']:
+        if ap.get('pause_mora'):
+            ap['pause_mora']['vowel_length'] = max(ap['pause_mora']['vowel_length'], MINPAUSE, lp.get(str(np_), 0) * SPEED); np_ += 1
+    aq.update(speedScale=SPEED, outputSamplingRate=SR, prePhonemeLength=0.05, postPhonemeLength=0.08, intonationScale=1.12)
+    req = urllib.request.Request(f'http://127.0.0.1:50021/synthesis?speaker={SPEAKER}', data=json.dumps(aq).encode(), headers={'Content-Type': 'application/json'})
+    tmp = OUT / f'_p33{PART}_{threading.get_ident()}.wav'; tmp.write_bytes(urllib.request.urlopen(req).read())
+    with wave.open(str(tmp)) as f:
+        x = np.frombuffer(f.readframes(f.getnframes()), '<i2').astype(np.float64) / 32768
+    tmp.unlink()
+    # 音素の長さを足し上げて、間の終わりの時刻を出す（最後に実際の長さへ合わせて伸縮）
+    tt, pauses = aq['prePhonemeLength'], []
+    for ap in aq['accent_phrases']:
+        for m in ap['moras']:
+            tt += (m.get('consonant_length') or 0) + m['vowel_length']
+        if ap.get('pause_mora'):
+            tt += ap['pause_mora']['vowel_length']; pauses.append(tt)
+    tt += aq['postPhonemeLength']
+    k = (len(x) / SR) / tt
+    pauses = [round(p * k, 3) for p in pauses]
+    np.save(key.with_suffix('.npy'), x); json.dump(pauses, open(key.with_suffix('.json'), 'w'))
+    return x, pauses
+
+
+def _moras(t):
+    """読み（reading 済み）の文の、モーラごとの開始時刻（speedScale 前の秒）と全体の長さ"""
+    lp = LONGP.get(t, {}); np_ = 0; key = CACHE / ('m_' + hashlib.sha1((f'{SPEAKER}|{MINPAUSE}|{t}' + (str(lp) if lp else '')).encode()).hexdigest() + '.json')
+    if key.exists():
+        return json.load(open(key))
+    aq = _query(t)
+    tt, st = 0.05, []
+    for ap in aq['accent_phrases']:
+        for m in ap['moras']:
+            st.append(tt); tt += (m.get('consonant_length') or 0) + m['vowel_length']
+        if ap.get('pause_mora'):
+            tt += max(ap['pause_mora']['vowel_length'], MINPAUSE, lp.get(str(np_), 0) * SPEED); np_ += 1
+    r = {'st': st, 'tot': tt + 0.08}
+    json.dump(r, open(key, 'w')); return r
+
+
+def _nmora(t):
+    key = CACHE / ('n_' + hashlib.sha1(f'{SPEAKER}|{t}'.encode()).hexdigest() + '.json')
+    if key.exists():
+        return json.load(open(key))
+    aq = _query(t)
+    n = sum(len(ap['moras']) for ap in aq['accent_phrases'])
+    json.dump(n, open(key, 'w')); return n
+
+
+def mora_cut(text, prefix_len, dur):
+    """text の先頭 prefix_len 字までを読み終え、次の語を読み始める時刻（行の頭からの秒）。
+    2026-12-17 社長「ナレーションと字幕のタイミングがズレています」：読点の数ではなく、読みのモーラ数で合わせる"""
+    full = _moras(reading(text))
+    pre = text[:prefix_len].replace('「', '').replace('」', '').replace('"', '')
+    n = _nmora(reading(pre))
+    k = dur / full['tot']
+    if n >= len(full['st']):
+        return dur
+    return full['st'][n] * k
+
+
+# 効果音のきっかけ：(行ID, 語（空なら行頭）, 種類, 音量)。映像の場面の切り替えに合わせて章ごとに置く
+
+
+def sentences(p):
+    """段落を文に分ける（かぎ括弧の中の「。」では切らない）"""
+    out, cur, depth = [], '', 0
+    for ch in p:
+        cur += ch
+        depth += (ch in '「『（') - (ch in '」』）')
+        if ch in '。？' and depth == 0:
+            out.append(cur); cur = ''
+    if cur.strip(): out.append(cur)
+    return [s.strip() for s in out if s.strip()]
+
+
+
+FEMALE = 14          # 女性のせりふ・心の声＝VOICEVOX:冥鳴ひまり（社長 2026-12-25「１番に女性の声を変更して」。それまでは九州そら 16）
+PARTS = [(1, 25), (25, 43), (43, 73), (73, 98), (98, 117), (117, 130), (130, 153), (153, 182), (182, 206), (206, 235), (235, 267), (267, 301), (301, 350), (350, len(SRC))]   # 2026-12-25 の改稿版の行番号
+k = int(PART)
+a0, b0 = PARTS[k]
+# 段落まるごとが女性の言葉のもの（出だしで見分ける）
+WOMAN = ['「すごく礼儀正しくて', '「あんなに深い話を', '「他の男とは次元が']
+# 男→女→男…の掛け合いが1行に並ぶもの
+ALT = ['「休日は何してるんですか', '「普段どんなお仕事', '「学生時代って何か部活']
+CLOSING = ['恋にも欲にも、理屈があります。', '役に立ったと思ったら、高評価で応援してください。', '恋愛と欲望の理屈を、これからも解き明かしていきます。', 'チャンネル登録をして、次の動画でお会いしましょう。']  # CHANNEL.md の固定の締め
+
+
+def quoted(q, who):
+    """かぎ括弧ごとの言葉を1文ずつに分け、画面では1文ずつ括弧で囲む"""
+    return [('「' + s.rstrip('。') + '」', who, 'd') for s in sentences(q.strip()[1:-1].replace('「', '『').replace('」', '』'))]
+
+
+def segs(s):
+    """1行を (文, 声, 種類) に分ける。種類：h＝見出し、d＝せりふ、''＝語り"""
+    s = re.sub(r'^\s*(-|・)\s+|^・', '', s).strip()
+    if re.match(r'^#{2,4} ', s): return [(s.lstrip('# ').strip(), 'n', 'h')]
+    m = re.match(r'^(男|女)：(「.*」)$', s)
+    if m: return quoted(m[2], 'w' if m[1] == '女' else 'm')
+    if '→' in s and not re.search(r'「[^」]*→', s):
+        out = []
+        for i, p in enumerate(x.strip() for x in s.split('→')):
+            m = re.match(r'^（心の声：(.*)）$', p)
+            if m: out += [('「' + x.rstrip('。') + '」', 'w', 'd') for x in sentences(m[1])]; continue
+            m = re.match(r'^女性の脳内：(「.*」)$', p)
+            if m: out += [('女性の脳内。', 'n', '')] + quoted(m[1], 'w'); continue
+            m = re.match(r'^(「[^」]*」)（(.*)）$', p)
+            if m and i: out += quoted(m[1], 'w') + [(m[2] + '。', 'n', '')]; continue
+            out += segs(p)
+        return out
+    m = re.match(r'^([^「」]{2,40}：)\s*(「.*」)$', s)
+    if m and '」' not in m[2][:-1]:
+        return [(m[1], 'n', '')] + quoted(m[2], 'w' if re.match(r'^(開始\d+分|解散直後)', m[1]) else 'm')
+    if re.match(r'^「[^」]*」$', s) and len(s) > 8:
+        return quoted(s, 'w' if any(s.startswith(w) for w in WOMAN) else 'm')
+    if any(s.startswith(a) for a in ALT):
+        qs = re.findall(r'「[^」]*」', s); out = []
+        for i, q in enumerate(qs): out += quoted(q, 'mw'[i % 2])
+        assert ''.join(qs) == s, s
+        return out
+    m = re.match(r'^([^「」]{2,40}：)(.+)$', s)
+    if m: return [(m[1], 'n', '')] + [(x, 'n', '') for x in sentences(m[2])]
+    return [(x, 'n', '') for x in sentences(s)]
+
+
+CARD = {1, 2, 3, 6, 10, 12, 13}      # 章の扉を出すパート（長い章は途中で切ってあるだけなので扉は最初だけ）
+CHAPTITLE = next((SRC[i].lstrip('# ') for i in range(a0, -1, -1) if SRC[i].startswith('# ')), '')
+COLD = 1.0 if k == 0 else 0.6 if k in CARD else 0.3
+LINES, WHO, n = [], {}, 0
+if k in CARD: LINES.append(('#chap', '', 4.6))
+for s in SRC[a0:b0]:
+    if not s or s.startswith('# ') or re.match(r'^-+$', s): continue
+    for tx, who, kind in segs(s):
+        if not re.search(r'[ぁ-んァ-ヶ一-龠0-9A-Za-z]', tx): continue
+        n += 1; sid = f'{k:02d}{n:03d}'; WHO[sid] = (who, kind)
+        gap = 0.8 if kind == 'h' else 0.45 if kind == 'd' else 0.3 if tx.endswith('：') else 0.72 if len(tx) <= 14 else 0.6 if len(tx) <= 30 else 0.52
+        LINES.append((sid, tx, gap))
+if k == 0: LINES.append(('#title', '', 7.5))
+elif k == 13:
+    for i, tx in enumerate(CLOSING): LINES.append((f'end{i}', tx, 0.6)); WHO[f'end{i}'] = ('n', '')
+    LINES.append(('#end', '', 4.0))
+else: LINES.append(('#tail', '', 1.2 if k in (1, 2, 5, 9, 11, 12) else 0.3))
+if '--list' in sys.argv:
+    for sid, tx, g in LINES: print(sid, ''.join(WHO.get(sid, ('', ''))), tx)
+    sys.exit()
+if '--kana' in sys.argv:
+    from concurrent.futures import ThreadPoolExecutor
+    def kana(l):
+        if l[0].startswith('#'): return None
+        if not spoken(l[1]): return None
+        aq = _query(reading(spoken(l[1]))); return [l[0], l[1], reading(spoken(l[1])), ''.join(''.join(m['text'] for m in ap['moras']) + ('、' if ap.get('pause_mora') else '') for ap in aq['accent_phrases'])]
+    with ThreadPoolExecutor(4) as ex: rows = [r for r in ex.map(kana, LINES) if r]
+    json.dump(rows, open(CACHE / f'kana{k}.json', 'w'), ensure_ascii=False); print(k, len(rows)); sys.exit()
+
+if '--subs' in sys.argv:   # 音声・時刻はそのままで、字幕の切れ目だけ作り直す
+    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = [s for l in _o['lines'] if l['text'] for s in make_subs(l.get('spoken', l['text']), l['start'], l['end'], mora_cut)]
+    json.dump(_o, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1); print('part' + PART, 'subs', len(_o['subs'])); sys.exit()
+KEEP = '--keep' in sys.argv
+OLD = {l['id']: l for l in json.load(open(HERE / f'part{PART}_timeline.json'))['lines']} if KEEP else {}
+t, tl, sb, pcm = COLD, [], [], [np.zeros(int(COLD * SR))]
+for sid, text, gap in LINES:
+    if sid.startswith('#'):
+        tl.append({'id': sid[1:], 'text': '', 'head': text, 'start': round(t, 3), 'end': round(t + gap, 3)})
+        pcm.append(np.zeros(int(gap * SR))); t += gap; continue
+    SPK = FEMALE if WHO.get(sid, ('n',))[0] == 'w' else SPEAKER
+    say, hd = longpause(text), hold(text)
+    if not say:   # 行まるごと（）：声は出さず、画面の文字だけで見せる
+        tl.append({'id': sid, 'text': text, 'spoken': '', 'hold': hd, 'who': WHO[sid][0], 'kind': WHO[sid][1], 'start': round(t, 3), 'end': round(t, 3)})
+        pcm.append(np.zeros(int((hd + gap) * SR))); t += hd + gap; continue
+    x, ps = vv(say, SPEED, SPK)
+    if KEEP:   # 映像と字幕の時刻を変えずに声だけ差し替える：読みを直した行は、元の長さに合う速さで読み直す
+        d0 = OLD[sid]['end'] - OLD[sid]['start']
+        if abs(len(x) / SR - d0) > 0.002:
+            print('refit', sid, round(len(x) / SR, 3), '->', round(d0, 3))
+            x, ps = vv(say, SPEED * max(0.95, (len(x) / SR - 0.13 / SPEED) / (d0 - 0.13 / SPEED)), SPK)   # 遅くするのは5%まで。残りは無音で埋める
+        n0 = int(round(d0 * SR)); print('  residual', sid, len(x) - n0) if abs(len(x) - n0) > 2000 else None
+        x = np.pad(x, (0, max(0, n0 - len(x))))[:n0]
+    d = len(x) / SR
+    tl.append({'id': sid, 'text': text, 'who': WHO[sid][0], 'kind': WHO[sid][1], 'start': round(t, 3), 'end': round(t + d, 3)})
+    if say != text: tl[-1].update(spoken=say, hold=hd)
+    if LONGP.get(reading(say)):   # 間を置いた所で字幕も切る
+        cp = [0] + [m.end() for m in re.finditer('」、', say)] + [len(say)]; ct = [0.0] + [mora_cut(say, p, d) for p in cp[1:-1]] + [d]
+        for i in range(len(cp) - 1): sb += [{**r, 'text': re.sub('」、$', '」', r['text'])} for r in make_subs(say[cp[i]:cp[i + 1]], t + ct[i], t + ct[i + 1], mora_cut)]
+    else: sb += make_subs(say, t, t + d, mora_cut)
+    if sid == '04011':   # 「か「100」」だけの字幕にしない：『「0」か「100」の二択しか…』を1つにつなぐ
+        q = t + 2.95; sb = [r for r in sb if r['start'] < t - 0.001] + [{**sb[-1], 'text': 'それは、多くの大人の男性の頭の中に、', 'start': round(t, 3), 'end': round(q, 3)}, {**sb[-1], 'text': '「0」か「100」の二択しか見えていないことです', 'start': round(q, 3), 'end': round(t + d, 3)}]
+    gap += hd; pcm += [x, np.zeros(int(gap * SR))]; t += d + gap
+voice = polish(np.concatenate(pcm), SR)
+dur = len(voice) / SR
+L = {l['id']: l for l in tl}
+rng = np.random.default_rng(28)
+
+
+def tt_(sec): return np.arange(int(sec * SR)) / SR
+def st(x, pan=0.0): return np.stack([x * (1 - max(pan, 0)), x * (1 + min(pan, 0))], 1)
+def glow(f=880.0, sec=2.4):
+    """光が点く音：柔らかいベルの和音（026 のガラス音・020 の lo-fi と別の質感）"""
+    tt = tt_(sec)
+    return sum(a * np.sin(2 * np.pi * f * r * tt) * np.exp(-tt * d) for r, a, d in ((1, 1.0, 1.6), (1.5, 0.35, 2.4), (2.0, 0.25, 3.2), (3.01, 0.08, 5))) * 0.3 * (1 - np.exp(-tt * 300))
+def swell(sec=2.5):
+    """低いうねり（場面の切り替わり）"""
+    tt = tt_(sec); u = tt / sec
+    return np.sin(2 * np.pi * 55 * tt) * np.sin(np.pi * u) ** 2 * 0.5
+def tick():
+    tt = tt_(0.12)
+    return np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 70) * 0.25
+
+FX = np.zeros((int(dur * SR) + SR * 4, 2))
+def put(x, at, g=1.0, pan=0.0):
+    if x.ndim == 1: x = st(x, pan)
+    i0 = max(0, int(at * SR)); m = min(len(x), len(FX) - i0); FX[i0:i0 + m] += x[:m] * g
+
+def kw(id, w, after=False):
+    l = L[id]; j = l['text'].find(w)
+    if j < 0: raise SystemExit(f'{id} {w}')
+    say = l.get('spoken', l['text']); q = l['text'][:j + (len(w) if after else 0)]
+    for m in PAREN.finditer(l['text']):
+        if m.start() <= j < m.end() and l.get('hold') and re.fullmatch('[：。]?', l['text'][m.end():]): return l['end'] + l['hold'] * (j - m.start()) / len(m[0])
+    return l['start'] + mora_cut(say, len(re.sub('（[^）]*$', '', spoken(q))), l['end'] - l['start'])
+
+try:
+    from cues33 import cues
+    cues(k, L, put, kw, glow, swell, tick)
+except ImportError:
+    pass
+if 'title' in L:   # 題字が出る瞬間：低いうねり＋柔らかいベル（静かめ）
+    a_ = L['title']['start']
+    put(swell(2.5), a_ - 1.0, 0.5); put(glow(587.3), a_ + 0.4, 0.45); put(glow(880.0), a_ + 0.6, 0.3)
+
+# 音楽：前半・中盤・後半の3曲（songs33.py）
+from songs33 import music as music3
+music = np.zeros((len(FX), 2))
+if '--nomusic' not in sys.argv: x = music3(k, dur, SR); music[:len(x)] = x
+voice2 = np.zeros(len(FX)); voice2[:len(voice)] = voice
+# ナレーション中は BGM を下げる（指示書）。静かめ（020 の社長指示「全体的にうるさいので静かめに」も踏襲）
+env = np.full(len(FX), 0.2)
+for l in tl:
+    if not l['text']: continue
+    env[max(0, int((l['start'] - 0.15) * SR)):int((l['end'] + 0.2) * SR)] = 0.08
+if 'chap' in L: env[int(L['chap']['start'] * SR):int(L['chap']['end'] * SR)] = 0.16
+if 'title' in L: env[int(L['title']['start'] * SR):] = 0.3   # 題字の間は音楽を上げる（020 と同じ）
+kk = int(0.3 * SR); cs = np.concatenate([[0.0], np.cumsum(env)]); lo = np.clip(np.arange(len(env)) - kk // 2, 0, len(env)); hi = np.clip(lo + kk, 0, len(env))
+env = (cs[hi] - cs[lo]) / np.maximum(hi - lo, 1)
+vmax = np.abs(voice).max()
+mix = np.stack([voice2, voice2], 1) * 0.92 + music * env[:, None] + FX * vmax * 0.5
+mix = mix[:int(dur * SR)]
+mix = np.tanh(mix / max(np.abs(mix).max(), 1e-9) * 1.05) * 0.95
+raw = OUT / f'_mix{PART}.wav'
+with wave.open(str(raw), 'wb') as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
+_m = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(raw), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=18:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+_j = json.loads(_m[_m.rindex('{'):_m.rindex('}') + 1])
+_ln = f"loudnorm=I=-16:TP=-1.5:LRA=18:measured_I={_j['input_i']}:measured_TP={_j['input_tp']}:measured_LRA={_j['input_lra']}:measured_thresh={_j['input_thresh']}:offset={_j['target_offset']}:linear=true"
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', _ln, '-ar', str(SR), '-c:a', 'aac', '-b:a', '256k', str(OUT / f'part{PART}.m4a')], check=True)
+if KEEP:
+    for l in tl:
+        assert abs(l['start'] - OLD[l['id']]['start']) < 0.01, (l['id'], l['start'], OLD[l['id']]['start'])
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', _ln, '-ar', str(SR), str(CACHE / f'mix{PART}.wav')], check=True)
+    raw.unlink()
+    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = sb; json.dump(_o, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)
+    print('part' + PART, 'keep', round(dur, 3)); sys.exit()
+raw.unlink()
+fr = 30; hop = SR // fr
+amp = [float(np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2))) for i in range(len(voice) // hop)]
+mx = max(amp) or 1
+amp = [round(min(1.0, (v / mx) ** 0.7 * 1.25), 3) for v in amp]
+def clean_subs(sb):
+    """字幕の表示を整える：先頭の「* 」を消し、「3. 」だけの字幕は次の字幕とつなぐ。"""
+    import re as _re
+    out = []
+    for x in sb:
+        x = dict(x); x['text'] = _re.sub(r'^\*\s*', '', x['text']).strip()
+        if out and _re.fullmatch(r'\d\.', out[-1]['text']):
+            x['text'] = out[-1]['text'] + ' ' + x['text']; x['start'] = out[-1]['start']; out[-1] = x; continue
+        out.append(x)
+    # 括弧の中に句点があって文が割れた行（「（休日もズレは1時間以内。」「規則正しさが老化を止める）」）は、片方だけ残る括弧を字幕から消す
+    for l in tl:
+        if l['text'] and l['text'].count('（') != l['text'].count('）'):
+            for x in out:
+                if l['start'] - 0.01 <= x['start'] < l['end']:
+                    x['text'] = x['text'].replace('（', '').replace('）', '')
+    return out
+sb = clean_subs(sb)
+_miss = [x['text'] for x in sb if len(x['text']) > 27]
+if _miss: print('LONG SUBS', _miss)
+json.dump({'duration': round(dur, 3), 'chapter': CHAPTITLE, 'lines': tl, 'subs': sb, 'amp': {'start': 0.0, 'fps': fr, 'v': amp}}, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)
+print('part' + PART, round(dur, 2))
