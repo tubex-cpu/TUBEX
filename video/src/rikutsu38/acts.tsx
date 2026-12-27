@@ -3,7 +3,7 @@ import React from 'react';
 import {TK, B, Ball, FP, Fig, Halo, Tx, V, V3, mix, out3, rnd, rp} from '../rikutsu37/kit';
 import {Card3} from '../rikutsu37/sets';
 import {Tag as Tag0} from '../rikutsu37/chap';
-import {Say, fit} from './fit';
+import {Say, fit, safe} from './fit';
 const N = (n: number) => Array.from({length: n}, (_, i) => i);
 /** [言葉, 出る所, x, 話し手, 高さ] を順に1つずつ出す。次の言葉が出たら前は消える */
 export type SQ = [string, string, number?, ('m' | 'w' | 'g' | 'r')?, number?];
@@ -18,7 +18,5 @@ export const Boards: React.FC<{t: number; at: (s: string) => number; q: [string,
 export const Flow: React.FC<{t: number; a: V3; b: V3; n?: number; c?: string; r?: number; arc?: number; v?: number; o?: number}> = ({t, a, b, n = 22, c = '#ffe08a', r = 0.07, arc = 0.5, v = 0.6, o = 1}) => <>{N(n).map((i) => { const u = (t * v + i / n) % 1; return <Ball key={i} p={[mix(a[0], b[0], u), mix(a[1], b[1], u) + arc * Math.sin(Math.PI * u) * (0.4 + 0.6 * Math.sin(i * 1.3)), mix(a[2], b[2], u) + 0.22 * Math.cos(i)]} r={r} c={c} ei={1.2} o={o} />; })}</>;
 /** 警告灯：回る赤い光 */
 export const Alarm: React.FC<{t: number; p: V3; s?: number}> = ({t, p, s = 1}) => { const b = 0.5 + 0.5 * Math.sin(t * 9); return <group position={p} scale={s}><B p={[0, -0.06, 0]} s={[0.5, 0.12, 0.5]} c="#2a2f42" /><Ball p={[0, 0.12, 0]} r={0.22} c="#ff3a2a" ei={0.5 + 1.6 * b} s={[1, 1.1, 1]} /><Halo p={V(0, 0.15, 0.1)} col="#ff3a2a" r={0.9} o={b} />{[0, 1].map((q) => <B key={q} p={[Math.cos(t * 5 + q * Math.PI) * 0.9, 0.15, Math.sin(t * 5 + q * Math.PI) * 0.3]} s={[1.1, 0.03, 0.03]} r={[0, -(t * 5), 0]} c="#ff6a5a" lit o={0.7} />)}</group>; };
-export const Big: React.FC<{s: string; p?: V3; h?: number; o?: number; hot?: boolean}> = ({s, p = [0, 2.6, 0.3], h = 0.4, o = 1, hot}) => <Tx s={s} p={p} h={h} grad={hot ? ['#fff0cc', '#ff8a5c'] : ['#fff8e6', '#ffc476']} g="#000" o={o} />;
+export const Big: React.FC<{s: string; p?: V3; h?: number; o?: number; hot?: boolean}> = ({s, p = [0, 2.6, 0.3], h = 0.4, o = 1, hot}) => <Tx s={s} p={safe(p, h * 0.75, ([...s].length * h) / 2)} h={h} grad={hot ? ['#fff0cc', '#ff8a5c'] : ['#fff8e6', '#ffc476']} g="#000" o={o} />;
 void rnd;
-/** 反応の札。bad=赤、そうでなければ金。左上に出て、その場面が何の反応かを示す */
-export const Side: React.FC<{v: number; bad?: boolean; p?: V3}> = ({v, bad, p = [0, 2.75, 0.45]}) => { const k = out3(rp(v, 0.1, 0.5)), c = bad ? '#ff5a4a' : '#ffd05a', f = fit(p, 0.26, 1.72).d; return <group visible={TK.o > 0.03} position={[p[0] + f[0] + (1 - k) * (bad ? -3 : 3), p[1] + f[1], p[2] + f[2]]}><B s={[3.3, 0.46, 0.05]} c={bad ? '#6a1018' : '#6a4808'} ei={0.35} /><B p={[-1.62, 0, 0.03]} s={[0.08, 0.46, 0.04]} c={c} lit /><Tx s={bad ? '地雷サゲマン女の反応' : '本物のアゲマン女の反応'} p={[0.05, 0, 0.05]} h={0.24} grad={bad ? ['#ffe8e0', '#ff9a86'] : ['#fffbe8', '#ffd05a']} g="#000" /></group>; };
