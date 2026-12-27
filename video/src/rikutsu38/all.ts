@@ -1,0 +1,1 @@
+export * from '../rikutsu37/kit'; export {Card3, Mask, Bust, Heart, Scale, Fall, Bar, Street, Office, Home, Train, Cake, Steam, WinWall} from '../rikutsu37/sets'; export {Tag, Head} from '../rikutsu37/chap'; export * from './sets'; export type {Def, C} from './film'; export {default as React} from 'react';
