@@ -2,7 +2,7 @@
 import React from 'react';
 import {B, GOLD, HOTG, Halo, Tx, V, V3, cl, out3, rp} from './kit';
 /** 章の扉：舞台の手前に題字が起き上がる。k は v（場面に入ってからの秒） */
-export const Chap: React.FC<{v: number; no: string; rows: string[]; p?: V3; h?: number}> = ({v, no, rows, p = [0, 1.55, 1.2], h = 0.44}) => <group position={p}>
+export const Chap: React.FC<{v: number; no: string; rows: string[]; p?: V3; h?: number}> = ({v, no, rows, p = [0, 1.55, 1.2], h = 0.44}) => <group position={p}><mesh position={[0, 0, -0.35]} renderOrder={-1}><planeGeometry args={[16, 9]} /><meshBasicMaterial color="#0a0710" transparent opacity={0.6 * cl(v * 1.6)} depthWrite={false} /></mesh>
   <Tx s={no} p={[0, 0.72, 0]} h={0.24} c="#ffd9a0" o={rp(v, 0.3, 0.8)} serif /><B p={[0, 0.5, 0]} s={[2.6 * out3(rp(v, 0.4, 1.2)), 0.012, 0.012]} c="#ffb35a" lit />
   {rows.map((s, i) => { const k = out3(rp(v, 0.6 + i * 0.35, 1.4 + i * 0.35)); return <group key={i} position={[(1 - k) * (i % 2 ? 0.9 : -0.9), 0.12 - i * h * 1.35, 0]}><Tx s={s} p={[0, 0, 0]} h={h} grad={i === rows.length - 1 ? HOTG : GOLD} g="#000" o={k} serif w={12} /></group>; })}<Halo p={V(0, 0, -0.6)} col="#ff9a4a" r={1.1} o={0.28 * cl(v)} /></group>;
 /** 小見出し：左上から降りる板（読み上げと同時に出す） */
