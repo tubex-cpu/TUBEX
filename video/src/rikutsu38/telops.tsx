@@ -1,8 +1,9 @@
 // rikutsu-038 の強調テロップ。1本の中で同じ演出を2度使わない。037 とも別の動きだけで作る。帯・黒枠なし、*…* が要の語（赤〜オレンジ）。
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
+import {EX} from './telops2';
 import {back, cl, mix, out3, rnd, rp, sm} from '../rikutsu37/kit';
-export type FX = 'blast' | 'print' | 'jig' | 'egg' | 'drain' | 'flip' | 'gravity' | 'uphill' | 'lens' | 'siren' | 'scan' | 'zip' | 'domino' | 'balloon' | 'rail' | 'wind' | 'spark' | 'fold' | 'rope' | 'flare' | 'burn' | 'ice' | 'roll' | 'slot' | 'rain' | 'strike' | 'seal' | 'spring' | 'beam' | 'knock' | 'weave' | 'stairs' | 'swing' | 'coin' | 'pull' | 'halves' | 'tear' | 'stretch' | 'sonar' | 'radial' | 'build' | 'dawn' | 'shine' | 'hop' | 'cards' | 'wipe3';
+export type FX = 'blast' | 'print' | 'jig' | 'egg' | 'drain' | 'flip' | 'gravity' | 'uphill' | 'lens' | 'siren' | 'scan' | 'zip' | 'domino' | 'balloon' | 'rail' | 'wind' | 'spark' | 'fold' | 'rope' | 'flare' | 'burn' | 'ice' | 'roll' | 'slot' | 'rain' | 'strike' | 'seal' | 'spring' | 'beam' | 'knock' | 'weave' | 'stairs' | 'swing' | 'coin' | 'pull' | 'halves' | 'tear' | 'stretch' | 'sonar' | 'radial' | 'build' | 'dawn' | 'shine' | 'hop' | 'cards' | 'wipe3' | 'rise9' | 'flip10' | 'breath' | 'stamp10' | 'line10' | 'crack10' | 'poof' | 'team' | 'slope11' | 'drop11' | 'gold' | 'orbit' | 'curtain' | 'type13' | 'tilt13' | 'lift13' | 'swap13' | 'plus13' | 'leave13' | 'jump13';
 export type TelDef = {at: string; fx: FX; rows: string[]; hold?: number; to?: string; size?: number};
 const SERIF = 'RSerif, serif', SANS = 'RSans, sans-serif';
 type Ch = {c: string; hot: boolean; i: number; n: number; r: number; j: number; m: number};
@@ -61,5 +62,6 @@ export const Tel38: React.FC<{q: TelDef; s: number; e: number}> = ({q, s, e}) =>
   else if (fx === 'hop') body = row((c) => { const k = ea(c, 0.06, 0.45), w = Math.max(0, Math.sin((s - 1.0) * 6 - c.i * 0.55)) * 26 * (s > 1 ? Math.exp(-(s - 1) * 1.4) : 0); return {opacity: cl(k * 3), transform: `translateY(${(1 - out3(k)) * 220 - 60 * Math.sin(Math.PI * k) - w}px)`}; });
   else if (fx === 'cards') body = row((c) => { const k = out3(ea(c, 0.07, 0.4)); return {transform: `translate(${(1 - k) * (960 - (L0 + c.j * S))}px,${(1 - k) * 500}px) rotate(${(1 - k) * -50}deg)`, opacity: k > 0 ? 1 : 0}; });
   else if (fx === 'wipe3') { const c0 = ['#ff5a3a', '#ffb04a', '#ffffff']; un = c0.map((c, i) => { const u = rp(s, i * 0.1, i * 0.1 + 0.75); return <div key={i} style={{position: 'absolute', top: 540 - TH / 2 - 30, height: TH + 60, left: `${mix(-40, 110, sm(u))}%`, width: '34%', background: c, transform: 'skewX(-18deg)', opacity: 0.9}} />; }); const k = sm(rp(s, 0.2, 0.85)); bx = {clipPath: `inset(-30% ${100 - 110 * k}% -30% -10%)`}; }
+  else if (EX[fx]) { const x = EX[fx]; if (x.bx) bx = x.bx(s); if (x.ch || x.rw) body = row(x.ch ? (c) => x.ch!(c, s) : undefined, x.rw ? (r) => x.rw!(r, s) : undefined); }
   return <AbsoluteFill style={{opacity: o}}>{un}<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}><div style={{position: 'relative', textAlign: 'center', fontFamily: fam, fontWeight: 900, ...bx}}>{body}</div></AbsoluteFill>{ov}</AbsoluteFill>;
 };
