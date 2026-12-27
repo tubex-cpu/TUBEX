@@ -27,13 +27,13 @@
 ## ④⑤ サムネ・タイトル3組（3組とも配信）
 ### 組1
 ーーー
-おじさんが本気になると
+おじさんがハマると
 
 人生が終わる女
 ーーー
 タイトル：絶対に関わってはいけない女の正体｜優しい男ほど静かに壊されていく理由【40代 50代 60代／恋愛心理学】
 - 単独で刺さる理由と回収：損の大きさ。「どんな女なのか」を伏せる。第1〜3章で、男が小さくなっていく順番として回収
-- 使った伸びた動画のキーワード：関わってはいけない・おじさん・人生が壊れる（[176,699](https://www.youtube.com/watch?v=iuJat-D4pzY)、[363,292](https://www.youtube.com/watch?v=Yd-aB5Yw-gk)、[193,739](https://www.youtube.com/watch?v=hH9Jkru3WrY)）
+- 使った伸びた動画のキーワード：関わってはいけない・おじさんがハマる・人生が壊れる（[176,699](https://www.youtube.com/watch?v=iuJat-D4pzY)、[363,292](https://www.youtube.com/watch?v=Yd-aB5Yw-gk)、[193,739](https://www.youtube.com/watch?v=hH9Jkru3WrY)）
 
 ### 組2
 ーーー
