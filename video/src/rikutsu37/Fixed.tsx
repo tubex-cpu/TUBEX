@@ -5,7 +5,7 @@ import {C as K, SANS, SERIF, ramp, out3, cl} from '../rikutsu10/Kit10';
 import {KEY19, KEY19B, Flasky, win} from '../rikutsu19/Kit19';
 import {FLOOR, Lab19} from '../rikutsu19/Scenes19';
 const svg = (c: React.ReactNode) => <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>{c}</svg>;
-const ROWS: [string, boolean][] = [['女社会の看護師が', false], ['夜に理性を外す', true], ['本当の理由', false]];
+const ROWS: [string, boolean][] = [['女社会の看護師が 白衣を脱ぐと', false], ['理性を外す', true], ['本当の理由', false]];
 export const Title37: React.FC<{t: number; o: number}> = ({t, o}) => { if (t < o - 0.1) return null; const a = o + 0.3, p = ramp(t, a + 0.1, a + 1.2);
   return <AbsoluteFill style={{opacity: ramp(t, o - 0.1, o + 0.4)}}><Lab19 t={t} warm={0.45} dark={0.6} /><AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 55% at 50% 50%, rgba(80,20,40,0.35), rgba(0,0,0,0.75))'}} />
     {svg(<Flasky t={t} x={170} y={FLOOR - 40} s={0.8} id="ti37" amp={0} wave={0} o={ramp(t, a + 1.2, a + 2)} />)}
