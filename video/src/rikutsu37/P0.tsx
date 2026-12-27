@@ -6,7 +6,7 @@ import {Title37} from './Fixed';
 export const P0: Def = {k: 0, dom: ({t, at}) => <Title37 t={t} o={at('title')} />, tels: [
   {at: '4:大胆になる', fx: 'neon', rows: ['夜になると', '*大胆になる*'], hold: 2.6},
   {at: '8:理性のブレーキ', fx: 'chain', rows: ['理性の', '*ブレーキを外す*'], hold: 3},
-  {at: '11', fx: 'water', rows: ['看護師に *刺さる*', 'どんな男なのか'], hold: 2.6},
+  {at: '11', fx: 'water', rows: ['*刺さる*のは', 'どんな男なのか'], hold: 2.6},
 ], beats: [
   {at: '0', k: 'dolly', f: [0, 1.3, -1.5], d: 5.4, cut: 'black', el: ({t}) => <Ward t={t} dawn={0.2 + 0.03 * t} dim={0.35}><></></Ward>, path: ({v}) => ({p: [0.5 - v * 0.06, 1.15, 3.4 - v * 0.32], l: [0, 1.1, -3], fov: 40})},
   {at: '1:立っている', k: 'low', f: [0, 1.05, 0], d: 4.2, el: ({t, v}) => <Street t={t} k="dawn" hosp><Fig t={t} who="n" x={0} z={-0.6 + v * 0.22} walk={0.55} droop={0.8} glow={0.5} bag /></Street>},
