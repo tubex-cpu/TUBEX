@@ -7,7 +7,7 @@ import {Subs, useFonts} from '../rikutsu10/Kit10';
 import {KEY19B, FilmLook} from '../rikutsu19/Kit19';
 import {CamRig} from '../rikutsu26/Open26';
 import {Tel37, TelDef} from './telops';
-import {V3, cl, mix, rp, sm} from './kit';
+import {TK, V3, cl, mix, rp, sm} from './kit';
 
 export type Ln = {id: string; text: string; start: number; end: number; who?: string; kind?: string; head?: string};
 export type Body = {lines: Ln[]; subs: {start: number; end: number; text: string}[]; duration: number; amp?: number[]; chapter?: string};
@@ -54,7 +54,7 @@ export const Film37: React.FC<Body & {def: Def; still?: boolean}> = ({lines, sub
   const b = def.beats[i], a = st[i], z = st[i + 1] ?? duration, c: C = {t, a, b: z, u: cl((t - a) / (z - a)), v: t - a, ...T};
   const cam = camOf(b, c), nx = def.beats[i + 1], ck = b.cut ?? 'fade', nk = nx ? nx.cut ?? 'fade' : 'black';
   const dIn = 1 - rp(t, a, a + (ck === 'black' ? 0.45 : 0.22)), dOut = rp(t, z - (nk === 'black' ? 0.35 : 0.16), z), wIn = ck === 'whip' ? 1 - rp(t, a, a + 0.3) : 0, wOut = nk === 'whip' ? rp(t, z - 0.2, z) : 0;
-  const w = tl.find((x) => t >= x.a && t < x.b), tk = w ? Math.min(rp(t, w.a, w.a + 0.35), 1 - rp(t, w.b - 0.3, w.b)) : 0;
+  const w = tl.find((x) => t >= x.a && t < x.b), tk = w ? Math.min(rp(t, w.a, w.a + 0.35), 1 - rp(t, w.b - 0.3, w.b)) : 0; TK.o = 1 - cl(tk * 2.2);   // 強調テロップの間は、裏の文字を暗く残さず消す
   const whip = wIn * wIn * 260 - wOut * wOut * 260, bg = b.bg ?? '#05070e', fog = b.fog;
   const black = i === 0 && ck === 'fade' ? dIn : ck === 'black' ? dIn : ck === 'fade' ? dIn * 0.75 : 0, blackO = nk === 'black' ? dOut : nk === 'fade' ? dOut * 0.75 : 0, wh = ck === 'white' || ck === 'flash' ? dIn : 0, whO = nk === 'white' ? dOut : 0;
   return <AbsoluteFill style={{background: '#000'}}>
@@ -64,7 +64,7 @@ export const Film37: React.FC<Body & {def: Def; still?: boolean}> = ({lines, sub
         <CamRig c={{pos: new THREE.Vector3(...cam.p), look: new THREE.Vector3(...cam.l), fov: cam.fov}} /><group key={i}>{b.el(c)}</group>
       </ThreeCanvas></AbsoluteFill>
     {def.dom?.(c)}
-    <FilmLook f={f} warm={0.5} grain={0.05} />
+    <FilmLook f={f} warm={0.5} grain={0.05} vig={0.14} />
     {black + blackO > 0.01 && <AbsoluteFill style={{background: '#000', opacity: Math.max(black, blackO)}} />}{wh + whO > 0.01 && <AbsoluteFill style={{background: '#fff6ea', opacity: Math.max(wh, whO) * 0.92}} />}
     {w && <Tel37 q={w.q} s={t - w.a} e={w.b - t} />}
     <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 138, background: '#000'}} /><div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 138, background: '#000'}} />

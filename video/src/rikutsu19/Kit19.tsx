@@ -69,10 +69,10 @@ export const Letterbox: React.FC<{k: number}> = ({k}) => {
   );
 };
 /** フィルムの粒・周辺減光・色の階調 */
-export const FilmLook: React.FC<{f: number; warm: number; grain?: number}> = ({f, warm, grain = 0.07}) => (
+export const FilmLook: React.FC<{f: number; warm: number; grain?: number; vig?: number}> = ({f, warm, grain = 0.07, vig = 0.62}) => (
   <AbsoluteFill style={{pointerEvents: 'none'}}>
     <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(20,60,70,${0.18 - 0.1 * warm}) 0%, rgba(0,0,0,0) 45%, rgba(255,150,60,${0.05 + 0.12 * warm}) 100%)`, mixBlendMode: 'soft-light'}} />
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.62) 100%)'}} />
+    <AbsoluteFill style={{background: `radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,${vig}) 100%)`}} />
     <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity: grain, mixBlendMode: 'overlay'}}>
       <filter id={`grain${f % 6}`}>
         <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={f % 6} stitchTiles="stitch" />
