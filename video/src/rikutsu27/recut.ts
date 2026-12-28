@@ -3,6 +3,9 @@ import type {Beat, Def} from './film';
 type Cut = Partial<Omit<Beat, 'el' | 'at'>>;
 /** [元の場面の at, 切り替える at, 新しいカメラ] */
 export const LIST: Record<number, [string, string, Cut][]> = {
+  10: [['1', '2', {k: 'orbitL', f: [0, 1.35, 0], d: 4.8, cut: 'glide'}]],
+  11: [['8', '9', {k: 'driftR', f: [0, 1.4, 0], d: 5.4, cut: 'glide'}]],
+  12: [['4', '4:裏を返せば', {k: 'driftR', f: [0, 1.45, 0], d: 5.6, cut: 'glide'}]],
 };
 export const recut = (d: Def): Def => {
   const beats = d.beats.flatMap((b): Beat[] => {
