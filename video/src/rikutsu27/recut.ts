@@ -5,6 +5,9 @@ type Cut = Partial<Omit<Beat, 'el' | 'at'>>;
 export const LIST: Record<number, [string, string, Cut][]> = {
   10: [['1', '2', {k: 'orbitL', f: [0, 1.35, 0], d: 4.8, cut: 'glide'}]],
   11: [['8', '9', {k: 'driftR', f: [0, 1.4, 0], d: 5.4, cut: 'glide'}]],
+  13: [['17', '18:その抜けた', {k: 'drift', f: [0, 1.35, 0], d: 5.4, cut: 'glide'}], ['20', '20:素の自分', {k: 'orbitL', f: [0, 1.3, 0], d: 5, cut: 'glide'}]],
+  15: [['7', '8:一緒に', {k: 'drift', f: [0.1, 1.4, 0.3], d: 5.3, cut: 'glide'}]],
+  16: [['7', '9', {k: 'low', f: [0, 1.45, 0], d: 6, cut: 'glide'}], ['11', '12', {k: 'orbitR', f: [0, 1.3, 0], d: 5.4, cut: 'glide'}]],
   12: [['4', '4:裏を返せば', {k: 'driftR', f: [0, 1.45, 0], d: 5.6, cut: 'glide'}]],
 };
 export const recut = (d: Def): Def => {
