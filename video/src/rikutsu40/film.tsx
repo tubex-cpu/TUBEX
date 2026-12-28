@@ -37,7 +37,7 @@ const camOf = (b: Beat, c: C) => {
     case 'high': return o(mix(0.2, -0.12, e), mix(0.62, 0.48, e), mix(0.88, 0.8, e));
     case 'drift': return o(mix(-0.2, 0.16, e), 0.08, 0.96, mix(-0.05, 0.04, e));
     case 'driftR': return o(mix(0.22, -0.15, e), 0.1, 0.96, mix(0.05, -0.04, e));
-    case 'close': return o(mix(0.08, -0.05, e), 0.02, mix(0.66, 0.56, e));
+    case 'close': return o(mix(0.08, -0.05, e), 0.02, mix(0.78, 0.67, e));
     case 'wide': return o(mix(0.16, 0, e), mix(0.24, 0.18, e), mix(1.3, 1.18, e));
     case 'crane': return o(0.06, mix(-0.06, 0.4, e), mix(0.86, 1.05, e));
     case 'dolly': return o(0, mix(0.05, 0.08, e), mix(1.25, 0.72, e), 0, 0, mix(30, 50, e));

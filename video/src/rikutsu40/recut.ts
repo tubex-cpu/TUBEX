@@ -1,5 +1,5 @@
 // 長い場面を、同じ出来事のまま別の角度に切り替える（画の動きは止めずに続ける）
-import type {Beat, Def} from './all';
+import type {Beat, Def} from './film';
 type Cut = Partial<Omit<Beat, 'el' | 'at'>>;
 /** [元の場面の at, 切り替える at, 新しいカメラ] */
 const LIST: Record<number, [string, string, Cut][]> = {
