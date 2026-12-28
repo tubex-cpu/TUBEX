@@ -6,7 +6,7 @@ type Q = {ch?: (c: C, s: number) => React.CSSProperties; bx?: (s: number) => Rea
 const ea = (c: C, s: number, d = 0.05, l = 0.45) => rp(s, c.i * d, c.i * d + l);
 export const EX: Record<string, Q> = {
   rise9: {ch: (c, s) => { const k = out3(ea(c, s, 0.06, 0.6)); return {opacity: k > 0 ? 1 : 0, transformOrigin: '50% 100%', transform: `perspective(700px) translateY(${(1 - k) * 120}px) rotateX(${(1 - k) * -95}deg)`}; }},
-  flip10: {bx: (s) => ({transform: `scaleY(${mix(-1, 1, sm(rp(s, 0.45, 0.95)))})`, opacity: rp(s, 0, 0.25)})},
+  flip10: {bx: (s) => ({transform: `perspective(1200px) rotateX(${mix(-88, 0, sm(rp(s, 0.05, 0.55)))}deg)`, opacity: rp(s, 0.05, 0.12)})},
   breath: {ch: (c, s) => { const u = 0.5 + 0.5 * Math.cos(s * 2.4), d = c.j - (c.m - 1) / 2; return {opacity: rp(s, 0, 0.6), transform: `translateX(${d * 26 * (1 - u) * rp(s, 0, 0.6)}px)`}; }},
   stamp10: {bx: (s) => { const k = out3(rp(s, 0, 0.22)), w = Math.exp(-Math.max(0, s - 0.22) * 9) * (s > 0.22 ? 1 : 0); return {opacity: rp(s, 0, 0.1), transform: `translate(${26 * w * Math.sin(s * 70)}px,${16 * w * Math.cos(s * 90)}px) scale(${mix(5, 1, k)})`}; }},
   line10: {bx: (s) => ({clipPath: `inset(-30% ${50 - 65 * sm(rp(s, 0.25, 0.9))}% -30% ${50 - 65 * sm(rp(s, 0.25, 0.9))}%)`, borderLeft: '0'}), ch: (c, s) => ({transform: `translateX(${(c.j < c.m / 2 ? 1 : -1) * 150 * (1 - out3(rp(s, 0.25, 0.9)))}px)`})},
