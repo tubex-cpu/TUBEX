@@ -1,3 +1,5 @@
+> サムネ・タイトルの最新は `04_titles.md` の先頭（2026-12-29 作り直し、社長の確認待ち）。この企画書の中の組は旧案。
+
 # 03_plan — rikutsu-027 v3（2026-12-29、社長の台本で制作中）
 
 **台本**：社長が渡した台本（https://docs.google.com/document/d/1KWLThvDiahPOIoxoK4fseFj-ZtVLYXRFb10IKzE9DkA/edit ）。文面は変えない。下の v2案（案A・案B）は使わない。
