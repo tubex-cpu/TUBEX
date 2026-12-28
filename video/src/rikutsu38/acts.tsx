@@ -1,13 +1,14 @@
 // 038 の芝居の小道具：台詞の並び・向かい合う2人・言葉の札の列・光の粒の流れ
 import React from 'react';
-import {TK, B, Ball, FP, Fig, Halo, Tx, V, V3, mix, out3, rnd, rp} from '../rikutsu37/kit';
+import {TK, B, Ball, FP, Halo, Tx, V, V3, mix, out3, rnd, rp} from '../rikutsu37/kit';
 import {Card3} from '../rikutsu37/sets';
 import {Tag as Tag0} from '../rikutsu37/chap';
 import {Say, fit, safe} from './fit';
+import {Fig} from './who';
 const N = (n: number) => Array.from({length: n}, (_, i) => i);
 /** [言葉, 出る所, x, 話し手, 高さ] を順に1つずつ出す。次の言葉が出たら前は消える */
-export type SQ = [string, string, number?, ('m' | 'w' | 'g' | 'r')?, number?];
-export const Says: React.FC<{t: number; at: (s: string) => number; q: SQ[]; to?: string; y?: number; z?: number}> = ({t, at, q, to, y = 2.5, z = 0.5}) => <>{q.map(([s, a, x = 0, w = 'w', h], i) => { const n = Math.max(...s.split('|').map((o) => [...o].length)); return <Say key={i} t={t} s={s} p={[x, y, z]} at={at(a)} to={i + 1 < q.length ? at(q[i + 1][1]) - 0.05 : to ? at(to) : 1e9} w={w} h={h ?? Math.min(0.29, 3.3 / n)} />; })}</>;
+export type SQ = [string, string, number?, ('m' | 'w' | 'g' | 'r' | 'v')?, number?];
+export const Says: React.FC<{t: number; at: (s: string) => number; q: SQ[]; to?: string; y?: number; z?: number; bad?: boolean}> = ({t, at, q, to, y = 2.5, z = 0.5, bad}) => <>{q.map(([s, a, x = 0, w = 'w', h], i) => { const n = Math.max(...s.split('|').map((o) => [...o].length)); return <Say key={i} t={t} s={s} p={[x, y, z]} at={at(a)} to={i + 1 < q.length ? at(q[i + 1][1]) - 0.05 : to ? at(to) : 1e9} w={bad && w === 'w' ? 'v' : w} h={h ?? Math.min(0.29, 3.3 / n)} />; })}</>;
 /** 卓をはさんで座る／向かい合って立つ2人 */
 export const Two: React.FC<{t: number; w?: FP['who']; m?: Partial<FP>; o?: Partial<FP>; sit?: boolean; dx?: number}> = ({t, w = 'w', m = {}, o = {}, sit, dx = sit ? 1.15 : 0.8}) => { const b = sit ? {sit: 0.9, y: -0.05} : {}; return <><Fig t={t} who="m" x={-dx} z={0.25} r={1.05} glow={0.6} {...b} {...m} /><Fig t={t} who={w} x={dx} z={0.25} r={-1.05} glow={0.8} ph={1.6} {...b} {...o} /></>; };
 /** 言葉の札が横に並ぶ。[言葉, 出る所] */
