@@ -22,7 +22,7 @@ for k in ks:
     for a,b in zip(B,B[1:]):
         if b-a<1.2: print(k,'短い場面',round(a,1),round(b-a,2))
         if b-a>9.5: print(k,'長い場面',round(a,1),round(b-a,1))
-    T=[(at(a),fx,float(h or 3)) for a,fx,h in re.findall(r"\{at: '([^']+)', fx: '(\w+)'.*?(?:hold: ([\d.]+))?\}",tl)]
+    T=sorted([(at(a),fx,float(h or 3)) for a,fx,h in re.findall(r"\{at: '([^']+)', fx: '(\w+)'.*?(?:hold: ([\d.]+))?\}",tl)])
     for i,(a,fx,h) in enumerate(T):
         if fx in seen: print(k,'テロップ重複',fx,seen[fx])
         seen[fx]=k
