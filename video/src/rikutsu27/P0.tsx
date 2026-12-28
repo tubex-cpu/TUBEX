@@ -1,0 +1,23 @@
+// 冒頭：灯りの下に1人立つ女性。誰も声をかけない → 台座が沈む（逆） → 渇いた地面と止まった恋の時計 → 鎧が外れる
+import {B, Ball, Crowd, Def, Dry, Fig, Gaze, Ground, Halo, Her, LoveClock, Night, Pair27, Ped, Plaza, Score, Shower, Sp, Title27, Tx, Turn, V, Walkers, Heart, Plate, R, Street, cl, mix, out3, rp, sm} from './all';
+export const P0: Def = {k: 0, tels: [
+  {at: '4', fx: 'curtain', rows: ['まったくの *逆*'], hold: 1.7},
+  {at: '6:ある強い', fx: 'thirst', rows: ['*ある強い渇き*'], hold: 2.0},
+  {at: '7:具体的な', fx: 'hook3', rows: ['具体的な *3ステップ*'], hold: 2.4},
+], dom: ({t, at}) => <Title27 t={t} o={at('title')} />, beats: [
+  {at: '0', k: 'dolly', f: [0, 1.2, 0.4], d: 5.2, el: ({t}) => <><Plaza t={t} k="night" crowd={8} min={0.2} /><Walkers t={t} n={6} /><Her t={t} x={0} z={0.6} glow={0.95} /><Halo p={V(0, 1.2, 0.2)} col="#ffb0d8" r={1.5} o={0.6} /></>},
+  {at: '2', k: 'orbitL', f: [0, 1.3, 0], d: 4, cut: 'whip', el: ({t}) => <><Sp t={t} c="#ff8ac0" g="#5a2450" /><Her t={t} glow={0.95} />{R(16).map((i) => { const u = (t * 0.25 + i / 16) % 1; return <Heart key={i} p={[2.4 * Math.sin(i * 2.4), 0.3 + u * 2.4, -0.6 + 0.8 * Math.cos(i * 2.4)]} s={0.1 * Math.sin(3.14 * u)} c="#ffd0e4" />; })}</>},
+  {at: '2:誰にも', k: 'wide', f: [0, 1.25, 0], d: 5, cut: 'fade', el: ({t, a}) => <><Street t={t} k="dusk" /><Her t={t} z={0.7} glow={0.9} phone={0.7} /><Fig t={t} who="g" x={-2.6 + (t - a) * 0.9} z={-0.5} r={1.5} walk={1} /><Fig t={t} who="g" x={2.8 - (t - a) * 0.85} z={-0.9} r={-1.5} walk={1} ph={2} /><Plate s="フリー" p={[0, 2.35, 0.8]} h={0.28} c="#c0266e" o={rp(t, a + 0.5, a + 0.8)} /></>},
+  {at: '3', k: 'low', f: [0, 1.7, 0], d: 5.8, cut: 'whip', el: ({t}) => <><Night t={t} k="dusk" g="#5a3a5a" /><Ped h={1.75} p={[0.7, 0, -0.4]} /><Her t={t} x={0.7} y={1.75} z={-0.4} glow={0.95} r={-0.3} /><Fig t={t} who="m" x={-1.5} z={0.7} r={0.9} glow={0.6} lean={-0.2} /><Plate s="高嶺の花" p={[-1.5, 2.45, 0.7]} h={0.26} c="#7a2a8a" /></>},
+  {at: '3:男を厳しく', k: 'driftR', f: [0, 1.35, 0], d: 5.2, cut: 'fade', el: ({t, a}) => <><Sp t={t} c="#7f9cff" g="#2c3866" /><Score t={t} q={[['年収', a + 0.2, '−'], ['見た目', a + 0.7, '−'], ['会話', a + 1.2, '−']]} p={[1.2, 1.45, -0.3]} s={0.92} title="選別" /><Fig t={t} who="m" x={-1.3} z={0.3} r={0.5} droop={0.5} glow={0.5} /></>},
+  {at: '3:そう思って', k: 'pull', f: [0, 1.25, 0], d: 5, cut: 'whip', el: ({t, a}) => <><Street t={t} k="dusk" /><Her t={t} x={1.1} z={0} glow={0.9} r={-0.5} /><Fig t={t} who="m" x={-0.6 - (t - a) * 0.75} z={0.8} r={-1.5} walk={1} glow={0.6} /></>},
+  {at: '4', k: 'low', f: [0.3, 1.3, 0], d: 5.6, cut: 'flash', el: ({t, a}) => { const h = 1.75 * (1 - sm(rp(t, a + 0.6, a + 1.9))); return <><Night t={t} k="dusk" g="#5a3a5a" /><Ped h={h} p={[0.7, 0, -0.4]} /><Her t={t} x={0.7} y={h} z={-0.4} glow={0.95} r={-0.5} /><Fig t={t} who="m" x={-1.0} z={0.4} r={0.9} glow={0.7} /></>; }},
+  {at: '5', k: 'driftR', f: [0, 1.15, 0], d: 5.4, cut: 'fade', el: ({t, at}) => { const k = sm(rp(t, at('5:ハードルが'), at('5:高すぎるから') + 1.2)); return <><Sp t={t} c="#ffb06a" g="#5a3a30" /><Fig t={t} who="m" x={-1.7} r={1.4} glow={0.7} /><Her t={t} x={1.8} r={-1.2} glow={0.9} />{[-0.7, 0.05, 0.8].map((x) => <group key={x} position={[x, 0, 0]} scale={[1, mix(1, 0.12, k), 1]}>{[-0.6, 0.6].map((z) => <B key={z} p={[0, 0.95, z]} s={[0.07, 1.9, 0.07]} c="#ffffff" />)}<B p={[0, 1.85, 0]} s={[0.1, 0.2, 1.3]} c="#e0402a" /><B p={[0, 1.4, 0]} s={[0.06, 0.1, 1.3]} c="#e0402a" /></group>)}</>; }},
+  {at: '6', k: 'high', f: [0, 0.9, 0], d: 5.4, cut: 'whip', el: ({t}) => <><Dry t={t} k={0} /><Her t={t} glow={0.75} droop={0.5} /></>},
+  {at: '6:誰にも気づ', k: 'drift', f: [0.2, 1.4, 0], d: 5.6, cut: 'fade', el: ({t}) => <><Dry t={t} k={0} sun={false} /><LoveClock t={t} run={0} p={[1.15, 0, -0.7]} s={0.8} dust /><Her t={t} x={-0.7} z={0.3} r={0.5} glow={0.7} droop={0.4} /></>},
+  {at: '7', k: 'push', f: [0.4, 1.05, 0.8], d: 5.2, cut: 'black', el: ({t}) => <Turn t={t} k={1} night={<Her t={t} x={0.5} z={-0.3} y={0.02} sit={0.9} droop={0.7} glow={0.7} />} />},
+  {at: '7:彼女たちのガード', k: 'orbitR', f: [0, 1.2, 0], d: 4.6, cut: 'whip', el: ({t, a}) => <><Sp t={t} c="#ff7ab0" /><Her t={t} n={6 * (1 - rp(t, a + 0.5, a + 2.6))} fall glow={mix(0.5, 0.95, rp(t, a + 0.5, a + 2.6))} /></>},
+  {at: '7:あなたを男', k: 'drift', f: [0, 1.25, 0.2], d: 4.7, cut: 'flash', el: ({t}) => <><Dry t={t} k={1} sun={false} /><Pair27 t={t} bow={1} w={{glow: 0.95}} />{R(5).map((i) => { const u = (t * 0.5 + i / 5) % 1; return <Heart key={i} p={[0.25 * Math.sin(i * 3), 1.6 + u * 0.8, 0.4]} s={0.15 * Math.sin(3.14 * u)} />; })}</>},
+  {at: 'title', k: 'pull', f: [0, 1.3, 0], d: 5, el: ({t}) => <Sp t={t} />},
+]};
+void [Ball, Crowd, Gaze, Ground, Shower, Tx, cl, out3];
