@@ -3,6 +3,8 @@
 ## 出典のある事実（PubMed の要旨で確認、2026-12-27）
 - 体を開いた姿勢は、初対面の恋愛場面で選ばれやすい。スピードデート144回と、アプリの写真を使った3,000人規模の実験。優位に見えることが一因。Vacharkulksemsuk ほか 2016, PNAS 113(15):4009-14　https://pubmed.ncbi.nlm.nih.gov/27035937/
 - 言葉をはっきり発音する男の声は、女性45人の評価で、短期より長期の相手として魅力的とされた。Karthikeyan ほか 2023, Sci Rep 13:2647　https://pubmed.ncbi.nlm.nih.gov/36788286/
+- 危ない場面で相手を守ろうとした人は、腕力に関係なく魅力の評価が上がった。守ろうとしなかった男は、女性の評価で大きく下がった。守ろうとして失敗しても評価は残った。7つの実験、アメリカの成人4,508人、文章で場面を読んで評価する方式。Barlev ほか 2025, Evolution and Human Behavior。**原論文は未確認（2026-12-28 に紹介記事と要旨の転載で確認）**　https://www.stevestewartwilliams.com/p/the-most-attractive-trait-in-the ・ https://www.aminer.org/pub/64a0ec0cd68f896efacc2c1c/willingness-to-physically-protect-independent-of-the-ability-to-do-so-guides
+  - 使いどころ：組3「筋肉も若さもいらない」の根拠。実際のデートでの行動や交際の結果を調べたものではない
 
 ## 経験則（出どころ：チャンネルの見立て・競合の題名とサムネの観察）
 - オス感は強さの見せつけではなく「自分で決めて、結果を引き受けて、断られたら静かに引ける」こと。優しさは捨てず、迷いを捨てた男から出る

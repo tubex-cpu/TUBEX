@@ -9,3 +9,4 @@
 | 経験則の質問 | 未（質問案を `01_research.md`「経験則」に用意。ゲートA通過後、台本前に社長へ質問） | `01_research.md` |
 | 台本 | v1（2026-12-21、経験則は社長の答えを反映、約1万500字＝約22分）。Google ドキュメント https://docs.google.com/document/d/1ckfssOFDG61m-y4H-DQxtmxksF8u9qoRJM5xkBOVUgA/edit | `03_script_narration.txt`・`03_script.md` |
 | 動画 | 未着手 | — |
+- 公開枠：1/1（社長 2026-12-28）。台本は Gemini に移管。既存の台本を使うか、Gemini の新しい台本を待つかは社長に確認中
