@@ -9,4 +9,4 @@
 | 経験則 | 冒頭〜第3章は回答済み（01_research.md「経験則」）。第4章以降は質問せずに Claude が作る（社長 2026-12-25「経験則の質問は今後不要です。」） |
 | 台本 | v2（2026-12-19、研究F18〜F31を足して17章・約1万6900字＝約35分。v1は約1万1700字。第4章以降の経験則欄は社長の答え待ち。Google ドキュメント https://docs.google.com/document/d/18LJWceUVej0-c-B7pklXX34UNgRW4hVRMiQ0JcERII4/edit ） |
 - 企画リストの Google ドキュメントにタブを追加（2026-12-17）：https://docs.google.com/document/d/1MH6YpYNAk4cFn5K3Cx68sEVho5XK35ACIbBzxKR6pgE/edit?tab=t.73hah0vzc21p
-- 公開枠：12/31（社長 2026-12-28）。台本は Gemini に移管。既存の台本を使うか、Gemini の新しい台本を待つかは社長に確認中
+- 公開枠：12/31（社長 2026-12-28）。既存の台本は使わない（社長「いいえ、大幅なブラッシュアップが必要です」）。指示は 03_plan.md「大幅ブラッシュアップの指示」、Gemini の新しい台本待ち

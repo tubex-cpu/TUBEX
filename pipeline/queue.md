@@ -41,7 +41,7 @@
 | rikutsu-033-woman-approaches | 恋と欲の化学（`channels/new-romance/`） | 女性が自分から近づくおじさん。社長 2026-12-25「企画番号033で企画書に反映してください」。目標10万回 | ゲートA・B通過（動画は社長 2026-12-27 承認）。残り：サムネ画像3枚、公開 |
 | rikutsu-037-her-job | 恋と欲の化学（`channels/new-romance/`） | 看護師が白衣を脱ぐと理性を外す理由（社長の台本 2026-12-27、12/28公開枠） | ゲートB合格（2026-12-28）。フルサイズの完成版を送付済み。サムネ①は社長が案Aに決定。残り：サムネ画像3枚・公開 |
 | rikutsu-038-women-to-avoid | 恋と欲の化学（`channels/new-romance/`） | 関わってはいけない女とアゲマン（社長の台本 2026-12-27、12/29公開枠） | 全編完成、社長の確認待ち（ゲートB。2026-12-28） |
-| rikutsu-027-same-generation | 恋と欲の化学（`channels/new-romance/`） | 同世代（40〜50代）の女性の本音（1/1公開枠） | ゲートA合格。既存の台本 v1 か Gemini の台本かを社長に確認中 |
+| rikutsu-027-same-generation | 恋と欲の化学（`channels/new-romance/`） | 同世代（40〜50代）の女性の本音（1/1公開枠） | ゲートA合格。台本は大幅に作り直し。Gemini の台本待ち |
 | rikutsu-039-secret-talk | 恋と欲の化学（`channels/new-romance/`） | 女が誰にも言えない話をする男（1/2公開枠） | 企画承認済み。Gemini の台本待ち |
 | rikutsu-040-osukan | 恋と欲の化学（`channels/new-romance/`） | 女の本能が反応するオス感の正体（12/30公開枠） | 企画承認済み。Gemini の台本待ち |
 | shoku-karakuri-week1 | 新規チャンネル「食のからくり帳」（`channels/shoku-karakuri/`） | 初週の企画。案は `channels/shoku-karakuri/week1_plan.md` | **制作中止**（2026-11-13 社長）。新規着手しない。既存の成果物・PR は記録として残す |
