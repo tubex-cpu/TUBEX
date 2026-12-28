@@ -3,7 +3,7 @@ import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
 import path from 'node:path';
-const S = '/tmp/claude-0/-home-user-TUBEX/ade57ae0-ca35-51c0-a610-94c1973a512e/scratchpad', D = `${S}/r38/c`, BU = process.env.BU ?? `${S}/r38/bundle`, be = '/opt/pw-browsers/chromium_headless_shell/chrome-headless-shell-linux64/chrome-headless-shell';
+const S = '/tmp/claude-0/-home-user-TUBEX/ade57ae0-ca35-51c0-a610-94c1973a512e/scratchpad', D = process.env.OUT ?? `${S}/r38/c`, BU = process.env.BU ?? `${S}/r38/bundle`, be = '/opt/pw-browsers/chromium_headless_shell/chrome-headless-shell-linux64/chrome-headless-shell';
 const exe = fs.existsSync(be) ? be : fs.readdirSync('/opt/pw-browsers').filter((d) => d.startsWith('chromium_headless_shell-')).flatMap((d) => ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell'].map((f) => path.join('/opt/pw-browsers', d, f))).find((p) => fs.existsSync(p));
 const [mode, name, conc, ...parts] = process.argv.slice(2), now = () => new Date().toISOString().slice(11, 19);
 if (mode === 'bundle') { fs.rmSync(BU, {recursive: true, force: true}); await bundle({entryPoint: `/home/user/TUBEX/video/src/index.ts`, publicDir: `${S}/pub38`, outDir: BU}); console.log('bundled'); process.exit(0); }
