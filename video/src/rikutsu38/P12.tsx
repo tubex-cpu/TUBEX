@@ -1,5 +1,5 @@
 import {safe, B, Ball, Bistro, Boards, Card3, Charge, Def, Fall, Fig, Flow, Halo, Head, Heart, Living, Note, Office, Peak, Phone, R, React, Says, Slope, Street, Tag, Tags, Two, Tx, V, Void, back, cl, mix, out3, rnd, rp, slopeCam, sm} from './all';
-const Warn = ({t, p = [-1.55, 2.45, 0.5]}: {t: number; p?: [number, number, number]}) => <group position={safe(p, 0.42, 0.42)} rotation={[0, 0.2 * Math.sin(t * 2), 0]}><mesh rotation={[Math.PI / 2, Math.PI, 0]}><cylinderGeometry args={[0.36, 0.36, 0.1, 3]} /><meshStandardMaterial color="#ffc02a" emissive="#c8780a" emissiveIntensity={0.5} /></mesh><Tx s="！" p={[0, -0.03, 0.07]} h={0.32} c="#2a1400" /></group>;
+const Warn = ({t, p = [-1.55, 2.45, 0.5]}: {t: number; p?: [number, number, number]}) => <group position={safe(p, 0.42, 0.42)} rotation={[0, 0.2 * Math.sin(t * 2), 0]}><mesh rotation={[Math.PI / 2, Math.PI, 0]}><cylinderGeometry args={[0.36, 0.36, 0.1, 3]} /><meshStandardMaterial color="#e0401a" emissive="#c8280a" emissiveIntensity={0.5} /></mesh><Tx s="！" p={[0, -0.03, 0.07]} h={0.32} c="#ffffff" /></group>;
 export const P12: Def = {k: 12, tels: [
   {at: '8:当たり前', fx: 'wind', rows: ['*当たり前*になった瞬間', '心が離れる'], hold: 2.8},
   {at: '14:最強の', fx: 'rail', rows: ['挑戦する男×参謀', '*最強の安定感*'], hold: 2.6},

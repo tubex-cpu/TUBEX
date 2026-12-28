@@ -55,12 +55,12 @@ export const Film38: React.FC<Body & {def: Def; still?: boolean}> = ({lines, sub
   const b = def.beats[i], a = st[i], z = st[i + 1] ?? duration, c: C = {t, a, b: z, u: cl((t - a) / (z - a)), v: t - a, ...T};
   const cam = camOf(b, c); CAM.p = cam.p; CAM.l = cam.l; CAM.fov = cam.fov; CAM.top = 0.7;   // 札が黒帯に切られない位置を計算するため
   const nx = def.beats[i + 1], ck = b.cut ?? 'fade', nk = nx ? nx.cut ?? 'fade' : 'black';
-  const dIn = 1 - rp(t, a, a + (ck === 'black' ? 0.45 : 0.22)), dOut = rp(t, z - (nk === 'black' ? 0.35 : 0.16), z), wIn = ck === 'whip' ? 1 - rp(t, a, a + 0.3) : 0, wOut = nk === 'whip' ? rp(t, z - 0.2, z) : 0;
-  const w = tl.find((x) => t >= x.a && t < x.b), tk = w ? Math.min(rp(t, w.a, w.a + 0.35), 1 - rp(t, w.b - 0.3, w.b)) : 0; TK.o = 1 - cl(tk * 2.2);   // 強調テロップの間は、裏の文字を暗く残さず消す
+  const dIn = 1 - rp(t, a, a + (ck === 'black' ? 0.28 : 0.1)), dOut = rp(t, z - (nk === 'black' ? 0.2 : 0.08), z), wIn = ck === 'whip' ? 1 - rp(t, a, a + 0.2) : 0, wOut = nk === 'whip' ? rp(t, z - 0.12, z) : 0;
+  const w = tl.find((x) => t >= x.a && t < x.b), tk = w ? Math.min(rp(t, w.a, w.a + 0.35), 1 - rp(t, w.b - 0.3, w.b)) : 0; TK.o = tk > 0.04 ? 0 : 1;   // 強調テロップの間は、裏の文字を暗く残さず消す
   const whip = wIn * wIn * 260 - wOut * wOut * 260, bg = b.bg ?? '#05070e', fog = b.fog;
   const black = i === 0 && ck === 'fade' ? dIn : ck === 'black' ? dIn : ck === 'fade' ? dIn * 0.75 : 0, blackO = nk === 'black' ? dOut : nk === 'fade' ? dOut * 0.75 : 0, wh = ck === 'white' || ck === 'flash' ? dIn : 0, whO = nk === 'white' ? dOut : 0;
   return <AbsoluteFill style={{background: '#000'}}>
-    <AbsoluteFill style={{transform: whip ? `translateX(${whip}px) scale(1.12)` : undefined, filter: [tk > 0.01 ? `brightness(${1 - 0.62 * tk}) saturate(${1 - 0.3 * tk}) blur(${5 * tk}px)` : '', wIn + wOut > 0.02 ? `blur(${10 * Math.max(wIn, wOut)}px)` : ''].filter(Boolean).join(' ') || undefined}}>
+    <AbsoluteFill style={{transform: whip ? `translateX(${whip}px) scale(1.12)` : undefined, filter: [tk > 0.01 ? `brightness(${1 - 0.7 * tk}) saturate(${1 - 0.3 * tk}) blur(${5 * tk}px)` : '', wIn + wOut > 0.02 ? `blur(${10 * Math.max(wIn, wOut)}px)` : ''].filter(Boolean).join(' ') || undefined}}>
       <ThreeCanvas width={W} height={H} shadows gl={{antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.25}} camera={{fov: 38, near: 0.1, far: 140, position: [0, 1, 6]}} style={{background: bg}}>
         <color attach="background" args={[bg]} />{fog && <fog attach="fog" args={[bg, fog[0], fog[1]]} />}
         <CamRig c={{pos: new THREE.Vector3(...cam.p), look: new THREE.Vector3(...cam.l), fov: cam.fov}} /><group key={i}>{b.el(c)}</group>
@@ -70,6 +70,6 @@ export const Film38: React.FC<Body & {def: Def; still?: boolean}> = ({lines, sub
     {black + blackO > 0.01 && <AbsoluteFill style={{background: '#000', opacity: Math.max(black, blackO)}} />}{wh + whO > 0.01 && <AbsoluteFill style={{background: '#fff6ea', opacity: Math.max(wh, whO) * 0.92}} />}
     {w && <Tel38 q={w.q} s={t - w.a} e={w.b - t} />}
     <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 138, background: '#000'}} /><div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 138, background: '#000'}} />
-    <div style={{position: 'absolute', inset: 0, transform: 'translateY(36px)'}}><Subs t={t} subs={subs} telops={[]} quoteColor={KEY19B} /></div>
+    <div style={{position: 'absolute', inset: 0, transform: 'translateY(36px) scale(1.14)', transformOrigin: '50% 975px'}}><Subs t={t} subs={subs} telops={[]} quoteColor="#ffd84a" /></div>
   </AbsoluteFill>;
 };

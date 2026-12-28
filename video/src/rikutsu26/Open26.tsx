@@ -119,7 +119,7 @@ export const TextBoard: React.FC<{s: string; o: TextOpt; p: THREE.Vector3; hgt: 
   if (op <= 0.005) return null;
   return (
     <group position={p} rotation={rot}>
-      <mesh><planeGeometry args={[hgt * aspect, hgt]} /><meshBasicMaterial map={tex} transparent opacity={op} depthWrite={false} toneMapped={false} blending={add ? THREE.AdditiveBlending : THREE.NormalBlending} /></mesh>
+      <mesh><planeGeometry args={[hgt * aspect, hgt]} /><meshBasicMaterial map={tex} transparent opacity={op} depthWrite={false} toneMapped={false} fog={false} blending={add ? THREE.AdditiveBlending : THREE.NormalBlending} /></mesh>
       {sweep !== undefined && sweep > 0 && sweep < 1 && (
         <mesh position={[(sweep - 0.5) * hgt * aspect * 1.3, 0, 0.01]} rotation={[0, 0, -0.35]}>
           <planeGeometry args={[hgt * 0.35, hgt * 2.2]} />
