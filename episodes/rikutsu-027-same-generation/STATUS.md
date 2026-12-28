@@ -10,3 +10,9 @@
 | 台本 | v1（2026-12-21、経験則は社長の答えを反映、約1万500字＝約22分）。Google ドキュメント https://docs.google.com/document/d/1ckfssOFDG61m-y4H-DQxtmxksF8u9qoRJM5xkBOVUgA/edit | `03_script_narration.txt`・`03_script.md` |
 | 動画 | 未着手 | — |
 - 公開枠：1/1（社長 2026-12-28）。既存の台本は使わない（社長「いいえ、大幅なブラッシュアップが必要です」）。指示は 03_plan.md「大幅ブラッシュアップの指示」、v2案（案A・案B）を作成し、社長の選択待ち（03_plan.md 冒頭）。決まったら Gemini 用の材料を作る
+
+## 2026-12-29 社長の台本で動画を制作中
+- 台本：`03_script_source.txt`（社長の Google ドキュメントの文面のまま）
+- ナレーション・字幕：`video/narration.py`（17部分）。演出の計画：`video/direction_notes.md`。場面：`video/src/rikutsu27/`
+- サムネ・タイトル3組：`04_titles.md` v3（社長の確認待ち）
+- 残り：画の確認 → 書き出し（040・024 の後）→ 確認版
