@@ -66,6 +66,7 @@ import {Chapter28, KEYS28, frames28} from './rikutsu28/Chapter28';
 import {PARTS26} from './rikutsu26/Parts26';
 import {PARTS37} from './rikutsu37/Parts37';
 import {PARTS38} from './rikutsu38/Parts38';
+import {PARTS40} from './rikutsu40/Parts40';
 import {PARTS20} from './rikutsu26/Parts20';
 import {PARTS20F} from './rikutsu20/Parts20F';
 import rikutsu22B from '../../episodes/rikutsu-022-stop-chasing/video/partB_timeline.json';
@@ -353,6 +354,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Rikutsu22G" component={Rikutsu22G} width={1920} height={1080} fps={30} durationInFrames={Math.ceil((rikutsu22G as Body22Props).duration * 30)} defaultProps={rikutsu22G as Body22Props} />
     {PARTS37.map((x) => <Composition key={x.id} id={x.id} component={x.C} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(x.tl.duration * 30)} defaultProps={x.tl} />)}
     {PARTS38.map((x) => <Composition key={x.id} id={x.id} component={x.C} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(x.tl.duration * 30)} defaultProps={x.tl} />)}
+    {PARTS40.map((x) => <Composition key={x.id} id={x.id} component={x.C} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(x.tl.duration * 30)} defaultProps={x.tl} />)}
     {PARTS26.map((x) => <Composition key={x.id} id={x.id} component={x.C} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(x.tl.duration * 30)} defaultProps={x.tl} />)}
     {PARTS20.map((x) => <Composition key={x.id} id={x.id} component={x.C} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(x.tl.duration * 30)} defaultProps={x.tl} />)}
     {PARTS20F.map((x) => <Composition key={x.id} id={x.id} component={x.C} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(x.tl.duration * 30)} defaultProps={x.tl} />)}
