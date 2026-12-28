@@ -4,5 +4,5 @@
 - 台本：`03_script_source.txt`（Google ドキュメント 1BQ5Z-rZGLjqlx9S4RJNjC77VKsBcx0AotCX3OOGSqdo の写し。文は直さない）
 - 映像：`video/src/rikutsu37/`（全16パート）。音声・曲・効果音：`video/`（曲5つ、強調テロップ45種類で重複なし）
 - 配信予定：12/28（社長 2026-12-27）
-- 次：サムネ画像3枚 → 公開（社長の指示後）
-- タイトル・サムネ：①は社長が案Aに決定（2026-12-27）。3組は `04_titles.md`。サムネ画像はこれから
+- 公開：2026-12-28 18:00（https://www.youtube.com/watch?v=l5k1MS4dNp8）。次：新しいサムネ画像3枚 → YouTubeで差し替え
+- タイトル・サムネ：**差し替え版の3組に決定**（社長 2026-12-28「037の3組で決定」）。`04_titles.md`、画像の指示は `06_thumbnail.md`
