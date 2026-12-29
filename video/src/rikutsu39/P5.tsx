@@ -28,6 +28,6 @@ export const P5: Def = {k: 5, judge: [['1', 0], ['4', -0.8], ['7', 0.85], ['13:ã
   {at: '18', k: 'orbitL', f: [0, 1.5, 0], d: 5.4, cut: 'fade', el: ({t}) => <><Void t={t} c="#ffcf7a" /><Crack t={t} k={0.45} /><Fig t={t} who="w" x={0.95} z={1.0} r={-0.6} glow={0.95} talk={1.4} /><Fig t={t} who="m" x={-0.95} z={1.0} r={0.8} glow={0.9} /></>},
   {at: '19', k: 'push', f: [0, 1.45, 0], d: 4.8, cut: 'black', el: ({t}) => <><Dining t={t} /><Pair t={t} w={{talk: 1.6, glow: 1}} m={{glow: 0.7}} /></>},
   {at: '20', k: 'close', f: [0, 1.4, 0], d: 4.6, cut: 'fade', el: ({t}) => <><Sp t={t} c="#c08aff" g="#3a2a66" /><Fig t={t} who="w" glow={0.95} r={0.3 * Math.sin(t)} /></>},
-  {at: '21', k: 'drift', f: [0, 1.5, 0], d: 5.4, cut: 'whip', el: ({t, v}) => <><Sp t={t} c="#c08aff" g="#3a2a66" /><Gates t={t} v={v} /></>},
+  {at: '21', k: 'drift', f: [0, 1.75, 0], d: 5.5, cut: 'whip', el: ({t, v}) => <><Sp t={t} c="#c08aff" g="#3a2a66" /><Gates t={t} v={v} /></>},
 ]};
 void back;
