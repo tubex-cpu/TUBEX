@@ -14,7 +14,7 @@ export const Crack: React.FC<T & {k: number; p?: V3; s?: number; c?: string; lab
   {lab && <><B p={[0, 3.75, 0.1]} s={[len(lab) * 0.32 + 0.4, 0.52, 0.12]} c="#b8481a" lit /><Tx s={lab} p={[0, 3.75, 0.18]} h={0.3} /></>}</group>;
 /** ことばの川：札が口から出て流れる。n＝出ている数 */
 const WORD = ['実家のこと', '仕事の失敗', '母親', '学生時代', 'コンプレックス', '弱音', '元カレ', '上司', '休みの日', '友達', '昔の話', '本音'], COL = ['#d8246c', '#c2500e', '#7a2ae0', '#2a62c8', '#b01e3a', '#0f8a6a'];
-export const Words: React.FC<T & {from: V3; to: V3; n?: number; q?: string[]; v?: number; o?: number; h?: number; arc?: number}> = ({t, from, to, n: n0 = 8, q = WORD, v = 0.22, o = 1, h = 0.17, arc = 0.35}) => { const n = Math.min(n0 < 4 ? 2 : 4, q.length), dir = Math.sign(to[0] - from[0]) || 1, fall = arc > 0.4; return <>{R(n).map((i) => {
+export const Words: React.FC<T & {from: V3; to: V3; n?: number; q?: string[]; v?: number; o?: number; h?: number; arc?: number}> = ({t, from, to, n: n0 = 8, q = WORD, v = 0.22, o = 1, h = 0.17, arc = 0.35}) => { const n = n0 < 4 || q.length < 4 ? 2 : 4, dir = Math.sign(to[0] - from[0]) || 1, fall = arc > 0.4; return <>{R(n).map((i) => {
   const w0 = t * v * 0.8 + i / n, u = w0 % 1, s = q[(i + n * Math.floor(w0)) % q.length], z = Math.min(1, u * 6, (1 - u) * 7), w = len(s) * h + 0.18, H = h * 1.8; if (o < 0.02 || z < 0.05) return null;
   // 顔に重ねない：頭の上の2段の道を、口元の側から外へ流す。画面の端と黒帯に切られない位置へ寄せる
   const raw: V3 = fall ? [mix(from[0], to[0], u), mix(from[1], to[1], u) + arc * Math.sin(3.14 * u), mix(from[2], to[2], u)] : [mix(from[0] + dir * 0.1, dir * 2.55, u), (i % 2 ? 2.28 + H * 1.25 : 2.28) + 0.02 * Math.sin(t * 2 + i), 0.45];
