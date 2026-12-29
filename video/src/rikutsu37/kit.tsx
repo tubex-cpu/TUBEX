@@ -33,8 +33,8 @@ export const useLive = (w: number, h: number, draw: (g: CanvasRenderingContext2D
 export const rr = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
 
 // ---------------------------------------------------------------- 人
-export type Who = 'm' | 'w' | 'n' | 'g' | 'r' | 'b' | 'pk' | 'vi';   // m＝主人公 w＝彼女（私服） n＝彼女（白衣） g＝その他 r＝別の男（琥珀） b＝青（患者・同僚）
-const QW: Record<Who, Liq> = {m: LQ.hero, w: LQ.her, n: LQ.her, g: LQ.grey, r: LQ.rival, b: LQ.phone, pk: {deep: '#c42a80', mid: '#ff5cae', hi: '#ffcfe8', glass: '#fff0f8', body: '#ff4fa6'}, vi: {deep: '#34087a', mid: '#8a3cf0', hi: '#d2a4ff', glass: '#efe2ff', body: '#7a2ae0'}};   // pk＝女性のピンク、vi＝地雷女の紫（038 から）
+export type Who = 'm' | 'w' | 'n' | 'g' | 'r' | 'b' | 'pk' | 'vi' | 'ov';   // m＝主人公 w＝彼女（私服） n＝彼女（白衣） g＝その他 r＝別の男（琥珀） b＝青（患者・同僚）
+const QW: Record<Who, Liq> = {m: LQ.hero, w: LQ.her, n: LQ.her, g: LQ.grey, r: LQ.rival, b: LQ.phone, pk: {deep: '#c42a80', mid: '#ff5cae', hi: '#ffcfe8', glass: '#fff0f8', body: '#ff4fa6'}, vi: {deep: '#34087a', mid: '#8a3cf0', hi: '#d2a4ff', glass: '#efe2ff', body: '#7a2ae0'}, ov: {deep: '#05481f', mid: '#1fc05c', hi: '#b4ffce', glass: '#eafff2', body: '#12a84c'}};   // pk＝女性のピンク、vi＝地雷女の紫（038 から）
 export type FP = {t: number; x?: number; y?: number; z?: number; r?: number; who?: Who; s?: number; o?: number; glow?: number; walk?: number; sit?: number; droop?: number; talk?: number; aL?: number; aR?: number; phone?: number; lie?: number; lean?: number; ph?: number; dim?: number; bag?: boolean; hug?: number; nod?: number};
 /** 頭の模様：球の両極に集まる渦が顔に見えて不気味なので、極の近くは地の色でならす */
 const caps = new Map<Liq, THREE.Texture>();
@@ -65,10 +65,10 @@ export const Fig: React.FC<FP> = ({t, x = 0, y = 0, z = 0, r = 0, who = 'w', s =
   </group>;
 };
 /** せりふの札。| で改行。k 0〜1 で現れる。at〜to の時刻を渡してもよい */
-export const Say: React.FC<{t: number; s: string; p: V3; at: number; to?: number; h?: number; w?: 'm' | 'w' | 'g' | 'r' | 'v'; r?: V3}> = ({t, s, p, at, to = 1e9, h = 0.3, w = 'm', r = [0, 0, 0]}) => {
-  const col = {m: ['#ff7a4a', '#fff3e2'], w: ['#ff6f98', '#ffeaf0'], g: ['#8fa3c4', '#eaf0fa'], r: ['#ffae4a', '#fff4de'], v: ['#a45cff', '#f3e8ff']}[w];
+export const Say: React.FC<{t: number; s: string; p: V3; at: number; to?: number; h?: number; w?: 'm' | 'w' | 'g' | 'r' | 'v' | 'e'; r?: V3}> = ({t, s, p, at, to = 1e9, h = 0.3, w = 'm', r = [0, 0, 0]}) => {
+  const col = {m: ['#ffd9a0', '#c2340f'], w: ['#ffd3e6', '#cf1f74'], g: ['#cfe0ff', '#2a58c8'], r: ['#e6d0ff', '#7a2ae0'], v: ['#e6d0ff', '#7a2ae0'], e: ['#d6ffe4', '#0f8a44']}[w];   // 札は話し手の色で塗る。黒い札は字幕ごと暗く見えるので使わない（社長 2026-12-29）
   const T = useMemo(() => { const L = s.split('|'), S = 92, P = 44, G = document.createElement('canvas').getContext('2d')!; G.font = `900 ${S}px ${SANS_C}`; const W = Math.ceil(Math.max(...L.map((l) => G.measureText(l).width))) + P * 2, H = Math.round(S * 1.38) * L.length + P * 1.2;
-    return {W, H, n: L.length, tx: canvasTex(`say|${s}|${w}`, W, H, (g) => { g.fillStyle = 'rgba(24,14,34,0.94)'; rr(g, 4, 4, W - 8, H - 8, 34); g.fill(); g.lineWidth = 5; g.strokeStyle = col[0]; g.stroke(); g.font = `900 ${S}px ${SANS_C}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; L.forEach((l, i) => g.fillText(l, W / 2, P * 0.6 + S * 1.38 * (i + 0.53))); })}; }, [s, w]);
+    return {W, H, n: L.length, tx: canvasTex(`say2|${s}|${w}`, W, H, (g) => { g.fillStyle = col[1]; rr(g, 4, 4, W - 8, H - 8, 34); g.fill(); g.lineWidth = 5; g.strokeStyle = col[0]; g.stroke(); g.font = `900 ${S}px ${SANS_C}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; L.forEach((l, i) => g.fillText(l, W / 2, P * 0.6 + S * 1.38 * (i + 0.53))); })}; }, [s, w]);
   const k = back(rp(t, at, at + 0.45)), o = Math.min(rp(t, at, at + 0.2), 1 - rp(t, to - 0.12, to)), oo = sn(o) * TK.o, H = h * 1.5 * T.H / 171;
   return oo <= 0.01 ? null : <group position={[p[0], p[1] + 0.03 * Math.sin(t * 1.4 + p[0]), p[2]]} rotation={r} scale={0.6 + 0.4 * k}><mesh><planeGeometry args={[H * T.W / T.H, H]} /><meshBasicMaterial map={T.tx} transparent opacity={oo} depthWrite={false} toneMapped={false} fog={false} /></mesh></group>;
 };

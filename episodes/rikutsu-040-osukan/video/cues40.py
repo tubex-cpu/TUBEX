@@ -47,7 +47,7 @@ def heart(n=2, dt=0.8): return seq(lambda i: np.concatenate([low(56, .16, 20), l
 L_ = lambda f, d=0.0, g=.5: (f, d, g)
 S_ = {'tick': (lambda: clock(5, .2), .0, .5), 'wind': (wind, 0, .5), 'low': (lambda: low(70, .5, 11), .3, .7), 'cloth': (cloth, .05, .5), 'mar3': (lambda: scale(392, 494, 587), 0, .5), 'mar4': (lambda: scale(330, 392, 494, 587, dt=.09), 0, .5), 'chime': (lambda: chime(880), 0, .5), 'chimeL': (lambda: chime(587), 0, .5),
  'up': (up, 0, .5), 'down': (down, 0, .5), 'heart': (heart, .1, .6), 'sand': (sand, 0, .6), 'rew': (rew, 0, .6), 'tk': (lambda: seq(lambda i: tk(), 7, .08), 0, .5), 'drop': (lambda: seq(lambda i: drop(340 + 60 * i), 3, .14), 0, .5), 'crack': (crack, .3, .6)}
-KIND = {'tick': 'tick half count one three', 'wind': 'glance curtainV slowmo border slide4 swap toss', 'low': 'topple sink hinge brick door2 stamp box minus belt', 'cloth': 'unmask splash tag bow leaveit cross mirror', 'mar3': 'stand walk ladder bridge arch meet bolt spin3 trio', 'mar4': 'crown lift value split5 final', 'chime': 'gaze focus check blink neon switch2 thread', 'chimeL': 'hush dawn2 letgo level zoomin',
+KIND = {'tick': 'tick half count one three', 'wind': 'slice glance curtainV slowmo border slide4 swap toss', 'low': 'topple sink hinge brick door2 stamp box minus belt', 'cloth': 'unmask splash tag bow leaveit cross mirror', 'mar3': 'stand walk ladder bridge arch meet bolt spin3 trio', 'mar4': 'freeze crown lift value split5 final', 'chime': 'gaze focus check blink neon switch2 thread', 'chimeL': 'hush dawn2 letgo level zoomin',
  'up': 'squeeze arrowR heat hand', 'down': 'smoke exhale down', 'heart': 'heart2 pulse ecg sync', 'sand': 'sand pend', 'rew': 'rew', 'tk': 'voice wave bipolar calm', 'drop': 'drop3 ripple'}
 TEL = {fx: L_(*S_[k]) for k, v in KIND.items() for fx in v.split()}
 
@@ -66,6 +66,7 @@ def cues(k, L, put, kw, glow, swell, tick):
         l = L[sid]; n = norm(l.get('spoken') or l['text']); j = n.find(norm(w))
         return l['start'] + (l['end'] - l['start']) * max(j, 0) / max(len(n), 1)
     tel = [(when(a), fx) for a, fx in re.findall(r"\{at: '([^']+)', fx: '(\w+)'", P)]
+    tel = [x for x in tel if x[0] is not None]
     for a, fx in tel:
         f, d, g = TEL[fx]; put(f(), a + d, g * 0.6)
     for a, cut in re.findall(r"\{at: '([^']+)', (?:k: '\w+', )?[^{\n]*?cut: '(\w+)'", P):

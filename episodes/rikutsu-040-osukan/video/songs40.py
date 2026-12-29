@@ -1,11 +1,12 @@
-"""040 の音楽5曲（すべて自作、打楽器なし。038 とは調・拍子・楽器を変えてある）
+"""040 の音楽6曲（すべて自作、打楽器なし。038 とは調・拍子・楽器を変えてある）
 3分の砂時計（ヴィブラフォンと低い弦）→ 二つの国（ウードとクラリネット）→ 巻き戻し（エレピとフレットレスベース）→ 所作の稽古（ナイロンギターとヴィオラ）→ 違う結末（ピアノと弦とホルン）"""
 import json
 from pathlib import Path
 import numpy as np
 import bgm as B
 HERE = Path(__file__).parent
-SPAN = [(0, 2), (2, 5), (5, 9), (9, 13), (13, 15)]
+ORDER = [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 15, 7, 8, 13, 14]   # 流れる順（番号は場面のファイル名）
+SPAN = [(0, 2), (2, 5), (5, 7), (7, 12), (12, 14), (14, 16)]
 m7, M7, m, M, d7, sus = (0, 3, 7, 10), (0, 4, 7, 11), (0, 3, 7, 12), (0, 4, 7, 12), (0, 4, 7, 10), (0, 5, 7, 10)
 add9, m9 = (0, 4, 7, 14), (0, 3, 7, 14)
 
@@ -52,14 +53,16 @@ rewind = loop(74, [4, 35, 12, 89], [(5, m7), (10, d7), (3, M7), (8, M7)], [(1, M
 keiko = loop(80, [24, 41, 32, 46], [(4, m9), (0, M7), (7, M), (2, sus)], [(9, m7), (11, m7), (0, M7), (2, d7)], 3, _keiko)
 end = loop(72, [0, 48, 60], [(10, add9), (5, M), (7, m7), (3, M7)], [(3, M7), (5, sus), (2, m7), (7, m7)], 4, _end)
 
+kotae = loop(70, [10, 43, 68, 32], [(2, m9), (10, M7), (5, m7), (9, sus)], [(7, m7), (5, M7), (10, M7), (9, d7)], 3, _glass)   # 第4章の答え合わせ：オルゴールとオーボエ
+
 
 def music(k, sec, sr):
-    D = [json.load(open(HERE / f'part{i}_timeline.json'))['duration'] for i in range(15)]; ST = np.concatenate([[0], np.cumsum(D)])
-    i = next(n for n, (a, b) in enumerate(SPAN) if a <= k < b); a, b = SPAN[i]; total = ST[b] - ST[a]
+    D = [json.load(open(HERE / f'part{i}_timeline.json'))['duration'] for i in ORDER]; ST = np.concatenate([[0], np.cumsum(D)])
+    k = ORDER.index(k); i = next(n for n, (a, b) in enumerate(SPAN) if a <= k < b); a, b = SPAN[i]; total = ST[b] - ST[a]
     c = Path(f'/tmp/claude-0/rikutsu040_vv_cache/song{i}_{round(total)}.npy')
     if c.exists(): x = np.load(c, mmap_mode='r')
     else:
-        s, _ = (glass, two, rewind, keiko, end)[i](total + 4)
+        s, _ = (glass, two, rewind, keiko, kotae, end)[i](total + 4)
         x = B.play(s, total + 4, sr)
         x = B.Pedalboard([B.HighpassFilter(40), B.Reverb(room_size=0.85, wet_level=0.25, dry_level=0.8), B.Compressor(threshold_db=-20, ratio=2.0)])(x.T.astype(np.float32), sr).T.astype(np.float32)
         x *= 0.067 / np.sqrt(np.mean(x[sr * 5:].astype(np.float64) ** 2))

@@ -1,7 +1,7 @@
 """040 の場面の時刻・順番・強調テロップの重複を調べる：python3 scripts/check40.py [部分…]"""
 import json,re,sys
 from pathlib import Path
-R=Path(__file__).resolve().parents[2]; ks=[int(x) for x in sys.argv[1:]] or range(15); seen={}
+R=Path(__file__).resolve().parents[2]; ks=[int(x) for x in sys.argv[1:]] or [0,1,2,3,4,5,6,9,10,11,12,15,7,8,13,14]; seen={}
 norm=lambda s:re.sub(r"[「」『』、。！？!?…\s（）“”\"・]",'',s)
 for k in ks:
     d=json.load(open(R/f'episodes/rikutsu-040-osukan/video/part{k}_timeline.json')); L={l['id']:l for l in d['lines']}; s=open(R/f'video/src/rikutsu40/P{k}.tsx').read()
