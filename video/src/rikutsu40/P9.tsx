@@ -1,6 +1,6 @@
 // 第4章 ルール①：第2章の待ち合わせまで巻き戻して、同じ場所・同じ道をやり直す
 import React from 'react';
-import {B, Back3, Ball, C, Def, Dial, Door, Fig, Halo, Plate, Plaza, R, Say, Says, Sign, Tags, Tx, V, Void, Boards, Ground, Pair, Aura, Street, back, cl, mix, out3, rp, sm} from './all';
+import {B, Back3, Ball, C, Def, Dial, Dining, Door, Fig, Halo, Plate, Plaza, R, Say, Says, Sign, Tags, Tx, V, Void, Boards, Ground, Pair, Aura, Street, back, cl, mix, out3, rp, sm} from './all';
 export const P9: Def = {k: 9, tels: [
   {at: '3:5つの所作だけ', fx: 'split5', rows: ['*5つの所作*だけ', '入れ替える'], hold: 2.0},
   {at: '9:失敗しようが', fx: 'box', rows: ['境界線を守れば', '*失敗しない*'], hold: 2.0},
