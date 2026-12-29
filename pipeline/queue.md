@@ -44,7 +44,7 @@
 | rikutsu-027-same-generation | 恋と欲の化学（`channels/new-romance/`） | 同世代（40〜50代）の女性の本音（1/1公開枠） | 社長の台本で動画を制作中（2026-12-29）。サムネ・タイトル3組は確認待ち |
 | rikutsu-039-secret-talk | 恋と欲の化学（`channels/new-romance/`） | 女が誰にも言えない話をする男（1/2公開枠） | 企画承認済み。Gemini の台本待ち |
 | rikutsu-040-osukan | 恋と欲の化学（`channels/new-romance/`） | 女の本能が反応するオス感の正体（12/30公開枠） | 台本受け取り済み（匂いの部分は修正済み）。動画は準備中、038 の次に制作 |
-| rikutsu-041-cant-go-back | 恋と欲の化学（`channels/new-romance/`） | おじさんを知った女が若い男に戻れない理由（1/3公開枠） | 企画・3組は決定。Gemini の台本待ち |
+| rikutsu-041-cant-go-back | 恋と欲の化学（`channels/new-romance/`） | おじさんを知った女が若い男に戻れない理由（1/3公開枠） | 企画は決定。3組は作り直して社長の確認待ち（2026-12-29）。Gemini の台本待ち |
 | rikutsu-042-single-man | 恋と欲の化学（`channels/new-romance/`） | 40過ぎて独身の男を、女が放っておけなくなる理由（1/4公開枠） | 公開枠は決定。企画書 v1 と3組を作成済み、社長の確認待ち |
 | shoku-karakuri-week1 | 新規チャンネル「食のからくり帳」（`channels/shoku-karakuri/`） | 初週の企画。案は `channels/shoku-karakuri/week1_plan.md` | **制作中止**（2026-11-13 社長）。新規着手しない。既存の成果物・PR は記録として残す |
 | habi-001-sumer | ① ハビ判事（`channels/habi-judge/`） | 日本人とシュメール判決（社長作の台本あり） | **納品済み・重複制作しない**（2026-10-25 指示）。公開実績は別途URLで確認し、未確認でも再制作しない |
