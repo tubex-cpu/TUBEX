@@ -57,7 +57,7 @@ export const Film27: React.FC<Body & {def: Def; still?: boolean}> = ({lines, sub
   const cam = camOf(b, c); CAM.p = cam.p; CAM.l = cam.l; CAM.fov = cam.fov; CAM.top = 0.7;   // 札が黒帯に切られない位置を計算するため
   const nx = def.beats[i + 1], ck = b.cut ?? 'fade', nk = nx ? nx.cut ?? 'fade' : 'black';
   const dIn = 1 - rp(t, a, a + (ck === 'black' ? 0.28 : 0.1)), dOut = rp(t, z - (nk === 'black' ? 0.2 : 0.08), z), wIn = ck === 'whip' ? 1 - rp(t, a, a + 0.2) : 0, wOut = nk === 'whip' ? rp(t, z - 0.12, z) : 0;
-  const w = tl.find((x) => t >= x.a && t < x.b), tk = w ? Math.min(rp(t, w.a, w.a + 0.35), 1 - rp(t, w.b - 0.3, w.b)) : 0; TK.o = tk > 0.04 || (ck === 'black' && dIn > 0.05) || (nk === 'black' && dOut > 0.05) ? 0 : 1;   // 強調テロップの間は、裏の文字を暗く残さず消す
+  const w = tl.find((x) => t >= x.a && t < x.b), tk = w ? Math.min(rp(t, w.a, w.a + 0.18), 1 - rp(t, w.b - 0.1, w.b)) : 0; TK.o = tk > 0.04 || (ck === 'black' && dIn > 0.05) || (nk === 'black' && dOut > 0.05) ? 0 : 1;   // 強調テロップの間は、裏の文字を暗く残さず消す
   const whip = wIn * wIn * 260 - wOut * wOut * 260, bg = b.bg ?? '#05070e', fog = b.fog;
   const black = i === 0 && ck === 'fade' ? dIn : ck === 'black' ? dIn : 0, blackO = nk === 'black' ? dOut : 0, wh = ck === 'white' || ck === 'flash' ? dIn : 0, whO = nk === 'white' ? dOut : 0;
   return <AbsoluteFill style={{background: '#000'}}>
