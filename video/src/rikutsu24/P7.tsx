@@ -1,7 +1,7 @@
 // 罠の宝箱その1：量を我慢するダイエット。見る人の「明日からこうしよう」を先に言わせてから止める
 import {A, B, Ball, Bb, Chest, Cnt, Crowd, Cy, Def, Dial, Fall, Flow, Food, Ground, Halo, Line, Mito, Office, Pile, Plate, R, Says, Tx, V, Void, WinWall, Home, back, cl, lerp, mix, out3, rnd, rp, sm} from './all';
 export const P7: Def = {k: 7, tels: [
-  {at: '6:捨てて', fx: 'halt', rows: ['*今すぐ捨てて*'], hold: 1.5},
+  {at: '6:捨てて', fx: 'halt', rows: ['今すぐ捨てて'], hold: 1.5},
   {at: '7:最悪の罠', fx: 'lid', rows: ['一番早く *老け込む罠*'], hold: 2.2},
   {at: '12:代謝は', fx: 'shrink', rows: ['代謝が *4割も低下*'], hold: 2.1},
   {at: '15:全員が', fx: 'bounceback', rows: ['全員 *リバウンド*'], hold: 2.0},
