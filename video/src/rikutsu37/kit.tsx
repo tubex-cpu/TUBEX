@@ -69,7 +69,7 @@ export const Say: React.FC<{t: number; s: string; p: V3; at: number; to?: number
   const col = {m: ['#ffd9a0', '#c2340f'], w: ['#ffd3e6', '#cf1f74'], g: ['#cfe0ff', '#2a58c8'], r: ['#e6d0ff', '#7a2ae0'], v: ['#e6d0ff', '#7a2ae0'], e: ['#d6ffe4', '#0f8a44']}[w];   // 札は話し手の色で塗る。黒い札は字幕ごと暗く見えるので使わない（社長 2026-12-29）
   const T = useMemo(() => { const L = s.split('|'), S = 92, P = 44, G = document.createElement('canvas').getContext('2d')!; G.font = `900 ${S}px ${SANS_C}`; const W = Math.ceil(Math.max(...L.map((l) => G.measureText(l).width))) + P * 2, H = Math.round(S * 1.38) * L.length + P * 1.2;
     return {W, H, n: L.length, tx: canvasTex(`say2|${s}|${w}`, W, H, (g) => { g.fillStyle = col[1]; rr(g, 4, 4, W - 8, H - 8, 34); g.fill(); g.lineWidth = 5; g.strokeStyle = col[0]; g.stroke(); g.font = `900 ${S}px ${SANS_C}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; L.forEach((l, i) => g.fillText(l, W / 2, P * 0.6 + S * 1.38 * (i + 0.53))); })}; }, [s, w]);
-  const k = back(rp(t, at, at + 0.45)), o = Math.min(rp(t, at, at + 0.2), 1 - rp(t, to - 0.12, to)), oo = sn(o) * TK.o, H = h * 1.5 * T.H / 171;
+  const k = back(rp(t, at, at + 0.45)), o = t >= at && t < to ? 1 : 0, oo = sn(o) * TK.o, H = h * 1.5 * T.H / 171;
   return oo <= 0.01 ? null : <group position={[p[0], p[1] + 0.03 * Math.sin(t * 1.4 + p[0]), p[2]]} rotation={r} scale={0.6 + 0.4 * k}><mesh><planeGeometry args={[H * T.W / T.H, H]} /><meshBasicMaterial map={T.tx} transparent opacity={oo} depthWrite={false} toneMapped={false} fog={false} /></mesh></group>;
 };
 

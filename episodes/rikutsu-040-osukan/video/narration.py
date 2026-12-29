@@ -1,6 +1,6 @@
 """rikutsu-040「オス感」（社長の台本 2026-12-28）のナレーション・音楽・効果音・時間割。
 声：語りと男＝VOICEVOX:雀松朱司（52、1.22倍）、女性の言葉＝VOICEVOX:冥鳴ひまり（14）。台本の文面は変えない。誤読は READ で直す。
-使い方: python3 narration.py <0-14>  ／ --list ／ --kana"""
+使い方: python3 narration.py <0-15>（15＝実演比較。話す順は ORDER）  ／ --list ／ --kana"""
 import hashlib, json, threading, re, sys, urllib.request, urllib.parse, wave, subprocess
 from pathlib import Path
 import numpy as np
@@ -249,6 +249,13 @@ else: LINES.append(('#tail', '', 1.2 if k in (1, 4, 6, 15, 8, 13) else 0.35))
 if '--list' in sys.argv:
     for sid, tx, g in LINES: print(sid, ''.join(WHO.get(sid, ('', ''))), tx)
     sys.exit()
+def tidy(sb):
+    """字幕の途中で切れて片方だけ残った『』を外す"""
+    for x in sb:
+        if x['text'].count('『') != x['text'].count('』'): x['text'] = x['text'].replace('『', '').replace('』', '')
+    return sb
+
+
 if '--kana' in sys.argv:
     from concurrent.futures import ThreadPoolExecutor
     def kana(l):
@@ -259,7 +266,7 @@ if '--kana' in sys.argv:
     json.dump(rows, open(CACHE / f'kana{k}.json', 'w'), ensure_ascii=False); print(k, len(rows)); sys.exit()
 
 if '--subs' in sys.argv:   # 音声・時刻はそのままで、字幕の切れ目だけ作り直す
-    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = [s for l in _o['lines'] if l['text'] for s in make_subs(l.get('spoken', l['text']), l['start'], l['end'], mora_cut)]
+    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = [s for l in _o['lines'] if l['text'] for s in make_subs(l.get('spoken', l['text']), l['start'], l['end'], mora_cut)]; tidy(_o['subs'])
     json.dump(_o, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1); print('part' + PART, 'subs', len(_o['subs'])); sys.exit()
 KEEP = '--keep' in sys.argv
 OLD = {l['id']: l for l in json.load(open(HERE / f'part{PART}_timeline.json'))['lines']} if KEEP else {}
@@ -362,7 +369,7 @@ if KEEP:
         assert abs(l['start'] - OLD[l['id']]['start']) < 0.01, (l['id'], l['start'], OLD[l['id']]['start'])
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', _ln, '-ar', str(SR), str(CACHE / f'mix{PART}.wav')], check=True)
     raw.unlink()
-    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = sb; json.dump(_o, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)
+    _o = json.load(open(HERE / f'part{PART}_timeline.json')); _o['subs'] = tidy(sb); json.dump(_o, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)
     print('part' + PART, 'keep', round(dur, 3)); sys.exit()
 raw.unlink()
 fr = 30; hop = SR // fr
@@ -388,5 +395,5 @@ def clean_subs(sb):
 sb = clean_subs(sb)
 _miss = [x['text'] for x in sb if len(x['text']) > 27]
 if _miss: print('LONG SUBS', _miss)
-json.dump({'duration': round(dur, 3), 'chapter': CHAPTITLE, 'lines': tl, 'subs': sb, 'amp': {'start': 0.0, 'fps': fr, 'v': amp}}, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)
+json.dump({'duration': round(dur, 3), 'chapter': CHAPTITLE, 'lines': tl, 'subs': tidy(sb), 'amp': {'start': 0.0, 'fps': fr, 'v': amp}}, open(HERE / f'part{PART}_timeline.json', 'w'), ensure_ascii=False, indent=1)
 print('part' + PART, round(dur, 2))

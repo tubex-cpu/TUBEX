@@ -10,7 +10,7 @@ const LIST: Record<number, [string, string, Cut][]> = {
   5: [['5', '5:待たせちゃい', {k: 'orbitL', f: [0, 1.3, 0.2], d: 4.6, cut: 'glide'}]],
   7: [['5', '5:表面的な', {k: 'low', f: [0, 1.55, 0], d: 5.8, cut: 'whip'}]],
   8: [['12', '13', {k: 'driftR', f: [0.6, 1.4, 0.2], d: 4.9, cut: 'glide'}]],
-  9: [['8', '9', {k: 'orbitR', f: [0, 1.4, 0], d: 5, cut: 'glide'}], ['7', '8', {k: 'low', f: [0, 1.4, 0], d: 5.2, cut: 'glide'}]],
+  9: [['8', '9', {k: 'orbitR', f: [0, 1.4, 0], d: 5, cut: 'glide'}]],
   12: [['10', '12', {k: 'driftR', f: [0, 1.45, 0], d: 5, cut: 'whip'}]],
   13: [['9', '11', {k: 'driftR', f: [-0.1, 1.45, 0], d: 5, cut: 'glide'}]],
 };
