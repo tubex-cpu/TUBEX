@@ -6,7 +6,7 @@ export const P4: Def = {k: 4, tels: [
   {at: '12:圧倒的な', fx: 'lift', rows: ['圧倒的な重みと', '*危険な色気*'], hold: 2.8},
   {at: '15:別次元', fx: 'crown', rows: ['*別次元*のポジション'], hold: 2.3},
 ], beats: [
-  {at: '0', k: 'push', f: [0, 1.5, 0], d: 5.4, el: ({t, v}) => <Sign t={t} v={v} no="2" tag="第1章" rows={['若い男には出せない', '危険な色気が出る理由']} h={0.38} c="#b8322a" />},
+  {at: '0', k: 'push', f: [0, 1.5, 0], d: 6.4, el: ({t, v}) => <Sign t={t} v={v} no="2" tag="第1章" rows={['若い男には出せない', '危険な色気が出る理由']} h={0.38} c="#b8322a" />},
   {at: '2', k: 'crane', f: [0, 1.3, 0], d: 4.6, cut: 'fade', el: ({t}) => <><Street t={t} k="dawn" /><Fig t={t} who="m" x={0} z={0.7} glow={0.9} /></>},
   {at: '3', k: 'drift', f: [0, 1.5, 0], d: 5.2, el: ({t, a}) => { const k = sm(rp(t, a + 0.6, a + 3)), an = mix(0.32, -0.32, k); return <><Void t={t} c="#ffb04a" /><B p={[0, 0.7, 0]} s={[0.3, 1.4, 0.3]} c="#8a5a30" /><group position={[0, 1.4, 0]} rotation={[0, 0, an]}><B s={[4.2, 0.1, 0.7]} c="#d89a3a" /><group position={[-1.6, 0.05, 0]}><Fig t={t} who="g" s={0.72} glow={0.6} /></group><group position={[1.6, 0.05, 0]}><Fig t={t} who="m" s={0.72} glow={1} /></group></group><Tx s="20代" p={[-1.75, 0.72, 0.8]} h={0.28} /><Tx s="40代以上" p={[1.75, 0.72, 0.8]} h={0.28} /></>; }},
   {at: '4', k: 'orbitL', f: [0, 1.25, 0.2], d: 4.8, cut: 'whip', el: ({t, at}) => <><Dining t={t} cold={0.4} /><Pair t={t} m={{who: 'g', glow: 0.6, lean: -0.2, aR: 0.5 + 0.5 * Math.sin(t * 0.8)}} w={{who: 'pk'}} /><Tags t={t} at={at} y={2.5} q={[['ゆっくり動く', '5:ゆっくり'], ['低い声', '5:低い声']]} gap={1.7} h={0.26} /></>},
