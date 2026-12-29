@@ -71,7 +71,8 @@ def thud(): return low(60, .5, 12) + noise(.5, 100, 700) * np.exp(-T(.5) * 14) *
 
 def plank(f=196): return tone(f, .5, 15, ((2.4, .4), (4.1, .2))) * .42 + noise(.5, 200, 1800) * np.exp(-T(.5) * 30) * .3                     # 木の板が架かる
 def planks(n=5): return seq(lambda i: plank(165 * 1.122 ** (2 * i)), n, .2)
-def curtain(sec=1.4): return noise(sec, 700, 4200) * hum(sec) * .2 + seq(lambda i: tone(2600 + 60 * (i % 3), .05, 90) * .1, 12, sec / 13)[:int(sec * SR)]   # 幕が開く
+def curtain(sec=1.4):   # 幕が開く
+    r = seq(lambda i: tone(2600 + 60 * (i % 3), .05, 90) * .1, 12, sec / 13); n = int(sec * SR); return noise(sec, 700, 4200) * hum(sec) * .2 + np.pad(r, (0, max(0, n - len(r))))[:n]
 def page(): return noise(.32, 1600, 8000) * np.exp(-((T(.32) - .12) / .06) ** 2) * .3 + noise(.32, 900, 3000) * np.exp(-T(.32) * 26) * .12      # ページをめくる
 def petals(): return seq(lambda i: chime((1175, 988, 1319, 1480, 1760, 1319)[i], 1.3) * .5, 6, .09)                                       # 花びらが舞う
 def clunk(): return low(74, .4, 16) * .8 + tone(330, .4, 26, ((2.7, .5),)) * .34 + np.pad(tk(), (0, int(.4 * SR) - len(tk()))) * .8              # 大きなスイッチ

@@ -2,7 +2,7 @@
 import {AbsoluteFill} from 'remotion';
 import {B, Comic, Def, End41, Fig, Halo, Heart, Judge, Mood, Night, Office, Pair, Plate, Plaza, R, Say, Sp, Switch1, V, Valley, Void, back, mix, out3, rp, sm} from './all';
 /** 5秒の計器：1秒ごとに、やることが灯る */
-const Five: React.FC<{v: number; o: number}> = ({v, o}) => o < 0.5 ? null : <AbsoluteFill><div style={{position: 'absolute', left: 0, right: 0, top: 160, display: 'flex', justifyContent: 'center', gap: 14}}>{R(5).map((i) => { const on = v >= i; return <div key={i} style={{width: 190, height: 74, borderRadius: 14, background: on ? '#d8381e' : '#2f55b0', color: '#fff', fontFamily: 'RSans', fontWeight: 900, fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${on ? 1 + 0.18 * Math.exp(-(v - i) * 6) : 1})`}}>{i + 1}秒</div>; })}</div></AbsoluteFill>;
+const Five: React.FC<{v: number; o: number}> = ({v, o}) => o < 0.5 ? null : <AbsoluteFill style={{zIndex: 6}}><div style={{position: 'absolute', left: 0, right: 0, top: 32, display: 'flex', justifyContent: 'center', gap: 14}}>{R(5).map((i) => { const on = v >= i; return <div key={i} style={{width: 190, height: 74, borderRadius: 14, background: on ? '#d8381e' : '#2f55b0', color: '#fff', fontFamily: 'RSans', fontWeight: 900, fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${on ? 1 + 0.18 * Math.exp(-(v - i) * 6) : 1})`}}>{i + 1}秒</div>; })}</div></AbsoluteFill>;
 export const P19: Def = {k: 19, tels: [
   {at: '3:別れ際の', fx: 'five', rows: ['別れ際の', '*5秒間だけ*'], hold: 2.2},
   {at: '10:なんちゃって', fx: 'noescape', rows: ['絶対に', '*逃げない*'], hold: 1.9},
