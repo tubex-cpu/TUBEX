@@ -6,7 +6,7 @@ export const P13: Def = {k: 13, tels: [
   {at: '9:区別できません', fx: 'swell', rows: ['*病気のむくみ* と同じに見える'], hold: 2.0},
   {at: '16:12時間の', fx: 'eight', rows: ['寝るだけで *12時間*'], hold: 2.4},
 ], dom: ({t, at}) => t < at('1') ? null : <Now h={t < at('11') ? mix(21, 25.5, rp(t, at('1'), at('4'))) : mix(20, 31, sm(rp(t, at('15'), at('16:12時間の'))))} age="45歳" />, beats: [
-  {at: '0', k: 'pull', f: [0, 1.55, 0], d: 5.4, cut: 'white', el: ({t, v}) => <Hour t={t} v={v} no="第4章 夜" rows={['夜9時', '翌朝の顔はここで決まる']} from={18} to={21} h={0.38} sky="night" c="#ffd05a" />},
+  {at: '0', k: 'pull', f: [0, 1.55, 0], d: 6.9, cut: 'white', el: ({t, v}) => <Hour t={t} v={v} no="第4章 夜" rows={['夜9時', '翌朝の顔はここで決まる']} from={18} to={21} h={0.38} sky="night" c="#ffd05a" />},
   {at: '1', k: 'low', f: [0, 1.3, 0.4], d: 4.8, cut: 'fade', el: ({t}) => <><Street t={t} k="night" /><A t={t} bad={0.9} z={0.7} walk={0.4} /></>},
   {at: '2', k: 'close', f: [0, 1.4, 0], d: 4.8, el: ({t}) => <><Void t={t} c="#6a7ac0" /><A t={t} bad={0.9} />{R(18).map((i) => { const a = i * 0.7 + t * 0.6; return <Ball key={i} p={[0.75 * Math.cos(a), 1.5 + 0.4 * Math.sin(i * 1.3), 0.6 * Math.sin(a)]} r={0.2} c="#8a94c8" o={0.4} />; })}</>},
   {at: '2:帰り道で', k: 'orbitL', f: [0, 1.2, 0.2], d: 4.7, cut: 'whip', el: ({t}) => <><Bar t={t} k="table" cup="beer" /><A t={t} bad={0.85} x={-0.9} z={0.2} r={0.8} sit={0.9} y={-0.05} aR={1.4 + 0.5 * Math.sin(t * 2.4)} /><group position={[0.5, 0.78, 0.4]}><Food k="beer" p={[0, 0, 0]} /><Food k="beer" p={[0.35, 0, -0.1]} /><Food k="fry" p={[-0.5, 0, 0.1]} s={0.8} /></group></>},

@@ -3,7 +3,7 @@ import type {Beat, Def} from './film';
 type Cut = Partial<Omit<Beat, 'el' | 'at'>>;
 /** [元の場面の at, 切り替える at, 新しいカメラ] */
 export const LIST: Record<number, [string, string, Cut][]> = {
-  3: [['4', '4:30代で', {k: 'low', f: [0, 1.35, 0], d: 4.8, cut: 'glide'}]],
+  3: [['4', '4:30代で', {k: 'low', f: [0, 1.75, 0], d: 6.8, cut: 'glide'}]],
   7: [['2', '4', {k: 'orbitL', f: [0, 1.4, 0], d: 4.7, cut: 'whip'}]],
   8: [['16', '16:魚、', {k: 'low', f: [0, 1.4, 0], d: 4.9, cut: 'glide'}]],
   12: [['16', '18', {k: 'driftR', f: [0, 1.4, 0], d: 4.7, cut: 'whip'}]],
