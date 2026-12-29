@@ -67,7 +67,7 @@ export const Film39: React.FC<Body & {def: Def; still?: boolean}> = ({lines, sub
         <CamRig c={{pos: new THREE.Vector3(...cam.p), look: new THREE.Vector3(...cam.l), fov: cam.fov}} /><group key={i}>{b.el(c)}</group>
       </ThreeCanvas></AbsoluteFill>
     {def.dom?.(c)}
-    {def.judge && (() => { let n = def.judge[0][1]; for (const [q, v] of def.judge.slice(1)) n = mix(n, v, sm(rp(t, T.at(q), T.at(q) + 0.9))); const no = lines.some((l) => ['title', 'end', 'chap'].includes(l.id) && t >= l.start - 0.2 && t < l.end + 0.1) || def.hide?.some(([a, b]) => t >= T.at(a) - 0.12 && t < T.at(b) - 0.12); return no ? null : <Judge t={t} n={n} />; })()}
+    {def.judge && (() => { let n = def.judge[0][1]; for (const [q, v] of def.judge.slice(1)) n = mix(n, v, sm(rp(t, T.at(q), T.at(q) + 0.9))); const no = lines.some((l) => ['title', 'end', 'chap'].includes(l.id) && t >= l.start - 0.2 && t < l.end + 0.1) || def.hide?.some(([a, b]) => t >= (a === '0' ? 0 : T.at(a) - 0.12) && t < (b === 'tail' ? 1e9 : T.at(b) - 0.12)); return no ? null : <Judge t={t} n={n} />; })()}
     <FilmLook f={f} warm={0.5} grain={0.05} vig={0.14} />
     {black + blackO > 0.01 && <AbsoluteFill style={{background: '#000', opacity: Math.max(black, blackO)}} />}{wh + whO > 0.01 && <AbsoluteFill style={{background: '#fff6ea', opacity: Math.max(wh, whO) * 0.92}} />}
     {w && <Tel38 q={w.q} s={t - w.a} e={w.b - t} />}
