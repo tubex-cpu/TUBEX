@@ -27,7 +27,7 @@ export const P0: Def = {k: 0, tels: [
   {at: '14', k: 'low', f: [0, 1.3, 0], d: 5, cut: 'flash', el: ({t, v}) => { const k = rp(v, 1, 1.5); return <><Sp t={t} c="#ff9a5a" g="#5a3050" /><Fig t={t} who="m" x={mix(-1.8, -0.2, out3(rp(v, 0.5, 1.2)))} r={1.3} aR={1.5} lean={0.3} glow={0.95} />{R(20).map((i) => { const x = 0.75 + 0.1 * (i % 2), y = 0.22 + Math.floor(i / 4) * 0.46, z = -0.9 + (i % 4) * 0.6, q = out3(k); return <B key={i} p={[x + q * (2 + 2 * ((i * 7) % 5) / 5), y + q * Math.sin(i * 2) * 0.7, z]} r={[q * i, q * i * 0.7, 0]} s={[0.28, 0.42, 0.56]} c={i % 3 ? '#6a86d0' : '#4a68b8'} />; })}</>; }},
   {at: '14:色恋スイッチ', k: 'push', f: [0, 1.6, 0], d: 4.8, cut: 'black', el: ({t, v}) => <><Void t={t} c="#ff6a5a" /><Switch1 t={t} k={rp(v, 0.5, 0.7)} /></>},
   {at: '14:空振りゼロ', k: 'orbitL', f: [0, 1.75, 0], d: 5.4, cut: 'whip', el: ({t, v}) => <><Sp t={t} c="#5affb0" g="#2c4a6a" /><Go t={t} n={rp(v, 0.4, 2) * 3} /><Fig t={t} who="m" x={-2.1} z={0.5} r={0.9} s={0.8} glow={0.9} /></>},
-  {at: '14:次のデート', k: 'crane', f: [0, 1.0, 0], d: 6.8, cut: 'glide', el: ({t, v}) => <Valley t={t} n={5 * rp(v, 0.6, 3)} x={-0.6 + 5.6 * sm(rp(v, 2.2, 5))} her />},
+  {at: '14:次のデート', k: 'crane', f: [0, 1.0, 0], d: 6.8, cut: 'glide', el: ({t, v}) => <Valley t={t} lab={false} n={5 * rp(v, 0.6, 3)} x={-0.6 + 5.6 * sm(rp(v, 2.2, 5))} her />},
   {at: 'title', k: 'pull', f: [0, 1.4, 0], d: 5.4, cut: 'black', el: ({t}) => <><Void t={t} c="#ff7a6a" /><Fig t={t} who="m" x={-0.8} r={0.6} glow={0.9} /><Fig t={t} who="w" x={0.8} r={-0.6} glow={0.9} /></>},
 ]};
 void [Ball, Plush, cl];
