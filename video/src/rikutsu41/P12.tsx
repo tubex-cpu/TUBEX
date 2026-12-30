@@ -9,7 +9,7 @@ export const P12: Def = {k: 12, tels: [
 ], dom: ({t, v, a, at, end}) => <><Trip i={0} o={t > at('5') && t < at('22:二人だけ') - 0.1 ? 1 : 0} /><Hush v={t - end('11') - 0.15} n={3} />{Math.abs(a - (at('19') - 0.12)) < 0.01 && <Comic v={v} b={4} />}</>, beats: [
   {at: '0', k: 'pull', f: [0, 2.0, 0], d: 7.4, el: ({t, v}) => <Door t={t} v={v} no="第5章" rows={['女が頭真っ白になる', '5つの動き']} />},
   {at: '1', k: 'orbitL', f: [0, 1.45, 0], d: 5, cut: 'whip', el: ({t, v}) => <><Mood t={t} m={sm(rp(v, 2.5, 5))} /><Pair t={t} m={{glow: 0.95}} w={{glow: 0.95, nod: 0.5}} /></>},
-  {at: '2', k: 'wide', f: [0, 0.7, 0], d: 6.4, cut: 'fade', el: ({t, v}) => <Valley t={t} n={0} x={-0.6 + 0.2 * rp(v, 1, 3)} her />},
+  {at: '2', k: 'wide', f: [0, 0.7, 0], d: 6.4, cut: 'fade', el: ({t, v}) => <Valley t={t} lab={false} n={0} x={-0.6 + 0.2 * rp(v, 1, 3)} her />},
   {at: '2:デートの流れ', k: 'crane', f: [0, 0.8, 0], d: 6.2, cut: 'glide', el: ({t, v}) => <Valley t={t} n={5 * rp(v, 0.2, 2)} names={['1', '2', '3', '4', '5']} x={-0.6} her />},
   {at: '3', k: 'close', f: [0, 1.5, 0], d: 4.3, cut: 'black', el: ({t}) => <><Void t={t} c="#ff9a6a" /><Fig t={t} who="m" glow={1} /></>},
   {at: '4', k: 'low', f: [0, 1.75, 0], d: 5.4, cut: 'flash', el: ({t, v}) => <><Sp t={t} c="#ff8ab4" g="#5a2c50" /><Sub v={v} no="1" rows={['空気の切り替え', '3秒だけ目を合わせる']} c="#c81e64" y={2.4} /><Fig t={t} who="m" x={-0.5} r={0.9} z={0.5} s={0.72} glow={1} /><Fig t={t} who="w" x={0.5} r={-0.9} z={0.5} s={0.72} glow={1} /></>},

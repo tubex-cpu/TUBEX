@@ -16,7 +16,7 @@ export const P3: Def = {k: 3, tels: [
   {at: '8:少女漫画', k: 'orbitL', f: [0, 1.5, 0], d: 4.7, cut: 'white', el: ({t}) => <><Void t={t} c="#ff7ab0" /><Fig t={t} who="m" x={-0.7} r={0.9} aR={1.2} lean={0.15} glow={1} /><Fig t={t} who="w" x={0.75} r={-0.9} aL={1.6} aR={1.6} glow={1} /></>},
   {at: '9', k: 'drift', f: [0, 1.35, 0], d: 5, cut: 'fade', el: ({t}) => <><Office t={t} /><Fig t={t} who="m" x={-0.8} z={0.4} r={0.8} talk={0.8} glow={0.8} /><Fig t={t} who="w" x={0.9} z={0.4} r={-0.8} nod={0.8} glow={0.85} /><Plate s="普段はフラット" p={[0, 2.6, 0.5]} h={0.28} c="#2458c0" /></>},
   {at: '10', k: 'crane', f: [0, 1.4, 0], d: 5.2, cut: 'glide', el: ({t, v}) => <><Mood t={t} m={sm(rp(v, 0.8, 3.4))} /><Pair t={t} m={{glow: 1, lean: 0.25}} w={{glow: 0.95}} /></>},
-  {at: '11', k: 'wide', f: [0, 0.5, 0], d: 6.4, cut: 'whip', el: ({t}) => <Valley t={t} x={-0.6} her />},
-  {at: '11:この色恋', k: 'crane', f: [0, 1.0, 0], d: 6.6, cut: 'fade', el: ({t, v}) => { const k = back(rp(v, 0.6, 1.4)); return <><Valley t={t} x={-0.6} her />{k > 0.02 && <group position={[-3.1, 0.75, 0.8]} scale={0.32 * k}><Switch1 t={t} k={rp(v, 1.6, 1.9)} /></group>}{R(9).map((i) => { const u = rp(v, 1.8 + i * 0.09, 2.4 + i * 0.09); return u <= 0 ? null : <Heart key={i} p={[mix(-2.2, 2.4, i / 8), 0.5 + 1.1 * Math.sin((3.14 * i) / 8), 0.2]} s={0.24 * back(u)} />; })}</>; }},
+  {at: '11', k: 'wide', f: [0, 0.5, 0], d: 7.4, cut: 'whip', el: ({t}) => <Valley t={t} x={-0.6} her />},
+  {at: '11:この色恋', k: 'crane', f: [0, 1.0, 0], d: 6.6, cut: 'fade', el: ({t, v}) => { const k = back(rp(v, 0.6, 1.4)); return <><Valley t={t} lab={false} x={-0.6} her />{k > 0.02 && <group position={[-3.1, 0.75, 0.8]} scale={0.32 * k}><Switch1 t={t} k={rp(v, 1.6, 1.9)} /></group>}{R(9).map((i) => { const u = rp(v, 1.8 + i * 0.09, 2.4 + i * 0.09); return u <= 0 ? null : <Heart key={i} p={[mix(-2.2, 2.4, i / 8), 0.5 + 1.1 * Math.sin((3.14 * i) / 8), 0.2]} s={0.24 * back(u)} />; })}</>; }},
 ]};
 void [Dining, Night];
