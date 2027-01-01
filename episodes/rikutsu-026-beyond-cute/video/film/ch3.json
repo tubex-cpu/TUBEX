@@ -1,0 +1,1400 @@
+{
+"head": "第3章 【生存インフラ編】大人の恋愛は「ドキドキ」ではなく「低燃費」",
+"beats": [
+{
+"from": "chap",
+"st": "chap",
+"args": {
+"tint": "#ffb36b"
+}
+},
+{
+"from": "c001",
+"st": "mirror",
+"cam": "pull",
+"cut": "black",
+"args": {
+"word": {
+"s": "強烈な関心",
+"at": "c001:強烈"
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 6
+},
+{
+"from": "c002",
+"st": "word",
+"cam": "orbitR",
+"args": {
+"fig": "hero",
+"words": [
+{
+"s": "うっかり混ぜてしまう",
+"at": "c002:うっかり"
+},
+{
+"s": "ある恋愛テクニック",
+"at": "c002:ある恋愛",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "drift",
+"var": 28
+},
+{
+"from": "c003",
+"st": "word",
+"cam": "low",
+"cut": "flash",
+"args": {
+"words": [
+{
+"s": "駆け引き",
+"at": "c003:駆け引き",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 29
+},
+{
+"from": "c004",
+"st": "chat",
+"cam": "push",
+"args": {
+"panels": [
+{
+"name": "彼女",
+"msgs": [
+{
+"s": "今日はありがとう！楽しかった",
+"side": "L",
+"time": "21:03",
+"at": "c004"
+},
+{
+"s": "おはよう！こちらこそ",
+"side": "R",
+"time": "9:05",
+"read": true,
+"at": "c004:遅らせ"
+}
+],
+"clock": {
+"from": 21,
+"to": 33,
+"at": "c004:LINE",
+"dur": 1.4
+}
+}
+],
+"word": {
+"s": "返信をわざと半日遅らせる",
+"at": "c004:返信"
+},
+"_tint0": null
+},
+"_cam0": "push"
+},
+{
+"from": "c005:急に",
+"st": "word",
+"cam": "high",
+"args": {
+"words": [
+{
+"s": "急に冷たくして不安にさせろ",
+"at": "c005:急に"
+},
+{
+"s": "他の女性の影で嫉妬させろ",
+"at": "c006:他の"
+},
+{
+"s": "追わせろ",
+"at": "c007:追わせ",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitR",
+"var": 30
+},
+{
+"from": "c008",
+"st": "word",
+"cam": "drift",
+"args": {
+"fig": "hero",
+"words": [
+{
+"s": "ドキドキさせたほうが",
+"at": "c009:ドキドキ"
+},
+{
+"s": "恋に落ちる？",
+"at": "c009:恋に",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "low",
+"var": 31
+},
+{
+"from": "c010",
+"st": "bomb",
+"cam": "high",
+"cut": "black",
+"args": {
+"at": "c011:自ら",
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 2
+},
+{
+"from": "c012",
+"st": "word",
+"cam": "crane",
+"args": {
+"words": [
+{
+"s": "若い頃に効いた駆け引きが",
+"at": "c012:若い"
+},
+{
+"s": "一発でブロックされる",
+"at": "c012:一発",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "drift",
+"var": 32
+},
+{
+"from": "c013",
+"st": "battery",
+"cam": "orbitL",
+"args": {
+"level": 0.85,
+"label": "脳のエネルギー収支",
+"word": {
+"s": "極めて現実的な仕組み",
+"at": "c013:極めて"
+},
+"_tint0": null
+},
+"_cam0": "orbitL"
+},
+{
+"from": "c014",
+"st": "lab",
+"cam": "high",
+"args": {
+"at": "c015:体重",
+"bars": [
+{
+"s": "体重の2パーセント",
+"v": 0.1,
+"col": "#8fd0ff"
+},
+{
+"s": "エネルギーの20パーセント",
+"v": 1.0
+}
+],
+"word": {
+"s": "とてつもない大食い臓器",
+"at": "c015:大食い"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "pull",
+"var": 2
+},
+{
+"from": "c016",
+"st": "battery",
+"cam": "orbitR",
+"args": {
+"level": 0.7,
+"word": {
+"s": "節約して生き延びる",
+"at": "c016:節約"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 1
+},
+{
+"from": "c017",
+"st": "battery",
+"cam": "high",
+"args": {
+"from": 0.7,
+"to": 0.25,
+"at": "c020",
+"dur": 4,
+"word": {
+"s": "一番激しく消耗するのは？",
+"at": "c017:一番"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 2
+},
+{
+"from": "c021",
+"st": "crowd",
+"cam": "drift",
+"cut": "black",
+"args": {
+"burn": 0.1,
+"dim": 0.5,
+"hero": true,
+"word": {
+"s": "味方か 敵か",
+"at": "c022:こいつ"
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "wide",
+"var": 3
+},
+{
+"from": "c022:命",
+"st": "word",
+"cam": "pull",
+"args": {
+"fig": "hero",
+"droop": 0.3,
+"words": [
+{
+"s": "命に関わる",
+"at": "c022:命"
+},
+{
+"s": "緊急事態",
+"at": "c022:緊急",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 33
+},
+{
+"from": "c023",
+"st": "battery",
+"cam": "crane",
+"args": {
+"from": 0.6,
+"to": 0.12,
+"at": "c023:警戒",
+"dur": 5,
+"word": {
+"s": "警戒アラーム",
+"at": "c023:警戒"
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitL",
+"var": 3
+},
+{
+"from": "c024",
+"st": "games",
+"cam": "push",
+"cut": "whip",
+"args": {
+"at": "c024",
+"dur": 7,
+"word": {
+"s": "バッテリーが真っ赤に",
+"at": "c024:あっという"
+},
+"_tint0": null
+},
+"_cam0": "push"
+},
+{
+"from": "c025",
+"st": "battery",
+"cam": "close",
+"cut": "black",
+"args": {
+"figX": -2.2,
+"fig": "her",
+"from": 0.95,
+"to": 0.15,
+"at": "c026",
+"dur": 14,
+"label": "彼女の脳のバッテリー",
+"word": {
+"s": "30代・40代・50代の女性",
+"at": "c026:30代"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "pull",
+"var": 4
+},
+{
+"from": "c027",
+"st": "battery",
+"cam": "push",
+"args": {
+"from": 0.95,
+"to": 0.12,
+"at": "c027",
+"dur": 7.5,
+"label": "彼女の脳のバッテリー",
+"items": [
+{
+"s": "職場のプレッシャー",
+"at": "c027:職場"
+},
+{
+"s": "複雑な人間関係",
+"at": "c027:複雑"
+},
+{
+"s": "上司や後輩への気遣い",
+"at": "c027:上司"
+},
+{
+"s": "将来の不安",
+"at": "c027:将来"
+},
+{
+"s": "家事や自分のメンテナンス",
+"at": "c027:家事"
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 5
+},
+{
+"from": "c028",
+"st": "battery",
+"cam": "pull",
+"args": {
+"figX": -2.2,
+"fig": "her",
+"level": 0.1,
+"label": "平日の夜",
+"word": {
+"s": "残り10パーセント",
+"at": "c028:残り"
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "push",
+"var": 6
+},
+{
+"from": "c029",
+"st": "word",
+"cam": "close",
+"cut": "flash",
+"args": {
+"fig": "hero",
+"words": [
+{
+"s": "駆け引きテクを",
+"at": "c029:駆け引き"
+},
+{
+"s": "真似た男が現れる",
+"at": "c029:真似",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "low",
+"var": 34
+},
+{
+"from": "c030",
+"st": "chat",
+"cam": "orbitR",
+"args": {
+"panels": [
+{
+"title": "デートの日",
+"x": -2.0,
+"name": "彼女",
+"msgs": [
+{
+"s": "今日は本当に楽しかった！",
+"side": "R",
+"time": "22:10",
+"read": true
+},
+{
+"s": "また絶対行こうね",
+"side": "R",
+"time": "22:11",
+"read": true
+},
+{
+"s": "うん！ありがとう",
+"side": "L",
+"time": "22:15"
+}
+]
+},
+{
+"title": "翌日",
+"x": 2.0,
+"tagCol": "#ff3a2a",
+"name": "彼女",
+"msgs": [
+{
+"s": "昨日はありがとう！次どこ行く？",
+"side": "L",
+"time": "19:30",
+"at": "c030:翌日"
+},
+{
+"s": "うん",
+"side": "R",
+"time": "23:48",
+"read": true,
+"at": "c030:急に"
+},
+{
+"s": "了解",
+"side": "R",
+"time": "23:49",
+"read": true,
+"at": "c030:そっけ"
+}
+]
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "pull",
+"var": 1
+},
+{
+"from": "c031",
+"st": "phone",
+"cam": "pull",
+"args": {
+"at": "c031",
+"msgs": [
+"今週末空いてる？",
+"既読",
+"おーい",
+"既読",
+"忙しい？",
+"既読"
+],
+"word": {
+"s": "わざと既読スルー",
+"at": "c031:既読"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 2
+},
+{
+"from": "c032",
+"st": "duo",
+"cam": "crane",
+"args": {
+"says": [
+{
+"s": "今週末空いてる？",
+"at": "c032:今週末",
+"who": "C"
+},
+{
+"s": "うーん、まだ分からないな",
+"at": "c032:うーん"
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 14
+},
+{
+"from": "c033",
+"st": "duo",
+"cam": "pull",
+"args": {
+"talk": 0.6,
+"says": [
+{
+"s": "他の女性の話をサラッと",
+"at": "c033:他の"
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 15
+},
+{
+"from": "c034",
+"st": "word",
+"cam": "wide",
+"args": {
+"fig": "hero",
+"words": [
+{
+"s": "嫌われたかな？と不安にさせて",
+"at": "c035:嫌われ"
+},
+{
+"s": "追ってくるぞ",
+"at": "c035:追って",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "drift",
+"var": 35
+},
+{
+"from": "c036",
+"st": "battery",
+"cam": "drift",
+"cut": "black",
+"args": {
+"figX": -2.2,
+"fig": "her",
+"level": 0.1,
+"label": "残量10パーセント",
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 7
+},
+{
+"from": "c037",
+"st": "duo",
+"cam": "close",
+"args": {
+"hero": false,
+"herPhone": 1,
+"focus": [
+0.2,
+2.2,
+0
+],
+"thought": {
+"s": "既読スルーとか、何のつもり？",
+"at": "c037:既読"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "close",
+"var": 16
+},
+{
+"from": "c038",
+"st": "duo",
+"cam": "wide",
+"args": {
+"hero": false,
+"droop": 0.5,
+"thought": {
+"s": "いい歳した男の機嫌をうかがって消耗",
+"at": "c038:いい歳"
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 17
+},
+{
+"from": "c039",
+"st": "duo",
+"cam": "push",
+"args": {
+"hero": false,
+"droop": 0.8,
+"focus": [
+0.2,
+2.2,
+0
+],
+"thought": {
+"s": "無理。エネルギーの無駄",
+"at": "c039:無理"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "close",
+"var": 18
+},
+{
+"from": "c040",
+"st": "folder",
+"cam": "crane",
+"cut": "black",
+"args": {
+"shutAt": "c040:終了",
+"word": {
+"s": "チーン、終了",
+"at": "c040"
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "high",
+"var": 3
+},
+{
+"from": "c041",
+"st": "word",
+"cam": "push",
+"args": {
+"words": [
+{
+"s": "ドキドキさせる男とは",
+"at": "c041:ドキドキ"
+},
+{
+"s": "1ミリも認識しない",
+"at": "c041:1ミリ",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "low",
+"var": 36
+},
+{
+"from": "c043",
+"st": "battery",
+"cam": "low",
+"cut": "flash",
+"args": {
+"level": 0.95,
+"label": "10代・20代前半の余力",
+"word": {
+"s": "ジェットコースターのような恋",
+"at": "c044:ジェット"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 8
+},
+{
+"from": "c045",
+"st": "battery",
+"cam": "wide",
+"args": {
+"figX": -2.2,
+"fig": "her",
+"level": 0.15,
+"label": "大人の女性の余力",
+"word": {
+"s": "高コストな恋愛には耐えられない",
+"at": "c045:高コスト"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 9
+},
+{
+"from": "c046",
+"st": "word",
+"cam": "orbitR",
+"args": {
+"fig": "her",
+"glow": 0.6,
+"words": [
+{
+"s": "本能レベルで",
+"at": "c046:本能"
+},
+{
+"s": "絶対に手放したくない男",
+"at": "c046:絶対",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "drift",
+"var": 37
+},
+{
+"from": "c047",
+"st": "battery",
+"cam": "orbitL",
+"args": {
+"figX": -2.2,
+"fig": "her",
+"from": 0.2,
+"to": 0.95,
+"at": "c047:脳の燃費",
+"dur": 6,
+"label": "燃費が下がる",
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "crane",
+"var": 10
+},
+{
+"from": "c048",
+"st": "cafe",
+"cam": "high",
+"cut": "black",
+"args": {
+"says": [
+{
+"s": "一緒にいると、なぜか眠くなる",
+"at": "c049:なぜか",
+"who": "C"
+},
+{
+"s": "10分喋らなくても気まずくない",
+"at": "c050:カフェ",
+"who": "C"
+}
+],
+"herGlowAt": "c050:むしろ",
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitL",
+"var": 12
+},
+{
+"from": "c051",
+"st": "word",
+"cam": "low",
+"args": {
+"fig": "hero",
+"droop": 0.4,
+"words": [
+{
+"s": "退屈されてるのかな",
+"at": "c051:退屈"
+},
+{
+"s": "盛り上がってないのかな",
+"at": "c051:盛り上がって",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "low",
+"var": 38
+},
+{
+"from": "c052",
+"st": "bomb",
+"cam": "crane",
+"cut": "flash",
+"args": {
+"at": "c052",
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "push",
+"var": 3
+},
+{
+"from": "c053",
+"st": "word",
+"cam": "high",
+"args": {
+"fig": "her",
+"words": [
+{
+"s": "警戒している相手の前では",
+"at": "c053:少しでも"
+},
+{
+"s": "絶対に眠くならない",
+"at": "c053:絶対に眠く",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "drift",
+"var": 39
+},
+{
+"from": "c054",
+"st": "battery",
+"cam": "low",
+"args": {
+"figX": -2.2,
+"fig": "her",
+"from": 0.3,
+"to": 1.0,
+"at": "c054:警戒アラーム",
+"dur": 5,
+"label": "警戒アラームをオフ",
+"word": {
+"s": "究極の省エネモード",
+"at": "c054:究極"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitR",
+"var": 11
+},
+{
+"from": "c056",
+"st": "duo",
+"cam": "orbitR",
+"args": {
+"hero": false,
+"focus": [
+0.2,
+2.3,
+0
+],
+"herGlowAt": "c056:深い",
+"thought": {
+"s": "否定しない 裏切らない 試してこない",
+"at": "c056:絶対"
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "close",
+"var": 19
+},
+{
+"from": "c057",
+"st": "word",
+"cam": "drift",
+"cut": "black",
+"args": {
+"fig": "hero",
+"glow": 0.8,
+"words": [
+{
+"s": "刺激や駆け引きではなく",
+"at": "c057:刺激"
+},
+{
+"s": "低燃費な男が勝ち残る",
+"at": "c058:低燃費",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 40
+},
+{
+"from": "c059",
+"st": "list",
+"cam": "low",
+"args": {
+"title": "警戒コストをゼロにする3つの振る舞い",
+"items": [
+{
+"n": "1つ目",
+"s": "温度を一定に保つ",
+"at": "c060"
+},
+{
+"n": "2つ目",
+"s": "沈黙を埋めようと焦らない",
+"at": "c063"
+},
+{
+"n": "3つ目",
+"s": "相手の反応を試さない",
+"at": "c066"
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "pull",
+"var": 9
+},
+{
+"from": "c061",
+"st": "battery",
+"cam": "high",
+"args": {
+"figX": -2.2,
+"fig": "her",
+"from": 0.8,
+"to": 0.3,
+"at": "c061:不機嫌",
+"dur": 2.5,
+"label": "機嫌の上下",
+"word": {
+"s": "これが一番バッテリーを奪う",
+"at": "c061:これが"
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitL",
+"var": 12
+},
+{
+"from": "c062",
+"st": "word",
+"cam": "crane",
+"args": {
+"fig": "hero",
+"glow": 0.6,
+"words": [
+{
+"s": "いつ会っても",
+"at": "c062:いつ会って"
+},
+{
+"s": "穏やかで予測可能な温度",
+"at": "c062:穏やか",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "drift",
+"var": 41
+},
+{
+"from": "c063",
+"st": "list",
+"cam": "high",
+"cut": "flash",
+"args": {
+"title": "警戒コストをゼロにする3つの振る舞い",
+"items": [
+{
+"n": "1つ目",
+"s": "温度を一定に保つ",
+"at": "c060"
+},
+{
+"n": "2つ目",
+"s": "沈黙を埋めようと焦らない",
+"at": "c063"
+},
+{
+"n": "3つ目",
+"s": "相手の反応を試さない",
+"at": "c066"
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 10
+},
+{
+"from": "c064",
+"st": "word",
+"cam": "pull",
+"args": {
+"fig": "hero",
+"words": [
+{
+"s": "沈黙を埋めようと焦る男は",
+"at": "c064:会話"
+},
+{
+"s": "相手にもコストを背負わせる",
+"at": "c064:コスト",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "low",
+"var": 42
+},
+{
+"from": "c065",
+"st": "cafe",
+"cam": "drift",
+"args": {
+"talk": 0.0,
+"herGlowAt": "c065:喋らなくても",
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitL",
+"var": 13
+},
+{
+"from": "c066",
+"st": "list",
+"cam": "drift",
+"cut": "flash",
+"args": {
+"title": "警戒コストをゼロにする3つの振る舞い",
+"items": [
+{
+"n": "1つ目",
+"s": "温度を一定に保つ",
+"at": "c060"
+},
+{
+"n": "2つ目",
+"s": "沈黙を埋めようと焦らない",
+"at": "c063"
+},
+{
+"n": "3つ目",
+"s": "相手の反応を試さない",
+"at": "c066"
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "pull",
+"var": 11
+},
+{
+"from": "c067",
+"st": "phone",
+"cam": "drift",
+"args": {
+"at": "c067",
+"burst": 0.2,
+"msgs": [
+"お疲れさま",
+"落ち着いたらで大丈夫",
+"無理しないでね",
+"またゆっくり話そう"
+],
+"word": {
+"s": "追いLINEをしない",
+"at": "c067:追い"
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 3
+},
+{
+"from": "c068",
+"st": "duo",
+"cam": "low",
+"args": {
+"hero": false,
+"focus": [
+0.2,
+2.3,
+0
+],
+"herGlowAt": "c068",
+"thought": {
+"s": "この人は私をテストしてこない",
+"at": "c068"
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "close",
+"var": 20
+},
+{
+"from": "c069",
+"st": "word",
+"cam": "close",
+"cut": "black",
+"args": {
+"words": [
+{
+"s": "ただ",
+"at": "c069",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "close",
+"var": 43
+},
+{
+"from": "c070",
+"st": "word",
+"cam": "wide",
+"args": {
+"fig": "hero",
+"words": [
+{
+"s": "ちょっと待ってくれ",
+"at": "c071:ちょっと"
+},
+{
+"s": "ただのいい人で終わるんじゃないのか？",
+"at": "c071:安心",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "low",
+"var": 44
+},
+{
+"from": "c072",
+"st": "word",
+"cam": "push",
+"args": {
+"words": [
+{
+"s": "一緒にいて楽な人",
+"at": "c073:一緒に"
+},
+{
+"s": "いい相談相手止まり",
+"at": "c073:いい相談",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "drift",
+"var": 45
+},
+{
+"from": "c074",
+"st": "rank",
+"cam": "push",
+"cut": "black",
+"args": {
+"heroAt": 1,
+"seatAt": "c076:境界線",
+"herSeat": "c076:境界線",
+"_tint0": null
+},
+"_cam0": "push"
+}
+],
+"tels": [
+{
+"at": "c011:自ら",
+"to": "c011",
+"rows": [
+[
+[
+"駆け引きは",
+false
+]
+],
+[
+[
+"自ら地雷を踏む自爆行為",
+true
+]
+]
+],
+"fx": "flip"
+},
+{
+"at": "c020",
+"to": "c020",
+"rows": [
+[
+[
+"味方か敵か",
+false
+]
+],
+[
+[
+"分からないとき",
+true
+]
+]
+],
+"fx": "glass"
+},
+{
+"at": "c042:高コスト",
+"to": "c042",
+"rows": [
+[
+[
+"高コストな地雷として",
+false
+]
+],
+[
+[
+"即座に損切り",
+true
+]
+]
+],
+"fx": "dust"
+},
+{
+"at": "c047:脳の燃費",
+"to": "c047",
+"rows": [
+[
+[
+"脳の燃費を",
+false
+]
+],
+[
+[
+"極限まで下げてくれる男",
+true
+]
+]
+],
+"fx": "glass"
+},
+{
+"at": "c052",
+"to": "c052",
+"rows": [
+[
+[
+"とんでもない",
+false
+]
+],
+[
+[
+"勘違い",
+true
+]
+]
+],
+"fx": "fly"
+},
+{
+"at": "c055:脳の",
+"to": "c055",
+"rows": [
+[
+[
+"承認欲求は",
+false
+]
+],
+[
+[
+"脳のバッテリーを守る省エネ装置",
+true
+]
+]
+],
+"fx": "dust"
+},
+{
+"at": "c065:3秒",
+"to": "c065",
+"rows": [
+[
+[
+"3秒から5秒",
+false
+]
+],
+[
+[
+"そのまま沈黙を味わう",
+true
+]
+]
+],
+"fx": "flip"
+},
+{
+"at": "c077:ランキング",
+"to": "c077",
+"rows": [
+[
+[
+"ランキングを降りて",
+false
+]
+],
+[
+[
+"固有の席を渡す",
+true
+]
+]
+],
+"fx": "glass"
+}
+]
+}

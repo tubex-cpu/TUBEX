@@ -1,0 +1,37 @@
+// 第1章 前半：思い込み → 3つの原因 → 3人の少女（家・テスト・教室）→ 大人になっても残る渇き
+import {B, Ball, Boards, Card3, Def, Desk1, Dining, Fig, Halo, Heart, Home, Mark, Office, Pair, Plate, R, School, Sp, Steps, Street, Tank, Tx, V, Void, back, mix, out3, rp, sm, stepXY} from './all';
+export const P3: Def = {k: 3, tels: [
+  {at: '1:思い込み', fx: 'misprint', rows: ['男がハマる', '*思い込み*'], hold: 1.7},
+  {at: '9:3つの大きな', fx: 'puzzle', rows: ['裏にある', '*3つの原因*'], hold: 1.7},
+  {at: '18', fx: 'corner', rows: ['口を閉ざして', '*過ごしてきた*'], hold: 1.7},
+  {at: '23:心の渇き', fx: 'lampone', rows: ['*心の渇き* は', '消えていない'], hold: 1.9},
+], beats: [
+  {at: '0', k: 'pull', f: [0, 1.55, 0], d: 5.2, el: ({t, v}) => <><Sp t={t} c="#ff8ab4" g="#4c244a" /><Mark t={t} v={v} no="1" tag="第1章" rows={['ペラペラ話す女性に', '「隙」がある理由']} /></>},
+  {at: '1', k: 'low', f: [0, 1.4, 0], d: 5, cut: 'black', el: ({t}) => <><Void t={t} c="#ff8a5a" /><Fig t={t} who="m" glow={0.8} />{R(6).map((i) => <Heart key={i} p={[1.3 * Math.sin(i * 1.05 + t * 0.5), 1.7 + 0.3 * Math.sin(i * 2 + t), 0.8 * Math.cos(i * 1.05 + t * 0.5)]} s={0.17} />)}</>},
+  {at: '2', k: 'driftR', f: [0, 1.5, 0], d: 5.2, cut: 'whip', el: ({t, v}) => <><Sp t={t} c="#8aa4ff" g="#2f3a70" />{R(12).map((i) => { const k = back(rp(v, i * 0.08, i * 0.08 + 0.4)); return <group key={i} position={[-2.4 + (i % 4) * 1.6, 2.5 - Math.floor(i / 4) * 0.95, -0.3 + 0.1 * Math.sin(t + i)]} scale={Math.max(0.01, k)}><B s={[1.45, 0.8, 0.08]} c={['#d8246c', '#c2500e', '#2a62c8'][i % 3]} lit /><Tx s={['脈あり', '本命サイン', '心を許した'][i % 3]} p={[0, 0, 0.06]} h={0.25} /></group>; })}</>},
+  {at: '3', k: 'orbitL', f: [0, 1.35, 0], d: 5, cut: 'fade', el: ({t}) => <><Home t={t} a="dusk" b="night" /><Fig t={t} who="w" x={0.1} z={0.8} glow={0.8} talk={0.8} /><Plate s="家族の深い話" p={[0, 2.5, 0.9]} h={0.27} c="#c81e64" /></>},
+  {at: '4', k: 'drift', f: [0, 1.35, 0], d: 4.8, cut: 'whip', el: ({t}) => <><Office t={t} /><Fig t={t} who="w" x={0} z={0.7} glow={0.8} droop={0.4} talk={0.8} /><Plate s="欠点の話" p={[0, 2.45, 0.8]} h={0.27} c="#c2500e" /></>},
+  {at: '5', k: 'push', f: [0.4, 1.45, 0], d: 4.7, cut: 'whip', el: ({t}) => <><Dining t={t} /><Pair t={t} w={{talk: 1.6, droop: 0.3}} m={{nod: 1}} /><Plate s="弱音" p={[0.6, 2.5, 0.7]} h={0.3} c="#7a2ae0" /></>},
+  {at: '6', k: 'wide', f: [0, 1.25, 0], d: 5, cut: 'fade', el: ({t}) => <><Street t={t} k="day" /><Fig t={t} who="w" z={0.6} glow={1} />{[-1.6, -0.9, 0.9, 1.6].map((x, i) => <Fig key={x} t={t} who={i % 2 ? 'pk' : 'g'} x={x} z={0.2} r={-x * 0.35} glow={0.8} talk={i === 1 ? 1 : 0} />)}<Halo p={V(0, 1.3, 0)} col="#ffe0a0" r={2} o={0.6} /></>},
+  {at: '6:この人なら', k: 'orbitR', f: [0, 1.35, 0], d: 4.8, cut: 'whip', el: ({t}) => <><Sp t={t} c="#ff9ab0" g="#5a2c46" /><Fig t={t} who="w" x={0.7} r={-1} glow={0.95} talk={0.6} /><Fig t={t} who="m" x={-0.7} r={1} glow={0.95} nod={0.8} /><Halo p={V(0, 1.4, -0.5)} col="#ffb0d0" r={1.8} o={0.7} /></>},
+  {at: '7', k: 'close', f: [0, 1.4, 0], d: 4.4, cut: 'fade', el: ({t}) => <><Sp t={t} c="#8aa4ff" g="#2f3a70" /><Card3 p={[0, 1.5, 0]} w={3.4} h={1.3} rows={['一般的な解説も', '間違いではない']} on={1} k={1} r={[0, 0.1 * Math.sin(t), 0]} /></>},
+  {at: '8', k: 'dolly', f: [0, 1.4, 0], d: 5, cut: 'black', el: ({t, v}) => <><Street t={t} k="night" />{R(5).map((i) => <Fig key={i} t={t} who={i === 2 ? 'w' : 'g'} x={(i - 2) * 1.15} z={i === 2 ? 0.7 : 0} glow={i === 2 ? 0.4 + 0.6 * rp(v, 1, 2) : 0.4} droop={i === 2 ? 0.3 : 0} />)}</>},
+  {at: '9', k: 'push', f: [0, 1.4, 0], d: 5, cut: 'whip', el: ({t}) => <><Sp t={t} c="#c08aff" g="#3a2a66" /><Fig t={t} who="w" glow={0.85} talk={2} aR={0.8} /></>},
+  {at: '10', k: 'drift', f: [0, 1.5, 0], d: 5.2, cut: 'fade', el: ({t, at}) => <><Sp t={t} c="#c08aff" g="#3a2a66" /><Boards t={t} at={at} q={[['承認|欲求', '10:承認欲求'], ['成功体験|不足', '10:成功体験'], ['言えない|コンプレックス', '10:コンプレックス']]} gap={1.95} w={1.85} h={1.35} size={0.24} /></>},
+  {at: '11', k: 'pull', f: [0, 1.1, 0], d: 4.4, cut: 'black', el: ({t, v}) => <><Sp t={t} c="#ffd08a" g="#4a3a2c" /><Fig t={t} who="w" s={mix(1, 0.6, sm(rp(v, 0.2, 1.2)))} glow={0.9} /></>},
+  {at: '12', k: 'drift', f: [0, 1.15, 0], d: 5, cut: 'fade', el: ({t}) => <><Home t={t} a="dusk" b="night" kitchen /><Fig t={t} who="w" s={0.6} x={-0.7} z={0.9} r={0.9} aR={1.4} talk={1.4} glow={0.9} /><Fig t={t} who="g" x={1.0} z={0.4} r={2.6} phone={0.8} glow={0.5} /></>},
+  {at: '12:今忙しい', k: 'low', f: [0.1, 1.2, 0.2], d: 4.6, cut: 'whip', el: ({t, v}) => <><Home t={t} a="night" b="night" kitchen lamp={0.4} /><Fig t={t} who="w" s={0.6} x={-0.8} z={0.9} r={0.4} droop={0.7 * rp(v, 0.6, 1.5)} glow={mix(0.9, 0.5, rp(v, 0.6, 1.8))} /><Fig t={t} who="g" x={1.0 + 0.5 * rp(v, 1.2, 3)} z={0.4} r={2.8} glow={0.4} /><Plate s="今忙しいから後にして" p={[0.5, 2.3, 0.6]} h={0.2} c="#2458c0" /></>},
+  {at: '13', k: 'high', f: [0, 0.9, 0.1], d: 4.6, cut: 'whip', el: ({t, v}) => <><Sp t={t} c="#ff7a6a" g="#5a2c30" /><Desk1 t={t} v={v} /></>},
+  {at: '14', k: 'close', f: [0, 1.0, 0.1], d: 3.6, cut: 'fade', el: ({t}) => <><Sp t={t} c="#7f9cff" g="#2c3866" /><Fig t={t} who="w" s={0.65} droop={0.8} glow={0.6} /></>},
+  {at: '15', k: 'drift', f: [0, 1.15, 0], d: 5, cut: 'glide', el: ({t}) => <><Sp t={t} c="#7f9cff" g="#2c3866" /><Steps q={['できた', '褒められた', '自信']} on={0} p={[0.6, 0, -0.4]} /><Fig t={t} who="w" s={0.62} x={-1.7} z={0.4} r={0.8} droop={0.7} glow={0.6} /></>},
+  {at: '16', k: 'driftR', f: [0.4, 1.15, -0.2], d: 5.4, cut: 'whip', el: ({t}) => <School t={t} />},
+  {at: '17', k: 'close', f: [2.0, 0.95, 0.4], d: 3.6, cut: 'fade', el: ({t}) => <School t={t} k={0.4} />},
+  {at: '18', k: 'pull', f: [1.2, 1.0, 0.1], d: 4.6, cut: 'glide', el: ({t}) => <School t={t} k={1} />},
+  {at: '19', k: 'orbitL', f: [0, 1.6, 0], d: 5.4, cut: 'black', el: ({t, v}) => <><Sp t={t} c="#ff8ac0" g="#4c2a5a" /><Tank t={t} v={0.18 - 0.1 * rp(v, 0, 4)} lab="認められた記憶" p={[1.1, 0, -0.3]} /><Fig t={t} who="w" x={-1.0} z={0.3} r={0.5} droop={0.4} glow={0.7} /></>},
+  {at: '20', k: 'push', f: [-0.5, 1.45, 0.2], d: 4.3, cut: 'glide', el: ({t}) => <><Sp t={t} c="#ff8ac0" g="#4c2a5a" /><Tank t={t} v={0.08} p={[1.1, 0, -0.3]} /><Fig t={t} who="w" x={-1.0} z={0.3} r={0.3} droop={0.3} glow={0.8} /></>},
+  {at: '21', k: 'drift', f: [0, 1.4, 0], d: 5, cut: 'whip', el: ({t, at}) => <><Sp t={t} c="#8aa4ff" g="#2f3a70" /><Fig t={t} who="w" z={0.2} glow={0.65} droop={0.4} /><Plate s="承認不足" p={[-1.7, 1.9, 0.3]} h={0.3} c="#c2500e" o={rp(t, at('21:承認不足'), at('21:承認不足') + 0.25)} /><Plate s="誇れるものがない" p={[1.75, 1.9, 0.3]} h={0.25} c="#2458c0" o={rp(t, at('21:自分には誇れる'), at('21:自分には誇れる') + 0.25)} /></>},
+  {at: '22', k: 'low', f: [0, 1.4, 0], d: 5.2, cut: 'fade', el: ({t, v}) => <><Sp t={t} c="#c08aff" g="#3a2a66" /><Fig t={t} who="w" z={0.3} glow={0.6} droop={0.5} />{['見た目', '学歴', '失敗', '家庭の事情'].map((s, i) => { const k = back(rp(v, i * 0.55, i * 0.55 + 0.4)); return k <= 0.02 ? null : <Plate key={s} s={s} p={[[-1.5, 1.5, -1.5, 1.55][i], [2.2, 2.2, 1.2, 1.2][i], 0.2]} h={0.26 * Math.min(1, k)} c="#7a2ae0" />; })}</>},
+  {at: '22:一人で抱え', k: 'push', f: [0, 1.4, 0], d: 4.8, cut: 'whip', el: ({t, v}) => <><Sp t={t} c="#c08aff" g="#3a2a66" /><Fig t={t} who="w" z={0.2} glow={0.6} droop={0.6} hug={1} /><mesh position={[0, 1.2, 0.2]} scale={mix(2.4, 1.5, sm(rp(v, 0, 1.4)))}><sphereGeometry args={[1, 40, 30]} /><meshStandardMaterial color="#b89aff" transparent opacity={0.22} depthWrite={false} /></mesh></>},
+  {at: '23', k: 'dolly', f: [0, 1.4, 0], d: 5, cut: 'fade', el: ({t}) => <><Office t={t} /><Fig t={t} who="w" z={0.6} glow={0.9} aR={1.8 + 0.3 * Math.sin(t * 6)} /></>},
+]};
+void [Ball, Tx, out3, stepXY];

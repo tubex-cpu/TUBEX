@@ -1,0 +1,247 @@
+{
+"head": "結び　運命の人を待つ男は、一生待つ",
+"beats": [
+{
+"from": "chap",
+"st": "chap"
+},
+{
+"from": "g001",
+"st": "word",
+"cam": "close",
+"cut": "black",
+"args": {
+"fig": "hero",
+"words": [
+{
+"s": "相性は",
+"at": "g001"
+},
+{
+"s": "出会うものではない",
+"at": "g001:出会う",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "push",
+"var": 25
+},
+{
+"from": "g002",
+"st": "crowd",
+"cam": "orbitR",
+"args": {
+"burn": 0.3,
+"hero": true,
+"heroPhone": 1,
+"word": {
+"s": "いつか運命の人に…",
+"at": "g002:いつか"
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "wide",
+"var": 5
+},
+{
+"from": "g003",
+"st": "word",
+"cam": "wide",
+"args": {
+"fig": "hero",
+"droop": 0.8,
+"glow": 0.1,
+"words": [
+{
+"s": "運命の人を待つ男は",
+"at": "g003"
+},
+{
+"s": "一生待つ",
+"at": "g003:一生",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "low",
+"var": 26
+},
+{
+"from": "g004",
+"st": "duo",
+"cam": "high",
+"args": {
+"herGlowAt": "g004:なぜか",
+"thought": {
+"s": "なぜか合う",
+"at": "g004:なぜか"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitL",
+"var": 30
+},
+{
+"from": "g005",
+"st": "list",
+"cam": "push",
+"args": {
+"items": [
+{
+"n": "1",
+"s": "返事のテンポ",
+"at": "g005"
+},
+{
+"n": "2",
+"s": "同時に笑う",
+"at": "g005:同時"
+},
+{
+"n": "3",
+"s": "嬉しい話",
+"at": "g005:嬉しい"
+},
+{
+"n": "4",
+"s": "気持ちを言葉に",
+"at": "g005:気持ち"
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "pull",
+"var": 14
+},
+{
+"from": "g006",
+"st": "tabs",
+"cam": "push",
+"args": {
+"items": [
+"お金はかからない",
+"見た目も年齢も関係ない",
+"今日の会話から変えられる"
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "drift",
+"var": 4
+},
+{
+"from": "g007",
+"st": "word",
+"cam": "push",
+"cut": "black",
+"args": {
+"fig": "hero",
+"glow": 0.6,
+"words": [
+{
+"s": "相性が悪かったのではない",
+"at": "g007"
+},
+{
+"s": "返し方を知らなかっただけ",
+"at": "g008",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "push",
+"var": 27
+},
+{
+"from": "g009",
+"st": "tempo",
+"args": {
+"mode": "fast",
+"at": "g009:彼女の",
+"label": "彼女の話のリズムに乗る"
+}
+},
+{
+"from": "g010",
+"st": "cafe",
+"cam": "pull",
+"args": {
+"talk": 0.5,
+"herGlowAt": "g010:どうやって",
+"says": [
+{
+"s": "昇進決まったの！",
+"at": "g010",
+"who": "C"
+},
+{
+"s": "どうやって決まったの？",
+"at": "g010:どうやって",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 24
+},
+{
+"from": "g011",
+"st": "mirror",
+"cam": "push",
+"args": {
+"litAt": "g011",
+"word": {
+"s": "「なぜか合う男」",
+"at": "g011:なぜか"
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitL",
+"var": 5
+},
+{
+"from": "g012",
+"st": "word",
+"cam": "orbitR",
+"cut": "flash",
+"args": {
+"words": [
+{
+"s": "恋にも欲にも",
+"at": "g012"
+},
+{
+"s": "理屈がある",
+"at": "g012:理屈",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "push",
+"var": 28
+},
+{
+"from": "g013",
+"st": "end",
+"args": {
+"endAt": "g014"
+}
+}
+],
+"tels": []
+}

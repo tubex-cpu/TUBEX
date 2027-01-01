@@ -1,0 +1,1193 @@
+{
+"head": "第1章 【環境崩壊編】人工甘味料の時代",
+"beats": [
+{
+"from": "chap",
+"st": "chap",
+"args": {
+"tint": "#7fe8ff"
+}
+},
+{
+"from": "a001",
+"st": "word",
+"cam": "push",
+"cut": "black",
+"args": {
+"words": [
+{
+"s": "残酷な現実",
+"at": "a001:残酷",
+"key": true
+}
+],
+"fig": "hero",
+"_tint0": null
+},
+"_cam0": "push"
+},
+{
+"from": "a002",
+"st": "duo",
+"cam": "orbitL",
+"args": {
+"her": false,
+"heroPhone": 1,
+"talk": 0.2,
+"says": [
+{
+"s": "今日も可愛いね",
+"at": "a003"
+},
+{
+"s": "お仕事お疲れ様、無理しないでね",
+"at": "a004"
+},
+{
+"s": "〇〇さんって本当に優しいよね",
+"at": "a005"
+},
+{
+"s": "すごいね、尊敬するよ",
+"at": "a006"
+}
+],
+"_tint0": null
+},
+"_cam0": "orbitL"
+},
+{
+"from": "a007",
+"st": "word",
+"cam": "orbitR",
+"args": {
+"words": [
+{
+"s": "純粋な優しさ",
+"at": "a007:純粋"
+}
+],
+"fig": "hero",
+"glow": 0.7,
+"focus": [
+0,
+2.3,
+1.2
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "close",
+"var": 1
+},
+{
+"from": "a008",
+"st": "phone",
+"cam": "push",
+"cut": "black",
+"args": {
+"at": "a009:スマホ",
+"msgs": [
+"今日も可愛いね",
+"お仕事お疲れ様",
+"無理しないでね",
+"本当に優しいよね",
+"尊敬するよ",
+"今夜はゆっくり休んでね"
+],
+"_tint0": null
+},
+"_cam0": "push"
+},
+{
+"from": "a012",
+"st": "duo",
+"cam": "orbitR",
+"args": {
+"hero": false,
+"herPhone": 1,
+"focus": [
+0.2,
+2.2,
+0
+],
+"thought": {
+"s": "はいはい、優しい優しい",
+"at": "a013:はいはい"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "close",
+"var": 1
+},
+{
+"from": "a014",
+"st": "duo",
+"cam": "high",
+"args": {
+"hero": false,
+"herPhone": 1,
+"says": [
+{
+"s": "ありがとうございます！",
+"at": "a014:ありがとう",
+"who": "C"
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitR",
+"var": 2
+},
+{
+"from": "a016",
+"st": "word",
+"cam": "high",
+"args": {
+"words": [
+{
+"s": "感情は",
+"at": "a016"
+},
+{
+"s": "1ミリも動いていない",
+"at": "a016:1ミリ",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "low",
+"var": 2
+},
+{
+"from": "a017",
+"st": "folder",
+"cam": "high",
+"args": {
+"shutAt": "a018",
+"word": {
+"s": "ゴミ箱行き",
+"at": "a017:ゴミ箱"
+},
+"_tint0": null
+},
+"_cam0": "high"
+},
+{
+"from": "a020",
+"st": "crowd",
+"cam": "wide",
+"cut": "flash",
+"args": {
+"burnAt": "a020:ハイパー",
+"hero": true,
+"_tint0": null
+},
+"_cam0": "wide"
+},
+{
+"from": "a021",
+"st": "lab",
+"cam": "push",
+"args": {
+"word": {
+"s": "進化生物学の法則",
+"at": "a021:進化"
+},
+"_tint0": null
+},
+"_cam0": "push"
+},
+{
+"from": "a022",
+"st": "word",
+"cam": "crane",
+"args": {
+"words": [
+{
+"s": "払ったコストでしか",
+"at": "a022:相手が"
+},
+{
+"s": "本物かどうかを信用しない",
+"at": "a022:本物",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "drift",
+"var": 3
+},
+{
+"from": "a023",
+"st": "fan",
+"cam": "crane",
+"cut": "black",
+"args": {
+"openAt": "a023:クジャク",
+"word": {
+"s": "コストの高い羽",
+"at": "a024:コストの"
+},
+"_tint0": null
+},
+"_cam0": "crane"
+},
+{
+"from": "a025",
+"st": "fan",
+"cam": "orbitL",
+"args": {
+"word": {
+"s": "こいつの遺伝子は本物だ",
+"at": "a025:こいつ"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 1
+},
+{
+"from": "a026",
+"st": "word",
+"cam": "close",
+"args": {
+"fig": "her",
+"words": [
+{
+"s": "どれだけのコストを",
+"at": "a028"
+},
+{
+"s": "払ったのか？",
+"at": "a028:払った",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "push",
+"var": 4
+},
+{
+"from": "a029",
+"st": "list",
+"cam": "orbitL",
+"args": {
+"items": [
+{
+"n": "1",
+"s": "時間",
+"at": "a030:時間"
+},
+{
+"n": "2",
+"s": "記憶力",
+"at": "a030:記憶"
+},
+{
+"n": "3",
+"s": "思考力",
+"at": "a030:思考"
+},
+{
+"n": "4",
+"s": "嫌われるリスク",
+"at": "a030:嫌われる"
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "pull",
+"var": 1
+},
+{
+"from": "a031",
+"st": "cafe",
+"cam": "orbitL",
+"cut": "black",
+"args": {
+"tint": "#ffd9a8",
+"says": [
+{
+"s": "素敵だね",
+"at": "a031:素敵"
+},
+{
+"s": "頑張ってるね",
+"at": "a031:頑張って"
+}
+],
+"herGlowAt": "a033",
+"_tint0": "#ffd9a8"
+},
+"_cam0": "orbitL",
+"var": 1
+},
+{
+"from": "a034",
+"st": "phone",
+"cam": "orbitR",
+"cut": "whip",
+"args": {
+"at": "a035:女性が",
+"burst": 1,
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 1
+},
+{
+"from": "a036",
+"st": "crowd",
+"cam": "orbitL",
+"args": {
+"burn": 0.5,
+"hero": false,
+"word": {
+"s": "コピペされたメッセージ",
+"at": "a036:コピペ"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "high",
+"var": 1
+},
+{
+"from": "a037",
+"st": "ai",
+"cam": "orbitL",
+"cut": "flash",
+"args": {
+"word": {
+"s": "24時間365日",
+"at": "a038:24時間"
+},
+"_tint0": null
+},
+"_cam0": "orbitL"
+},
+{
+"from": "a039",
+"st": "ai",
+"cam": "orbitR",
+"args": {
+"praise": [
+"本当にお辛かったですね",
+"あなたは本当に素晴らしい",
+"自分を労わって",
+"その通りです"
+],
+"focus": [
+0.6,
+2.4,
+0
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "close",
+"var": 1
+},
+{
+"from": "a042",
+"st": "ai",
+"cam": "high",
+"args": {
+"sugar": "a042",
+"word": {
+"s": "人工甘味料",
+"at": "a042:人工"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "pull",
+"var": 2
+},
+{
+"from": "a045",
+"st": "word",
+"cam": "orbitL",
+"args": {
+"fig": "her",
+"droop": 1.0,
+"glow": 0.1,
+"words": [
+{
+"s": "甘みのセンサーが",
+"at": "a045"
+},
+{
+"s": "完全に麻痺",
+"at": "a045:完全",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "low",
+"var": 5
+},
+{
+"from": "a047",
+"st": "crowd",
+"cam": "low",
+"cut": "black",
+"args": {
+"burn": 0.1,
+"dim": 0.6,
+"hero": true,
+"word": {
+"s": "恐ろしいバグの正体",
+"at": "a047:恐ろしい"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "wide",
+"var": 2
+},
+{
+"from": "a048",
+"st": "ai",
+"cam": "crane",
+"args": {
+"sugar": "a048",
+"praise": [
+"可愛いね",
+"お疲れ様",
+"無理しないでね",
+"すごいね"
+],
+"word": {
+"s": "もう1滴垂らされただけ",
+"at": "a048:もう1滴"
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 3
+},
+{
+"from": "a049",
+"st": "duo",
+"cam": "crane",
+"cut": "black",
+"args": {
+"her": false,
+"heroPhone": 1,
+"droop": 0.6,
+"thought": {
+"s": "もっとマメに褒めなきゃ",
+"at": "a051:もっと"
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "close",
+"var": 3
+},
+{
+"from": "a052",
+"st": "duo",
+"cam": "close",
+"args": {
+"heroPhone": 1,
+"herPhone": 1,
+"says": [
+{
+"s": "おはよう、今日も頑張ってね",
+"at": "a053:おはよう"
+},
+{
+"s": "お疲れ様、可愛いね",
+"at": "a053:お疲れ様"
+},
+{
+"s": "本当に尊敬してるよ",
+"at": "a053:本当に"
+}
+],
+"turnAt": "a055",
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 4
+},
+{
+"from": "a056",
+"st": "duo",
+"cam": "push",
+"args": {
+"hero": false,
+"herPhone": 1,
+"focus": [
+0.2,
+2.2,
+0
+],
+"thought": {
+"s": "量産型の男と一緒じゃん",
+"at": "a056:AI"
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "close",
+"var": 5
+},
+{
+"from": "a057",
+"st": "folder",
+"cam": "orbitL",
+"args": {
+"shutAt": "a057:放り込まれる",
+"word": {
+"s": "恋愛対象外フォルダ",
+"at": "a057:恋愛"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "crane",
+"var": 1
+},
+{
+"from": "a058",
+"st": "word",
+"cam": "pull",
+"cut": "black",
+"args": {
+"words": [
+{
+"s": "これは安物じゃない",
+"at": "a059"
+},
+{
+"s": "本物の栄養だ",
+"at": "a059:本物",
+"key": true
+}
+],
+"fig": "her",
+"glow": 0.9,
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "push",
+"var": 6
+},
+{
+"from": "a061",
+"st": "lab",
+"cam": "orbitR",
+"args": {
+"word": {
+"s": "指先1秒の言葉を捨てる",
+"at": "a062:指先"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "drift",
+"var": 1
+},
+{
+"from": "a063",
+"st": "list",
+"cam": "low",
+"args": {
+"title": "言葉に乗せる3つのコスト",
+"items": [
+{
+"n": "1つ目",
+"s": "記憶コスト",
+"at": "a064"
+},
+{
+"n": "2つ目",
+"s": "観察コスト",
+"at": "a072"
+},
+{
+"n": "3つ目",
+"s": "リスクコスト",
+"at": "a082"
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 2
+},
+{
+"from": "a066",
+"st": "cafe",
+"cam": "high",
+"args": {
+"says": [
+{
+"s": "今週もお疲れ様！",
+"at": "a066:今週",
+"to": "a067"
+},
+{
+"s": "新しい部署のプレゼン",
+"at": "a068:新しい"
+},
+{
+"s": "無事に乗り切れた？",
+"at": "a068:無事"
+}
+],
+"herGlowAt": "a069",
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitR",
+"var": 2
+},
+{
+"from": "a070",
+"st": "brain",
+"cam": "low",
+"args": {
+"sync": "a070:知った",
+"l1": "話した一言",
+"l2": "覚えていた",
+"word": {
+"s": "何週間も頭の中に保存",
+"at": "a070:何週間"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitL",
+"var": 2
+},
+{
+"from": "a071",
+"st": "word",
+"cam": "drift",
+"args": {
+"fig": "her",
+"glow": 1.0,
+"words": [
+{
+"s": "記憶領域を",
+"at": "a071:自分の脳"
+},
+{
+"s": "私のために割いてくれた",
+"at": "a071:割いて",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "close",
+"var": 7
+},
+{
+"from": "a072",
+"st": "list",
+"cam": "drift",
+"cut": "flash",
+"args": {
+"items": [
+{
+"n": "1つ目",
+"s": "記憶コスト",
+"at": "a064"
+},
+{
+"n": "2つ目",
+"s": "観察コスト",
+"at": "a072"
+},
+{
+"n": "3つ目",
+"s": "リスクコスト",
+"at": "a082"
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 3
+},
+{
+"from": "a074",
+"st": "cafe",
+"cam": "crane",
+"args": {
+"says": [
+{
+"s": "その服、似合ってるね",
+"at": "a074:その服",
+"to": "a075"
+},
+{
+"s": "落ち着いた色のジャケットだね",
+"at": "a076:落ち着いた"
+},
+{
+"s": "気合の入る打ち合わせ？",
+"at": "a076:気合"
+}
+],
+"herGlowAt": "a078:一瞬",
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitL",
+"var": 3
+},
+{
+"from": "a079",
+"st": "word",
+"cam": "low",
+"args": {
+"words": [
+{
+"s": "今の彼女ではなく",
+"at": "a079:今の"
+},
+{
+"s": "普段の彼女との違い",
+"at": "a079:普段",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 8
+},
+{
+"from": "a081",
+"st": "list",
+"cam": "push",
+"cut": "flash",
+"args": {
+"items": [
+{
+"n": "1つ目",
+"s": "記憶コスト",
+"at": "a064"
+},
+{
+"n": "2つ目",
+"s": "観察コスト",
+"at": "a072"
+},
+{
+"n": "3つ目",
+"s": "リスクコスト",
+"at": "a082"
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "pull",
+"var": 4
+},
+{
+"from": "a085",
+"st": "ai",
+"cam": "close",
+"cut": "black",
+"args": {
+"fig": "grey",
+"figX": -1.8,
+"praise": [
+"うんうん",
+"悪くないよ",
+"絶対うまくいくよ",
+"すごいよ"
+],
+"word": {
+"s": "全肯定",
+"at": "a086:全肯定"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 4
+},
+{
+"from": "a088",
+"st": "duo",
+"cam": "pull",
+"args": {
+"hero": false,
+"focus": [
+0.2,
+2.2,
+0
+],
+"thought": {
+"s": "適当にヨイショしてるだけ",
+"at": "a090:適当"
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "close",
+"var": 6
+},
+{
+"from": "a092",
+"st": "cafe",
+"cam": "close",
+"cut": "black",
+"args": {
+"says": [
+{
+"s": "すごく分かってるよ",
+"at": "a095:すごく"
+},
+{
+"s": "でもね、正直に言うと",
+"at": "a095:でもね"
+},
+{
+"s": "ちょっとだけ人に任せたほうがいい",
+"at": "a095:ちょっとだけ"
+}
+],
+"herGlowAt": "a098:覚醒",
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitR",
+"var": 4
+},
+{
+"from": "a097",
+"st": "duo",
+"cam": "drift",
+"args": {
+"hero": false,
+"focus": [
+0.2,
+2.3,
+0
+],
+"herGlowAt": "a098:覚醒",
+"thought": {
+"s": "本気で私と向き合ってくれてる",
+"at": "a099:本気"
+},
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "close",
+"var": 7
+},
+{
+"from": "a101",
+"st": "list",
+"cam": "crane",
+"args": {
+"title": "コストが乗った言葉だけが届く",
+"items": [
+{
+"n": "記憶",
+"s": "記憶コスト",
+"at": "a101"
+},
+{
+"n": "観察",
+"s": "観察コスト",
+"at": "a101:観察"
+},
+{
+"n": "リスク",
+"s": "リスクコスト",
+"at": "a101:リスク"
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 5
+},
+{
+"from": "a103",
+"st": "ai",
+"cam": "push",
+"args": {
+"fig": "hero",
+"figX": -1.8,
+"praise": [
+"可愛いね",
+"お疲れ様",
+"無理しないでね"
+],
+"word": {
+"s": "辞書から封印",
+"at": "a103:辞書"
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "pull",
+"var": 5
+},
+{
+"from": "a104",
+"st": "brain",
+"cam": "drift",
+"cut": "black",
+"args": {
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "crane",
+"var": 3
+},
+{
+"from": "a106:ドー",
+"st": "dopa",
+"cam": "pull",
+"args": {
+"q": "褒められる → ドーパミン → 気持ちいい？",
+"word": {
+"s": "承認欲求＝ドーパミン（快楽）？",
+"at": "a107:承認"
+},
+"_tint0": null
+},
+"_cam0": "pull"
+},
+{
+"from": "a108",
+"st": "brain",
+"cam": "close",
+"args": {
+"word": {
+"s": "承認欲求の本当の正体",
+"at": "a108:承認欲求"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitR",
+"var": 4
+},
+{
+"from": "a109",
+"st": "word",
+"cam": "wide",
+"args": {
+"words": [
+{
+"s": "女性の心の奥底にある",
+"at": "a109:女性の心"
+},
+{
+"s": "「あるもの」",
+"at": "a109:あるもの",
+"key": true
+}
+],
+"fig": "her",
+"glow": 0.8,
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 9
+}
+],
+"tels": [
+{
+"at": "a019",
+"to": "a019",
+"rows": [
+[
+[
+"違います",
+true
+]
+]
+],
+"fx": "glass"
+},
+{
+"at": "a020:承認の",
+"to": "a020",
+"rows": [
+[
+[
+"承認の",
+false
+]
+],
+[
+[
+"ハイパーインフレ",
+true
+]
+]
+],
+"fx": "dust"
+},
+{
+"at": "a041:コストが",
+"to": "a041",
+"rows": [
+[
+[
+"コストゼロの承認を",
+false
+]
+],
+[
+[
+"シャワーのように浴びている",
+true
+]
+]
+],
+"fx": "fly"
+},
+{
+"at": "a054:相手の心",
+"to": "a054",
+"rows": [
+[
+[
+"心は",
+false
+]
+],
+[
+[
+"1ミリも潤わない",
+true
+]
+]
+],
+"fx": "flip"
+},
+{
+"at": "a062:明らかに",
+"to": "a062",
+"rows": [
+[
+[
+"コストが乗った",
+false
+]
+],
+[
+[
+"承認だけを渡す",
+true
+]
+]
+],
+"fx": "dust"
+},
+{
+"at": "a084",
+"to": "a084",
+"rows": [
+[
+[
+"嫌われるかもしれないのに",
+false
+]
+],
+[
+[
+"本音を伝える",
+true
+]
+]
+],
+"fx": "glass"
+},
+{
+"at": "a091",
+"to": "a091",
+"rows": [
+[
+[
+"全肯定は",
+false
+]
+],
+[
+[
+"コストゼロの逃げ道",
+true
+]
+]
+],
+"fx": "fly"
+},
+{
+"at": "a100:もう1円",
+"to": "a100",
+"rows": [
+[
+[
+"優しい言葉は",
+false
+]
+],
+[
+[
+"もう1円の価値もない",
+true
+]
+]
+],
+"fx": "flip"
+},
+{
+"at": "a107:すでに",
+"to": "a107",
+"rows": [
+[
+[
+"ドーパミン説は",
+false
+]
+],
+[
+[
+"時代遅れ",
+true
+]
+]
+],
+"fx": "glass"
+}
+]
+}

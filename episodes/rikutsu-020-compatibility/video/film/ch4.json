@@ -1,0 +1,640 @@
+{
+"head": "第4章　明日から「なぜか合う男」になる実戦フレーズ集",
+"beats": [
+{
+"from": "chap",
+"st": "chap"
+},
+{
+"from": "d001",
+"st": "list",
+"cam": "high",
+"cut": "black",
+"args": {
+"title": "明日から使える3つの返し方",
+"items": [
+{
+"n": "場面1",
+"s": "？",
+"at": "d001"
+},
+{
+"n": "場面2",
+"s": "？",
+"at": "d001:3つ"
+},
+{
+"n": "場面3",
+"s": "？",
+"at": "d001:絞って"
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "pull",
+"var": 10
+},
+{
+"from": "d002",
+"st": "word",
+"cam": "orbitR",
+"args": {
+"fig": "hero",
+"words": [
+{
+"s": "なぜ男は",
+"at": "d002"
+},
+{
+"s": "共通点に逃げるのか",
+"at": "d002:共通点",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "push",
+"var": 19
+},
+{
+"from": "d003",
+"st": "scale",
+"cam": "orbitL",
+"args": {
+"stuck": "安全",
+"word": {
+"s": "傷つかない代わりに心も動かない",
+"at": "d003:傷つかない"
+},
+"_tint0": null
+},
+"_cam0": "orbitL"
+},
+{
+"from": "d004",
+"st": "chat",
+"args": {
+"panels": [
+{
+"title": "マッチングアプリ",
+"name": "彼女",
+"msgs": [
+{
+"s": "趣味合いますね",
+"side": "R",
+"at": "d004:趣味"
+},
+{
+"s": "そうですね",
+"side": "L",
+"at": "d004:趣味"
+},
+{
+"s": "休日の過ごし方似てますね",
+"side": "R",
+"at": "d004:休日"
+},
+{
+"s": "はい",
+"side": "L",
+"at": "d004:確認"
+}
+]
+}
+],
+"word": {
+"s": "ただの採用面接",
+"at": "d004:採用"
+}
+}
+},
+{
+"from": "d005",
+"st": "duo",
+"cam": "orbitR",
+"args": {
+"heroQ": "grey",
+"droop": 0.3,
+"says": [
+{
+"s": "ご趣味は？",
+"at": "d005:面接官",
+"who": "L"
+}
+],
+"thought": null,
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitR",
+"var": 28
+},
+{
+"from": "d006",
+"st": "word",
+"cam": "low",
+"cut": "black",
+"args": {
+"fig": "hero",
+"glow": 0.7,
+"words": [
+{
+"s": "今日から",
+"at": "d006"
+},
+{
+"s": "面接官をやめる",
+"at": "d006:面接官",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "close",
+"var": 20
+},
+{
+"from": "d007",
+"st": "list",
+"cam": "drift",
+"cut": "flash",
+"args": {
+"title": "明日から使える3つの返し方",
+"items": [
+{
+"n": "場面1",
+"s": "共通点や違い",
+"at": "d007"
+},
+{
+"n": "場面2",
+"s": "嬉しい報告",
+"at": "d007"
+},
+{
+"n": "場面3",
+"s": "愚痴や本音",
+"at": "d007"
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "push",
+"var": 11
+},
+{
+"from": "d008",
+"st": "cafe",
+"cam": "close",
+"args": {
+"talk": 0.7,
+"says": [
+{
+"s": "俺もそのバンド好き！",
+"at": "d008:俺も",
+"who": "L"
+},
+{
+"s": "やったことないけど興味はあるよ",
+"at": "d008:やったこと",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitL",
+"var": 16
+},
+{
+"from": "d009",
+"st": "cafe",
+"cam": "wide",
+"args": {
+"talk": 0.5,
+"herGlowAt": "d010",
+"says": [
+{
+"s": "え、どの曲でハマったの？",
+"at": "d010",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 17
+},
+{
+"from": "d010:彼女の感情",
+"st": "word",
+"cam": "high",
+"args": {
+"fig": "her",
+"glow": 0.8,
+"words": [
+{
+"s": "彼女の感情の",
+"at": "d010:彼女の感情"
+},
+{
+"s": "入り口に潜る",
+"at": "d010:入り口",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "drift",
+"var": 21
+},
+{
+"from": "d011",
+"st": "cafe",
+"cam": "push",
+"args": {
+"talk": 0.6,
+"herGlowAt": "d011:一番",
+"says": [
+{
+"s": "俺は全然知らない世界だな",
+"at": "d011:俺は",
+"who": "L"
+},
+{
+"s": "一番面白いところって何？",
+"at": "d011:一番",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "push",
+"var": 18
+},
+{
+"from": "d012",
+"st": "word",
+"cam": "drift",
+"args": {
+"words": [
+{
+"s": "面接が",
+"at": "d012"
+},
+{
+"s": "「楽しい会話」に変わる",
+"at": "d012:楽しい",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "low",
+"var": 22
+},
+{
+"from": "d013",
+"st": "list",
+"cam": "crane",
+"cut": "flash",
+"args": {
+"title": "明日から使える3つの返し方",
+"items": [
+{
+"n": "場面1",
+"s": "共通点や違い",
+"at": "d007"
+},
+{
+"n": "場面2",
+"s": "嬉しい報告",
+"at": "d013"
+},
+{
+"n": "場面3",
+"s": "愚痴や本音",
+"at": "d007"
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "orbitL",
+"var": 12
+},
+{
+"from": "d014",
+"st": "cafe",
+"cam": "orbitR",
+"args": {
+"talk": 0.6,
+"says": [
+{
+"s": "すごいね",
+"at": "d014:すごい",
+"who": "L"
+},
+{
+"s": "これから大変になるよ",
+"at": "d014:これから",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "drift",
+"var": 19
+},
+{
+"from": "d015",
+"st": "cafe",
+"cam": "low",
+"args": {
+"talk": 0.6,
+"herGlowAt": "d016",
+"says": [
+{
+"s": "え、マジで？",
+"at": "d016",
+"who": "L"
+},
+{
+"s": "どうやって決まったの？",
+"at": "d016:どうやって",
+"who": "L"
+},
+{
+"s": "ずっと行きたがってたもんね",
+"at": "d017",
+"who": "L"
+},
+{
+"s": "何食べるの？",
+"at": "d017:何食べる",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitR",
+"var": 20
+},
+{
+"from": "d018",
+"st": "duo",
+"cam": "low",
+"args": {
+"herGlowAt": "d018",
+"says": [
+{
+"s": "それでね、",
+"at": "d018:もう一度",
+"who": "C"
+},
+{
+"s": "実はね、",
+"at": "d018:語らせ",
+"who": "C"
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 29
+},
+{
+"from": "d019",
+"st": "word",
+"cam": "crane",
+"args": {
+"fig": "her",
+"glow": 1.0,
+"words": [
+{
+"s": "嬉しい話を2回話させた男を",
+"at": "d019"
+},
+{
+"s": "女は絶対に忘れない",
+"at": "d019:女は",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "close",
+"var": 23
+},
+{
+"from": "d020",
+"st": "list",
+"cam": "pull",
+"cut": "flash",
+"args": {
+"title": "明日から使える3つの返し方",
+"items": [
+{
+"n": "場面1",
+"s": "共通点や違い",
+"at": "d007"
+},
+{
+"n": "場面2",
+"s": "嬉しい報告",
+"at": "d013"
+},
+{
+"n": "場面3",
+"s": "愚痴や本音",
+"at": "d020"
+}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "pull",
+"var": 13
+},
+{
+"from": "d021",
+"st": "cafe",
+"cam": "high",
+"args": {
+"talk": 0.8,
+"says": [
+{
+"s": "分かる分かる",
+"at": "d021:分かる",
+"who": "L"
+},
+{
+"s": "俺も昔さ〜",
+"at": "d021:俺も",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "orbitL",
+"var": 21
+},
+{
+"from": "d022",
+"st": "cafe",
+"cam": "drift",
+"args": {
+"talk": 0.5,
+"herGlowAt": "d023",
+"says": [
+{
+"s": "それは悔しかったね",
+"at": "d023",
+"who": "L"
+},
+{
+"s": "ずっと頑張ってたもんね",
+"at": "d023:ずっと",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitR",
+"var": 22
+},
+{
+"from": "d023:出来事",
+"st": "word",
+"cam": "pull",
+"args": {
+"words": [
+{
+"s": "出来事ではなく",
+"at": "d023:出来事"
+},
+{
+"s": "気持ちに名前をつける",
+"at": "d023:気持ち",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "drift",
+"var": 24
+},
+{
+"from": "d024",
+"st": "cafe",
+"cam": "crane",
+"args": {
+"talk": 0.6,
+"herGlowAt": "d024:認めて",
+"says": [
+{
+"s": "悔しいっていうより",
+"at": "d024:悔しい",
+"who": "L"
+},
+{
+"s": "認めてほしかったんじゃない？",
+"at": "d024:認めて",
+"who": "L"
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "push",
+"var": 23
+},
+{
+"from": "d025",
+"st": "mirror",
+"cam": "close",
+"args": {
+"litAt": "d025:ほかの",
+"word": {
+"s": "私を分かってくれる人",
+"at": "d025:私を"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 4
+}
+],
+"tels": [
+{
+"at": "d005",
+"to": "d005",
+"rows": [
+[
+[
+"面接官に",
+false
+]
+],
+[
+[
+"抱かれたい女はいない",
+true
+]
+]
+]
+},
+{
+"at": "d012",
+"to": "d012",
+"rows": [
+[
+[
+"面接が",
+false
+]
+],
+[
+[
+"楽しい会話に変わる",
+true
+]
+]
+]
+},
+{
+"at": "d019",
+"to": "d019",
+"rows": [
+[
+[
+"2回話させた男を",
+false
+]
+],
+[
+[
+"女は忘れない",
+true
+]
+]
+]
+}
+]
+}

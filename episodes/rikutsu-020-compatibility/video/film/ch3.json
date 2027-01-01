@@ -1,0 +1,515 @@
+{
+"head": "第3章　ネットの脈ありサインは嘘。本当に「相性が作れているか」を見抜く独自の判定基準3つ",
+"beats": [
+{
+"from": "chap",
+"st": "chap"
+},
+{
+"from": "c001",
+"st": "duo",
+"cam": "drift",
+"cut": "black",
+"args": {
+"thought": {
+"s": "本当に相性が作れているのか？",
+"at": "c001:本当に"
+},
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 22
+},
+{
+"from": "c002",
+"st": "tabs",
+"cam": "crane",
+"args": {
+"items": [
+"LINEの返信が早い",
+"よく目が合う",
+"会話が途切れない"
+],
+"rotAt": "c002:まったく",
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "drift",
+"var": 3
+},
+{
+"from": "c003",
+"st": "duo",
+"cam": "crane",
+"args": {
+"herPhone": 1,
+"says": [
+{
+"s": "ありがとうございます！",
+"at": "c003:笑顔",
+"who": "C"
+},
+{
+"s": "楽しかったです",
+"at": "c003:礼儀",
+"who": "C"
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "orbitR",
+"var": 23
+},
+{
+"from": "c004",
+"st": "list",
+"cam": "orbitR",
+"cut": "flash",
+"args": {
+"title": "相性の判定基準",
+"items": [
+{
+"n": "基準1",
+"s": "？",
+"at": "c004"
+},
+{
+"n": "基準2",
+"s": "？",
+"at": "c004:3つ"
+},
+{
+"n": "基準3",
+"s": "？",
+"at": "c004:判定"
+}
+],
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "pull",
+"var": 6
+},
+{
+"from": "c005",
+"st": "list",
+"cam": "high",
+"args": {
+"title": "相性の判定基準",
+"items": [
+{
+"n": "基準1",
+"s": "嬉しい話の一次報告先",
+"at": "c005"
+},
+{
+"n": "基準2",
+"s": "テンポと文字量",
+"at": "c005"
+},
+{
+"n": "基準3",
+"s": "向こうから質問",
+"at": "c005"
+}
+],
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "push",
+"var": 7
+},
+{
+"from": "c006",
+"st": "duo",
+"cam": "pull",
+"args": {
+"talk": 0.1,
+"says": [
+{
+"s": "仕事の愚痴",
+"at": "c006",
+"who": "C"
+},
+{
+"s": "悩み相談",
+"at": "c006:悩み",
+"who": "C"
+}
+],
+"word": null,
+"thought": {
+"s": "便利な相談役",
+"at": "c006:便利"
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "drift",
+"var": 24
+},
+{
+"from": "c008",
+"st": "phone",
+"cam": "orbitR",
+"args": {
+"at": "c008",
+"burst": 0.5,
+"msgs": [
+"欲しかったバッグ買えた！",
+"仕事で褒められた",
+"美味しい店見つけた"
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "push",
+"var": 1
+},
+{
+"from": "c009",
+"st": "duo",
+"cam": "close",
+"args": {
+"herPhone": 1,
+"herGlowAt": "c009:真っ先",
+"thought": {
+"s": "真っ先にあなたへ報告",
+"at": "c009:真っ先"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "orbitL",
+"var": 25
+},
+{
+"from": "c010",
+"st": "mirror",
+"cam": "crane",
+"args": {
+"litAt": "c010:水を",
+"word": {
+"s": "水を差されない安全な相手",
+"at": "c010:水を"
+},
+"_tint0": null,
+"tint": "#c9b3ff"
+},
+"_cam0": "orbitR",
+"var": 3
+},
+{
+"from": "c011",
+"st": "folder",
+"cam": "low",
+"args": {
+"word": {
+"s": "すでに特別な枠",
+"at": "c011:特別"
+},
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "crane",
+"var": 2
+},
+{
+"from": "c012",
+"st": "list",
+"cam": "orbitL",
+"cut": "flash",
+"args": {
+"title": "相性の判定基準",
+"items": [
+{
+"n": "基準1",
+"s": "嬉しい話の一次報告先",
+"at": "c005"
+},
+{
+"n": "基準2",
+"s": "テンポと文字量",
+"at": "c012"
+},
+{
+"n": "基準3",
+"s": "向こうから質問",
+"at": "c005"
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 8
+},
+{
+"from": "c013",
+"st": "tempo",
+"args": {
+"mode": "slow",
+"at": "c013:数秒",
+"label": "数秒の沈黙"
+}
+},
+{
+"from": "c014",
+"st": "chat",
+"args": {
+"panels": [
+{
+"title": "彼女は2行 あなたは10行",
+"name": "彼女",
+"msgs": [
+{
+"s": "今日はありがとう！",
+"side": "L",
+"at": "c014"
+},
+{
+"s": "楽しかった",
+"side": "L",
+"at": "c014:2行"
+},
+{
+"s": "こちらこそ本当に",
+"side": "R",
+"at": "c014:10行"
+},
+{
+"s": "ありがとう。お店も",
+"side": "R",
+"at": "c014:10行"
+},
+{
+"s": "前から気になってて…",
+"side": "R",
+"at": "c014:10行"
+},
+{
+"s": "（まだ7行続く）",
+"side": "R",
+"at": "c014:10行"
+}
+]
+}
+]
+}
+},
+{
+"from": "c015",
+"st": "tempo",
+"args": {
+"mode": "fast",
+"at": "c015:返事",
+"label": "テンポと文字量が揃う"
+}
+},
+{
+"from": "c016",
+"st": "duo",
+"cam": "wide",
+"args": {
+"her": false,
+"focus": [
+-1.4,
+2.2,
+0.4
+],
+"droop": 0.3,
+"thought": {
+"s": "気の利いた返しをひねり出す",
+"at": "c016:気の"
+},
+"_tint0": null,
+"tint": "#a8ffd8"
+},
+"_cam0": "close",
+"var": 26
+},
+{
+"from": "c017",
+"st": "list",
+"cam": "low",
+"cut": "flash",
+"args": {
+"title": "相性の判定基準",
+"items": [
+{
+"n": "基準1",
+"s": "嬉しい話の一次報告先",
+"at": "c005"
+},
+{
+"n": "基準2",
+"s": "テンポと文字量",
+"at": "c012"
+},
+{
+"n": "基準3",
+"s": "向こうから質問",
+"at": "c017"
+}
+],
+"_tint0": null,
+"tint": "#ffb3c7"
+},
+"_cam0": "pull",
+"var": 9
+},
+{
+"from": "c018",
+"st": "cafe",
+"cam": "crane",
+"args": {
+"talk": 0.0,
+"_tint0": null,
+"tint": "#ffcf9a"
+},
+"_cam0": "wide",
+"var": 14
+},
+{
+"from": "c019",
+"st": "duo",
+"cam": "push",
+"args": {
+"herGlowAt": "c019:違い",
+"thought": {
+"s": "あなたとの「違い」に興味",
+"at": "c019:違い"
+},
+"_tint0": null,
+"tint": "#ffa98a"
+},
+"_cam0": "orbitR",
+"var": 27
+},
+{
+"from": "c020",
+"st": "cafe",
+"cam": "pull",
+"args": {
+"talk": 0.3,
+"herGlowAt": "c020",
+"says": [
+{
+"s": "それってどういうところが面白いの？",
+"at": "c020",
+"who": "C"
+},
+{
+"s": "休みの日は普段どんなことしてるの？",
+"at": "c020:休み",
+"who": "C"
+}
+],
+"_tint0": null,
+"tint": "#9fd8ff"
+},
+"_cam0": "orbitL",
+"var": 15
+},
+{
+"from": "c021",
+"st": "crowd",
+"cam": "pull",
+"args": {
+"burn": 0.2,
+"hero": false,
+"phone": 0,
+"word": {
+"s": "ハーバード大学 スピードデート研究",
+"at": "c021"
+},
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "high",
+"var": 4
+},
+{
+"from": "c022",
+"st": "word",
+"cam": "push",
+"args": {
+"fig": "her",
+"glow": 1.0,
+"words": [
+{
+"s": "彼女からの質問が増えたら",
+"at": "c022"
+},
+{
+"s": "相性は確実に作れている",
+"at": "c022:相性",
+"key": true
+}
+],
+"_tint0": null,
+"tint": "#ffe08a"
+},
+"_cam0": "push",
+"var": 18
+}
+],
+"tels": [
+{
+"at": "c002:まったく",
+"to": "c002",
+"rows": [
+[
+[
+"ネットのサインは",
+false
+]
+],
+[
+[
+"まったく当てにならない",
+true
+]
+]
+]
+},
+{
+"at": "c011",
+"to": "c011",
+"rows": [
+[
+[
+"一次報告先なら",
+false
+]
+],
+[
+[
+"特別な枠",
+true
+]
+]
+]
+},
+{
+"at": "c021:2回目",
+"to": "c021",
+"rows": [
+[
+[
+"質問が出る会話ほど",
+false
+]
+],
+[
+[
+"2回目のデートへ",
+true
+]
+]
+]
+}
+]
+}
