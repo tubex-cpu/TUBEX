@@ -528,7 +528,7 @@ const RainEnding: React.FC = () => {
         {creditP > 0 ? (
           <g opacity={creditP * 0.9}>
             <T x={110} y={750} size={29} weight={500} fill={C.dim}>音声：Open JTalk／HTS voice “NIT ATR503 M001”（CC BY 3.0）</T>
-            <T x={110} y={792} size={29} weight={500} fill={C.dim}>地図：Natural Earth</T>
+            <T x={110} y={792} size={29} weight={500} fill={C.dim}>地図：Natural Earth　写真：NOAA Ocean Exploration　火星：NASA/JPL/USGS, NASA/JPL-Caltech/MSSS/JHU-APL</T>
           </g>
         ) : null}
       </Stage>

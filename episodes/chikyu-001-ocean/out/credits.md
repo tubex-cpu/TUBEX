@@ -2,7 +2,9 @@
 
 - 音声：Open JTalk／HTS voice "NIT ATR503 M001"（名古屋工業大学、CC BY 3.0 https://creativecommons.org/licenses/by/3.0/）
 - 地図・地球の地形：Natural Earth（パブリックドメイン）https://www.naturalearthdata.com/
-- 図解・イラスト・効果音：自主制作（実写写真・第三者の映像・楽曲は使用していません）
+- 写真：NOAA Ocean Exploration（枕状溶岩／ブラックスモーカー：2016 Deepwater Exploration of the Marianas）https://oceanexplorer.noaa.gov/
+- 火星の画像：NASA/JPL/USGS（全球、PIA00407）、NASA/JPL-Caltech/MSSS/JHU-APL（ジェゼロ・クレーター、PIA23239）
+- 図解・イラスト・効果音：自主制作（第三者の映像・楽曲は使用していません）
 - フォント：Noto Sans JP（SIL Open Font License 1.1）
 
 ## 主な参考文献
