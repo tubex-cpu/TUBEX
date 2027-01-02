@@ -1,0 +1,15 @@
+assetId,内容,出典ページ,作者,ライセンス,商用利用・加工,必要な表記,採用ショット,ローカルパス,備考
+map_world,太平洋中心の地形図（海底地形つき）,https://www.naturalearthdata.com/downloads/10m-raster-data/10m-cross-blend-hypso/ （取得元 https://naturalearth.s3.amazonaws.com/10m_raster/HYP_LR_SR_OB_DR.zip）,Natural Earth,パブリックドメイン,可・可,不要（任意で Made with Natural Earth）,s00e;s01;s08;s16;s18;s21,video/public/episodes/chikyu-001-ocean/map_pacific.jpg,video/scripts/make_ocean_assets.py で切り出し・減色
+globe_pacific,地球の球体（太平洋側／南北アメリカ側）,同上,Natural Earth＋自作（雲は手続き生成）,パブリックドメイン＋自作,可・可,不要,s00c;s00f;s06;s27;s29;s30,video/public/episodes/chikyu-001-ocean/globe_pacific.png ; globe_americas.png,実写ではない。雲は乱数ノイズ
+globe_mars,火星を表す赤い球体,自作（手続き生成）,TUBEX,自作,可・可,不要,s00f;s27;s28;s29;s30,video/public/episodes/chikyu-001-ocean/globe_mars.png,実際の火星表面の地図ではない演出用イラスト。NASA画像が使えるなら差し替え候補
+tex_rock,岩の質感テクスチャ,自作（手続き生成）,TUBEX,自作,可・可,不要,断面図全般,video/public/episodes/chikyu-001-ocean/tex_rock.jpg,
+tex_sand,砂の質感テクスチャ,自作（手続き生成）,TUBEX,自作,可・可,不要,s00a;s07;s31,video/public/episodes/chikyu-001-ocean/tex_sand.jpg,
+ill_alvin,潜水艇のイラスト,自作SVG,TUBEX,自作,可・可,不要,s02,video/src/ocean/views/Field.tsx,【差し替え候補】NOAA/WHOI のアルビン号写真（権利確認後）。画面に「イラスト」表示
+ill_pillow,枕状溶岩と揺らぐ温水のイラスト,自作SVG,TUBEX,自作,可・可,不要,s03,video/src/ocean/views/Field.tsx,【差し替え候補】NOAA の枕状溶岩写真
+ill_tubeworm,チューブワームと二枚貝のイラスト,自作SVG,TUBEX,自作,可・可,不要,s04,video/src/ocean/views/Field.tsx,【差し替え候補】NOAA のチューブワーム写真
+ill_smoker,ブラックスモーカーのイラスト,自作SVG,TUBEX,自作,可・可,不要,s14,video/src/ocean/views/Field.tsx,【差し替え候補】NOAA の噴出口写真
+ill_diamond,茶色いダイヤモンド原石のイラスト,自作SVG,TUBEX,自作,可・可,不要,s21,video/src/ocean/views/Micro.tsx,実物写真は権利不明のため不使用。画面に「イラスト（実物の写真ではありません）」
+ill_jezero,ジェゼロ・クレーターの地形模式図,自作SVG,TUBEX,自作,可・可,不要,s28,video/src/ocean/views/Planets.tsx,【差し替え候補】NASA/JPL のジェゼロ画像。画面に「模式図」
+voice,ナレーション音声,https://open-jtalk.sourceforge.net/ （HTS voice NIT ATR503 M001）,名古屋工業大学,CC BY 3.0,可・可,概要欄と動画末尾にクレジット必須,全編,video/public/episodes/chikyu-001-ocean/master.mp3,Open JTalk 1.11 で合成
+sfx_music,効果音（砂・深海・雨）と持続音,自作（numpy 合成）,TUBEX,自作,可・可,不要,s00a;s02-s04;s07;s14;s31／全編,video/scripts/build_timeline.py,実録音ではない。原版の楽曲は不使用
+font,Noto Sans JP,https://fonts.google.com/noto/specimen/Noto+Sans+JP （@fontsource/noto-sans-jp 5.2.6）,Google / Adobe,SIL OFL 1.1,可・可,不要,全編,video/node_modules/@fontsource/noto-sans-jp,

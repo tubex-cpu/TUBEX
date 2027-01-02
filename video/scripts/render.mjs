@@ -19,7 +19,7 @@ const episodeDir = path.resolve(root, '..', 'episodes', name);
 const inputProps = JSON.parse(fs.readFileSync(path.join(episodeDir, 'script.json'), 'utf8'));
 
 // Use a locally installed Chromium if present, so Remotion does not download one.
-const candidates = [process.env.REMOTION_BROWSER, '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'];
+const candidates = [process.env.REMOTION_BROWSER, '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell', '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell'];
 const browserExecutable = candidates.find((p) => p && fs.existsSync(p)) ?? null;
 
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.ts')});

@@ -16,3 +16,8 @@ desktop.ini
 # 誤ってリポジトリ内に作ったときの保険
 _素材/
 _competitor_thumbs/
+
+# 再生成できる中間物（video/scripts/build_timeline.py・make_ocean_assets.py で作り直せる）
+video/.cache/
+video/out/
+video/public/episodes/*/master.mp3

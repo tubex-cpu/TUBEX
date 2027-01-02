@@ -6,9 +6,13 @@ import {Composition, Still} from 'remotion';
 import {Episode} from './Episode';
 import {Thumbnail} from './Thumbnail';
 import {EpisodeScript} from './types';
+import {OceanMain} from './ocean/Main';
+import {Timeline} from './ocean/kit';
+import oceanTimeline from '../../episodes/chikyu-001-ocean/data/shots.json';
 import defaultScript from '../../episodes/001-sleep-without-brain/script.json';
 
 const fallback = defaultScript as EpisodeScript;
+const ocean = oceanTimeline as unknown as Timeline;
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -25,6 +29,7 @@ export const RemotionRoot: React.FC = () => (
         durationInFrames: props.scenes.reduce((s, sc) => s + Math.round(sc.seconds * props.fps), 0),
       })}
     />
+    <Composition id="Ocean" component={OceanMain} width={ocean.width} height={ocean.height} fps={ocean.fps} durationInFrames={ocean.durationInFrames} defaultProps={{timeline: ocean, captions: true, audio: true}} />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={fallback} />
   </>
 );

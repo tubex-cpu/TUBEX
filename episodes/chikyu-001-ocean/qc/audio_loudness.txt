@@ -1,0 +1,2 @@
+integrated -15.3 LUFS, true peak -4.7 dBTP (target -16..-14 LUFS, <= -1 dBTP)
+measured with ffmpeg loudnorm on master.mp3

@@ -1,0 +1,3523 @@
+{
+ "episodeId": "chikyu-001-ocean",
+ "title": "海底に亀裂があるのに、なぜ海は空にならないのか",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "durationInFrames": 27356,
+ "audio": "episodes/chikyu-001-ocean/master.mp3",
+ "shots": [
+  {
+   "id": "s00a",
+   "chapter": 0,
+   "refTime": "0:00",
+   "scene": "rain",
+   "view": "BeachHole",
+   "narration": "波打ち際で穴を掘ると、底から水が湧いてきます。",
+   "assetIds": [
+    "tex_sand"
+   ],
+   "claimIds": [
+    "C16"
+   ],
+   "sfx": "sand",
+   "lines": [
+    {
+     "startFrame": 0,
+     "endFrame": 120,
+     "text": "波打ち際で穴を掘ると、底から水が湧いてきます。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 55,
+     "event": "cue",
+     "target": "water"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 0,
+     "endFrame": 127,
+     "text": "波打ち際で穴を掘ると\n底から水が湧いてきます"
+    }
+   ],
+   "startFrame": 0,
+   "endFrame": 127
+  },
+  {
+   "id": "s00b",
+   "chapter": 0,
+   "refTime": "0:05",
+   "scene": "photo",
+   "view": "SeabedCrack",
+   "narration": "海の底にも、こんな割れ目が無数にあります。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 131,
+     "endFrame": 234,
+     "text": "海の底にも、こんな割れ目が無数にあります。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 157,
+     "event": "cue",
+     "target": "trace"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 131,
+     "endFrame": 242,
+     "text": "海の底にも\nこんな割れ目が無数にあります"
+    }
+   ],
+   "startFrame": 127,
+   "endFrame": 242
+  },
+  {
+   "id": "s00c",
+   "chapter": 0,
+   "refTime": "0:10",
+   "scene": "planet",
+   "view": "EarthQuestion",
+   "narration": "だったら、どうして海は空にならないんでしょう。",
+   "assetIds": [
+    "globe_pacific"
+   ],
+   "claimIds": [],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 246,
+     "endFrame": 342,
+     "text": "だったら、どうして海は空にならないんでしょう。"
+    }
+   ],
+   "cues": [],
+   "captions": [
+    {
+     "startFrame": 246,
+     "endFrame": 349,
+     "text": "だったら どうして海は\n空にならないんでしょう"
+    }
+   ],
+   "startFrame": 242,
+   "endFrame": 351
+  },
+  {
+   "id": "s00d",
+   "chapter": 0,
+   "refTime": "0:15",
+   "scene": "ridge",
+   "view": "SeepIntro",
+   "narration": "実は、海水は今も地下に入っています。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [
+    "C07"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 355,
+     "endFrame": 458,
+     "text": "実は、海水は今も地下に入っています。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 399,
+     "event": "cue",
+     "target": "under"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 355,
+     "endFrame": 466,
+     "text": "実は 海水は今も地下に入っています"
+    }
+   ],
+   "startFrame": 351,
+   "endFrame": 466
+  },
+  {
+   "id": "s00e",
+   "chapter": 0,
+   "refTime": "0:19",
+   "scene": "chart",
+   "view": "MarianaTeaser",
+   "narration": "マリアナ海溝では、岩と一緒に沈む水の量が、従来の推定の約4倍。",
+   "assetIds": [
+    "map_world"
+   ],
+   "claimIds": [
+    "C01"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 470,
+     "endFrame": 654,
+     "text": "マリアナ海溝では、岩と一緒に沈む水の量が、従来の推定の約4倍。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 509,
+     "event": "cue",
+     "target": "base"
+    },
+    {
+     "frame": 578,
+     "event": "cue",
+     "target": "grow"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 470,
+     "endFrame": 661,
+     "text": "マリアナ海溝では 岩と一緒に\n沈む水の量が 従来の推定の約4倍"
+    }
+   ],
+   "startFrame": 466,
+   "endFrame": 661
+  },
+  {
+   "id": "s00f",
+   "chapter": 0,
+   "refTime": "0:26",
+   "scene": "planet",
+   "view": "EarthToMars",
+   "narration": "では、海を保つ鍵はどこにあるのか。隣の星にも、手がかりがあります。",
+   "assetIds": [
+    "globe_pacific",
+    "globe_mars"
+   ],
+   "claimIds": [],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 665,
+     "endFrame": 753,
+     "text": "では、海を保つ鍵はどこにあるのか。"
+    },
+    {
+     "startFrame": 765,
+     "endFrame": 855,
+     "text": "隣の星にも、手がかりがあります。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 761,
+     "event": "cue",
+     "target": "mars"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 665,
+     "endFrame": 761,
+     "text": "では 海を保つ鍵はどこにあるのか"
+    },
+    {
+     "startFrame": 765,
+     "endFrame": 863,
+     "text": "隣の星にも 手がかりがあります"
+    }
+   ],
+   "startFrame": 661,
+   "endFrame": 866
+  },
+  {
+   "id": "s01",
+   "chapter": 1,
+   "refTime": "0:31",
+   "scene": "map",
+   "view": "MapGalapagos",
+   "narration": "1977年。南米エクアドルの沖、ガラパゴス諸島の近くの海で、ある潜水調査が行われました。目的は、海底から温かい水が出ている場所を、直接見ることでした。",
+   "assetIds": [
+    "map_world"
+   ],
+   "claimIds": [
+    "C02"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 870,
+     "endFrame": 1146,
+     "text": "1977年。南米エクアドルの沖、ガラパゴス諸島の近くの海で、ある潜水調査が行われました。"
+    },
+    {
+     "startFrame": 1157,
+     "endFrame": 1333,
+     "text": "目的は、海底から温かい水が出ている場所を、直接見ることでした。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 921,
+     "event": "cue",
+     "target": "zoom"
+    },
+    {
+     "frame": 977,
+     "event": "cue",
+     "target": "gal"
+    },
+    {
+     "frame": 1054,
+     "event": "cue",
+     "target": "dive"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 870,
+     "endFrame": 925,
+     "text": "1977年"
+    },
+    {
+     "startFrame": 925,
+     "endFrame": 1058,
+     "text": "南米エクアドルの沖\nガラパゴス諸島の近くの海で"
+    },
+    {
+     "startFrame": 1058,
+     "endFrame": 1153,
+     "text": "ある潜水調査が行われました"
+    },
+    {
+     "startFrame": 1157,
+     "endFrame": 1340,
+     "text": "目的は 海底から温かい水が\n出ている場所を 直接見ることでした"
+    }
+   ],
+   "startFrame": 866,
+   "endFrame": 1340
+  },
+  {
+   "id": "s02",
+   "chapter": 1,
+   "refTime": "0:40",
+   "scene": "photo",
+   "view": "AlvinDive",
+   "narration": "潜水艇アルビン号は、光の届かない海を降りていきます。水深およそ2500メートル。海水は、凍る手前の冷たさです。照明の先に見えてきたのは、黒い溶岩の海底でした。",
+   "assetIds": [
+    "ill_alvin"
+   ],
+   "claimIds": [
+    "C02"
+   ],
+   "sfx": "deep",
+   "lines": [
+    {
+     "startFrame": 1344,
+     "endFrame": 1479,
+     "text": "潜水艇アルビン号は、光の届かない海を降りていきます。"
+    },
+    {
+     "startFrame": 1490,
+     "endFrame": 1665,
+     "text": "水深およそ2500メートル。海水は、凍る手前の冷たさです。"
+    },
+    {
+     "startFrame": 1676,
+     "endFrame": 1806,
+     "text": "照明の先に見えてきたのは、黒い溶岩の海底でした。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 1672,
+     "event": "cue",
+     "target": "lights"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 1344,
+     "endFrame": 1487,
+     "text": "潜水艇アルビン号は\n光の届かない海を降りていきます"
+    },
+    {
+     "startFrame": 1490,
+     "endFrame": 1574,
+     "text": "水深およそ2500メートル"
+    },
+    {
+     "startFrame": 1574,
+     "endFrame": 1672,
+     "text": "海水は 凍る手前の冷たさです"
+    },
+    {
+     "startFrame": 1676,
+     "endFrame": 1813,
+     "text": "照明の先に見えてきたのは\n黒い溶岩の海底でした"
+    }
+   ],
+   "startFrame": 1340,
+   "endFrame": 1813
+  },
+  {
+   "id": "s03",
+   "chapter": 1,
+   "refTime": "0:58",
+   "scene": "photo",
+   "view": "PillowShimmer",
+   "narration": "その岩のすき間で、景色がゆらゆらと揺れていました。温度を測ると、およそ8度。まわりの海水よりも、明らかに温かい。海底から、温かい水が湧き出していたのです。",
+   "assetIds": [
+    "ill_pillow"
+   ],
+   "claimIds": [
+    "C02"
+   ],
+   "sfx": "deep",
+   "lines": [
+    {
+     "startFrame": 1817,
+     "endFrame": 1932,
+     "text": "その岩のすき間で、景色がゆらゆらと揺れていました。"
+    },
+    {
+     "startFrame": 1943,
+     "endFrame": 2118,
+     "text": "温度を測ると、およそ8度。まわりの海水よりも、明らかに温かい。"
+    },
+    {
+     "startFrame": 2130,
+     "endFrame": 2241,
+     "text": "海底から、温かい水が湧き出していたのです。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 1854,
+     "event": "cue",
+     "target": "shimmer"
+    },
+    {
+     "frame": 1939,
+     "event": "cue",
+     "target": "thermo"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 1817,
+     "endFrame": 1939,
+     "text": "その岩のすき間で 景色が\nゆらゆらと揺れていました"
+    },
+    {
+     "startFrame": 1943,
+     "endFrame": 2023,
+     "text": "温度を測ると およそ8度"
+    },
+    {
+     "startFrame": 2023,
+     "endFrame": 2126,
+     "text": "まわりの海水よりも 明らかに温かい"
+    },
+    {
+     "startFrame": 2130,
+     "endFrame": 2248,
+     "text": "海底から 温かい水が\n湧き出していたのです"
+    }
+   ],
+   "startFrame": 1813,
+   "endFrame": 2248
+  },
+  {
+   "id": "s04",
+   "chapter": 1,
+   "refTime": "1:10",
+   "scene": "photo",
+   "view": "VentLife",
+   "narration": "さらに驚いたのは、そのまわりでした。白い貝や、赤い先端をもつチューブワームが、びっしりと集まっていたのです。太陽の光が届かないこの場所で、生き物を支えていたのは、湧き出す水に含まれる化学物質でした。微生物がそこからエネルギーを取り出す、化学合成です。",
+   "assetIds": [
+    "ill_tubeworm"
+   ],
+   "claimIds": [
+    "C02",
+    "C03"
+   ],
+   "sfx": "deep",
+   "lines": [
+    {
+     "startFrame": 2252,
+     "endFrame": 2341,
+     "text": "さらに驚いたのは、そのまわりでした。"
+    },
+    {
+     "startFrame": 2352,
+     "endFrame": 2532,
+     "text": "白い貝や、赤い先端をもつチューブワームが、びっしりと集まっていたのです。"
+    },
+    {
+     "startFrame": 2543,
+     "endFrame": 2781,
+     "text": "太陽の光が届かないこの場所で、生き物を支えていたのは、湧き出す水に含まれる化学物質でした。"
+    },
+    {
+     "startFrame": 2792,
+     "endFrame": 2920,
+     "text": "微生物がそこからエネルギーを取り出す、化学合成です。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 2348,
+     "event": "cue",
+     "target": "life"
+    },
+    {
+     "frame": 2674,
+     "event": "cue",
+     "target": "chem"
+    },
+    {
+     "frame": 2871,
+     "event": "cue",
+     "target": "word"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 2252,
+     "endFrame": 2348,
+     "text": "さらに驚いたのは そのまわりでした"
+    },
+    {
+     "startFrame": 2352,
+     "endFrame": 2460,
+     "text": "白い貝や 赤い先端を\nもつチューブワームが"
+    },
+    {
+     "startFrame": 2460,
+     "endFrame": 2539,
+     "text": "びっしりと集まっていたのです"
+    },
+    {
+     "startFrame": 2543,
+     "endFrame": 2678,
+     "text": "太陽の光が届かないこの場所で\n生き物を支えていたのは"
+    },
+    {
+     "startFrame": 2678,
+     "endFrame": 2788,
+     "text": "湧き出す水に含まれる化学物質でした"
+    },
+    {
+     "startFrame": 2792,
+     "endFrame": 2928,
+     "text": "微生物がそこからエネルギーを\n取り出す 化学合成です"
+    }
+   ],
+   "startFrame": 2248,
+   "endFrame": 2928
+  },
+  {
+   "id": "s05",
+   "chapter": 1,
+   "refTime": "1:29",
+   "scene": "ridge",
+   "view": "RidgeFirst",
+   "narration": "では、この温かい水は、どこから来たのか。この水の出発点は、すぐ上の海でした。海水は海底の割れ目から岩の中へ入り、地下の熱で温められ、別の出口から戻ってきていたのです。海水は、確かに海底の下へ入っていました。だとすると、もっと深くには行けないのでしょうか。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [
+    "C07"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 2932,
+     "endFrame": 3046,
+     "text": "では、この温かい水は、どこから来たのか。"
+    },
+    {
+     "startFrame": 3058,
+     "endFrame": 3162,
+     "text": "この水の出発点は、すぐ上の海でした。"
+    },
+    {
+     "startFrame": 3174,
+     "endFrame": 3421,
+     "text": "海水は海底の割れ目から岩の中へ入り、地下の熱で温められ、別の出口から戻ってきていたのです。"
+    },
+    {
+     "startFrame": 3432,
+     "endFrame": 3544,
+     "text": "海水は、確かに海底の下へ入っていました。"
+    },
+    {
+     "startFrame": 3555,
+     "endFrame": 3656,
+     "text": "だとすると、もっと深くには行けないのでしょうか。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 3107,
+     "event": "cue",
+     "target": "sea"
+    },
+    {
+     "frame": 3189,
+     "event": "cue",
+     "target": "in"
+    },
+    {
+     "frame": 3275,
+     "event": "cue",
+     "target": "heat"
+    },
+    {
+     "frame": 3330,
+     "event": "cue",
+     "target": "out"
+    },
+    {
+     "frame": 3551,
+     "event": "cue",
+     "target": "deeper"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 2932,
+     "endFrame": 3054,
+     "text": "では この温かい水は どこから来たのか"
+    },
+    {
+     "startFrame": 3058,
+     "endFrame": 3170,
+     "text": "この水の出発点は すぐ上の海でした"
+    },
+    {
+     "startFrame": 3174,
+     "endFrame": 3334,
+     "text": "海水は海底の割れ目から岩の中へ\n入り 地下の熱で温められ"
+    },
+    {
+     "startFrame": 3334,
+     "endFrame": 3428,
+     "text": "別の出口から戻ってきていたのです"
+    },
+    {
+     "startFrame": 3432,
+     "endFrame": 3551,
+     "text": "海水は 確かに海底の下へ入っていました"
+    },
+    {
+     "startFrame": 3555,
+     "endFrame": 3664,
+     "text": "だとすると もっと深くには\n行けないのでしょうか"
+    }
+   ],
+   "startFrame": 2928,
+   "endFrame": 3670
+  },
+  {
+   "id": "s06",
+   "chapter": 2,
+   "refTime": "1:48",
+   "scene": "planet",
+   "view": "EarthBall",
+   "narration": "まず、海がどれくらい深いのかを確かめておきます。海の平均の深さは、およそ3700メートル。地球の直径は、およそ1万2700キロです。地球を直径24センチのボールに縮めると、海の厚さは約0.07ミリ。指で触れても厚みを感じないほどの、薄い水の膜です。この薄い膜が、分厚い岩の上に、ずっと残っている。あらためて不思議に思えてきます。",
+   "assetIds": [
+    "globe_pacific"
+   ],
+   "claimIds": [
+    "C04"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 3674,
+     "endFrame": 3787,
+     "text": "まず、海がどれくらい深いのかを確かめておきます。"
+    },
+    {
+     "startFrame": 3798,
+     "endFrame": 4056,
+     "text": "海の平均の深さは、およそ3700メートル。地球の直径は、およそ1万2700キロです。"
+    },
+    {
+     "startFrame": 4067,
+     "endFrame": 4252,
+     "text": "地球を直径24センチのボールに縮めると、海の厚さは約0.07ミリ。"
+    },
+    {
+     "startFrame": 4263,
+     "endFrame": 4393,
+     "text": "指で触れても厚みを感じないほどの、薄い水の膜です。"
+    },
+    {
+     "startFrame": 4405,
+     "endFrame": 4619,
+     "text": "この薄い膜が、分厚い岩の上に、ずっと残っている。あらためて不思議に思えてきます。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 3848,
+     "event": "cue",
+     "target": "depth"
+    },
+    {
+     "frame": 3964,
+     "event": "cue",
+     "target": "diam"
+    },
+    {
+     "frame": 4063,
+     "event": "cue",
+     "target": "ball"
+    },
+    {
+     "frame": 4167,
+     "event": "cue",
+     "target": "lens"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 3674,
+     "endFrame": 3794,
+     "text": "まず 海がどれくらい\n深いのかを確かめておきます"
+    },
+    {
+     "startFrame": 3798,
+     "endFrame": 3922,
+     "text": "海の平均の深さは\nおよそ3700メートル"
+    },
+    {
+     "startFrame": 3922,
+     "endFrame": 4064,
+     "text": "地球の直径は\nおよそ1万2700キロです"
+    },
+    {
+     "startFrame": 4067,
+     "endFrame": 4171,
+     "text": "地球を直径24センチのボールに縮めると"
+    },
+    {
+     "startFrame": 4171,
+     "endFrame": 4259,
+     "text": "海の厚さは約0.07ミリ"
+    },
+    {
+     "startFrame": 4263,
+     "endFrame": 4401,
+     "text": "指で触れても厚みを\n感じないほどの 薄い水の膜です"
+    },
+    {
+     "startFrame": 4405,
+     "endFrame": 4533,
+     "text": "この薄い膜が 分厚い\n岩の上に ずっと残っている"
+    },
+    {
+     "startFrame": 4533,
+     "endFrame": 4626,
+     "text": "あらためて不思議に思えてきます"
+    }
+   ],
+   "startFrame": 3670,
+   "endFrame": 4628
+  },
+  {
+   "id": "s07",
+   "chapter": 2,
+   "refTime": "2:20",
+   "scene": "rain",
+   "view": "BeachSection",
+   "narration": "ここで、砂浜の穴に戻りましょう。砂浜の地下では、砂粒のすき間が、すでに水で満たされています。その上の面を、地下水面と呼びます。穴の底がこの面より下に届いたときだけ、横からも下からも水が入ってきます。そして水位は、まわりの地下水面と同じ高さでそろって止まります。つまり、穴に水が湧くのは、地下がもう水でいっぱいだからです。",
+   "assetIds": [
+    "tex_sand"
+   ],
+   "claimIds": [
+    "C16"
+   ],
+   "sfx": "sand",
+   "lines": [
+    {
+     "startFrame": 4632,
+     "endFrame": 4719,
+     "text": "ここで、砂浜の穴に戻りましょう。"
+    },
+    {
+     "startFrame": 4730,
+     "endFrame": 5000,
+     "text": "砂浜の地下では、砂粒のすき間が、すでに水で満たされています。その上の面を、地下水面と呼びます。"
+    },
+    {
+     "startFrame": 5012,
+     "endFrame": 5199,
+     "text": "穴の底がこの面より下に届いたときだけ、横からも下からも水が入ってきます。"
+    },
+    {
+     "startFrame": 5210,
+     "endFrame": 5361,
+     "text": "そして水位は、まわりの地下水面と同じ高さでそろって止まります。"
+    },
+    {
+     "startFrame": 5373,
+     "endFrame": 5528,
+     "text": "つまり、穴に水が湧くのは、地下がもう水でいっぱいだからです。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 4726,
+     "event": "cue",
+     "target": "cut"
+    },
+    {
+     "frame": 4892,
+     "event": "cue",
+     "target": "table"
+    },
+    {
+     "frame": 5008,
+     "event": "cue",
+     "target": "dig"
+    },
+    {
+     "frame": 5105,
+     "event": "cue",
+     "target": "inflow"
+    },
+    {
+     "frame": 5240,
+     "event": "cue",
+     "target": "level"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 4632,
+     "endFrame": 4726,
+     "text": "ここで 砂浜の穴に戻りましょう"
+    },
+    {
+     "startFrame": 4730,
+     "endFrame": 4825,
+     "text": "砂浜の地下では 砂粒のすき間が"
+    },
+    {
+     "startFrame": 4825,
+     "endFrame": 4896,
+     "text": "すでに水で満たされています"
+    },
+    {
+     "startFrame": 4896,
+     "endFrame": 5008,
+     "text": "その上の面を 地下水面と呼びます"
+    },
+    {
+     "startFrame": 5012,
+     "endFrame": 5109,
+     "text": "穴の底がこの面より下に届いたときだけ"
+    },
+    {
+     "startFrame": 5109,
+     "endFrame": 5206,
+     "text": "横からも下からも水が入ってきます"
+    },
+    {
+     "startFrame": 5210,
+     "endFrame": 5369,
+     "text": "そして水位は まわりの地下水面と\n同じ高さでそろって止まります"
+    },
+    {
+     "startFrame": 5373,
+     "endFrame": 5441,
+     "text": "つまり 穴に水が湧くのは"
+    },
+    {
+     "startFrame": 5441,
+     "endFrame": 5535,
+     "text": "地下がもう水でいっぱいだからです"
+    }
+   ],
+   "startFrame": 4628,
+   "endFrame": 5535
+  },
+  {
+   "id": "s08",
+   "chapter": 2,
+   "refTime": "2:46",
+   "scene": "map",
+   "view": "MapGuarani",
+   "narration": "同じことは、もっと大きなスケールでも起きています。南米の地下に広がるグアラニ帯水層。ブラジル、アルゼンチン、パラグアイ、ウルグアイの4か国にまたがる、世界有数の地下水の貯蔵庫です。ただし、地下に湖があるわけではありません。水は、砂岩という岩の、砂粒と砂粒のすき間に入っています。",
+   "assetIds": [
+    "map_world"
+   ],
+   "claimIds": [
+    "C05"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 5539,
+     "endFrame": 5651,
+     "text": "同じことは、もっと大きなスケールでも起きています。"
+    },
+    {
+     "startFrame": 5663,
+     "endFrame": 6013,
+     "text": "南米の地下に広がるグアラニ帯水層。ブラジル、アルゼンチン、パラグアイ、ウルグアイの4か国にまたがる、世界有数の地下水の貯蔵庫です。"
+    },
+    {
+     "startFrame": 6025,
+     "endFrame": 6126,
+     "text": "ただし、地下に湖があるわけではありません。"
+    },
+    {
+     "startFrame": 6137,
+     "endFrame": 6299,
+     "text": "水は、砂岩という岩の、砂粒と砂粒のすき間に入っています。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 5659,
+     "event": "cue",
+     "target": "name"
+    },
+    {
+     "frame": 5763,
+     "event": "cue",
+     "target": "c1"
+    },
+    {
+     "frame": 5784,
+     "event": "cue",
+     "target": "c2"
+    },
+    {
+     "frame": 5813,
+     "event": "cue",
+     "target": "c3"
+    },
+    {
+     "frame": 5838,
+     "event": "cue",
+     "target": "c4"
+    },
+    {
+     "frame": 6021,
+     "event": "cue",
+     "target": "nolake"
+    },
+    {
+     "frame": 6133,
+     "event": "cue",
+     "target": "grains"
+    },
+    {
+     "frame": 6197,
+     "event": "cue",
+     "target": "grain"
+    },
+    {
+     "frame": 6237,
+     "event": "cue",
+     "target": "pore"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 5539,
+     "endFrame": 5659,
+     "text": "同じことは\nもっと大きなスケールでも起きています"
+    },
+    {
+     "startFrame": 5663,
+     "endFrame": 5767,
+     "text": "南米の地下に広がるグアラニ帯水層"
+    },
+    {
+     "startFrame": 5767,
+     "endFrame": 5842,
+     "text": "ブラジル アルゼンチン パラグアイ"
+    },
+    {
+     "startFrame": 5842,
+     "endFrame": 5909,
+     "text": "ウルグアイの4か国にまたがる"
+    },
+    {
+     "startFrame": 5909,
+     "endFrame": 6021,
+     "text": "世界有数の地下水の貯蔵庫です"
+    },
+    {
+     "startFrame": 6025,
+     "endFrame": 6133,
+     "text": "ただし 地下に湖が\nあるわけではありません"
+    },
+    {
+     "startFrame": 6137,
+     "endFrame": 6307,
+     "text": "水は 砂岩という岩の 砂粒と\n砂粒のすき間に入っています"
+    }
+   ],
+   "startFrame": 5535,
+   "endFrame": 6307
+  },
+  {
+   "id": "s09",
+   "chapter": 2,
+   "refTime": "3:10",
+   "scene": "pores",
+   "view": "SeafloorPores",
+   "narration": "海底の岩や堆積物も同じです。すき間は、すでに海水で満たされています。ここで大事なのは、すき間の量と、すき間のつながりを、分けて考えることです。つながった通路があれば、水はそこを通り抜けられます。行き止まりのすき間では、水はそこにとどまります。ためられる量と、通り抜けやすさは別です。",
+   "assetIds": [],
+   "claimIds": [
+    "C06"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 6311,
+     "endFrame": 6500,
+     "text": "海底の岩や堆積物も同じです。すき間は、すでに海水で満たされています。"
+    },
+    {
+     "startFrame": 6511,
+     "endFrame": 6711,
+     "text": "ここで大事なのは、すき間の量と、すき間のつながりを、分けて考えることです。"
+    },
+    {
+     "startFrame": 6722,
+     "endFrame": 6844,
+     "text": "つながった通路があれば、水はそこを通り抜けられます。"
+    },
+    {
+     "startFrame": 6855,
+     "endFrame": 6969,
+     "text": "行き止まりのすき間では、水はそこにとどまります。"
+    },
+    {
+     "startFrame": 6981,
+     "endFrame": 7085,
+     "text": "ためられる量と、通り抜けやすさは別です。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 6394,
+     "event": "cue",
+     "target": "fill"
+    },
+    {
+     "frame": 6555,
+     "event": "cue",
+     "target": "amt"
+    },
+    {
+     "frame": 6595,
+     "event": "cue",
+     "target": "conn"
+    },
+    {
+     "frame": 6718,
+     "event": "cue",
+     "target": "tracer"
+    },
+    {
+     "frame": 6851,
+     "event": "cue",
+     "target": "dead"
+    },
+    {
+     "frame": 6977,
+     "event": "cue",
+     "target": "sum"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 6311,
+     "endFrame": 6398,
+     "text": "海底の岩や堆積物も同じです"
+    },
+    {
+     "startFrame": 6398,
+     "endFrame": 6507,
+     "text": "すき間は すでに海水で満たされています"
+    },
+    {
+     "startFrame": 6511,
+     "endFrame": 6648,
+     "text": "ここで大事なのは すき間の量と\nすき間のつながりを"
+    },
+    {
+     "startFrame": 6648,
+     "endFrame": 6718,
+     "text": "分けて考えることです"
+    },
+    {
+     "startFrame": 6722,
+     "endFrame": 6851,
+     "text": "つながった通路があれば\n水はそこを通り抜けられます"
+    },
+    {
+     "startFrame": 6855,
+     "endFrame": 6977,
+     "text": "行き止まりのすき間では\n水はそこにとどまります"
+    },
+    {
+     "startFrame": 6981,
+     "endFrame": 7093,
+     "text": "ためられる量と 通り抜けやすさは別です"
+    }
+   ],
+   "startFrame": 6307,
+   "endFrame": 7096
+  },
+  {
+   "id": "s10",
+   "chapter": 2,
+   "refTime": "3:45",
+   "scene": "pores",
+   "view": "PressureQuestion",
+   "narration": "でも、こう思うかもしれません。深海の水圧は、とてつもなく大きいはずだ、と。確かに、水深4000メートルでは、水圧はおよそ40メガパスカル。指先ほどの面積に、約400キロの重さがかかる計算です。押す力がこれほど大きいなら、なぜ海水は下へ流れ続けないのでしょう。",
+   "assetIds": [],
+   "claimIds": [
+    "C15"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 7100,
+     "endFrame": 7313,
+     "text": "でも、こう思うかもしれません。深海の水圧は、とてつもなく大きいはずだ、と。"
+    },
+    {
+     "startFrame": 7325,
+     "endFrame": 7496,
+     "text": "確かに、水深4000メートルでは、水圧はおよそ40メガパスカル。"
+    },
+    {
+     "startFrame": 7507,
+     "endFrame": 7656,
+     "text": "指先ほどの面積に、約400キロの重さがかかる計算です。"
+    },
+    {
+     "startFrame": 7667,
+     "endFrame": 7828,
+     "text": "押す力がこれほど大きいなら、なぜ海水は下へ流れ続けないのでしょう。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 7341,
+     "event": "cue",
+     "target": "gauge"
+    },
+    {
+     "frame": 7413,
+     "event": "cue",
+     "target": "mpa"
+    },
+    {
+     "frame": 7503,
+     "event": "cue",
+     "target": "finger"
+    },
+    {
+     "frame": 7663,
+     "event": "cue",
+     "target": "q"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 7100,
+     "endFrame": 7182,
+     "text": "でも こう思うかもしれません"
+    },
+    {
+     "startFrame": 7182,
+     "endFrame": 7321,
+     "text": "深海の水圧は\nとてつもなく大きいはずだ と"
+    },
+    {
+     "startFrame": 7325,
+     "endFrame": 7417,
+     "text": "確かに 水深4000メートルでは"
+    },
+    {
+     "startFrame": 7417,
+     "endFrame": 7503,
+     "text": "水圧はおよそ40メガパスカル"
+    },
+    {
+     "startFrame": 7507,
+     "endFrame": 7664,
+     "text": "指先ほどの面積に\n約400キロの重さがかかる計算です"
+    },
+    {
+     "startFrame": 7667,
+     "endFrame": 7733,
+     "text": "押す力がこれほど大きいなら"
+    },
+    {
+     "startFrame": 7733,
+     "endFrame": 7836,
+     "text": "なぜ海水は下へ流れ続けないのでしょう"
+    }
+   ],
+   "startFrame": 7096,
+   "endFrame": 7845
+  },
+  {
+   "id": "s11",
+   "chapter": 3,
+   "refTime": "4:13",
+   "scene": "pores",
+   "view": "WaterCube",
+   "narration": "答えは、水圧の大きさだけでは水は動かない、ということです。水の中に、小さな立方体を思い浮かべてください。水圧は、深いほど強くなります。だから立方体は、上の面よりも下の面のほうを、少しだけ強く押されています。この差が生む上向きの力と、水そのものの重さが、ちょうど釣り合っている。だから水は、その場で静止しています。岩のすき間を満たす水にも、同じ圧力がかかっています。上から押す力が大きくても、下から同じだけ押し返されていれば、流れは生まれません。水を動かすのは、この釣り合いが崩れた場所だけです。",
+   "assetIds": [],
+   "claimIds": [
+    "C06",
+    "C15"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 7849,
+     "endFrame": 8009,
+     "text": "答えは、水圧の大きさだけでは水は動かない、ということです。"
+    },
+    {
+     "startFrame": 8020,
+     "endFrame": 8136,
+     "text": "水の中に、小さな立方体を思い浮かべてください。"
+    },
+    {
+     "startFrame": 8148,
+     "endFrame": 8433,
+     "text": "水圧は、深いほど強くなります。だから立方体は、上の面よりも下の面のほうを、少しだけ強く押されています。"
+    },
+    {
+     "startFrame": 8444,
+     "endFrame": 8721,
+     "text": "この差が生む上向きの力と、水そのものの重さが、ちょうど釣り合っている。だから水は、その場で静止しています。"
+    },
+    {
+     "startFrame": 8732,
+     "endFrame": 9067,
+     "text": "岩のすき間を満たす水にも、同じ圧力がかかっています。上から押す力が大きくても、下から同じだけ押し返されていれば、流れは生まれません。"
+    },
+    {
+     "startFrame": 9078,
+     "endFrame": 9198,
+     "text": "水を動かすのは、この釣り合いが崩れた場所だけです。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 8016,
+     "event": "cue",
+     "target": "cube"
+    },
+    {
+     "frame": 8231,
+     "event": "cue",
+     "target": "press"
+    },
+    {
+     "frame": 8440,
+     "event": "cue",
+     "target": "up"
+    },
+    {
+     "frame": 8513,
+     "event": "cue",
+     "target": "weight"
+    },
+    {
+     "frame": 8562,
+     "event": "cue",
+     "target": "zero"
+    },
+    {
+     "frame": 8728,
+     "event": "cue",
+     "target": "rock"
+    },
+    {
+     "frame": 8862,
+     "event": "cue",
+     "target": "down"
+    },
+    {
+     "frame": 8928,
+     "event": "cue",
+     "target": "back"
+    },
+    {
+     "frame": 9010,
+     "event": "cue",
+     "target": "noflow"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 7849,
+     "endFrame": 8016,
+     "text": "答えは 水圧の大きさだけでは\n水は動かない ということです"
+    },
+    {
+     "startFrame": 8020,
+     "endFrame": 8144,
+     "text": "水の中に 小さな立方体を\n思い浮かべてください"
+    },
+    {
+     "startFrame": 8148,
+     "endFrame": 8235,
+     "text": "水圧は 深いほど強くなります"
+    },
+    {
+     "startFrame": 8235,
+     "endFrame": 8356,
+     "text": "だから立方体は\n上の面よりも下の面のほうを"
+    },
+    {
+     "startFrame": 8356,
+     "endFrame": 8440,
+     "text": "少しだけ強く押されています"
+    },
+    {
+     "startFrame": 8444,
+     "endFrame": 8566,
+     "text": "この差が生む上向きの力と\n水そのものの重さが"
+    },
+    {
+     "startFrame": 8566,
+     "endFrame": 8625,
+     "text": "ちょうど釣り合っている"
+    },
+    {
+     "startFrame": 8625,
+     "endFrame": 8729,
+     "text": "だから水は その場で静止しています"
+    },
+    {
+     "startFrame": 8732,
+     "endFrame": 8799,
+     "text": "岩のすき間を満たす水にも"
+    },
+    {
+     "startFrame": 8799,
+     "endFrame": 8866,
+     "text": "同じ圧力がかかっています"
+    },
+    {
+     "startFrame": 8866,
+     "endFrame": 8932,
+     "text": "上から押す力が大きくても"
+    },
+    {
+     "startFrame": 8932,
+     "endFrame": 9075,
+     "text": "下から同じだけ押し返されていれば\n流れは生まれません"
+    },
+    {
+     "startFrame": 9078,
+     "endFrame": 9206,
+     "text": "水を動かすのは\nこの釣り合いが崩れた場所だけです"
+    }
+   ],
+   "startFrame": 7845,
+   "endFrame": 9208
+  },
+  {
+   "id": "s12",
+   "chapter": 3,
+   "refTime": "4:40",
+   "scene": "pores",
+   "view": "CrustCracks",
+   "narration": "では、海底の岩の中を見てみましょう。海底に近い部分には、割れ目やすき間がたくさんあります。ところが深くなるほど、上に乗る岩の重みで、割れ目は狭くなります。鉱物が沈殿して、ふさがれる場所も増えていきます。通路がつながっているところでは、水は先へ進めます。途切れたところで、水は止まります。どこまで通れるかは、場所によって違います。それでも全体として、深いほど水は通りにくくなっていきます。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [
+    "C06"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 9212,
+     "endFrame": 9301,
+     "text": "では、海底の岩の中を見てみましょう。"
+    },
+    {
+     "startFrame": 9312,
+     "endFrame": 9444,
+     "text": "海底に近い部分には、割れ目やすき間がたくさんあります。"
+    },
+    {
+     "startFrame": 9456,
+     "endFrame": 9752,
+     "text": "ところが深くなるほど、上に乗る岩の重みで、割れ目は狭くなります。鉱物が沈殿して、ふさがれる場所も増えていきます。"
+    },
+    {
+     "startFrame": 9763,
+     "endFrame": 9986,
+     "text": "通路がつながっているところでは、水は先へ進めます。途切れたところで、水は止まります。"
+    },
+    {
+     "startFrame": 9997,
+     "endFrame": 10256,
+     "text": "どこまで通れるかは、場所によって違います。それでも全体として、深いほど水は通りにくくなっていきます。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 9308,
+     "event": "cue",
+     "target": "shallow"
+    },
+    {
+     "frame": 9452,
+     "event": "cue",
+     "target": "narrow"
+    },
+    {
+     "frame": 9618,
+     "event": "cue",
+     "target": "seal"
+    },
+    {
+     "frame": 9759,
+     "event": "cue",
+     "target": "go"
+    },
+    {
+     "frame": 9888,
+     "event": "cue",
+     "target": "stop"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 9212,
+     "endFrame": 9308,
+     "text": "では 海底の岩の中を見てみましょう"
+    },
+    {
+     "startFrame": 9312,
+     "endFrame": 9452,
+     "text": "海底に近い部分には 割れ目や\nすき間がたくさんあります"
+    },
+    {
+     "startFrame": 9456,
+     "endFrame": 9622,
+     "text": "ところが深くなるほど 上に乗る\n岩の重みで 割れ目は狭くなります"
+    },
+    {
+     "startFrame": 9622,
+     "endFrame": 9759,
+     "text": "鉱物が沈殿して ふさがれる\n場所も増えていきます"
+    },
+    {
+     "startFrame": 9763,
+     "endFrame": 9892,
+     "text": "通路がつながっているところでは\n水は先へ進めます"
+    },
+    {
+     "startFrame": 9892,
+     "endFrame": 9993,
+     "text": "途切れたところで 水は止まります"
+    },
+    {
+     "startFrame": 9997,
+     "endFrame": 10108,
+     "text": "どこまで通れるかは\n場所によって違います"
+    },
+    {
+     "startFrame": 10108,
+     "endFrame": 10263,
+     "text": "それでも全体として 深いほど\n水は通りにくくなっていきます"
+    }
+   ],
+   "startFrame": 9208,
+   "endFrame": 10263
+  },
+  {
+   "id": "s13",
+   "chapter": 3,
+   "refTime": "4:52",
+   "scene": "ridge",
+   "view": "RidgeSpread",
+   "narration": "では、釣り合いが崩れるのは、どんな場所でしょうか。そのひとつが、海嶺です。海底にのびる巨大な山脈で、ここではプレートが左右に離れ、そのすき間を埋めるように、新しい海底が生まれています。海嶺の下には、熱いマグマがあります。割れ目からしみ込んだ冷たい海水は、熱い岩の近くで温められます。温まった水は密度が下がり、軽くなって上昇します。出ていった分を補うように、まわりから冷たい海水が引き込まれます。熱が、水を循環させているのです。1977年にアルビン号が見たのは、この循環の出口でした。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [
+    "C07"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 10267,
+     "endFrame": 10382,
+     "text": "では、釣り合いが崩れるのは、どんな場所でしょうか。"
+    },
+    {
+     "startFrame": 10394,
+     "endFrame": 10461,
+     "text": "そのひとつが、海嶺です。"
+    },
+    {
+     "startFrame": 10472,
+     "endFrame": 10760,
+     "text": "海底にのびる巨大な山脈で、ここではプレートが左右に離れ、そのすき間を埋めるように、新しい海底が生まれています。"
+    },
+    {
+     "startFrame": 10771,
+     "endFrame": 10867,
+     "text": "海嶺の下には、熱いマグマがあります。"
+    },
+    {
+     "startFrame": 10878,
+     "endFrame": 11183,
+     "text": "割れ目からしみ込んだ冷たい海水は、熱い岩の近くで温められます。温まった水は密度が下がり、軽くなって上昇します。"
+    },
+    {
+     "startFrame": 11195,
+     "endFrame": 11443,
+     "text": "出ていった分を補うように、まわりから冷たい海水が引き込まれます。熱が、水を循環させているのです。"
+    },
+    {
+     "startFrame": 11454,
+     "endFrame": 11618,
+     "text": "1977年にアルビン号が見たのは、この循環の出口でした。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 10390,
+     "event": "cue",
+     "target": "ridge"
+    },
+    {
+     "frame": 10545,
+     "event": "cue",
+     "target": "apart"
+    },
+    {
+     "frame": 10616,
+     "event": "cue",
+     "target": "newcrust"
+    },
+    {
+     "frame": 10767,
+     "event": "cue",
+     "target": "magma"
+    },
+    {
+     "frame": 10874,
+     "event": "cue",
+     "target": "cold"
+    },
+    {
+     "frame": 11046,
+     "event": "cue",
+     "target": "rise"
+    },
+    {
+     "frame": 11191,
+     "event": "cue",
+     "target": "draw"
+    },
+    {
+     "frame": 11450,
+     "event": "cue",
+     "target": "alvin"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 10267,
+     "endFrame": 10390,
+     "text": "では 釣り合いが崩れるのは\nどんな場所でしょうか"
+    },
+    {
+     "startFrame": 10394,
+     "endFrame": 10468,
+     "text": "そのひとつが 海嶺です"
+    },
+    {
+     "startFrame": 10472,
+     "endFrame": 10549,
+     "text": "海底にのびる巨大な山脈で"
+    },
+    {
+     "startFrame": 10549,
+     "endFrame": 10620,
+     "text": "ここではプレートが左右に離れ"
+    },
+    {
+     "startFrame": 10620,
+     "endFrame": 10681,
+     "text": "そのすき間を埋めるように"
+    },
+    {
+     "startFrame": 10681,
+     "endFrame": 10767,
+     "text": "新しい海底が生まれています"
+    },
+    {
+     "startFrame": 10771,
+     "endFrame": 10874,
+     "text": "海嶺の下には 熱いマグマがあります"
+    },
+    {
+     "startFrame": 10878,
+     "endFrame": 10971,
+     "text": "割れ目からしみ込んだ冷たい海水は"
+    },
+    {
+     "startFrame": 10971,
+     "endFrame": 11050,
+     "text": "熱い岩の近くで温められます"
+    },
+    {
+     "startFrame": 11050,
+     "endFrame": 11191,
+     "text": "温まった水は密度が下がり\n軽くなって上昇します"
+    },
+    {
+     "startFrame": 11195,
+     "endFrame": 11256,
+     "text": "出ていった分を補うように"
+    },
+    {
+     "startFrame": 11256,
+     "endFrame": 11356,
+     "text": "まわりから冷たい海水が引き込まれます"
+    },
+    {
+     "startFrame": 11356,
+     "endFrame": 11450,
+     "text": "熱が 水を循環させているのです"
+    },
+    {
+     "startFrame": 11454,
+     "endFrame": 11626,
+     "text": "1977年にアルビン号が\n見たのは この循環の出口でした"
+    }
+   ],
+   "startFrame": 10263,
+   "endFrame": 11626
+  },
+  {
+   "id": "s14",
+   "chapter": 3,
+   "refTime": "5:32",
+   "scene": "photo",
+   "view": "BlackSmoker",
+   "narration": "2年後の1979年には、さらに熱い出口が見つかります。黒い煙のようなものを噴き上げる、ブラックスモーカーです。噴き出す熱水は、およそ350度。黒く見えるのは、煙ではありません。熱水に溶けていた金属が、冷たい海水と混ざった瞬間に、細かい鉱物の粒になったものです。これが、ひとつめの経路です。海水は海底から入り、温められ、また海へ戻る。入口と出口がつながった、短い経路です。",
+   "assetIds": [
+    "ill_smoker"
+   ],
+   "claimIds": [
+    "C08",
+    "C07"
+   ],
+   "sfx": "deep",
+   "lines": [
+    {
+     "startFrame": 11630,
+     "endFrame": 11793,
+     "text": "2年後の1979年には、さらに熱い出口が見つかります。"
+    },
+    {
+     "startFrame": 11804,
+     "endFrame": 11933,
+     "text": "黒い煙のようなものを噴き上げる、ブラックスモーカーです。"
+    },
+    {
+     "startFrame": 11944,
+     "endFrame": 12034,
+     "text": "噴き出す熱水は、およそ350度。"
+    },
+    {
+     "startFrame": 12045,
+     "endFrame": 12381,
+     "text": "黒く見えるのは、煙ではありません。熱水に溶けていた金属が、冷たい海水と混ざった瞬間に、細かい鉱物の粒になったものです。"
+    },
+    {
+     "startFrame": 12393,
+     "endFrame": 12616,
+     "text": "これが、ひとつめの経路です。海水は海底から入り、温められ、また海へ戻る。"
+    },
+    {
+     "startFrame": 12628,
+     "endFrame": 12734,
+     "text": "入口と出口がつながった、短い経路です。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 11879,
+     "event": "cue",
+     "target": "name"
+    },
+    {
+     "frame": 11940,
+     "event": "cue",
+     "target": "temp"
+    },
+    {
+     "frame": 12134,
+     "event": "cue",
+     "target": "zoom"
+    },
+    {
+     "frame": 12389,
+     "event": "cue",
+     "target": "section"
+    },
+    {
+     "frame": 12624,
+     "event": "cue",
+     "target": "loop"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 11630,
+     "endFrame": 11800,
+     "text": "2年後の1979年には\nさらに熱い出口が見つかります"
+    },
+    {
+     "startFrame": 11804,
+     "endFrame": 11940,
+     "text": "黒い煙のようなものを噴き上げる\nブラックスモーカーです"
+    },
+    {
+     "startFrame": 11944,
+     "endFrame": 12041,
+     "text": "噴き出す熱水は およそ350度"
+    },
+    {
+     "startFrame": 12045,
+     "endFrame": 12138,
+     "text": "黒く見えるのは 煙ではありません"
+    },
+    {
+     "startFrame": 12138,
+     "endFrame": 12292,
+     "text": "熱水に溶けていた金属が\n冷たい海水と混ざった瞬間に"
+    },
+    {
+     "startFrame": 12292,
+     "endFrame": 12389,
+     "text": "細かい鉱物の粒になったものです"
+    },
+    {
+     "startFrame": 12393,
+     "endFrame": 12473,
+     "text": "これが ひとつめの経路です"
+    },
+    {
+     "startFrame": 12473,
+     "endFrame": 12624,
+     "text": "海水は海底から入り\n温められ また海へ戻る"
+    },
+    {
+     "startFrame": 12628,
+     "endFrame": 12741,
+     "text": "入口と出口がつながった 短い経路です"
+    }
+   ],
+   "startFrame": 11626,
+   "endFrame": 12745
+  },
+  {
+   "id": "s15",
+   "chapter": 3,
+   "refTime": "6:15",
+   "scene": "slab",
+   "view": "PivotPlate",
+   "narration": "ここまでは、動かない岩の中を、水が通る話でした。ところが、海底ごと沈む場所があります。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 12749,
+     "endFrame": 12886,
+     "text": "ここまでは、動かない岩の中を、水が通る話でした。"
+    },
+    {
+     "startFrame": 12897,
+     "endFrame": 12996,
+     "text": "ところが、海底ごと沈む場所があります。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 12893,
+     "event": "cue",
+     "target": "move"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 12749,
+     "endFrame": 12894,
+     "text": "ここまでは 動かない\n岩の中を 水が通る話でした"
+    },
+    {
+     "startFrame": 12897,
+     "endFrame": 13004,
+     "text": "ところが 海底ごと沈む場所があります"
+    }
+   ],
+   "startFrame": 12745,
+   "endFrame": 13010
+  },
+  {
+   "id": "s16",
+   "chapter": 4,
+   "refTime": "6:29",
+   "scene": "map",
+   "view": "MapNazca",
+   "narration": "海嶺で生まれた海底は、1年に数センチの速さで、ゆっくりと海嶺から離れていきます。南米の沖では、ナスカプレートと呼ばれる海底の岩盤が、南米大陸の下へ沈み込んでいます。その境目にできる深い溝が、海溝です。大陸の側では、アンデス山脈が盛り上がっています。こうした沈み込み帯は、太平洋をぐるりと取り囲んでいます。日本列島も、そのひとつの上にあります。",
+   "assetIds": [
+    "map_world"
+   ],
+   "claimIds": [
+    "C09"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 13014,
+     "endFrame": 13227,
+     "text": "海嶺で生まれた海底は、1年に数センチの速さで、ゆっくりと海嶺から離れていきます。"
+    },
+    {
+     "startFrame": 13239,
+     "endFrame": 13466,
+     "text": "南米の沖では、ナスカプレートと呼ばれる海底の岩盤が、南米大陸の下へ沈み込んでいます。"
+    },
+    {
+     "startFrame": 13477,
+     "endFrame": 13713,
+     "text": "その境目にできる深い溝が、海溝です。大陸の側では、アンデス山脈が盛り上がっています。"
+    },
+    {
+     "startFrame": 13725,
+     "endFrame": 13980,
+     "text": "こうした沈み込み帯は、太平洋をぐるりと取り囲んでいます。日本列島も、そのひとつの上にあります。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 13010,
+     "event": "cue",
+     "target": "ridge"
+    },
+    {
+     "frame": 13075,
+     "event": "cue",
+     "target": "cm"
+    },
+    {
+     "frame": 13235,
+     "event": "cue",
+     "target": "nazca"
+    },
+    {
+     "frame": 13473,
+     "event": "cue",
+     "target": "trench"
+    },
+    {
+     "frame": 13578,
+     "event": "cue",
+     "target": "andes"
+    },
+    {
+     "frame": 13721,
+     "event": "cue",
+     "target": "ring"
+    },
+    {
+     "frame": 13872,
+     "event": "cue",
+     "target": "japan"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 13014,
+     "endFrame": 13143,
+     "text": "海嶺で生まれた海底は\n1年に数センチの速さで"
+    },
+    {
+     "startFrame": 13143,
+     "endFrame": 13235,
+     "text": "ゆっくりと海嶺から離れていきます"
+    },
+    {
+     "startFrame": 13239,
+     "endFrame": 13370,
+     "text": "南米の沖では ナスカプレートと\n呼ばれる海底の岩盤が"
+    },
+    {
+     "startFrame": 13370,
+     "endFrame": 13473,
+     "text": "南米大陸の下へ沈み込んでいます"
+    },
+    {
+     "startFrame": 13477,
+     "endFrame": 13582,
+     "text": "その境目にできる深い溝が 海溝です"
+    },
+    {
+     "startFrame": 13582,
+     "endFrame": 13721,
+     "text": "大陸の側では アンデス山脈が\n盛り上がっています"
+    },
+    {
+     "startFrame": 13725,
+     "endFrame": 13876,
+     "text": "こうした沈み込み帯は\n太平洋をぐるりと取り囲んでいます"
+    },
+    {
+     "startFrame": 13876,
+     "endFrame": 13988,
+     "text": "日本列島も そのひとつの上にあります"
+    }
+   ],
+   "startFrame": 13010,
+   "endFrame": 13988
+  },
+  {
+   "id": "s17",
+   "chapter": 4,
+   "refTime": "7:12",
+   "scene": "slab",
+   "view": "SlabWater",
+   "narration": "沈む海底は、水を連れていきます。ひとつめは、海底に積もった泥や砂のすき間の水。ふたつめは、岩の割れ目に入った水です。そして、みっつめ。鉱物の結晶そのものに組み込まれた水です。たとえば、蛇紋岩。海水と反応した岩が変化してできる、緑がかった岩です。多いものでは、重さの1割あまりが、水に由来する成分です。液体の水ではありません。水のもとになる成分が、結晶の骨組みの一部になっています。だから岩が沈めば、水も一緒に沈みます。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [
+    "C10"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 13992,
+     "endFrame": 14082,
+     "text": "沈む海底は、水を連れていきます。"
+    },
+    {
+     "startFrame": 14093,
+     "endFrame": 14328,
+     "text": "ひとつめは、海底に積もった泥や砂のすき間の水。ふたつめは、岩の割れ目に入った水です。"
+    },
+    {
+     "startFrame": 14340,
+     "endFrame": 14501,
+     "text": "そして、みっつめ。鉱物の結晶そのものに組み込まれた水です。"
+    },
+    {
+     "startFrame": 14513,
+     "endFrame": 14886,
+     "text": "たとえば、蛇紋岩。海水と反応した岩が変化してできる、緑がかった岩です。多いものでは、重さの1割あまりが、水に由来する成分です。"
+    },
+    {
+     "startFrame": 14898,
+     "endFrame": 15108,
+     "text": "液体の水ではありません。水のもとになる成分が、結晶の骨組みの一部になっています。"
+    },
+    {
+     "startFrame": 15120,
+     "endFrame": 15225,
+     "text": "だから岩が沈めば、水も一緒に沈みます。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 14089,
+     "event": "cue",
+     "target": "w1"
+    },
+    {
+     "frame": 14219,
+     "event": "cue",
+     "target": "w2"
+    },
+    {
+     "frame": 14336,
+     "event": "cue",
+     "target": "w3"
+    },
+    {
+     "frame": 14509,
+     "event": "cue",
+     "target": "serp"
+    },
+    {
+     "frame": 14719,
+     "event": "cue",
+     "target": "pct"
+    },
+    {
+     "frame": 14894,
+     "event": "cue",
+     "target": "lattice"
+    },
+    {
+     "frame": 15116,
+     "event": "cue",
+     "target": "carry"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 13992,
+     "endFrame": 14089,
+     "text": "沈む海底は 水を連れていきます"
+    },
+    {
+     "startFrame": 14093,
+     "endFrame": 14223,
+     "text": "ひとつめは 海底に\n積もった泥や砂のすき間の水"
+    },
+    {
+     "startFrame": 14223,
+     "endFrame": 14336,
+     "text": "ふたつめは 岩の割れ目に入った水です"
+    },
+    {
+     "startFrame": 14340,
+     "endFrame": 14384,
+     "text": "そして みっつめ"
+    },
+    {
+     "startFrame": 14384,
+     "endFrame": 14509,
+     "text": "鉱物の結晶そのものに組み込まれた水です"
+    },
+    {
+     "startFrame": 14513,
+     "endFrame": 14572,
+     "text": "たとえば 蛇紋岩"
+    },
+    {
+     "startFrame": 14572,
+     "endFrame": 14723,
+     "text": "海水と反応した岩が変化してできる\n緑がかった岩です"
+    },
+    {
+     "startFrame": 14723,
+     "endFrame": 14894,
+     "text": "多いものでは 重さの1割あまりが\n水に由来する成分です"
+    },
+    {
+     "startFrame": 14898,
+     "endFrame": 14962,
+     "text": "液体の水ではありません"
+    },
+    {
+     "startFrame": 14962,
+     "endFrame": 15116,
+     "text": "水のもとになる成分が\n結晶の骨組みの一部になっています"
+    },
+    {
+     "startFrame": 15120,
+     "endFrame": 15232,
+     "text": "だから岩が沈めば 水も一緒に沈みます"
+    }
+   ],
+   "startFrame": 13988,
+   "endFrame": 15232
+  },
+  {
+   "id": "s18",
+   "chapter": 4,
+   "refTime": "7:48",
+   "scene": "map",
+   "view": "MapMariana",
+   "narration": "では、実際にどれくらいの水が沈んでいるのか。手がかりになったのが、西太平洋のマリアナ海溝です。研究チームは海底に地震計を並べ、地震の波を記録しました。水を含んだ岩の中では、地震波は遅くなります。地震波の伝わり方から、岩の状態を推定するのです。",
+   "assetIds": [
+    "map_world"
+   ],
+   "claimIds": [
+    "C01"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 15236,
+     "endFrame": 15344,
+     "text": "では、実際にどれくらいの水が沈んでいるのか。"
+    },
+    {
+     "startFrame": 15356,
+     "endFrame": 15483,
+     "text": "手がかりになったのが、西太平洋のマリアナ海溝です。"
+    },
+    {
+     "startFrame": 15495,
+     "endFrame": 15652,
+     "text": "研究チームは海底に地震計を並べ、地震の波を記録しました。"
+    },
+    {
+     "startFrame": 15664,
+     "endFrame": 15928,
+     "text": "水を含んだ岩の中では、地震波は遅くなります。地震波の伝わり方から、岩の状態を推定するのです。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 15352,
+     "event": "cue",
+     "target": "mariana"
+    },
+    {
+     "frame": 15491,
+     "event": "cue",
+     "target": "obs"
+    },
+    {
+     "frame": 15579,
+     "event": "cue",
+     "target": "wave"
+    },
+    {
+     "frame": 15660,
+     "event": "cue",
+     "target": "slow"
+    },
+    {
+     "frame": 15784,
+     "event": "cue",
+     "target": "infer"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 15236,
+     "endFrame": 15351,
+     "text": "では 実際にどれくらいの水が\n沈んでいるのか"
+    },
+    {
+     "startFrame": 15356,
+     "endFrame": 15491,
+     "text": "手がかりになったのが\n西太平洋のマリアナ海溝です"
+    },
+    {
+     "startFrame": 15495,
+     "endFrame": 15660,
+     "text": "研究チームは海底に地震計を\n並べ 地震の波を記録しました"
+    },
+    {
+     "startFrame": 15664,
+     "endFrame": 15788,
+     "text": "水を含んだ岩の中では\n地震波は遅くなります"
+    },
+    {
+     "startFrame": 15788,
+     "endFrame": 15935,
+     "text": "地震波の伝わり方から\n岩の状態を推定するのです"
+    }
+   ],
+   "startFrame": 15232,
+   "endFrame": 15935
+  },
+  {
+   "id": "s19",
+   "chapter": 4,
+   "refTime": "8:22",
+   "scene": "chart",
+   "view": "MarianaResult",
+   "narration": "その結果が、2018年に発表されました。沈み込むプレートでは、水を含んだ岩の層が、従来の想定よりも厚いと推定されたのです。この領域で沈み込む水の量は、従来の推定の約4倍。冒頭で紹介した数字です。ただしこれは、マリアナという一つの地域での、地震波からの推定です。地球全体を測った値ではありません。",
+   "assetIds": [],
+   "claimIds": [
+    "C01"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 15939,
+     "endFrame": 16054,
+     "text": "その結果が、2018年に発表されました。"
+    },
+    {
+     "startFrame": 16066,
+     "endFrame": 16286,
+     "text": "沈み込むプレートでは、水を含んだ岩の層が、従来の想定よりも厚いと推定されたのです。"
+    },
+    {
+     "startFrame": 16298,
+     "endFrame": 16522,
+     "text": "この領域で沈み込む水の量は、従来の推定の約4倍。冒頭で紹介した数字です。"
+    },
+    {
+     "startFrame": 16533,
+     "endFrame": 16797,
+     "text": "ただしこれは、マリアナという一つの地域での、地震波からの推定です。地球全体を測った値ではありません。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 16062,
+     "event": "cue",
+     "target": "layer"
+    },
+    {
+     "frame": 16294,
+     "event": "cue",
+     "target": "bar"
+    },
+    {
+     "frame": 16529,
+     "event": "cue",
+     "target": "caveat"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 15939,
+     "endFrame": 16062,
+     "text": "その結果が 2018年に発表されました"
+    },
+    {
+     "startFrame": 16066,
+     "endFrame": 16173,
+     "text": "沈み込むプレートでは\n水を含んだ岩の層が"
+    },
+    {
+     "startFrame": 16173,
+     "endFrame": 16294,
+     "text": "従来の想定よりも厚いと推定されたのです"
+    },
+    {
+     "startFrame": 16298,
+     "endFrame": 16447,
+     "text": "この領域で沈み込む水の量は\n従来の推定の約4倍"
+    },
+    {
+     "startFrame": 16447,
+     "endFrame": 16530,
+     "text": "冒頭で紹介した数字です"
+    },
+    {
+     "startFrame": 16533,
+     "endFrame": 16702,
+     "text": "ただしこれは マリアナという\n一つの地域での 地震波からの推定です"
+    },
+    {
+     "startFrame": 16702,
+     "endFrame": 16804,
+     "text": "地球全体を測った値ではありません"
+    }
+   ],
+   "startFrame": 15935,
+   "endFrame": 16804
+  },
+  {
+   "id": "s20",
+   "chapter": 4,
+   "refTime": "8:51",
+   "scene": "slab",
+   "view": "DeepQuestion",
+   "narration": "水は、思っていたよりも深くまで運ばれているらしい。では、その深い場所で、水はどんな姿をしているのでしょう。",
+   "assetIds": [],
+   "claimIds": [],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 16808,
+     "endFrame": 16928,
+     "text": "水は、思っていたよりも深くまで運ばれているらしい。"
+    },
+    {
+     "startFrame": 16939,
+     "endFrame": 17078,
+     "text": "では、その深い場所で、水はどんな姿をしているのでしょう。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 16935,
+     "event": "cue",
+     "target": "drop"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 16808,
+     "endFrame": 16935,
+     "text": "水は 思っていたよりも\n深くまで運ばれているらしい"
+    },
+    {
+     "startFrame": 16939,
+     "endFrame": 17085,
+     "text": "では その深い場所で 水は\nどんな姿をしているのでしょう"
+    }
+   ],
+   "startFrame": 16804,
+   "endFrame": 17092
+  },
+  {
+   "id": "s21",
+   "chapter": 5,
+   "refTime": "9:14",
+   "scene": "crystal",
+   "view": "BrazilStone",
+   "narration": "その手がかりは、ブラジルで見つかった小さな石にありました。マットグロッソ州のジュイーナ。ここで採れた、茶色がかった小さなダイヤモンドです。宝石としての価値は、ほとんどありませんでした。研究者が欲しかったのは、石の中の、さらに小さな石でした。ダイヤモンドは、地下深くで成長するとき、まわりの鉱物を取り込むことがあります。包有物と呼ばれる、深部からのカプセルです。",
+   "assetIds": [
+    "map_world",
+    "ill_diamond"
+   ],
+   "claimIds": [
+    "C11"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 17096,
+     "endFrame": 17223,
+     "text": "その手がかりは、ブラジルで見つかった小さな石にありました。"
+    },
+    {
+     "startFrame": 17234,
+     "endFrame": 17416,
+     "text": "マットグロッソ州のジュイーナ。ここで採れた、茶色がかった小さなダイヤモンドです。"
+    },
+    {
+     "startFrame": 17428,
+     "endFrame": 17532,
+     "text": "宝石としての価値は、ほとんどありませんでした。"
+    },
+    {
+     "startFrame": 17544,
+     "endFrame": 17698,
+     "text": "研究者が欲しかったのは、石の中の、さらに小さな石でした。"
+    },
+    {
+     "startFrame": 17709,
+     "endFrame": 18020,
+     "text": "ダイヤモンドは、地下深くで成長するとき、まわりの鉱物を取り込むことがあります。包有物と呼ばれる、深部からのカプセルです。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 17126,
+     "event": "cue",
+     "target": "map"
+    },
+    {
+     "frame": 17230,
+     "event": "cue",
+     "target": "juina"
+    },
+    {
+     "frame": 17293,
+     "event": "cue",
+     "target": "stone"
+    },
+    {
+     "frame": 17540,
+     "event": "cue",
+     "target": "inner"
+    },
+    {
+     "frame": 17705,
+     "event": "cue",
+     "target": "capsule"
+    },
+    {
+     "frame": 17902,
+     "event": "cue",
+     "target": "word"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 17096,
+     "endFrame": 17230,
+     "text": "その手がかりは ブラジルで\n見つかった小さな石にありました"
+    },
+    {
+     "startFrame": 17234,
+     "endFrame": 17297,
+     "text": "マットグロッソ州のジュイーナ"
+    },
+    {
+     "startFrame": 17297,
+     "endFrame": 17424,
+     "text": "ここで採れた 茶色がかった\n小さなダイヤモンドです"
+    },
+    {
+     "startFrame": 17428,
+     "endFrame": 17540,
+     "text": "宝石としての価値は\nほとんどありませんでした"
+    },
+    {
+     "startFrame": 17544,
+     "endFrame": 17705,
+     "text": "研究者が欲しかったのは\n石の中の さらに小さな石でした"
+    },
+    {
+     "startFrame": 17709,
+     "endFrame": 17810,
+     "text": "ダイヤモンドは 地下深くで成長するとき"
+    },
+    {
+     "startFrame": 17810,
+     "endFrame": 17906,
+     "text": "まわりの鉱物を取り込むことがあります"
+    },
+    {
+     "startFrame": 17906,
+     "endFrame": 18028,
+     "text": "包有物と呼ばれる\n深部からのカプセルです"
+    }
+   ],
+   "startFrame": 17092,
+   "endFrame": 18028
+  },
+  {
+   "id": "s22",
+   "chapter": 5,
+   "refTime": "9:46",
+   "scene": "crystal",
+   "view": "Ringwoodite",
+   "narration": "2014年、この包有物の正体が報告されました。リングウッダイト。深さ410キロから660キロ。マントル遷移層と呼ばれる領域の、高い圧力のもとでできる鉱物です。そして、その結晶は水を含んでいました。重さにして、およそ1.5パーセントです。ここでも、水は液体ではありません。結晶の骨組みに組み込まれて、岩の一部になっています。",
+   "assetIds": [],
+   "claimIds": [
+    "C11",
+    "C12"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 18032,
+     "endFrame": 18204,
+     "text": "2014年、この包有物の正体が報告されました。リングウッダイト。"
+    },
+    {
+     "startFrame": 18215,
+     "endFrame": 18488,
+     "text": "深さ410キロから660キロ。マントル遷移層と呼ばれる領域の、高い圧力のもとでできる鉱物です。"
+    },
+    {
+     "startFrame": 18499,
+     "endFrame": 18712,
+     "text": "そして、その結晶は水を含んでいました。重さにして、およそ1.5パーセントです。"
+    },
+    {
+     "startFrame": 18724,
+     "endFrame": 18957,
+     "text": "ここでも、水は液体ではありません。結晶の骨組みに組み込まれて、岩の一部になっています。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 18162,
+     "event": "cue",
+     "target": "name"
+    },
+    {
+     "frame": 18211,
+     "event": "cue",
+     "target": "zone"
+    },
+    {
+     "frame": 18495,
+     "event": "cue",
+     "target": "crystal"
+    },
+    {
+     "frame": 18602,
+     "event": "cue",
+     "target": "pct"
+    },
+    {
+     "frame": 18720,
+     "event": "cue",
+     "target": "oh"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 18032,
+     "endFrame": 18166,
+     "text": "2014年\nこの包有物の正体が報告されました"
+    },
+    {
+     "startFrame": 18166,
+     "endFrame": 18212,
+     "text": "リングウッダイト"
+    },
+    {
+     "startFrame": 18215,
+     "endFrame": 18309,
+     "text": "深さ410キロから660キロ"
+    },
+    {
+     "startFrame": 18309,
+     "endFrame": 18398,
+     "text": "マントル遷移層と呼ばれる領域の"
+    },
+    {
+     "startFrame": 18398,
+     "endFrame": 18495,
+     "text": "高い圧力のもとでできる鉱物です"
+    },
+    {
+     "startFrame": 18499,
+     "endFrame": 18606,
+     "text": "そして その結晶は水を含んでいました"
+    },
+    {
+     "startFrame": 18606,
+     "endFrame": 18720,
+     "text": "重さにして およそ1.5パーセントです"
+    },
+    {
+     "startFrame": 18724,
+     "endFrame": 18812,
+     "text": "ここでも 水は液体ではありません"
+    },
+    {
+     "startFrame": 18812,
+     "endFrame": 18965,
+     "text": "結晶の骨組みに組み込まれて\n岩の一部になっています"
+    }
+   ],
+   "startFrame": 18028,
+   "endFrame": 18965
+  },
+  {
+   "id": "s23",
+   "chapter": 5,
+   "refTime": "10:12",
+   "scene": "crystal",
+   "view": "OneGrain",
+   "narration": "地下に海がある、という意味ではありません。この一粒が教えてくれたのは、水を抱えた岩が、そこにあること。地球全体の量は、まだ別の問題です。遷移層のどこにでも水があるのか、ごく一部だけなのか。研究は今も続いています。では、深くへ運ばれた水は、永久に閉じ込められるのでしょうか。",
+   "assetIds": [],
+   "claimIds": [
+    "C11",
+    "C14"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 18969,
+     "endFrame": 19058,
+     "text": "地下に海がある、という意味ではありません。"
+    },
+    {
+     "startFrame": 19069,
+     "endFrame": 19354,
+     "text": "この一粒が教えてくれたのは、水を抱えた岩が、そこにあること。地球全体の量は、まだ別の問題です。"
+    },
+    {
+     "startFrame": 19365,
+     "endFrame": 19569,
+     "text": "遷移層のどこにでも水があるのか、ごく一部だけなのか。研究は今も続いています。"
+    },
+    {
+     "startFrame": 19580,
+     "endFrame": 19727,
+     "text": "では、深くへ運ばれた水は、永久に閉じ込められるのでしょうか。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 19065,
+     "event": "cue",
+     "target": "lit"
+    },
+    {
+     "frame": 19232,
+     "event": "cue",
+     "target": "grey"
+    },
+    {
+     "frame": 19576,
+     "event": "cue",
+     "target": "q"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 18969,
+     "endFrame": 19065,
+     "text": "地下に海がある\nという意味ではありません"
+    },
+    {
+     "startFrame": 19069,
+     "endFrame": 19236,
+     "text": "この一粒が教えてくれたのは\n水を抱えた岩が そこにあること"
+    },
+    {
+     "startFrame": 19236,
+     "endFrame": 19361,
+     "text": "地球全体の量は まだ別の問題です"
+    },
+    {
+     "startFrame": 19365,
+     "endFrame": 19499,
+     "text": "遷移層のどこにでも水が\nあるのか ごく一部だけなのか"
+    },
+    {
+     "startFrame": 19499,
+     "endFrame": 19576,
+     "text": "研究は今も続いています"
+    },
+    {
+     "startFrame": 19580,
+     "endFrame": 19643,
+     "text": "では 深くへ運ばれた水は"
+    },
+    {
+     "startFrame": 19643,
+     "endFrame": 19734,
+     "text": "永久に閉じ込められるのでしょうか"
+    }
+   ],
+   "startFrame": 18965,
+   "endFrame": 19741
+  },
+  {
+   "id": "s24",
+   "chapter": 6,
+   "refTime": "11:06",
+   "scene": "slab",
+   "view": "SlabDehydrate",
+   "narration": "もう一度、沈み込む岩を見てみましょう。岩が深く沈むほど、温度と圧力は上がります。すると、水を抱えていた鉱物は別の鉱物に変わり、水を手放しはじめます。一部の水は、岩と一緒にさらに深くへ運ばれます。残りは、すぐ上にあるマントルへ上がっていきます。水が加わると、岩は溶けやすくなります。温度が上がったからではなく、水が混ざったことで、マントルの一部が溶けはじめるのです。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [
+    "C10"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 19745,
+     "endFrame": 19833,
+     "text": "もう一度、沈み込む岩を見てみましょう。"
+    },
+    {
+     "startFrame": 19844,
+     "endFrame": 20163,
+     "text": "岩が深く沈むほど、温度と圧力は上がります。すると、水を抱えていた鉱物は別の鉱物に変わり、水を手放しはじめます。"
+    },
+    {
+     "startFrame": 20174,
+     "endFrame": 20415,
+     "text": "一部の水は、岩と一緒にさらに深くへ運ばれます。残りは、すぐ上にあるマントルへ上がっていきます。"
+    },
+    {
+     "startFrame": 20426,
+     "endFrame": 20730,
+     "text": "水が加わると、岩は溶けやすくなります。温度が上がったからではなく、水が混ざったことで、マントルの一部が溶けはじめるのです。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 19840,
+     "event": "cue",
+     "target": "hot"
+    },
+    {
+     "frame": 19966,
+     "event": "cue",
+     "target": "release"
+    },
+    {
+     "frame": 20170,
+     "event": "cue",
+     "target": "deep"
+    },
+    {
+     "frame": 20299,
+     "event": "cue",
+     "target": "wedge"
+    },
+    {
+     "frame": 20422,
+     "event": "cue",
+     "target": "melt"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 19745,
+     "endFrame": 19840,
+     "text": "もう一度 沈み込む岩を見てみましょう"
+    },
+    {
+     "startFrame": 19844,
+     "endFrame": 19970,
+     "text": "岩が深く沈むほど\n温度と圧力は上がります"
+    },
+    {
+     "startFrame": 19970,
+     "endFrame": 20099,
+     "text": "すると 水を抱えていた\n鉱物は別の鉱物に変わり"
+    },
+    {
+     "startFrame": 20099,
+     "endFrame": 20170,
+     "text": "水を手放しはじめます"
+    },
+    {
+     "startFrame": 20174,
+     "endFrame": 20303,
+     "text": "一部の水は 岩と一緒に\nさらに深くへ運ばれます"
+    },
+    {
+     "startFrame": 20303,
+     "endFrame": 20422,
+     "text": "残りは すぐ上にある\nマントルへ上がっていきます"
+    },
+    {
+     "startFrame": 20426,
+     "endFrame": 20526,
+     "text": "水が加わると 岩は溶けやすくなります"
+    },
+    {
+     "startFrame": 20526,
+     "endFrame": 20640,
+     "text": "温度が上がったからではなく\n水が混ざったことで"
+    },
+    {
+     "startFrame": 20640,
+     "endFrame": 20737,
+     "text": "マントルの一部が溶けはじめるのです"
+    }
+   ],
+   "startFrame": 19741,
+   "endFrame": 20737
+  },
+  {
+   "id": "s25",
+   "chapter": 6,
+   "refTime": "11:48",
+   "scene": "slab",
+   "view": "VolcanoGas",
+   "narration": "こうして生まれたマグマは、上昇して火山をつくります。海溝の真上ではなく、少し離れた陸の側です。日本の火山の多くも、この仕組みで生まれました。火山ガスのいちばん多い成分は、水蒸気です。水蒸気そのものは透明で、目に見えません。白く見えるのは、冷えて小さな水の粒になったものです。大気に出た水は、やがて雲になり、雨になって、海へ戻ります。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [
+    "C10",
+    "C13"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 20741,
+     "endFrame": 20998,
+     "text": "こうして生まれたマグマは、上昇して火山をつくります。海溝の真上ではなく、少し離れた陸の側です。"
+    },
+    {
+     "startFrame": 21010,
+     "endFrame": 21122,
+     "text": "日本の火山の多くも、この仕組みで生まれました。"
+    },
+    {
+     "startFrame": 21133,
+     "endFrame": 21252,
+     "text": "火山ガスのいちばん多い成分は、水蒸気です。"
+    },
+    {
+     "startFrame": 21264,
+     "endFrame": 21507,
+     "text": "水蒸気そのものは透明で、目に見えません。白く見えるのは、冷えて小さな水の粒になったものです。"
+    },
+    {
+     "startFrame": 21519,
+     "endFrame": 21695,
+     "text": "大気に出た水は、やがて雲になり、雨になって、海へ戻ります。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 20737,
+     "event": "cue",
+     "target": "magma"
+    },
+    {
+     "frame": 20870,
+     "event": "cue",
+     "target": "offset"
+    },
+    {
+     "frame": 21129,
+     "event": "cue",
+     "target": "gas"
+    },
+    {
+     "frame": 21260,
+     "event": "cue",
+     "target": "clear"
+    },
+    {
+     "frame": 21373,
+     "event": "cue",
+     "target": "white"
+    },
+    {
+     "frame": 21515,
+     "event": "cue",
+     "target": "rain"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 20741,
+     "endFrame": 20798,
+     "text": "こうして生まれたマグマは"
+    },
+    {
+     "startFrame": 20798,
+     "endFrame": 20874,
+     "text": "上昇して火山をつくります"
+    },
+    {
+     "startFrame": 20874,
+     "endFrame": 21006,
+     "text": "海溝の真上ではなく\n少し離れた陸の側です"
+    },
+    {
+     "startFrame": 21010,
+     "endFrame": 21129,
+     "text": "日本の火山の多くも\nこの仕組みで生まれました"
+    },
+    {
+     "startFrame": 21133,
+     "endFrame": 21260,
+     "text": "火山ガスのいちばん多い\n成分は 水蒸気です"
+    },
+    {
+     "startFrame": 21264,
+     "endFrame": 21377,
+     "text": "水蒸気そのものは透明で 目に見えません"
+    },
+    {
+     "startFrame": 21377,
+     "endFrame": 21515,
+     "text": "白く見えるのは 冷えて\n小さな水の粒になったものです"
+    },
+    {
+     "startFrame": 21519,
+     "endFrame": 21703,
+     "text": "大気に出た水は やがて雲になり\n雨になって 海へ戻ります"
+    }
+   ],
+   "startFrame": 20737,
+   "endFrame": 21703
+  },
+  {
+   "id": "s26",
+   "chapter": 6,
+   "refTime": "12:29",
+   "scene": "slab",
+   "view": "TwoPaths",
+   "narration": "ここで、ふたつの経路を一枚にまとめます。ひとつめは、海嶺の短い経路。海水は海底から入り、熱で温められ、熱水として海へ戻ります。ふたつめは、海溝の長い経路。水は鉱物に組み込まれて岩と一緒に沈み、一部は火山から大気へ、そして雨になって戻ります。すべてが戻るわけではありません。一部は、さらに深くへ運ばれていきます。入る量と戻る量が釣り合っているのかは、まだはっきりしていません。",
+   "assetIds": [
+    "tex_rock"
+   ],
+   "claimIds": [
+    "C07",
+    "C10",
+    "C14"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 21707,
+     "endFrame": 21810,
+     "text": "ここで、ふたつの経路を一枚にまとめます。"
+    },
+    {
+     "startFrame": 21821,
+     "endFrame": 22094,
+     "text": "ひとつめは、海嶺の短い経路。海水は海底から入り、熱で温められ、熱水として海へ戻ります。"
+    },
+    {
+     "startFrame": 22106,
+     "endFrame": 22430,
+     "text": "ふたつめは、海溝の長い経路。水は鉱物に組み込まれて岩と一緒に沈み、一部は火山から大気へ、そして雨になって戻ります。"
+    },
+    {
+     "startFrame": 22441,
+     "endFrame": 22615,
+     "text": "すべてが戻るわけではありません。一部は、さらに深くへ運ばれていきます。"
+    },
+    {
+     "startFrame": 22627,
+     "endFrame": 22764,
+     "text": "入る量と戻る量が釣り合っているのかは、まだはっきりしていません。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 21817,
+     "event": "cue",
+     "target": "short"
+    },
+    {
+     "frame": 22102,
+     "event": "cue",
+     "target": "long"
+    },
+    {
+     "frame": 22294,
+     "event": "cue",
+     "target": "back"
+    },
+    {
+     "frame": 22437,
+     "event": "cue",
+     "target": "remain"
+    },
+    {
+     "frame": 22623,
+     "event": "cue",
+     "target": "balance"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 21707,
+     "endFrame": 21817,
+     "text": "ここで ふたつの経路を一枚にまとめます"
+    },
+    {
+     "startFrame": 21821,
+     "endFrame": 21912,
+     "text": "ひとつめは 海嶺の短い経路"
+    },
+    {
+     "startFrame": 21912,
+     "endFrame": 22102,
+     "text": "海水は海底から入り 熱で温められ\n熱水として海へ戻ります"
+    },
+    {
+     "startFrame": 22106,
+     "endFrame": 22188,
+     "text": "ふたつめは 海溝の長い経路"
+    },
+    {
+     "startFrame": 22188,
+     "endFrame": 22366,
+     "text": "水は鉱物に組み込まれて岩と\n一緒に沈み 一部は火山から大気へ"
+    },
+    {
+     "startFrame": 22366,
+     "endFrame": 22437,
+     "text": "そして雨になって戻ります"
+    },
+    {
+     "startFrame": 22441,
+     "endFrame": 22515,
+     "text": "すべてが戻るわけではありません"
+    },
+    {
+     "startFrame": 22515,
+     "endFrame": 22623,
+     "text": "一部は さらに深くへ運ばれていきます"
+    },
+    {
+     "startFrame": 22627,
+     "endFrame": 22714,
+     "text": "入る量と戻る量が釣り合っているのかは"
+    },
+    {
+     "startFrame": 22714,
+     "endFrame": 22772,
+     "text": "まだはっきりしていません"
+    }
+   ],
+   "startFrame": 21703,
+   "endFrame": 22772
+  },
+  {
+   "id": "s27",
+   "chapter": 6,
+   "refTime": "13:00",
+   "scene": "planet",
+   "view": "InnerHeat",
+   "narration": "どちらの経路も、動かしているのは地球内部の熱です。熱が海底を生み、岩を動かし、水を運び、また地表へ押し戻しています。水を岩に取り込む惑星は、ほかにもあります。",
+   "assetIds": [
+    "globe_pacific"
+   ],
+   "claimIds": [
+    "C13b"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 22776,
+     "endFrame": 22898,
+     "text": "どちらの経路も、動かしているのは地球内部の熱です。"
+    },
+    {
+     "startFrame": 22910,
+     "endFrame": 23105,
+     "text": "熱が海底を生み、岩を動かし、水を運び、また地表へ押し戻しています。"
+    },
+    {
+     "startFrame": 23116,
+     "endFrame": 23225,
+     "text": "水を岩に取り込む惑星は、ほかにもあります。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 22772,
+     "event": "cue",
+     "target": "heat"
+    },
+    {
+     "frame": 22918,
+     "event": "cue",
+     "target": "w1"
+    },
+    {
+     "frame": 22956,
+     "event": "cue",
+     "target": "w2"
+    },
+    {
+     "frame": 22990,
+     "event": "cue",
+     "target": "w3"
+    },
+    {
+     "frame": 23020,
+     "event": "cue",
+     "target": "w4"
+    },
+    {
+     "frame": 23112,
+     "event": "cue",
+     "target": "other"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 22776,
+     "endFrame": 22906,
+     "text": "どちらの経路も\n動かしているのは地球内部の熱です"
+    },
+    {
+     "startFrame": 22910,
+     "endFrame": 23024,
+     "text": "熱が海底を生み 岩を動かし 水を運び"
+    },
+    {
+     "startFrame": 23024,
+     "endFrame": 23112,
+     "text": "また地表へ押し戻しています"
+    },
+    {
+     "startFrame": 23116,
+     "endFrame": 23233,
+     "text": "水を岩に取り込む惑星は\nほかにもあります"
+    }
+   ],
+   "startFrame": 22772,
+   "endFrame": 23236
+  },
+  {
+   "id": "s28",
+   "chapter": 7,
+   "refTime": "13:28",
+   "scene": "photo",
+   "view": "MarsJezero",
+   "narration": "火星です。ジェゼロ・クレーター。2021年に、探査車パーサヴィアランスが降り立った場所です。ここには、川が運んだ土砂が扇形に積もった地形が残っています。かつて、このクレーターには湖がありました。今の火星の表面に、海や湖はありません。その水は、どこへ行ったのでしょうか。",
+   "assetIds": [
+    "globe_mars",
+    "ill_jezero"
+   ],
+   "claimIds": [
+    "C17"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 23240,
+     "endFrame": 23267,
+     "text": "火星です。"
+    },
+    {
+     "startFrame": 23279,
+     "endFrame": 23487,
+     "text": "ジェゼロ・クレーター。2021年に、探査車パーサヴィアランスが降り立った場所です。"
+    },
+    {
+     "startFrame": 23498,
+     "endFrame": 23820,
+     "text": "ここには、川が運んだ土砂が扇形に積もった地形が残っています。かつて、このクレーターには湖がありました。"
+    },
+    {
+     "startFrame": 23832,
+     "endFrame": 24038,
+     "text": "今の火星の表面に、海や湖はありません。その水は、どこへ行ったのでしょうか。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 23275,
+     "event": "cue",
+     "target": "jezero"
+    },
+    {
+     "frame": 23494,
+     "event": "cue",
+     "target": "delta"
+    },
+    {
+     "frame": 23699,
+     "event": "cue",
+     "target": "lake"
+    },
+    {
+     "frame": 23828,
+     "event": "cue",
+     "target": "now"
+    },
+    {
+     "frame": 23945,
+     "event": "cue",
+     "target": "where"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 23240,
+     "endFrame": 23275,
+     "text": "火星です"
+    },
+    {
+     "startFrame": 23279,
+     "endFrame": 23324,
+     "text": "ジェゼロ・クレーター"
+    },
+    {
+     "startFrame": 23324,
+     "endFrame": 23494,
+     "text": "2021年に 探査車パーサヴィアランスが\n降り立った場所です"
+    },
+    {
+     "startFrame": 23498,
+     "endFrame": 23703,
+     "text": "ここには 川が運んだ土砂が\n扇形に積もった地形が残っています"
+    },
+    {
+     "startFrame": 23703,
+     "endFrame": 23828,
+     "text": "かつて このクレーターには\n湖がありました"
+    },
+    {
+     "startFrame": 23832,
+     "endFrame": 23949,
+     "text": "今の火星の表面に 海や湖はありません"
+    },
+    {
+     "startFrame": 23949,
+     "endFrame": 24046,
+     "text": "その水は どこへ行ったのでしょうか"
+    }
+   ],
+   "startFrame": 23236,
+   "endFrame": 24049
+  },
+  {
+   "id": "s29",
+   "chapter": 7,
+   "refTime": "14:07",
+   "scene": "chart",
+   "view": "MarsWater",
+   "narration": "これまで有力だったのは、宇宙へ逃げたという説明です。火星の大気は、少しずつ宇宙空間へ失われてきました。ところが2021年、別の行き先を示す研究が発表されました。水の多くは、地殻の鉱物に取り込まれたのではないか、というものです。モデルによる推定では、その割合は、かつての水の30パーセントから99パーセント。幅がとても大きく、まだ一つの説です。極地や地下には、今も氷が残っています。地球には少なくとも、岩に入った水が火山を通って地表へ戻る経路が、今も働いています。",
+   "assetIds": [
+    "globe_mars"
+   ],
+   "claimIds": [
+    "C18",
+    "C19"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 24053,
+     "endFrame": 24331,
+     "text": "これまで有力だったのは、宇宙へ逃げたという説明です。火星の大気は、少しずつ宇宙空間へ失われてきました。"
+    },
+    {
+     "startFrame": 24342,
+     "endFrame": 24691,
+     "text": "ところが2021年、別の行き先を示す研究が発表されました。水の多くは、地殻の鉱物に取り込まれたのではないか、というものです。"
+    },
+    {
+     "startFrame": 24702,
+     "endFrame": 25030,
+     "text": "モデルによる推定では、その割合は、かつての水の30パーセントから99パーセント。幅がとても大きく、まだ一つの説です。"
+    },
+    {
+     "startFrame": 25042,
+     "endFrame": 25149,
+     "text": "極地や地下には、今も氷が残っています。"
+    },
+    {
+     "startFrame": 25161,
+     "endFrame": 25474,
+     "text": "地球には少なくとも、岩に入った水が火山を通って地表へ戻る経路が、今も働いています。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 24338,
+     "event": "cue",
+     "target": "crust"
+    },
+    {
+     "frame": 24514,
+     "event": "cue",
+     "target": "bound"
+    },
+    {
+     "frame": 24698,
+     "event": "cue",
+     "target": "range"
+    },
+    {
+     "frame": 24794,
+     "event": "cue",
+     "target": "band"
+    },
+    {
+     "frame": 24920,
+     "event": "cue",
+     "target": "wide"
+    },
+    {
+     "frame": 25038,
+     "event": "cue",
+     "target": "ice"
+    },
+    {
+     "frame": 25157,
+     "event": "cue",
+     "target": "earth"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 24053,
+     "endFrame": 24188,
+     "text": "これまで有力だったのは\n宇宙へ逃げたという説明です"
+    },
+    {
+     "startFrame": 24188,
+     "endFrame": 24338,
+     "text": "火星の大気は 少しずつ\n宇宙空間へ失われてきました"
+    },
+    {
+     "startFrame": 24342,
+     "endFrame": 24518,
+     "text": "ところが2021年 別の行き先を\n示す研究が発表されました"
+    },
+    {
+     "startFrame": 24518,
+     "endFrame": 24699,
+     "text": "水の多くは 地殻の鉱物に\n取り込まれたのではないか というものです"
+    },
+    {
+     "startFrame": 24702,
+     "endFrame": 24798,
+     "text": "モデルによる推定では その割合は"
+    },
+    {
+     "startFrame": 24798,
+     "endFrame": 24924,
+     "text": "かつての水の30パーセントから99パーセント"
+    },
+    {
+     "startFrame": 24924,
+     "endFrame": 25038,
+     "text": "幅がとても大きく まだ一つの説です"
+    },
+    {
+     "startFrame": 25042,
+     "endFrame": 25157,
+     "text": "極地や地下には 今も氷が残っています"
+    },
+    {
+     "startFrame": 25161,
+     "endFrame": 25405,
+     "text": "地球には少なくとも 岩に入った\n水が火山を通って地表へ戻る経路が"
+    },
+    {
+     "startFrame": 25405,
+     "endFrame": 25481,
+     "text": "今も働いています"
+    }
+   ],
+   "startFrame": 24049,
+   "endFrame": 25481
+  },
+  {
+   "id": "s30",
+   "chapter": 7,
+   "refTime": "14:55",
+   "scene": "planet",
+   "view": "ReturnEarth",
+   "narration": "地球に戻りましょう。海底には水の通り道があります。でも、地球の中に、どこまでも続く空の排水管はありません。水が入れるすき間には限りがあり、通路は深くなるほど閉じていく。海嶺から入った水は、熱水になって戻る。岩と一緒に沈んだ水も、その一部は火山から戻ってくる。海が空にならない理由は、ひとつではありません。",
+   "assetIds": [
+    "globe_mars",
+    "globe_pacific"
+   ],
+   "claimIds": [
+    "C06",
+    "C07",
+    "C10",
+    "C14"
+   ],
+   "sfx": null,
+   "lines": [
+    {
+     "startFrame": 25485,
+     "endFrame": 25526,
+     "text": "地球に戻りましょう。"
+    },
+    {
+     "startFrame": 25537,
+     "endFrame": 25777,
+     "text": "海底には水の通り道があります。でも、地球の中に、どこまでも続く空の排水管はありません。"
+    },
+    {
+     "startFrame": 25788,
+     "endFrame": 25934,
+     "text": "水が入れるすき間には限りがあり、通路は深くなるほど閉じていく。"
+    },
+    {
+     "startFrame": 25945,
+     "endFrame": 26203,
+     "text": "海嶺から入った水は、熱水になって戻る。岩と一緒に沈んだ水も、その一部は火山から戻ってくる。"
+    },
+    {
+     "startFrame": 26214,
+     "endFrame": 26319,
+     "text": "海が空にならない理由は、ひとつではありません。"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 25533,
+     "event": "cue",
+     "target": "title"
+    },
+    {
+     "frame": 25620,
+     "event": "cue",
+     "target": "but"
+    },
+    {
+     "frame": 25784,
+     "event": "cue",
+     "target": "a"
+    },
+    {
+     "frame": 25941,
+     "event": "cue",
+     "target": "b"
+    },
+    {
+     "frame": 26050,
+     "event": "cue",
+     "target": "c"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 25485,
+     "endFrame": 25533,
+     "text": "地球に戻りましょう"
+    },
+    {
+     "startFrame": 25537,
+     "endFrame": 25624,
+     "text": "海底には水の通り道があります"
+    },
+    {
+     "startFrame": 25624,
+     "endFrame": 25785,
+     "text": "でも 地球の中に どこまでも\n続く空の排水管はありません"
+    },
+    {
+     "startFrame": 25788,
+     "endFrame": 25860,
+     "text": "水が入れるすき間には限りがあり"
+    },
+    {
+     "startFrame": 25860,
+     "endFrame": 25941,
+     "text": "通路は深くなるほど閉じていく"
+    },
+    {
+     "startFrame": 25945,
+     "endFrame": 26054,
+     "text": "海嶺から入った水は 熱水になって戻る"
+    },
+    {
+     "startFrame": 26054,
+     "endFrame": 26210,
+     "text": "岩と一緒に沈んだ水も\nその一部は火山から戻ってくる"
+    },
+    {
+     "startFrame": 26214,
+     "endFrame": 26327,
+     "text": "海が空にならない理由は\nひとつではありません"
+    }
+   ],
+   "startFrame": 25481,
+   "endFrame": 26333
+  },
+  {
+   "id": "s31",
+   "chapter": 7,
+   "refTime": "15:19",
+   "scene": "rain",
+   "view": "RainEnding",
+   "narration": "雨が、砂浜に落ちています。今日の雨にも、かつて岩の中にあった水が混じっているかもしれません。波打ち際の穴に湧いた水も、その長い旅のどこかにいます。最後に、ひとつ質問です。もし海底を一か所だけ見られるなら、熱水が噴き出す海嶺と、海底のプレートが沈み込む海溝、どちらを選びますか？",
+   "assetIds": [
+    "tex_sand"
+   ],
+   "claimIds": [
+    "C14"
+   ],
+   "sfx": "rain",
+   "lines": [
+    {
+     "startFrame": 26337,
+     "endFrame": 26412,
+     "text": "雨が、砂浜に落ちています。"
+    },
+    {
+     "startFrame": 26423,
+     "endFrame": 26708,
+     "text": "今日の雨にも、かつて岩の中にあった水が混じっているかもしれません。"
+    },
+    {
+     "startFrame": 26719,
+     "endFrame": 26859,
+     "text": "波打ち際の穴に湧いた水も、その長い旅のどこかにいます。"
+    },
+    {
+     "startFrame": 26880,
+     "endFrame": 26952,
+     "text": "最後に、ひとつ質問です。"
+    },
+    {
+     "startFrame": 26964,
+     "endFrame": 27236,
+     "text": "もし海底を一か所だけ見られるなら、熱水が噴き出す海嶺と、海底のプレートが沈み込む海溝、どちらを選びますか？"
+    }
+   ],
+   "cues": [
+    {
+     "frame": 26419,
+     "event": "cue",
+     "target": "ring"
+    },
+    {
+     "frame": 26715,
+     "event": "cue",
+     "target": "hole"
+    },
+    {
+     "frame": 26960,
+     "event": "cue",
+     "target": "q"
+    },
+    {
+     "frame": 27042,
+     "event": "cue",
+     "target": "qa"
+    },
+    {
+     "frame": 27107,
+     "event": "cue",
+     "target": "qb"
+    }
+   ],
+   "captions": [
+    {
+     "startFrame": 26337,
+     "endFrame": 26419,
+     "text": "雨が 砂浜に落ちています"
+    },
+    {
+     "startFrame": 26423,
+     "endFrame": 26715,
+     "text": "今日の雨にも かつて岩の中にあった\n水が混じっているかもしれません"
+    },
+    {
+     "startFrame": 26719,
+     "endFrame": 26792,
+     "text": "波打ち際の穴に湧いた水も"
+    },
+    {
+     "startFrame": 26792,
+     "endFrame": 26867,
+     "text": "その長い旅のどこかにいます"
+    },
+    {
+     "startFrame": 26880,
+     "endFrame": 26960,
+     "text": "最後に ひとつ質問です"
+    },
+    {
+     "startFrame": 26964,
+     "endFrame": 27111,
+     "text": "もし海底を一か所だけ見られるなら\n熱水が噴き出す海嶺と"
+    },
+    {
+     "startFrame": 27111,
+     "endFrame": 27243,
+     "text": "海底のプレートが沈み込む\n海溝 どちらを選びますか？"
+    }
+   ],
+   "startFrame": 26333,
+   "endFrame": 27356
+  }
+ ]
+}
