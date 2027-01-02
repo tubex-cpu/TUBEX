@@ -52,7 +52,7 @@ if (opt('video')) {
   const out = path.join(outDir, String(opt('name', captions ? 'ocean-ja.mp4' : 'ocean-clean.mp4')));
   let last = -1;
   await renderMedia({
-    serveUrl, composition, inputProps, codec: 'h264', pixelFormat: 'yuv420p', audioCodec: 'aac', outputLocation: out, browserExecutable, scale,
+    serveUrl, composition, inputProps, codec: 'h264', pixelFormat: 'yuv420p', colorSpace: 'bt709', audioCodec: 'aac', outputLocation: out, browserExecutable, scale,
     frameRange: [from, to], crf: Number(opt('crf', 19)), concurrency: opt('concurrency') ? Number(opt('concurrency')) : null,
     onProgress: ({progress}) => { const pct = Math.floor(progress * 20) * 5; if (pct !== last) console.log(`render ${pct}%`); last = pct; },
   });

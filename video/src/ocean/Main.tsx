@@ -12,7 +12,10 @@ const ShotView: React.FC<{timeline: Timeline; index: number}> = ({timeline, inde
   const View = views[shot.view] ?? Placeholder;
   return (
     <ShotProvider shot={shot} frame={frame}>
-      <View />
+      {/* 完全な静止を避ける、一方向だけのごく遅い寄り（最大4%・反復なし） */}
+      <AbsoluteFill style={{transform: `scale(${1 + Math.min(0.04, frame * 0.00003)})`, transformOrigin: '50% 50%'}}>
+        <View />
+      </AbsoluteFill>
     </ShotProvider>
   );
 };
